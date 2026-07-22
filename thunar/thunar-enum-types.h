@@ -688,6 +688,24 @@ GType
 thunar_terminal_sync_mode_get_type (void);
 
 
+
+/**
+ * ThunarItemSelectionCheckboxMode:
+ * @THUNAR_ITEM_SELECTION_CHECKBOX_MODE_DISABLED: No item selection via checkbox.
+ * @THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER: Item selection checkbox visible on hover
+ * @THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ALWAYS: Item selection checkbox always visible
+ **/
+typedef enum
+{
+  THUNAR_ITEM_SELECTION_CHECKBOX_MODE_DISABLED,
+  THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER,
+  THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ALWAYS,
+} ThunarItemSelectionCheckboxMode;
+
+GType
+thunar_item_selection_checkbox_mode_get_type (void);
+#define THUNAR_TYPE_ICON_SELECTION_CHECKBOX_MODE (thunar_item_selection_checkbox_mode_get_type ())
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_ENUM_TYPES_H__ */

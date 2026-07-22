@@ -44,7 +44,11 @@ enum
   PROP_BACKGROUND_COLOR_SELECTED_BACKDROP,
   PROP_HIGHLIGHTING_ENABLED,
   PROP_USE_SYMBOLIC_ICONS,
+  PROP_SELECTION_CHECKBOX_MODE,
 };
+
+#define THUNAR_ICON_RENDERER_CHECKBOX_ICON_SIZE 24
+#define THUNAR_ICON_RENDERER_CHECKBOX_SPACING 4
 
 
 
@@ -259,6 +263,21 @@ thunar_icon_renderer_class_init (ThunarIconRendererClass *klass)
                                                          "use-symbolic-icons",
                                                          FALSE,
                                                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+
+
+  /**
+   * ThunarIconRenderer:selection-checkbox-mode:
+   *
+   * Visibility mode (show|hover|hide) for the item selection checkbox.
+   **/
+  g_object_class_install_property (gobject_class,
+                                   PROP_SELECTION_CHECKBOX_MODE,
+                                   g_param_spec_enum ("selection-checkbox-mode",
+                                                      "SelectionCheckboxMode",
+                                                      NULL,
+                                                      THUNAR_TYPE_ICON_SELECTION_CHECKBOX_MODE,
+                                                      THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER,
+                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 
@@ -351,6 +370,10 @@ thunar_icon_renderer_get_property (GObject    *object,
       g_value_set_boolean (value, icon_renderer->use_symbolic_icons);
       break;
 
+    case PROP_SELECTION_CHECKBOX_MODE:
+      g_value_set_enum (value, icon_renderer->selection_checkbox_mode);
+      break;
+
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
       break;
@@ -422,6 +445,10 @@ thunar_icon_renderer_set_property (GObject      *object,
 
     case PROP_USE_SYMBOLIC_ICONS:
       icon_renderer->use_symbolic_icons = g_value_get_boolean (value);
+      break;
+
+    case PROP_SELECTION_CHECKBOX_MODE:
+      icon_renderer->selection_checkbox_mode = g_value_get_enum (value);
       break;
 
     default:
@@ -536,6 +563,126 @@ thunar_icon_renderer_color_lighten (cairo_t   *cr,
 
   cairo_pattern_destroy (source);
   cairo_restore (cr);
+}
+
+
+
+void
+thunar_icon_renderer_get_selection_checkbox_area (ThunarIconRenderer *icon_renderer,
+                                                  GtkWidget          *widget,
+                                                  const GdkRectangle *cell_area,
+                                                  GdkRectangle       *checkbox_area)
+{
+  gint icon_width;
+  gint icon_height;
+
+  _thunar_return_if_fail (THUNAR_IS_ICON_RENDERER (icon_renderer));
+  _thunar_return_if_fail (GTK_IS_WIDGET (widget));
+  _thunar_return_if_fail (cell_area != NULL);
+  _thunar_return_if_fail (checkbox_area != NULL);
+
+  /* The allocated cell might be larger than the icon.
+   * Center the nominal icon area just as the renderer does, then place
+   * the checkbox in its upper corner. */
+  icon_width = MIN ((gint) icon_renderer->size, MAX (1, cell_area->width));
+  icon_height = MIN ((gint) icon_renderer->size, MAX (1, cell_area->height));
+  checkbox_area->width = MIN (THUNAR_ICON_RENDERER_CHECKBOX_ICON_SIZE, icon_width);
+  checkbox_area->height = MIN (THUNAR_ICON_RENDERER_CHECKBOX_ICON_SIZE, icon_height);
+  checkbox_area->x = cell_area->x + (cell_area->width - icon_width) / 2;
+  if (gtk_widget_get_direction (widget) == GTK_TEXT_DIR_RTL)
+    checkbox_area->x += icon_width - checkbox_area->width;
+  checkbox_area->y = cell_area->y + (cell_area->height - icon_height) / 2;
+}
+
+
+
+static void
+thunar_icon_renderer_render_selection_checkbox (ThunarIconRenderer  *icon_renderer,
+                                                cairo_t             *cr,
+                                                GtkWidget           *widget,
+                                                const GdkRectangle  *cell_area,
+                                                GtkCellRendererState flags)
+{
+  GdkRectangle     checkbox_area;
+  GtkStyleContext *context;
+  GtkStateFlags    state;
+  GdkRGBA          color;
+  GdkRGBA         *selected_background;
+  gboolean         selected;
+  const gdouble    border_width = 1.5;
+  gdouble          x;
+  gdouble          y;
+  gdouble          width;
+  gdouble          height;
+
+  selected = (flags & GTK_CELL_RENDERER_SELECTED) != 0;
+
+  if (icon_renderer->selection_checkbox_mode == THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER
+      && !selected
+      && (flags & GTK_CELL_RENDERER_PRELIT) == 0)
+    return;
+
+  thunar_icon_renderer_get_selection_checkbox_area (icon_renderer, widget, cell_area, &checkbox_area);
+
+  context = gtk_widget_get_style_context (widget);
+  state = gtk_widget_get_state_flags (widget);
+
+  gtk_style_context_save (context);
+  gtk_style_context_set_state (context, selected ? state | GTK_STATE_FLAG_SELECTED : state);
+  gtk_style_context_get_color (context, gtk_style_context_get_state (context), &color);
+  gtk_style_context_get (context, GTK_STATE_FLAG_SELECTED, GTK_STYLE_PROPERTY_BACKGROUND_COLOR, &selected_background, NULL);
+
+  /* Cairo centers a stroke on its path, so inset by half the border width
+   * to keep the complete border inside the checkbox area. */
+  x = checkbox_area.x + border_width / 2.0;
+  y = checkbox_area.y + border_width / 2.0;
+  width = MAX (0.0, checkbox_area.width - border_width);
+  height = MAX (0.0, checkbox_area.height - border_width);
+
+  cairo_save (cr);
+  cairo_set_line_width (cr, border_width);
+  cairo_rectangle (cr, x, y, width, height);
+
+  if (selected)
+    {
+      if (selected_background != NULL)
+        gdk_cairo_set_source_rgba (cr, selected_background);
+      else
+        gdk_cairo_set_source_rgba (cr, &color);
+      cairo_fill_preserve (cr);
+      cairo_set_source_rgba (cr, 1.0, 1.0, 1.0, 0.95);
+      cairo_stroke (cr);
+
+      cairo_set_line_width (cr, 2.0);
+      cairo_set_line_cap (cr, CAIRO_LINE_CAP_ROUND);
+      cairo_set_line_join (cr, CAIRO_LINE_JOIN_ROUND);
+      cairo_move_to (cr, x + width * 0.28, y + height * 0.52);
+      cairo_line_to (cr, x + width * 0.43, y + height * 0.68);
+      cairo_line_to (cr, x + width * 0.74, y + height * 0.34);
+      cairo_stroke (cr);
+    }
+  else
+    {
+      /* Keep interior transparent so thumbnail pixels show through */
+      cairo_set_source_rgba (cr, 0.0, 0.0, 0.0, 0.10);
+      cairo_fill_preserve (cr);
+
+      /* Outer light halo for contrast on dark thumbnails */
+      cairo_set_line_width (cr, border_width + 1.0);
+      cairo_set_source_rgba (cr, 1.0, 1.0, 1.0, 0.65);
+      cairo_stroke_preserve (cr);
+
+      /* Inner dark/theme border */
+      cairo_set_line_width (cr, border_width);
+      color.alpha = 0.75;
+      gdk_cairo_set_source_rgba (cr, &color);
+      cairo_stroke (cr);
+    }
+
+  cairo_restore (cr);
+  if (selected_background != NULL)
+    gdk_rgba_free (selected_background);
+  gtk_style_context_restore (context);
 }
 
 
@@ -785,6 +932,9 @@ thunar_icon_renderer_render (GtkCellRenderer     *renderer,
           g_list_free_full (emblems, g_free);
         }
     }
+
+  if (icon_renderer->selection_checkbox_mode != THUNAR_ITEM_SELECTION_CHECKBOX_MODE_DISABLED)
+    thunar_icon_renderer_render_selection_checkbox (icon_renderer, cr, widget, cell_area, flags);
 
   /* release our reference on the icon factory */
   g_object_unref (G_OBJECT (icon_factory));

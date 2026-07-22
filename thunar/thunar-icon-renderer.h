@@ -56,6 +56,8 @@ struct _ThunarIconRenderer
   gint           border_radius;
   GdkRGBA       *background_color_selected;
   GdkRGBA       *background_color_selected_backdrop;
+
+  ThunarItemSelectionCheckboxMode selection_checkbox_mode;
 };
 
 GType
@@ -65,6 +67,12 @@ GtkCellRenderer *
 thunar_icon_renderer_new (void) G_GNUC_MALLOC;
 
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarIconRenderer, g_object_unref)
+
+void
+thunar_icon_renderer_get_selection_checkbox_area (ThunarIconRenderer *icon_renderer,
+                                                  GtkWidget          *widget,
+                                                  const GdkRectangle *cell_area,
+                                                  GdkRectangle       *checkbox_area);
 
 G_END_DECLS;
 

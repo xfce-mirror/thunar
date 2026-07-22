@@ -108,6 +108,7 @@ enum
   PROP_MISC_SHOW_ABOUT_TEMPLATES,
   PROP_MISC_SINGLE_CLICK,
   PROP_MISC_SINGLE_CLICK_TIMEOUT,
+  PROP_MISC_ITEM_SELECTION_CHECKBOX_MODE,
   PROP_MISC_SMALL_TOOLBAR_ICONS,
   PROP_MISC_TAB_CLOSE_MIDDLE_CLICK,
   PROP_MISC_TEXT_BESIDE_ICONS,
@@ -1009,6 +1010,19 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      "MiscSingleClickTimeout",
                      NULL,
                      0u, G_MAXUINT, 500u,
+                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  /**
+   * ThunarPreferences:misc-item-selection-checkbox-mode:
+   *
+   * Configure to show / hide checkboxes to simplify file selection
+   **/
+  preferences_props[PROP_MISC_ITEM_SELECTION_CHECKBOX_MODE] =
+  g_param_spec_enum ("misc-item-selection-checkbox-mode",
+                     "MiscItemSelectionCheckboxMode",
+                     NULL,
+                     THUNAR_TYPE_ICON_SELECTION_CHECKBOX_MODE,
+                     THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**

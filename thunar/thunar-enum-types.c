@@ -1066,3 +1066,28 @@ thunar_terminal_sync_mode_get_type (void)
 
   return type;
 }
+
+
+
+GType
+thunar_item_selection_checkbox_mode_get_type (void)
+{
+  static GType type = G_TYPE_INVALID;
+
+  if (G_UNLIKELY (type == G_TYPE_INVALID))
+    {
+      /* clang-format off */
+      static const GEnumValue values[] =
+      {
+        { THUNAR_ITEM_SELECTION_CHECKBOX_MODE_DISABLED, "THUNAR_ITEM_SELECTION_CHECKBOX_MODE_DISABLED", N_("Disabled") },
+        { THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER, "THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER", N_("On Hover") },
+        { THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ALWAYS,   "THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ALWAYS",   N_("Always") },
+        { 0,                               NULL,                                NULL },
+      };
+      /* clang-format on */
+
+      type = g_enum_register_static (I_ ("ThunarItemSelectionCheckboxMode"), values);
+    }
+
+  return type;
+}

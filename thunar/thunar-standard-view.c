@@ -86,6 +86,7 @@ enum
   PROP_ACCEL_GROUP,
   PROP_MODEL_TYPE,
   PROP_PRELOAD_PREVIEW_IMAGES,
+  PROP_SELECTION_CHECKBOX_MODE,
   N_PROPERTIES
 };
 
@@ -972,6 +973,19 @@ thunar_standard_view_class_init (ThunarStandardViewClass *klass)
                         FALSE,
                         G_PARAM_WRITABLE | G_PARAM_STATIC_STRINGS);
 
+  /**
+   * ThunarStandardView:selection-checkbox-mode:
+   *
+   * Visibility mode (show|hover|hide) for the item selection checkbox.
+   **/
+  standard_view_props[PROP_SELECTION_CHECKBOX_MODE] =
+  g_param_spec_enum ("selection-checkbox-mode",
+                     "SelectionCheckboxMode",
+                     NULL,
+                     THUNAR_TYPE_ICON_SELECTION_CHECKBOX_MODE,
+                     THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER,
+                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
   /* install all properties */
   g_object_class_install_properties (gobject_class, N_PROPERTIES, standard_view_props);
 
@@ -1074,6 +1088,11 @@ thunar_standard_view_init (ThunarStandardView *standard_view)
   g_object_ref_sink (G_OBJECT (standard_view->icon_renderer));
   g_object_bind_property (G_OBJECT (standard_view), "zoom-level", G_OBJECT (standard_view->icon_renderer), "size", G_BINDING_SYNC_CREATE);
   g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-highlighting-enabled", G_OBJECT (standard_view->icon_renderer), "highlighting-enabled", G_BINDING_SYNC_CREATE);
+  g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-item-selection-checkbox-mode", G_OBJECT (standard_view->icon_renderer), "selection-checkbox-mode", G_BINDING_SYNC_CREATE);
+
+  g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-item-selection-checkbox-mode", G_OBJECT (standard_view), "selection-checkbox-mode", G_BINDING_SYNC_CREATE);
+  g_signal_connect_swapped (G_OBJECT (standard_view->preferences), "notify::misc-item-selection-checkbox-mode", G_CALLBACK (thunar_standard_view_queue_redraw), standard_view);
+
   g_signal_connect (G_OBJECT (standard_view), "notify::scale-factor", G_CALLBACK (thunar_standard_view_scale_changed), NULL);
 
   /* setup the name renderer */
@@ -1450,6 +1469,10 @@ thunar_standard_view_get_property (GObject    *object,
       g_value_set_gtype (value, THUNAR_STANDARD_VIEW (object)->priv->model_type);
       break;
 
+    case PROP_SELECTION_CHECKBOX_MODE:
+      g_value_set_enum (value, THUNAR_STANDARD_VIEW (object)->selection_checkbox_mode);
+      break;
+
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
       break;
@@ -1537,6 +1560,10 @@ thunar_standard_view_set_property (GObject      *object,
 
     case PROP_PRELOAD_PREVIEW_IMAGES:
       standard_view->priv->preload_preview_images = g_value_get_boolean (value);
+      break;
+
+    case PROP_SELECTION_CHECKBOX_MODE:
+      standard_view->selection_checkbox_mode = g_value_get_enum (value);
       break;
 
     default:

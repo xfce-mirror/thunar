@@ -24,6 +24,7 @@
 #include "thunar/thunar-column-order-editor.h"
 #include "thunar/thunar-context-menu-order-model.h"
 #include "thunar/thunar-gtk-extensions.h"
+#include "thunar/thunar-icon-renderer.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-text-renderer.h"
@@ -110,6 +111,16 @@ static gboolean
 thunar_details_view_button_press_event (GtkTreeView       *tree_view,
                                         GdkEventButton    *event,
                                         ThunarDetailsView *details_view);
+static gboolean
+thunar_details_view_button_release_event (GtkTreeView       *tree_view,
+                                          GdkEventButton    *event,
+                                          ThunarDetailsView *details_view);
+static gboolean
+thunar_details_view_is_selection_checkbox_clicked (GtkTreeView       *tree_view,
+                                                   GtkTreePath       *path,
+                                                   GtkTreeViewColumn *column,
+                                                   GdkEventButton    *event,
+                                                   ThunarDetailsView *details_view);
 static gboolean
 thunar_details_view_key_press_event (GtkTreeView       *tree_view,
                                      GdkEventKey       *event,
@@ -204,6 +215,8 @@ struct _ThunarDetailsView
   XfceTreeView *tree_view;
 
   gboolean expandable_folders;
+
+  gboolean checkbox_button_pressed;
 
   guint update_expand_arrows_timeout_source_id;
 };
@@ -336,6 +349,8 @@ thunar_details_view_init (ThunarDetailsView *details_view)
                     G_CALLBACK (thunar_details_view_notify_model), details_view);
   g_signal_connect (G_OBJECT (details_view->tree_view), "button-press-event",
                     G_CALLBACK (thunar_details_view_button_press_event), details_view);
+  g_signal_connect (G_OBJECT (details_view->tree_view), "button-release-event",
+                    G_CALLBACK (thunar_details_view_button_release_event), details_view);
   g_signal_connect (G_OBJECT (details_view->tree_view), "key-press-event",
                     G_CALLBACK (thunar_details_view_key_press_event), details_view);
   g_signal_connect (G_OBJECT (details_view->tree_view), "row-activated",
@@ -949,6 +964,59 @@ thunar_details_view_column_header_clicked (ThunarDetailsView *details_view,
 
 
 static gboolean
+thunar_details_view_is_selection_checkbox_clicked (GtkTreeView       *tree_view,
+                                                   GtkTreePath       *path,
+                                                   GtkTreeViewColumn *column,
+                                                   GdkEventButton    *event,
+                                                   ThunarDetailsView *details_view)
+{
+  GtkCellRenderer *icon_renderer;
+  GdkRectangle     cell_area;
+  GdkRectangle     checkbox_area;
+  gint             renderer_x;
+  gint             renderer_width;
+
+  _thunar_return_val_if_fail (GTK_IS_TREE_VIEW (tree_view), FALSE);
+  _thunar_return_val_if_fail (path != NULL, FALSE);
+  _thunar_return_val_if_fail (GTK_IS_TREE_VIEW_COLUMN (column), FALSE);
+  _thunar_return_val_if_fail (THUNAR_IS_DETAILS_VIEW (details_view), FALSE);
+
+  /* checkbox only shown on the name column */
+  if (column != details_view->columns[THUNAR_COLUMN_NAME])
+    return FALSE;
+
+  icon_renderer = THUNAR_STANDARD_VIEW (details_view)->icon_renderer;
+  if (!gtk_tree_view_column_cell_get_position (column, icon_renderer, &renderer_x, &renderer_width))
+    return FALSE;
+
+  gtk_tree_view_get_cell_area (tree_view, path, column, &cell_area);
+
+  if (gtk_widget_get_direction (GTK_WIDGET (tree_view)) == GTK_TEXT_DIR_RTL)
+    {
+      /* gtk_tree_view_column_cell_get_position() lays out against the full column width,
+       * whereas cell_area.width excludes the expander arrow / tree indentation on the right. */
+      gint col_width = gtk_tree_view_column_get_width (column);
+      cell_area.x += renderer_x - MAX (0, col_width - cell_area.width);
+    }
+  else
+    {
+      cell_area.x += renderer_x;
+    }
+
+  cell_area.width = renderer_width;
+
+  thunar_icon_renderer_get_selection_checkbox_area (THUNAR_ICON_RENDERER (icon_renderer),
+                                                    GTK_WIDGET (tree_view),
+                                                    &cell_area,
+                                                    &checkbox_area);
+
+  return event->x >= checkbox_area.x && event->x < checkbox_area.x + checkbox_area.width
+         && event->y >= checkbox_area.y && event->y < checkbox_area.y + checkbox_area.height;
+}
+
+
+
+static gboolean
 thunar_details_view_button_press_event (GtkTreeView       *tree_view,
                                         GdkEventButton    *event,
                                         ThunarDetailsView *details_view)
@@ -994,6 +1062,19 @@ thunar_details_view_button_press_event (GtkTreeView       *tree_view,
   if (path != NULL && event->type == GDK_BUTTON_PRESS && event->button == 1)
     {
       GtkTreePath *cursor_path;
+
+      if (THUNAR_STANDARD_VIEW (details_view)->selection_checkbox_mode != THUNAR_ITEM_SELECTION_CHECKBOX_MODE_DISABLED
+          && thunar_details_view_is_selection_checkbox_clicked (tree_view, path, name_column, event, details_view))
+        {
+          if (gtk_tree_selection_path_is_selected (selection, path))
+            gtk_tree_selection_unselect_path (selection, path);
+          else
+            gtk_tree_selection_select_path (selection, path);
+
+          gtk_tree_path_free (path);
+          details_view->checkbox_button_pressed = TRUE;
+          return TRUE;
+        }
 
       /* find out if the expander was clicked;
        * only needed if expandable folders is enabled */
@@ -1144,6 +1225,31 @@ thunar_details_view_button_press_event (GtkTreeView       *tree_view,
   gtk_tree_path_free (path);
   return FALSE;
 }
+
+
+
+/* This method is only when checkboxes are used for selection */
+static gboolean
+thunar_details_view_button_release_event (GtkTreeView       *tree_view,
+                                          GdkEventButton    *event,
+                                          ThunarDetailsView *details_view)
+{
+  _thunar_return_val_if_fail (GTK_IS_TREE_VIEW (tree_view), FALSE);
+  _thunar_return_val_if_fail (THUNAR_IS_DETAILS_VIEW (details_view), FALSE);
+
+  /* The checkbox press handler consumes the press before GtkTreeView can
+   * replace the selection. Consume its matching release for the same reason. */
+  if (details_view->checkbox_button_pressed && event->button == 1)
+    {
+      details_view->checkbox_button_pressed = FALSE;
+      return TRUE;
+    }
+
+  details_view->checkbox_button_pressed = FALSE;
+  return FALSE;
+}
+
+
 
 static gboolean
 thunar_details_view_is_shift_pressed (GtkWidget *widget)

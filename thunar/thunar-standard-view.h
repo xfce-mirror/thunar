@@ -174,6 +174,8 @@ struct _ThunarStandardView
   GtkCellRenderer   *icon_renderer;
   GtkCellRenderer   *name_renderer;
 
+  ThunarItemSelectionCheckboxMode selection_checkbox_mode;
+
   GBinding      *loading_binding;
   gboolean       loading;
   GtkAccelGroup *accel_group;
