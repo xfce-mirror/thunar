@@ -61,8 +61,6 @@ GType
 thunar_tree_model_get_type (void);
 
 void
-thunar_tree_model_cleanup (ThunarTreeModel *model);
-void
 thunar_tree_model_add_child (ThunarTreeModel *model,
                              GNode           *node,
                              ThunarFile      *file);
@@ -72,6 +70,9 @@ thunar_tree_model_is_node_loaded (ThunarTreeModel *model,
 void
 thunar_tree_model_load_node (ThunarTreeModel *model,
                              GNode           *node);
+void
+thunar_tree_model_unload_node (ThunarTreeModel *model,
+                               GNode           *node);
 gboolean
 thunar_tree_model_update_expand_arrows (ThunarTreeModel *model,
                                         GList           *files,

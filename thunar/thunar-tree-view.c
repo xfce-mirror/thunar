@@ -1211,8 +1211,9 @@ thunar_tree_view_row_collapsed (GtkTreeView *tree_view,
                                 GtkTreeIter *iter,
                                 GtkTreePath *path)
 {
-  /* schedule a cleanup of the tree model */
-  thunar_tree_model_cleanup (THUNAR_TREE_VIEW (tree_view)->model);
+  // GNode *node = (GNode *) (iter->user_data);
+
+  thunar_tree_model_unload_node (THUNAR_TREE_VIEW (tree_view)->model, iter->user_data);
 }
 
 

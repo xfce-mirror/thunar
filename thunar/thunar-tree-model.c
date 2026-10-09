@@ -128,12 +128,6 @@ static gboolean
 thunar_tree_model_iter_parent (GtkTreeModel *tree_model,
                                GtkTreeIter  *iter,
                                GtkTreeIter  *child);
-static void
-thunar_tree_model_ref_node (GtkTreeModel *tree_model,
-                            GtkTreeIter  *iter);
-static void
-thunar_tree_model_unref_node (GtkTreeModel *tree_model,
-                              GtkTreeIter  *iter);
 static gint
 thunar_tree_model_cmp_array (gconstpointer a,
                              gconstpointer b,
@@ -142,9 +136,9 @@ static void
 thunar_tree_model_sort (ThunarTreeModel *model,
                         GNode           *node);
 static gboolean
-thunar_tree_model_cleanup_idle (gpointer user_data);
+thunar_tree_model_item_unload_idle (gpointer user_data);
 static void
-thunar_tree_model_cleanup_idle_destroy (gpointer user_data);
+thunar_tree_model_item_unload_idle_destroy (gpointer user_data);
 static void
 thunar_tree_model_device_added (ThunarDeviceMonitor *device_monitor,
                                 ThunarDevice        *device,
@@ -199,14 +193,8 @@ static void
 thunar_tree_model_node_drop_dummy (GNode           *node,
                                    ThunarTreeModel *model);
 static gboolean
-thunar_tree_model_node_traverse_cleanup (GNode   *node,
-                                         gpointer user_data);
-static gboolean
 thunar_tree_model_node_traverse_changed (GNode   *node,
                                          gpointer user_data);
-static gboolean
-thunar_tree_model_node_traverse_remove (GNode   *node,
-                                        gpointer user_data);
 static gboolean
 thunar_tree_model_node_traverse_sort (GNode   *node,
                                       gpointer user_data);
@@ -259,8 +247,6 @@ struct _ThunarTreeModel
   GNode *file_system;
   GNode *network;
 
-  guint cleanup_idle_id;
-
   /* Hashtable for quick access to all directories and sub-directories which are managed by this view
    * The key is the corresponding #ThunarFile of the directory, and the value is the #GNode of the directory */
   GHashTable *subdirs;
@@ -276,8 +262,8 @@ struct _ThunarTreeModel
 
 struct _ThunarTreeModelItem
 {
-  gint             ref_count;
   guint            load_idle_id;
+  guint            unload_idle_id;
   ThunarFile      *file;
   ThunarFolder    *folder;
   ThunarDevice    *device;
@@ -369,8 +355,6 @@ thunar_tree_model_tree_model_init (GtkTreeModelIface *iface)
   iface->iter_n_children = thunar_tree_model_iter_n_children;
   iface->iter_nth_child = thunar_tree_model_iter_nth_child;
   iface->iter_parent = thunar_tree_model_iter_parent;
-  iface->ref_node = thunar_tree_model_ref_node;
-  iface->unref_node = thunar_tree_model_unref_node;
 }
 
 
@@ -392,7 +376,6 @@ thunar_tree_model_init (ThunarTreeModel *model)
 
   /* initialize the model data */
   model->sort_case_sensitive = TRUE;
-  model->cleanup_idle_id = 0;
 
   /* allocate the "virtual root node" */
   model->root = g_node_new (NULL);
@@ -485,10 +468,6 @@ static void
 thunar_tree_model_finalize (GObject *object)
 {
   ThunarTreeModel *model = THUNAR_TREE_MODEL (object);
-
-  /* remove the cleanup idle */
-  if (model->cleanup_idle_id != 0)
-    g_source_remove (model->cleanup_idle_id);
 
   /* release all resources allocated to the model */
   g_node_traverse (model->root, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_free, NULL);
@@ -902,58 +881,6 @@ thunar_tree_model_iter_parent (GtkTreeModel *tree_model,
 
 
 
-static void
-thunar_tree_model_ref_node (GtkTreeModel *tree_model,
-                            GtkTreeIter  *iter)
-{
-  ThunarTreeModelItem *item;
-  ThunarTreeModel     *model = THUNAR_TREE_MODEL (tree_model);
-  GNode               *node;
-
-  _thunar_return_if_fail (iter->user_data != NULL);
-  _thunar_return_if_fail (iter->stamp == model->stamp);
-
-  /* determine the node for the iterator */
-  node = G_NODE (iter->user_data);
-  if (G_UNLIKELY (node == model->root))
-    return;
-
-  /* increment the reference count */
-  item = node->data;
-  if (item != NULL)
-    item->ref_count += 1;
-}
-
-
-
-static void
-thunar_tree_model_unref_node (GtkTreeModel *tree_model,
-                              GtkTreeIter  *iter)
-{
-  ThunarTreeModelItem *item;
-  ThunarTreeModel     *model = THUNAR_TREE_MODEL (tree_model);
-  GNode               *node;
-
-  _thunar_return_if_fail (iter->user_data != NULL);
-  _thunar_return_if_fail (iter->stamp == model->stamp);
-
-  /* determine the node for the iterator */
-  node = G_NODE (iter->user_data);
-  if (G_UNLIKELY (node == model->root))
-    return;
-
-  /* decrement the reference count */
-  item = node->data;
-  if (G_LIKELY (item != NULL))
-    item->ref_count -= 1;
-
-  /* NOTE: we don't cleanup nodes when the item ref count is zero,
-   * because GtkTreeView also does a lot of reffing when scrolling the
-   * tree, which results in all sorts for glitches */
-}
-
-
-
 static gint
 thunar_tree_model_cmp_array (gconstpointer a,
                              gconstpointer b,
@@ -1040,13 +967,33 @@ thunar_tree_model_sort (ThunarTreeModel *model,
 
 
 static gboolean
-thunar_tree_model_cleanup_idle (gpointer user_data)
+thunar_tree_model_item_unload_idle (gpointer user_data)
 {
-  ThunarTreeModel *model = THUNAR_TREE_MODEL (user_data);
+  ThunarTreeModelItem *item = user_data;
+  GNode               *node = g_hash_table_lookup (item->model->subdirs, item->file);
 
-  /* walk through the tree and release all the nodes with a ref count of 0 */
-  g_node_traverse (model->root, G_PRE_ORDER, G_TRAVERSE_ALL, -1,
-                   thunar_tree_model_node_traverse_cleanup, model);
+  if (node != NULL)
+    {
+      ThunarFile *file = g_object_ref (item->file);
+      gboolean    has_children = node->children != NULL;
+
+      while (node->children)
+        thunar_tree_model_remove_child (item->model, node, node->children);
+
+      thunar_tree_model_item_reset (item);
+      item->file = file;
+
+      /* append the dummy node, so that the expand arrow will be shown */
+      if (has_children && !G_NODE_HAS_DUMMY (node))
+        {
+          thunar_tree_model_node_insert_dummy (node, item->model);
+          item->can_expand = can_expand_yes;
+        }
+      else
+        {
+          item->can_expand = can_expand_no;
+        }
+    }
 
   return FALSE;
 }
@@ -1054,9 +1001,10 @@ thunar_tree_model_cleanup_idle (gpointer user_data)
 
 
 static void
-thunar_tree_model_cleanup_idle_destroy (gpointer user_data)
+thunar_tree_model_item_unload_idle_destroy (gpointer user_data)
 {
-  THUNAR_TREE_MODEL (user_data)->cleanup_idle_id = 0;
+  ThunarTreeModelItem *item = user_data;
+  item->unload_idle_id = 0;
 }
 
 
@@ -1169,7 +1117,7 @@ thunar_tree_model_device_changed (ThunarDeviceMonitor *device_monitor,
 
       /* release all child nodes */
       while (node->children != NULL)
-        g_node_traverse (node->children, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_remove, model);
+        thunar_tree_model_remove_child (model, node, node->children);
 
       /* append the dummy node */
       thunar_tree_model_node_insert_dummy (node, model);
@@ -1214,7 +1162,7 @@ thunar_tree_model_device_pre_unmount (ThunarDeviceMonitor *device_monitor,
 
   /* remove all child nodes */
   while (node->children != NULL)
-    g_node_traverse (node->children, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_remove, model);
+    thunar_tree_model_remove_child (model, node, node->children);
 
   /* add the dummy node */
   thunar_tree_model_node_insert_dummy (node, model);
@@ -1300,7 +1248,7 @@ thunar_tree_model_device_removed (ThunarDeviceMonitor *device_monitor,
   _thunar_assert (THUNAR_TREE_MODEL_ITEM (node->data)->device == device);
 
   /* drop the node from the model */
-  g_node_traverse (node, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_remove, model);
+  thunar_tree_model_remove_child (model, node, model->root);
 }
 
 
@@ -1317,7 +1265,8 @@ thunar_tree_model_item_new_with_file (ThunarTreeModel *model,
   item->device = NULL;
   item->model = model;
   item->load_idle_id = 0;
-  item->ref_count = 0;
+  item->unload_idle_id = 0;
+
   item->can_expand = can_expand_unknown;
 
   item->hidden_files = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, NULL);
@@ -1340,7 +1289,8 @@ thunar_tree_model_item_new_with_device (ThunarTreeModel *model,
   item->folder = NULL;
   item->file = NULL;
   item->load_idle_id = 0;
-  item->ref_count = 0;
+  item->unload_idle_id = 0;
+
   item->can_expand = can_expand_unknown;
 
   item->hidden_files = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, NULL);
@@ -1387,6 +1337,10 @@ thunar_tree_model_item_reset (ThunarTreeModelItem *item)
   if (G_UNLIKELY (item->load_idle_id != 0))
     g_source_remove (item->load_idle_id);
 
+  /* cancel any pending unload idle source */
+  if (G_UNLIKELY (item->unload_idle_id != 0))
+    g_source_remove (item->unload_idle_id);
+
   g_hash_table_remove_all (item->hidden_files);
 
   /* disconnect from the folder */
@@ -1405,6 +1359,8 @@ thunar_tree_model_item_reset (ThunarTreeModelItem *item)
       g_object_unref (G_OBJECT (item->file));
       item->file = NULL;
     }
+
+  item->can_expand = can_expand_unknown;
 }
 
 
@@ -1422,6 +1378,22 @@ thunar_tree_model_load_node (ThunarTreeModel *model,
     {
       item->load_idle_id = g_idle_add_full (G_PRIORITY_HIGH, thunar_tree_model_item_load_idle,
                                             item, thunar_tree_model_item_load_idle_destroy);
+    }
+}
+
+
+
+void
+thunar_tree_model_unload_node (ThunarTreeModel *model,
+                               GNode           *node)
+{
+  ThunarTreeModelItem *item = THUNAR_TREE_MODEL_ITEM (node->data);
+
+  /* schedule the "unload" idle source (if not already done) */
+  if (G_LIKELY (item->unload_idle_id == 0 && item->folder != NULL))
+    {
+      item->unload_idle_id = g_idle_add_full (G_PRIORITY_LOW, thunar_tree_model_item_unload_idle,
+                                              item, thunar_tree_model_item_unload_idle_destroy);
     }
 }
 
@@ -1445,6 +1417,7 @@ thunar_tree_model_item_files_added (ThunarTreeModelItem *item,
   if (thunar_file_is_trash (thunar_folder_get_corresponding_file (folder)))
     {
       node = g_node_find (model->root, G_POST_ORDER, G_TRAVERSE_ALL, item);
+      
       thunar_tree_model_node_traverse_changed (node, thunar_folder_get_corresponding_file (folder));
       return;
     }
@@ -1526,7 +1499,7 @@ thunar_tree_model_item_files_removed (ThunarTreeModelItem *item,
         continue;
 
       /* drop the child node (and all descendant nodes) from the model */
-      g_node_traverse (child_node, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_remove, model);
+      thunar_tree_model_remove_child (model, node, child_node);
     }
 
   /* check if all children of the node where dropped */
@@ -1776,32 +1749,6 @@ thunar_tree_model_node_drop_dummy (GNode           *node,
 
 
 static gboolean
-thunar_tree_model_node_traverse_cleanup (GNode   *node,
-                                         gpointer user_data)
-{
-  ThunarTreeModelItem *item = node->data;
-  ThunarTreeModel     *model = THUNAR_TREE_MODEL (user_data);
-
-  if (item && item->folder != NULL && item->ref_count == 0)
-    {
-      /* disconnect from the folder */
-      g_signal_handlers_disconnect_by_data (G_OBJECT (item->folder), item);
-      g_hash_table_remove (model->subdirs, item->file);
-      g_object_unref (G_OBJECT (item->folder));
-      item->folder = NULL;
-
-      /* remove all the children of the node */
-      while (node->children)
-        g_node_traverse (node->children, G_POST_ORDER, G_TRAVERSE_ALL, -1,
-                         thunar_tree_model_node_traverse_remove, model);
-    }
-
-  return FALSE;
-}
-
-
-
-static gboolean
 thunar_tree_model_node_traverse_changed (GNode   *node,
                                          gpointer user_data)
 {
@@ -1906,41 +1853,6 @@ thunar_tree_model_remove_child (ThunarTreeModel *model, GNode *parent, GNode *no
 
 
 static gboolean
-thunar_tree_model_node_traverse_remove (GNode   *node,
-                                        gpointer user_data)
-{
-  ThunarTreeModel *model = THUNAR_TREE_MODEL (user_data);
-  GtkTreeIter      iter;
-  GtkTreePath     *path;
-
-  _thunar_return_val_if_fail (node->children == NULL, FALSE);
-
-  /* determine the iterator for the node */
-  GTK_TREE_ITER_INIT (iter, model->stamp, node);
-
-  /* determine the path for the node */
-  path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
-  if (G_LIKELY (path != NULL))
-    {
-      /* emit a "row-deleted" */
-      gtk_tree_model_row_deleted (GTK_TREE_MODEL (model), path);
-
-      /* release the item for the node */
-      thunar_tree_model_node_traverse_free (node, user_data);
-
-      /* remove the node from the tree */
-      g_node_destroy (node);
-
-      /* release the path */
-      gtk_tree_path_free (path);
-    }
-
-  return FALSE;
-}
-
-
-
-static gboolean
 thunar_tree_model_node_traverse_sort (GNode   *node,
                                       gpointer user_data)
 {
@@ -2012,28 +1924,6 @@ thunar_tree_model_set_case_sensitive (ThunarTreeModel *model,
 
       /* notify listeners */
       g_object_notify (G_OBJECT (model), "case-sensitive");
-    }
-}
-
-
-
-/**
- * thunar_tree_model_cleanup:
- * @model : a #ThunarTreeModel.
- *
- * Walks all the folders in the #ThunarTreeModel and release them when
- * they are unused by the treeview.
- **/
-void
-thunar_tree_model_cleanup (ThunarTreeModel *model)
-{
-  _thunar_return_if_fail (THUNAR_IS_TREE_MODEL (model));
-
-  /* schedule an idle cleanup, if not already done */
-  if (model->cleanup_idle_id == 0)
-    {
-      model->cleanup_idle_id = g_timeout_add_full (G_PRIORITY_LOW, 500, thunar_tree_model_cleanup_idle,
-                                                   model, thunar_tree_model_cleanup_idle_destroy);
     }
 }
 
