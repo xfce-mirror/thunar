@@ -40,6 +40,9 @@ thunar_tree_view_get_type (void);
 GtkWidget *
 thunar_tree_view_new (void) G_GNUC_MALLOC;
 
+void
+thunar_tree_view_update_visible_expand_arrows (ThunarTreeView *tree_view);
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_TREE_VIEW_H__ */

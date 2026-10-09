@@ -42,6 +42,8 @@ thunar_tree_pane_navigator_init (ThunarNavigatorIface *iface);
 static void
 thunar_tree_pane_side_pane_init (ThunarSidePaneIface *iface);
 static void
+thunar_tree_pane_realize (GtkWidget *widget);
+static void
 thunar_tree_pane_finalize (GObject *object);
 static void
 thunar_tree_pane_get_property (GObject    *object,
@@ -95,11 +97,15 @@ static void
 thunar_tree_pane_class_init (ThunarTreePaneClass *klass)
 {
   GObjectClass *gobject_class;
+  GtkWidgetClass *gtkwidget_class;
 
   gobject_class = G_OBJECT_CLASS (klass);
   gobject_class->finalize = thunar_tree_pane_finalize;
   gobject_class->get_property = thunar_tree_pane_get_property;
   gobject_class->set_property = thunar_tree_pane_set_property;
+
+  gtkwidget_class = GTK_WIDGET_CLASS (klass);
+  gtkwidget_class->realize = thunar_tree_pane_realize;
 
   /* override ThunarNavigator's properties */
   g_object_class_override_property (gobject_class, PROP_CURRENT_DIRECTORY, "current-directory");
@@ -162,6 +168,22 @@ thunar_tree_pane_init (ThunarTreePane *tree_pane)
   g_signal_connect_swapped (G_OBJECT (tree_pane->view), "open-new-tab", G_CALLBACK (thunar_navigator_open_new_tab), tree_pane);
   gtk_container_add (GTK_CONTAINER (tree_pane), tree_pane->view);
   gtk_widget_show (tree_pane->view);
+}
+
+
+
+static void
+thunar_tree_pane_realize (GtkWidget *widget)
+{
+  ThunarTreePane *tree_pane = THUNAR_TREE_PANE (widget);
+  GtkAdjustment  *vadj;
+
+  (*GTK_WIDGET_CLASS (thunar_tree_pane_parent_class)->realize) (widget);
+
+  vadj = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (tree_pane));
+
+  /* Needs to be done on realize, because the binding on 'scroll' only will take effect after realize */
+  g_signal_connect_swapped (vadj, "value-changed", G_CALLBACK (thunar_tree_view_update_visible_expand_arrows), tree_pane->view);
 }
 
 

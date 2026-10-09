@@ -50,6 +50,8 @@
 /* the timeout (in ms) until the drag dest row will be expanded */
 #define THUNAR_TREE_VIEW_EXPAND_TIMEOUT (750)
 
+/* the timeout (in ms) until expand arrows will be loaded for a list of files */
+#define THUNAR_TREE_VIEW_UPDATE_EXPAND_ARROW_TIMEOUT (20)
 
 
 /* Property identifiers */
@@ -142,10 +144,6 @@ static void
 thunar_tree_view_row_activated (GtkTreeView       *tree_view,
                                 GtkTreePath       *path,
                                 GtkTreeViewColumn *column);
-static gboolean
-thunar_tree_view_test_expand_row (GtkTreeView *tree_view,
-                                  GtkTreeIter *iter,
-                                  GtkTreePath *path);
 static void
 thunar_tree_view_row_collapsed (GtkTreeView *tree_view,
                                 GtkTreeIter *iter,
@@ -182,10 +180,6 @@ static void
 thunar_tree_view_select_files (ThunarTreeView *view,
                                GList          *files_to_selected);
 static gboolean
-thunar_tree_view_visible_func (GtkTreeModel *model,
-                               GtkTreeIter  *iter,
-                               gpointer      user_data);
-static gboolean
 thunar_tree_view_selection_func (GtkTreeSelection *selection,
                                  GtkTreeModel     *model,
                                  GtkTreePath      *path,
@@ -211,13 +205,13 @@ thunar_tree_view_set_show_hidden (ThunarTreeView *view,
 static GtkTreePath *
 thunar_tree_view_get_preferred_toplevel_path (ThunarTreeView *view,
                                               ThunarFile     *file);
+static GList *
+thunar_tree_view_get_visible_files (ThunarTreeView *tree_view);
 static void
-thunar_tree_view_cell_data_func (GtkTreeViewColumn *col,
-                                 GtkCellRenderer   *cell,
-                                 GtkTreeModel      *model,
-                                 GtkTreeIter       *iter,
-                                 gpointer           data);
-
+thunar_tree_view_row_expanded (ThunarTreeView *tree_view,
+                               GtkTreeIter    *iter,
+                               GtkTreePath    *path,
+                               ThunarTreeView *view);
 
 
 struct _ThunarTreeViewClass
@@ -236,7 +230,6 @@ struct _ThunarTreeView
   GtkCellRenderer        *icon_renderer;
   ThunarFile             *current_directory;
   ThunarTreeModel        *model;
-  GtkTreeModel           *filter_model;
 
   ThunarxProviderFactory *provider_factory;
 
@@ -276,6 +269,9 @@ struct _ThunarTreeView
 
   /* expand drag dest row timer source */
   guint expand_timer_id;
+
+  /* id of timout source for updating expand arrows */
+  guint update_expand_arrows_timeout_source_id;
 };
 
 
@@ -322,7 +318,6 @@ thunar_tree_view_class_init (ThunarTreeViewClass *klass)
 
   gtktree_view_class = GTK_TREE_VIEW_CLASS (klass);
   gtktree_view_class->row_activated = thunar_tree_view_row_activated;
-  gtktree_view_class->test_expand_row = thunar_tree_view_test_expand_row;
   gtktree_view_class->row_collapsed = thunar_tree_view_row_collapsed;
 
   klass->delete_selected_files = thunar_tree_view_delete_selected_files;
@@ -393,16 +388,16 @@ thunar_tree_view_init (ThunarTreeView *view)
   /* grab a reference on the preferences */
   view->preferences = thunar_preferences_get ();
 
-  /* Create a tree model for this tree view, use a filter to show/hide hidden files */
+  /* Create a tree model for this tree view */
   view->model = g_object_new (THUNAR_TYPE_TREE_MODEL, NULL);
-  view->filter_model = gtk_tree_model_filter_new (GTK_TREE_MODEL (view->model), NULL);
-  gtk_tree_model_filter_set_visible_func (GTK_TREE_MODEL_FILTER (view->filter_model), thunar_tree_view_visible_func, view, NULL);
 
   /* synchronize the the global "misc-case-sensitive" preference */
   g_object_set_data (G_OBJECT (view->model), I_ ("thunar-preferences"), view->preferences);
   g_object_bind_property (G_OBJECT (view->preferences), "misc-case-sensitive", G_OBJECT (view->model), "case-sensitive", G_BINDING_SYNC_CREATE);
 
-  gtk_tree_view_set_model (GTK_TREE_VIEW (view), GTK_TREE_MODEL (view->filter_model));
+  gtk_tree_view_set_model (GTK_TREE_VIEW (view), GTK_TREE_MODEL (view->model));
+  g_object_bind_property (G_OBJECT (view), "show-hidden", G_OBJECT (view->model), "show-hidden", G_BINDING_SYNC_CREATE);
+  g_object_bind_property (G_OBJECT (view), "current-directory", G_OBJECT (view->model), "current-directory", G_BINDING_SYNC_CREATE);
 
   /* configure the tree view */
   gtk_tree_view_set_enable_search (GTK_TREE_VIEW (view), TRUE);
@@ -423,8 +418,6 @@ thunar_tree_view_init (ThunarTreeView *view)
 
   /* allocate the special icon renderer */
   view->icon_renderer = thunar_shortcuts_icon_renderer_new ();
-  gtk_tree_view_column_set_cell_data_func (column, view->icon_renderer, thunar_tree_view_cell_data_func, NULL, NULL);
-
   gtk_tree_view_column_pack_start (column, view->icon_renderer, FALSE);
   gtk_tree_view_column_set_attributes (column, view->icon_renderer,
                                        "file", THUNAR_TREE_MODEL_COLUMN_FILE,
@@ -472,6 +465,11 @@ thunar_tree_view_init (ThunarTreeView *view)
   g_signal_connect_swapped (G_OBJECT (view->action_mgr), "open-new-tab", G_CALLBACK (thunar_navigator_open_new_tab), view);
   g_signal_connect_swapped (G_OBJECT (view->action_mgr), "new-files-created", G_CALLBACK (thunar_tree_view_select_files), view);
   g_object_bind_property (G_OBJECT (view), "current-directory", G_OBJECT (view->action_mgr), "current-directory", G_BINDING_SYNC_CREATE);
+
+  /* update expand arrows on some ocassions */
+  g_signal_connect (G_OBJECT (view), "row-expanded", G_CALLBACK (thunar_tree_view_row_expanded), view);
+  g_signal_connect_swapped (G_OBJECT (view->model), "row-inserted", G_CALLBACK (thunar_tree_view_update_visible_expand_arrows), view);
+  g_signal_connect_swapped (G_OBJECT (view->model), "row-changed", G_CALLBACK (thunar_tree_view_update_visible_expand_arrows), view);
 }
 
 
@@ -489,6 +487,10 @@ thunar_tree_view_finalize (GObject *object)
 
   /* disconnect the queue resize signal handler */
   g_signal_handler_disconnect (G_OBJECT (view->preferences), view->queue_resize_signal_id);
+
+  /* cancel pending expand arrows update */
+  if (G_UNLIKELY (view->update_expand_arrows_timeout_source_id != 0))
+    g_source_remove (view->update_expand_arrows_timeout_source_id);
 
   /* be sure to cancel the cursor idle source */
   if (G_UNLIKELY (view->set_cursor_event_source_id != 0))
@@ -516,8 +518,8 @@ thunar_tree_view_finalize (GObject *object)
   g_signal_handlers_disconnect_by_data (G_OBJECT (view->preferences), view);
   g_object_unref (G_OBJECT (view->preferences));
 
-  /* free the tree model and its filter */
-  g_object_unref (G_OBJECT (view->filter_model));
+  /* disconnect from the model and release it */
+  g_signal_handlers_disconnect_by_data (G_OBJECT (view->model), view);
   g_object_unref (G_OBJECT (view->model));
 
   (*G_OBJECT_CLASS (thunar_tree_view_parent_class)->finalize) (object);
@@ -578,6 +580,7 @@ thunar_tree_view_scale_changed (GObject    *object,
                                 GParamSpec *pspec,
                                 gpointer    user_data)
 {
+  thunar_tree_view_update_visible_expand_arrows (THUNAR_TREE_VIEW (object));
   gtk_widget_queue_draw (GTK_WIDGET (object));
 }
 
@@ -599,7 +602,6 @@ thunar_tree_view_set_current_directory (ThunarNavigator *navigator,
   ThunarTreeView *view = THUNAR_TREE_VIEW (navigator);
   ThunarFile     *file;
   ThunarFile     *file_parent;
-  gboolean        needs_refiltering = FALSE;
 
   /* check if we already use that directory */
   if (G_UNLIKELY (view->current_directory == current_directory))
@@ -617,9 +619,6 @@ thunar_tree_view_set_current_directory (ThunarNavigator *navigator,
               /* check if this file is hidden */
               if (thunar_file_is_hidden (file))
                 {
-                  /* schedule an update of the filter after the current directory has been changed */
-                  needs_refiltering = TRUE;
-
                   /* release the file */
                   g_object_unref (G_OBJECT (file));
 
@@ -650,7 +649,7 @@ thunar_tree_view_set_current_directory (ThunarNavigator *navigator,
       /* update the filter if the new current directory, or one of it's parents, is
        * hidden. we don't have to check this if refiltering needs to be done
        * anyway */
-      if (!needs_refiltering && !view->show_hidden)
+      if (!view->show_hidden)
         {
           /* look if the file or one of it's parents is hidden */
           for (file = THUNAR_FILE (g_object_ref (G_OBJECT (current_directory))); file != NULL; file = file_parent)
@@ -658,9 +657,6 @@ thunar_tree_view_set_current_directory (ThunarNavigator *navigator,
               /* check if this file is hidden */
               if (thunar_file_is_hidden (file))
                 {
-                  /* update the filter */
-                  gtk_tree_model_filter_refilter (GTK_TREE_MODEL_FILTER (view->filter_model));
-
                   /* release the file */
                   g_object_unref (G_OBJECT (file));
 
@@ -684,9 +680,6 @@ thunar_tree_view_set_current_directory (ThunarNavigator *navigator,
                                                                view, set_cursor_event_source_destroy);
     }
 
-  /* refilter the model if necessary */
-  if (needs_refiltering)
-    gtk_tree_model_filter_refilter (GTK_TREE_MODEL_FILTER (view->filter_model));
 
   /* notify listeners */
   g_object_notify (G_OBJECT (view), "current-directory");
@@ -765,10 +758,10 @@ thunar_tree_view_button_press_event (GtkWidget      *widget,
       if (G_UNLIKELY (event->button == 3))
         {
           /* determine the iterator for the path */
-          if (gtk_tree_model_get_iter (GTK_TREE_MODEL (view->filter_model), &iter, path))
+          if (gtk_tree_model_get_iter (GTK_TREE_MODEL (view->model), &iter, path))
             {
               /* popup the context menu */
-              thunar_tree_view_context_menu (view, GTK_TREE_MODEL (view->filter_model), &iter);
+              thunar_tree_view_context_menu (view, GTK_TREE_MODEL (view->model), &iter);
 
               /* we effectively handled the event */
               result = TRUE;
@@ -791,8 +784,8 @@ thunar_tree_view_button_press_event (GtkWidget      *widget,
           /* only open the item if it is mounted (otherwise opening and selecting it won't work correctly) */
           gtk_tree_path_free (path);
           gtk_tree_view_get_cursor (GTK_TREE_VIEW (view), &path, NULL);
-          if (path != NULL && gtk_tree_model_get_iter (GTK_TREE_MODEL (view->filter_model), &iter, path))
-            gtk_tree_model_get (GTK_TREE_MODEL (view->filter_model), &iter,
+          if (path != NULL && gtk_tree_model_get_iter (GTK_TREE_MODEL (view->model), &iter, path))
+            gtk_tree_model_get (GTK_TREE_MODEL (view->model), &iter,
                                 THUNAR_TREE_MODEL_COLUMN_FILE, &file,
                                 THUNAR_TREE_MODEL_COLUMN_DEVICE, &device, -1);
 
@@ -975,6 +968,9 @@ thunar_tree_view_key_press_event (GtkWidget   *widget,
       stopPropagation = TRUE;
       break;
     }
+
+  /* update expand arrows of directories which might be visible now */
+  thunar_tree_view_update_visible_expand_arrows (view);
 
   gtk_tree_path_free (path);
 
@@ -1206,55 +1202,6 @@ thunar_tree_view_row_activated (GtkTreeView       *tree_view,
           thunar_tree_view_action_open (THUNAR_TREE_VIEW (tree_view));
         }
     }
-}
-
-
-
-static gboolean
-thunar_tree_view_test_expand_row (GtkTreeView *tree_view,
-                                  GtkTreeIter *filter_iter,
-                                  GtkTreePath *path)
-{
-  ThunarTreeView *view = THUNAR_TREE_VIEW (tree_view);
-  gboolean        expandable = TRUE;
-  ThunarDevice   *device;
-  GtkTreeModel   *filter_model = gtk_tree_view_get_model (tree_view);
-  ThunarFile     *file;
-  GtkTreeIter     iter;
-
-  // Convert FILTER model iter → model iter
-  gtk_tree_model_filter_convert_iter_to_child_iter (GTK_TREE_MODEL_FILTER (filter_model), &iter, filter_iter);
-
-  /* determine the device for the iterator */
-  gtk_tree_model_get (GTK_TREE_MODEL (view->model), &iter, THUNAR_TREE_MODEL_COLUMN_DEVICE, &device,
-                      THUNAR_TREE_MODEL_COLUMN_FILE, &file, -1);
-
-  /* recent cannot be expanded */
-  if (thunar_file_is_recent (file))
-    return TRUE;
-
-  /* check if we have a device */
-  if (G_UNLIKELY (device != NULL))
-    {
-      /* check if we need to mount the device first */
-      if (!thunar_device_is_mounted (device))
-        {
-          /* we need to mount the device before we can expand the row */
-          expandable = FALSE;
-          g_object_set (G_OBJECT (view->action_mgr), "selected-device", device, NULL);
-          /* The closure will expand the row after the mount operation finished */
-          thunar_action_manager_action_mount (view->action_mgr);
-        }
-
-      /* release the device */
-      g_object_unref (G_OBJECT (device));
-    }
-
-  /* cancel the cursor idle source if not expandable */
-  if (!expandable && view->set_cursor_event_source_id != 0)
-    g_source_remove (view->set_cursor_event_source_id);
-
-  return !expandable;
 }
 
 
@@ -1637,48 +1584,6 @@ thunar_tree_view_select_files (ThunarTreeView *view,
 
 
 static gboolean
-thunar_tree_view_visible_func (GtkTreeModel *model,
-                               GtkTreeIter  *iter,
-                               gpointer      user_data)
-{
-  ThunarTreeView *view;
-  g_autoptr (ThunarDevice) device = NULL;
-  g_autoptr (ThunarFile) file = NULL;
-
-  _thunar_return_val_if_fail (THUNAR_IS_TREE_MODEL (model), FALSE);
-  _thunar_return_val_if_fail (THUNAR_IS_TREE_VIEW (user_data), FALSE);
-
-  /* if show_hidden is TRUE, nothing is filtered */
-  view = THUNAR_TREE_VIEW (user_data);
-
-  if (view->show_hidden)
-    return TRUE;
-
-  gtk_tree_model_get (model, iter, THUNAR_TREE_MODEL_COLUMN_FILE, &file, THUNAR_TREE_MODEL_COLUMN_DEVICE, &device, -1);
-
-  /* always show devices, no matter if they already have an according ThunarFile (are mounted) */
-  if (device != NULL)
-    return TRUE;
-
-  if (file == NULL)
-    return FALSE;
-
-  if (!thunar_file_is_hidden (file))
-    return TRUE;
-
-  if (view->current_directory == file)
-    return TRUE;
-
-  /* we display all hidden files that are ancestors of the current directory */
-  if (view->current_directory != NULL && thunar_file_is_ancestor (view->current_directory, file))
-    return TRUE;
-
-  return FALSE;
-}
-
-
-
-static gboolean
 thunar_tree_view_selection_func (GtkTreeSelection *selection,
                                  GtkTreeModel     *model,
                                  GtkTreePath      *path,
@@ -1731,10 +1636,9 @@ static gboolean
 thunar_tree_view_set_cursor (gpointer user_data)
 {
   ThunarTreeView *view = THUNAR_TREE_VIEW (user_data);
-  GtkTreePath    *path, *filter_path;
+  GtkTreePath    *path;
   GtkTreeIter     iter;
   ThunarFile     *file;
-  ThunarFolder   *folder;
   GFileInfo      *file_info;
   GtkTreeIter     child_iter;
   ThunarFile     *file_in_tree;
@@ -1776,6 +1680,8 @@ thunar_tree_view_set_cursor (gpointer user_data)
     }
 
   gtk_tree_model_get_iter (GTK_TREE_MODEL (view->model), &iter, path);
+
+  thunar_tree_model_load_node (view->model, iter.user_data);
   gtk_tree_path_free (path);
 
   /* collect all ThunarFiles in the path of current_directory in a List. root is on the very left side */
@@ -1798,22 +1704,16 @@ thunar_tree_view_set_cursor (gpointer user_data)
       file = THUNAR_FILE (lp->data);
       matching_file_found = FALSE;
 
-      /* 3. Check if the contents of the corresponding folder is still being loaded */
-      folder = thunar_folder_get_for_file (file);
-      if (folder != NULL && thunar_folder_get_loading (folder))
-        {
-          g_object_unref (folder);
-          break;
-        }
-      if (folder)
-        g_object_unref (folder);
 
-      /* 4. Loop on all items of current tree-level to see if any folder matches the path we search */
+      /* 3. Loop on all items of current tree-level to see if any folder matches the path we search */
       while (TRUE)
         {
           gtk_tree_model_get (GTK_TREE_MODEL (view->model), &iter, THUNAR_TREE_MODEL_COLUMN_FILE, &file_in_tree, -1);
           if (file == file_in_tree)
-            matching_file_found = TRUE;
+            {
+              thunar_tree_model_load_node (view->model, iter.user_data);
+              matching_file_found = TRUE;
+            }
 
           if (file_in_tree)
             g_object_unref (file_in_tree);
@@ -1824,19 +1724,17 @@ thunar_tree_view_set_cursor (gpointer user_data)
       if (!matching_file_found)
         break;
 
-      /* 5. Did we already find the full path ?*/
+      /* 4. Did we already find the full path ?*/
       if (lp->next == NULL)
         {
           path = gtk_tree_model_get_path (GTK_TREE_MODEL (view->model), &iter);
-          filter_path = gtk_tree_model_filter_convert_child_path_to_path (GTK_TREE_MODEL_FILTER (view->filter_model), path);
-          gtk_tree_view_set_cursor (GTK_TREE_VIEW (view), filter_path, NULL, FALSE);
+          gtk_tree_view_set_cursor (GTK_TREE_VIEW (view), path, NULL, FALSE);
           gtk_tree_path_free (path);
-          gtk_tree_path_free (filter_path);
           done = TRUE;
           break;
         }
 
-      /* 6. Get all children of the current tree iter */
+      /* 5. Get all children of the current tree iter */
       /* Try to create missing children on the tree if there are none */
       if (!gtk_tree_model_iter_children (GTK_TREE_MODEL (view->model), &child_iter, &iter))
         {
@@ -1858,12 +1756,10 @@ thunar_tree_view_set_cursor (gpointer user_data)
                  /* Since done is FALSE, the next iteration on thunar_tree_view_set_cursor will go deeper */
         }
 
-      /* convert to filter path and expand path up to the current tree level */
+      /* expand path up to the current tree level */
       path = gtk_tree_model_get_path (GTK_TREE_MODEL (view->model), &iter);
-      filter_path = gtk_tree_model_filter_convert_child_path_to_path (GTK_TREE_MODEL_FILTER (view->filter_model), path);
-      gtk_tree_view_expand_to_path (GTK_TREE_VIEW (view), filter_path);
+      gtk_tree_view_expand_to_path (GTK_TREE_VIEW (view), path);
       gtk_tree_path_free (path);
-      gtk_tree_path_free (filter_path);
 
       iter = child_iter; /* next tree level */
     }
@@ -2061,9 +1957,6 @@ thunar_tree_view_set_show_hidden (ThunarTreeView *view,
       /* apply the new setting */
       view->show_hidden = show_hidden;
 
-      /* update the model */
-      gtk_tree_model_filter_refilter (GTK_TREE_MODEL_FILTER (view->filter_model));
-
       /* notify listeners */
       g_object_notify (G_OBJECT (view), "show-hidden");
     }
@@ -2219,19 +2112,136 @@ thunar_tree_view_new (void)
 
 
 
-static void
-thunar_tree_view_cell_data_func (GtkTreeViewColumn *col,
-                                 GtkCellRenderer   *cell,
-                                 GtkTreeModel      *model,
-                                 GtkTreeIter       *filter_iter,
-                                 gpointer           data)
+/**
+ * thunar_tree_view_get_visible_files:
+ *
+ * REturns a list of all visible #ThunarFile
+ *
+ * Return value: the newly allocated list needs to be releases with g_list_free_full
+ **/
+static GList *
+thunar_tree_view_get_visible_files (ThunarTreeView *view)
 {
-  GtkTreeIter iter;
+  _thunar_return_val_if_fail (THUNAR_IS_TREE_VIEW (view), NULL);
 
-  gtk_tree_model_filter_convert_iter_to_child_iter (GTK_TREE_MODEL_FILTER (model), &iter, filter_iter);
+  GtkTreePath *path;
+  GtkTreePath *end_path;
+  GtkTreeIter  iter;
+  ThunarFile  *file;
+  GList       *files = NULL;
 
-  /* Like that, we will load new nodes of the tree.view as soon as they are visible in the view */
-  thunar_tree_model_load_node (THUNAR_TREE_MODEL (model), iter.user_data);
+  if (!gtk_tree_view_get_visible_range (GTK_TREE_VIEW (view), &path, &end_path))
+    return NULL;
 
-  /* Unloading will happen on collapse of nodes (see thunar_tree_model_cleanup)*/
+  while (TRUE)
+    {
+      if (!gtk_tree_model_get_iter (GTK_TREE_MODEL (view->model), &iter, path))
+        break;
+
+      gtk_tree_model_get (GTK_TREE_MODEL (view->model), &iter, THUNAR_TREE_MODEL_COLUMN_FILE, &file, -1);
+
+      if (file != NULL)
+        files = g_list_prepend (files, file);
+
+      /* all visible elements checked ? */
+      if (gtk_tree_path_compare (path, end_path) == 0)
+        break;
+
+      /* we need to walk inside, if expanded */
+      if (gtk_tree_view_row_expanded (GTK_TREE_VIEW (view), path) && gtk_tree_model_iter_has_child (GTK_TREE_MODEL (view->model), &iter))
+        {
+          gtk_tree_path_down (path);
+          continue;
+        }
+
+      /* moving iter to the next item */
+      /* since the next item might be some levels up, this can be tricky */
+      while (TRUE)
+        {
+          if (gtk_tree_model_iter_next (GTK_TREE_MODEL (view->model), &iter))
+            {
+              /* we found the next item */
+              gtk_tree_path_next (path);
+              break;
+            }
+          else
+            {
+              /* if we are done on this level, check if we can go one level up (or multiple) */
+              if (!gtk_tree_path_up (path))
+                { /* SHould not be possible to land here ... We reached the root node */
+                  gtk_tree_path_free (path);
+                  gtk_tree_path_free (end_path);
+                  return files;
+                }
+
+              if (!gtk_tree_model_get_iter (GTK_TREE_MODEL (view->model), &iter, path))
+                break;
+            }
+        }
+    }
+
+  /* release the tree paths */
+  gtk_tree_path_free (path);
+  gtk_tree_path_free (end_path);
+
+  return files;
+}
+
+
+
+static gboolean
+thunar_tree_view_update_visible_expand_arrows_timeout (gpointer data)
+{
+  _thunar_return_val_if_fail (THUNAR_IS_TREE_VIEW (data), G_SOURCE_REMOVE);
+
+  ThunarTreeView *view = THUNAR_TREE_VIEW (data);
+
+  GList   *files_for_update = 0;
+  gboolean res = G_SOURCE_REMOVE;
+
+  files_for_update = thunar_tree_view_get_visible_files (view);
+
+  if (files_for_update != 0)
+    {
+      /* In case some previous job is still running, take another try later */
+      if (!thunar_tree_model_update_expand_arrows (THUNAR_TREE_MODEL (view->model), files_for_update, FALSE))
+        res = G_SOURCE_CONTINUE;
+      g_list_free_full (files_for_update, g_object_unref);
+    }
+
+  if (G_SOURCE_REMOVE == res)
+    view->update_expand_arrows_timeout_source_id = 0;
+  return res;
+}
+
+
+
+void
+thunar_tree_view_update_visible_expand_arrows (ThunarTreeView *view)
+{
+  _thunar_return_if_fail (THUNAR_IS_TREE_VIEW (view));
+
+  /* Reset wait time if the timer is already running */
+  if (view->update_expand_arrows_timeout_source_id != 0)
+    g_source_remove (view->update_expand_arrows_timeout_source_id);
+
+  view->update_expand_arrows_timeout_source_id = g_timeout_add (THUNAR_TREE_VIEW_UPDATE_EXPAND_ARROW_TIMEOUT, (GSourceFunc) thunar_tree_view_update_visible_expand_arrows_timeout, view);
+}
+
+
+
+static void
+thunar_tree_view_row_expanded (ThunarTreeView *tree_view,
+                               GtkTreeIter    *iter,
+                               GtkTreePath    *path,
+                               ThunarTreeView *view)
+{
+  if (thunar_tree_model_is_node_loaded (THUNAR_TREE_MODEL (view->model), iter->user_data))
+    {
+      thunar_tree_view_update_visible_expand_arrows (tree_view);
+    }
+  else
+    {
+      thunar_tree_model_load_node (THUNAR_TREE_MODEL (view->model), iter->user_data);
+    }
 }

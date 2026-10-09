@@ -28,6 +28,7 @@
 #include "thunar/thunar-device-monitor.h"
 #include "thunar/thunar-folder.h"
 #include "thunar/thunar-gio-extensions.h"
+#include "thunar/thunar-io-jobs.h"
 #include "thunar/thunar-pango-extensions.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
@@ -35,6 +36,17 @@
 #include "thunar/thunar-util.h"
 
 #include <libxfce4util/libxfce4util.h>
+
+
+
+/* used in order to model expand arrows on folders */
+typedef enum
+{
+  can_expand_unknown,
+  can_expand_loading,
+  can_expand_yes,
+  can_expand_no,
+} CanExpand;
 
 
 
@@ -51,9 +63,10 @@
 enum
 {
   PROP_0,
+  PROP_SHOW_HIDDEN,
+  PROP_CURRENT_DIRECTORY,
   PROP_CASE_SENSITIVE,
 };
-
 
 
 typedef struct _ThunarTreeModelItem ThunarTreeModelItem;
@@ -176,9 +189,9 @@ thunar_tree_model_item_load_idle (gpointer user_data);
 static void
 thunar_tree_model_item_load_idle_destroy (gpointer user_data);
 static void
-thunar_tree_model_item_notify_loading (ThunarTreeModelItem *item,
-                                       GParamSpec          *pspec,
-                                       ThunarFolder        *folder);
+thunar_tree_model_item_drop_dummy (ThunarTreeModelItem *item,
+                                   GParamSpec          *pspec,
+                                   ThunarFolder        *folder);
 static void
 thunar_tree_model_node_insert_dummy (GNode           *parent,
                                      ThunarTreeModel *model);
@@ -205,6 +218,16 @@ thunar_tree_model_get_case_sensitive (ThunarTreeModel *model);
 static void
 thunar_tree_model_set_case_sensitive (ThunarTreeModel *model,
                                       gboolean         case_sensitive);
+static gboolean
+thunar_tree_model_is_file_visible (ThunarTreeModel *model, ThunarFile *file);
+static void
+thunar_tree_model_node_update_show_hidden_recursive (ThunarTreeModel *model,
+                                                     GNode           *node);
+static void
+thunar_tree_model_set_show_hidden (ThunarTreeModel *model,
+                                   gboolean         show_hidden);
+static gboolean
+thunar_tree_model_remove_child (ThunarTreeModel *model, GNode *parent, GNode *node);
 
 
 
@@ -229,12 +252,26 @@ struct _ThunarTreeModel
   ThunarDeviceMonitor *device_monitor;
 
   gboolean sort_case_sensitive;
+  gboolean    show_hidden;
+  ThunarFile *current_directory;
 
   GNode *root;
   GNode *file_system;
   GNode *network;
 
   guint cleanup_idle_id;
+
+  /* Hashtable for quick access to all directories and sub-directories which are managed by this view
+   * The key is the corresponding #ThunarFile of the directory, and the value is the #GNode of the directory */
+  GHashTable *subdirs;
+
+  /* Separate ThunarJob to do the empty-checks, since doing so involves file IO */
+  ThunarJob *check_empty_job;
+
+  /* type: [ThunarFile*, gboolean* (is_empty)] */
+  /* The 'is_empty' values of this GHashtable are filled by the 'check_empty_job' */
+  /* As such, do not access the GHashTable while the job is running */
+  GHashTable *files_for_empty_check;
 };
 
 struct _ThunarTreeModelItem
@@ -245,6 +282,10 @@ struct _ThunarTreeModelItem
   ThunarFolder    *folder;
   ThunarDevice    *device;
   ThunarTreeModel *model;
+  CanExpand        can_expand;
+
+  /* < ThunarFile > */
+  GHashTable *hidden_files;
 };
 
 typedef struct
@@ -283,6 +324,32 @@ thunar_tree_model_class_init (ThunarTreeModelClass *klass)
                                                          "case-sensitive",
                                                          TRUE,
                                                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+
+  /**
+   * ThunarTreeModel:show-hidden:
+   *
+   * Whether hidden files should be shown
+   **/
+  g_object_class_install_property (gobject_class,
+                                   PROP_SHOW_HIDDEN,
+                                   g_param_spec_boolean ("show-hidden",
+                                                         "show-hidden",
+                                                         "show-hidden",
+                                                         FALSE,
+                                                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+
+  /**
+   * ThunarTreeModel:current-directory:
+   *
+   * The directory which is currently shown in the main view
+   **/
+  g_object_class_install_property (gobject_class,
+                                   PROP_CURRENT_DIRECTORY,
+                                   g_param_spec_object ("current-directory",
+                                                        "current-directory",
+                                                        "current-directory",
+                                                        THUNAR_TYPE_FILE,
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 
@@ -330,6 +397,8 @@ thunar_tree_model_init (ThunarTreeModel *model)
   /* allocate the "virtual root node" */
   model->root = g_node_new (NULL);
 
+  model->subdirs = g_hash_table_new (g_direct_hash, g_direct_equal);
+
   /* initialize references to certain toplevel nodes */
   model->file_system = NULL;
   model->network = NULL;
@@ -372,6 +441,7 @@ thunar_tree_model_init (ThunarTreeModel *model)
           /* create and append the new node */
           item = thunar_tree_model_item_new_with_file (model, file);
           node = g_node_append_data (model->root, item);
+          g_hash_table_insert (model->subdirs, file, node);
 
           /* store reference to the "File System" node */
           if (thunar_file_has_uri_scheme (file, "file") && thunar_file_is_root (file))
@@ -383,8 +453,11 @@ thunar_tree_model_init (ThunarTreeModel *model)
 
           g_object_unref (G_OBJECT (file));
 
-          /* add the dummy node */
-          g_node_append_data (node, NULL);
+          /* Only root and home can be expanded */
+          if (thunar_file_has_uri_scheme (file, "file"))
+            g_node_append_data (node, NULL);
+          else
+            item->can_expand = can_expand_no;
         }
     }
 
@@ -398,6 +471,12 @@ thunar_tree_model_init (ThunarTreeModel *model)
       g_object_unref (lp->data);
     }
   g_list_free (devices);
+
+  /* Hashtable data type: [ThunarFile*, gboolean*] */
+  model->files_for_empty_check = g_hash_table_new_full (g_direct_hash,
+                                                        g_direct_equal,
+                                                        (GDestroyNotify) g_object_unref,
+                                                        g_free);
 }
 
 
@@ -419,6 +498,19 @@ thunar_tree_model_finalize (GObject *object)
   g_signal_handlers_disconnect_by_data (model->device_monitor, model);
   g_object_unref (model->device_monitor);
 
+  g_hash_table_destroy (model->subdirs);
+
+  /* stop check empty job and clear job data */
+  if (G_UNLIKELY (model->check_empty_job != NULL))
+    {
+      g_signal_handlers_disconnect_by_data (model->check_empty_job, model);
+      thunar_job_cancel (THUNAR_JOB (model->check_empty_job));
+      g_object_unref (model->check_empty_job);
+      model->check_empty_job = NULL;
+    }
+
+  g_hash_table_destroy (model->files_for_empty_check);
+
   (*G_OBJECT_CLASS (thunar_tree_model_parent_class)->finalize) (object);
 }
 
@@ -436,6 +528,14 @@ thunar_tree_model_get_property (GObject    *object,
     {
     case PROP_CASE_SENSITIVE:
       g_value_set_boolean (value, thunar_tree_model_get_case_sensitive (model));
+      break;
+
+    case PROP_SHOW_HIDDEN:
+      g_value_set_boolean (value, model->show_hidden);
+      break;
+
+    case PROP_CURRENT_DIRECTORY:
+      g_value_set_object (value, model->current_directory);
       break;
 
     default:
@@ -458,6 +558,19 @@ thunar_tree_model_set_property (GObject      *object,
     {
     case PROP_CASE_SENSITIVE:
       thunar_tree_model_set_case_sensitive (model, g_value_get_boolean (value));
+      break;
+
+    case PROP_SHOW_HIDDEN:
+      thunar_tree_model_set_show_hidden (model, g_value_get_boolean (value));
+      break;
+
+    case PROP_CURRENT_DIRECTORY:
+      model->current_directory = g_value_get_object (value);
+
+      /* Entering a new directory might require to un-hide some folders which are inside the path to that directory */
+      if (model->root != NULL)
+        thunar_tree_model_node_update_show_hidden_recursive (model, model->root);
+
       break;
 
     default:
@@ -964,8 +1077,43 @@ thunar_tree_model_item_files_changed (ThunarTreeModelItem *item,
   while (g_hash_table_iter_next (&iter, &key, NULL))
     {
       ThunarFile *file = THUNAR_FILE (key);
-      if (thunar_file_is_directory (file))
-        g_node_traverse (item->model->root, G_PRE_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_changed, file);
+      ThunarFile *parent;
+      GNode      *parent_node;
+      GNode      *node;
+
+      /* we only care for directories here */
+      if (!thunar_file_is_directory (file))
+        continue;
+
+      parent = thunar_file_get_parent (file, NULL);
+      if (parent == NULL)
+        continue;
+
+      parent_node = g_hash_table_lookup (item->model->subdirs, parent);
+      g_object_unref (parent);
+
+      if (parent_node == NULL)
+        continue;
+
+      /* if it is in hidden list but not hidden anymore then add the new file */
+      if (g_hash_table_contains (item->hidden_files, file) && thunar_tree_model_is_file_visible (item->model, file))
+        {
+          thunar_tree_model_add_child (item->model, parent_node, file);
+          g_hash_table_remove (item->hidden_files, file);
+          continue;
+        }
+
+      node = g_hash_table_lookup (item->model->subdirs, file);
+
+      /* if it is not hidden but has turned hidden hide it */
+      if (node != NULL && !thunar_tree_model_is_file_visible (item->model, file))
+        {
+          g_hash_table_add (item->hidden_files, g_object_ref (file));
+          thunar_tree_model_remove_child (item->model, parent_node, node);
+          continue;
+        }
+
+      g_node_traverse (item->model->root, G_PRE_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_changed, file);
     }
 }
 
@@ -1165,7 +1313,14 @@ thunar_tree_model_item_new_with_file (ThunarTreeModel *model,
 
   item = g_slice_new0 (ThunarTreeModelItem);
   item->file = THUNAR_FILE (g_object_ref (G_OBJECT (file)));
+  item->folder = NULL;
+  item->device = NULL;
   item->model = model;
+  item->load_idle_id = 0;
+  item->ref_count = 0;
+  item->can_expand = can_expand_unknown;
+
+  item->hidden_files = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, NULL);
 
   return item;
 }
@@ -1182,6 +1337,13 @@ thunar_tree_model_item_new_with_device (ThunarTreeModel *model,
   item = g_slice_new0 (ThunarTreeModelItem);
   item->device = THUNAR_DEVICE (g_object_ref (G_OBJECT (device)));
   item->model = model;
+  item->folder = NULL;
+  item->file = NULL;
+  item->load_idle_id = 0;
+  item->ref_count = 0;
+  item->can_expand = can_expand_unknown;
+
+  item->hidden_files = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, NULL);
 
   /* check if the volume is mounted */
   if (thunar_device_is_mounted (device))
@@ -1210,6 +1372,8 @@ thunar_tree_model_item_free (ThunarTreeModelItem *item)
   /* reset the remaining resources */
   thunar_tree_model_item_reset (item);
 
+  g_hash_table_destroy (item->hidden_files);
+
   /* release the item */
   g_slice_free (ThunarTreeModelItem, item);
 }
@@ -1223,6 +1387,8 @@ thunar_tree_model_item_reset (ThunarTreeModelItem *item)
   if (G_UNLIKELY (item->load_idle_id != 0))
     g_source_remove (item->load_idle_id);
 
+  g_hash_table_remove_all (item->hidden_files);
+
   /* disconnect from the folder */
   if (G_LIKELY (item->folder != NULL))
     {
@@ -1235,6 +1401,7 @@ thunar_tree_model_item_reset (ThunarTreeModelItem *item)
   if (G_LIKELY (item->file != NULL))
     {
       /* release and reset the file */
+      g_hash_table_remove (item->model->subdirs, item->file);
       g_object_unref (G_OBJECT (item->file));
       item->file = NULL;
     }
@@ -1296,7 +1463,14 @@ thunar_tree_model_item_files_added (ThunarTreeModelItem *item,
         node = g_node_find (model->root, G_POST_ORDER, G_TRAVERSE_ALL, item);
       _thunar_return_if_fail (node != NULL);
 
-      thunar_tree_model_add_child (model, node, file);
+      if (!thunar_tree_model_is_file_visible (model, file) && !g_hash_table_contains (item->hidden_files, file))
+        {
+          g_hash_table_add (item->hidden_files, g_object_ref (file));
+          continue;
+        }
+
+      if (!g_hash_table_contains (model->subdirs, file))
+        thunar_tree_model_add_child (model, node, file);
     }
 
   /* sort the folders if any new ones were added */
@@ -1314,7 +1488,7 @@ thunar_tree_model_item_files_removed (ThunarTreeModelItem *item,
   ThunarTreeModel *model = item->model;
   GtkTreePath     *path;
   GtkTreeIter      iter;
-  GNode           *child_node;
+  GNode           *child_node = NULL;
   GNode           *node;
   GHashTableIter   file_iter;
   gpointer         key;
@@ -1333,45 +1507,47 @@ thunar_tree_model_item_files_removed (ThunarTreeModelItem *item,
       return;
     }
 
-  /* check if the node has any children */
-  if (G_LIKELY (node->children != NULL))
+  /* process all files */
+  g_hash_table_iter_init (&file_iter, files);
+  while (g_hash_table_iter_next (&file_iter, &key, NULL))
     {
-      /* process all files */
-      g_hash_table_iter_init (&file_iter, files);
-      while (g_hash_table_iter_next (&file_iter, &key, NULL))
+      ThunarFile *file = THUNAR_FILE (key);
+
+      if (g_hash_table_contains (item->hidden_files, file))
         {
-          ThunarFile *file = THUNAR_FILE (key);
-
-          /* find the child node for the file */
-          for (child_node = g_node_first_child (node); child_node != NULL; child_node = g_node_next_sibling (child_node))
-            if (child_node->data != NULL && THUNAR_TREE_MODEL_ITEM (child_node->data)->file == file)
-              break;
-
-          /* drop the child node (and all descendant nodes) from the model */
-          if (G_LIKELY (child_node != NULL))
-            g_node_traverse (child_node, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_remove, model);
+          g_hash_table_remove (item->hidden_files, file);
+          continue;
         }
 
-      /* check if all children of the node where dropped */
-      if (G_UNLIKELY (node->children == NULL))
-        {
-          /* determine the iterator for the folder node */
-          GTK_TREE_ITER_INIT (iter, model->stamp, node);
+      /* find the child node for the file */
+      child_node = g_hash_table_lookup (model->subdirs, file);
 
-          /* emit "row-has-child-toggled" for the folder node */
-          path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
-          gtk_tree_model_row_has_child_toggled (GTK_TREE_MODEL (model), path, &iter);
-          gtk_tree_path_free (path);
-        }
+      if (child_node == NULL)
+        continue;
+
+      /* drop the child node (and all descendant nodes) from the model */
+      g_node_traverse (child_node, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_remove, model);
+    }
+
+  /* check if all children of the node where dropped */
+  if (child_node != NULL && G_UNLIKELY (node->children == NULL))
+    {
+      /* determine the iterator for the folder node */
+      GTK_TREE_ITER_INIT (iter, model->stamp, node);
+
+      /* emit "row-has-child-toggled" for the folder node */
+      path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
+      gtk_tree_model_row_has_child_toggled (GTK_TREE_MODEL (model), path, &iter);
+      gtk_tree_path_free (path);
     }
 }
 
 
 
 static void
-thunar_tree_model_item_notify_loading (ThunarTreeModelItem *item,
-                                       GParamSpec          *pspec,
-                                       ThunarFolder        *folder)
+thunar_tree_model_item_drop_dummy (ThunarTreeModelItem *item,
+                                   GParamSpec          *pspec,
+                                   ThunarFolder        *folder)
 {
   GNode *node;
 
@@ -1394,27 +1570,89 @@ thunar_tree_model_item_notify_loading (ThunarTreeModelItem *item,
 
 
 
+static void
+thunar_tree_model_node_update_show_hidden_recursive (ThunarTreeModel *model,
+                                                     GNode           *node)
+{
+  GHashTableIter       iter;
+  gpointer             key;
+  ThunarTreeModelItem *item;
+
+  /* we have a dummy node here! */
+  if (G_NODE_HAS_DUMMY (node))
+    return;
+
+  /* iterate on all children */
+  for (GNode *child = node->children; child != NULL; child = child->next)
+    thunar_tree_model_node_update_show_hidden_recursive (model, child);
+
+  if (node == model->root)
+    return;
+
+  item = THUNAR_TREE_MODEL_ITEM (node->data);
+
+  g_hash_table_iter_init (&iter, item->hidden_files);
+
+  /* check if we have to show some files from the hidden table */
+  while (g_hash_table_iter_next (&iter, &key, NULL))
+    {
+      if (thunar_tree_model_is_file_visible (model, THUNAR_FILE (key)))
+        {
+          thunar_tree_model_add_child (model, node, THUNAR_FILE (key));
+          g_hash_table_iter_remove (&iter);
+        }
+    }
+
+  /* check if we need to hide some files */
+  for (GNode *child = node->children; child != NULL;)
+    {
+      ThunarTreeModelItem *child_item = THUNAR_TREE_MODEL_ITEM (child->data);
+
+      GNode *temp_node = child;
+      child = child->next;
+
+      /* possibly we need to hide some files now */
+      if (child_item->file != NULL && !thunar_tree_model_is_file_visible (model, child_item->file))
+        {
+          /* Add to hidden files */
+          g_hash_table_add (item->hidden_files, g_object_ref (child_item->file));
+
+          /* Remove this node */
+          thunar_tree_model_remove_child (model, node, temp_node);
+        }
+    }
+}
+
+
+
+static void
+thunar_tree_model_set_show_hidden (ThunarTreeModel *model,
+                                   gboolean         show_hidden)
+{
+  if (model->show_hidden == show_hidden)
+    return;
+
+  model->show_hidden = show_hidden;
+
+  if (model->root != NULL)
+    {
+      thunar_tree_model_node_update_show_hidden_recursive (model, model->root);
+
+      /* resort the model with the new setting */
+      g_node_traverse (model->root, G_POST_ORDER, G_TRAVERSE_NON_LEAVES, -1, thunar_tree_model_node_traverse_sort, model);
+    }
+}
+
+
+
 static gboolean
 thunar_tree_model_item_load_idle (gpointer user_data)
 {
   ThunarTreeModelItem *item = user_data;
   GFile               *mount_point;
   GHashTable          *files;
-#ifndef NDEBUG
-  GNode *node;
-#endif
 
   _thunar_return_val_if_fail (item->folder == NULL, FALSE);
-
-#ifndef NDEBUG
-  /* find the node in the tree */
-  node = g_node_find (item->model->root, G_POST_ORDER, G_TRAVERSE_ALL, item);
-
-  /* debug check to make sure the node is empty or contains a dummy node.
-   * if this is not true, the node already contains sub folders which means
-   * something went wrong. */
-  _thunar_return_val_if_fail (node->children == NULL || G_NODE_HAS_DUMMY (node), FALSE);
-#endif
 
   /* check if we don't have a file yet and this is a mounted volume */
   if (item->file == NULL && item->device != NULL && thunar_device_is_mounted (item->device))
@@ -1443,11 +1681,11 @@ thunar_tree_model_item_load_idle (gpointer user_data)
           g_signal_connect_swapped (G_OBJECT (item->folder), "files-added", G_CALLBACK (thunar_tree_model_item_files_added), item);
           g_signal_connect_swapped (G_OBJECT (item->folder), "files-removed", G_CALLBACK (thunar_tree_model_item_files_removed), item);
           g_signal_connect_swapped (G_OBJECT (item->folder), "files-changed", G_CALLBACK (thunar_tree_model_item_files_changed), item);
-          g_signal_connect_swapped (G_OBJECT (item->folder), "notify::loading", G_CALLBACK (thunar_tree_model_item_notify_loading), item);
+          g_signal_connect_swapped (G_OBJECT (item->folder), "notify::loading", G_CALLBACK (thunar_tree_model_item_drop_dummy), item);
 
           /* If the folder is already loaded, directly update the loading state */
           if (!thunar_folder_get_loading (item->folder))
-            thunar_tree_model_item_notify_loading (item, NULL, item->folder);
+            thunar_tree_model_item_drop_dummy (item, NULL, item->folder);
 
           /* load the initial set of files (if any) */
           files = thunar_folder_get_files (item->folder);
@@ -1479,6 +1717,10 @@ thunar_tree_model_node_insert_dummy (GNode           *parent,
 
   _thunar_return_if_fail (THUNAR_IS_TREE_MODEL (model));
   _thunar_return_if_fail (g_node_n_children (parent) == 0);
+
+  /* No dummy node if it is clear that this node cannot be expanded */
+  if (THUNAR_TREE_MODEL_ITEM (parent->data)->can_expand == can_expand_no)
+    return;
 
   /* add the dummy node */
   node = g_node_append_data (parent, NULL);
@@ -1544,6 +1786,7 @@ thunar_tree_model_node_traverse_cleanup (GNode   *node,
     {
       /* disconnect from the folder */
       g_signal_handlers_disconnect_by_data (G_OBJECT (item->folder), item);
+      g_hash_table_remove (model->subdirs, item->file);
       g_object_unref (G_OBJECT (item->folder));
       item->folder = NULL;
 
@@ -1551,9 +1794,6 @@ thunar_tree_model_node_traverse_cleanup (GNode   *node,
       while (node->children)
         g_node_traverse (node->children, G_POST_ORDER, G_TRAVERSE_ALL, -1,
                          thunar_tree_model_node_traverse_remove, model);
-
-      /* insert a dummy node */
-      thunar_tree_model_node_insert_dummy (node, model);
     }
 
   return FALSE;
@@ -1601,6 +1841,65 @@ thunar_tree_model_node_traverse_changed (GNode   *node,
     }
 
   /* continue traversing */
+  return FALSE;
+}
+
+
+
+static gboolean
+thunar_tree_model_remove_child (ThunarTreeModel *model, GNode *parent, GNode *node)
+{
+  GtkTreeIter  iter;
+  GtkTreePath *path;
+
+  if (G_NODE_HAS_DUMMY (node))
+    {
+      thunar_tree_model_node_drop_dummy (node, model);
+    }
+  else
+    {
+      /*
+       * Remove children first. Each recursive call emits row-deleted
+       * for that child subtree.
+       */
+      while (node->children != NULL)
+        thunar_tree_model_remove_child (model, node, node->children);
+    }
+
+  /* determine the iterator for the node*/
+  GTK_TREE_ITER_INIT (iter, model->stamp, node);
+
+  /* determine the path for the node */
+  path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
+  if (G_UNLIKELY (path == NULL))
+    return TRUE;
+
+  /* emit a "row-deleted" */
+  gtk_tree_model_row_deleted (GTK_TREE_MODEL (model), path);
+
+  /* release the item for the node */
+  thunar_tree_model_node_traverse_free (node, NULL);
+
+  /* remove the node from the tree */
+  g_node_destroy (node);
+
+  /* release the path */
+  gtk_tree_path_free (path);
+
+  /* if that was the last node of parent, we need to signal */
+  if (G_UNLIKELY (parent->children == NULL))
+    {
+      GtkTreePath *parent_path;
+
+      /* determine the iterator for the folder node */
+      GTK_TREE_ITER_INIT (iter, model->stamp, parent);
+
+      /* emit "row-has-child-toggled" for the folder node */
+      parent_path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
+      gtk_tree_model_row_has_child_toggled (GTK_TREE_MODEL (model), parent_path, &iter);
+      gtk_tree_path_free (parent_path);
+    }
+
   return FALSE;
 }
 
@@ -1741,25 +2040,6 @@ thunar_tree_model_cleanup (ThunarTreeModel *model)
 
 
 /**
- * thunar_tree_model_node_has_dummy:
- * @model : a #ThunarTreeModel.
- * @node : GNode to check
- *
- * Checks if node is a dummy node ( if it only has a dummy item )
- *
- * Return value: %TRUE if @node has a dummy item
- **/
-gboolean
-thunar_tree_model_node_has_dummy (ThunarTreeModel *model,
-                                  GNode           *node)
-{
-  _thunar_return_val_if_fail (THUNAR_IS_TREE_MODEL (model), TRUE);
-  return G_NODE_HAS_DUMMY (node);
-}
-
-
-
-/**
  * thunar_tree_model_add_child:
  * @model : a #ThunarTreeModel.
  * @node : GNode to add a child
@@ -1813,6 +2093,162 @@ thunar_tree_model_add_child (ThunarTreeModel *model,
       gtk_tree_path_free (child_path);
     }
 
-  /* add a dummy to the new child */
-  thunar_tree_model_node_insert_dummy (child_node, model);
+  /* Add to lookup table */
+  g_hash_table_insert (model->subdirs, file, child_node);
+}
+
+
+
+static void
+_thunar_tree_model_node_check_empty_job_finished (ThunarTreeModel *model,
+                                                  ThunarJob       *job)
+{
+  gpointer       thunar_file, value;
+  GHashTableIter iter_map;
+  gboolean      *is_empty;
+
+  _thunar_return_if_fail (THUNAR_IS_TREE_MODEL (model));
+  _thunar_return_if_fail (THUNAR_IS_JOB (job));
+
+  /* Note: This method will be called whenever the job finsihed. No matter if it finished sucesfully or was aborted in some way */
+
+  if (model->check_empty_job != NULL)
+    {
+      g_object_unref (model->check_empty_job);
+      model->check_empty_job = NULL;
+    }
+
+  g_hash_table_iter_init (&iter_map, model->files_for_empty_check);
+  while (g_hash_table_iter_next (&iter_map, &thunar_file, &value))
+    {
+      GNode               *node;
+      ThunarTreeModelItem *item;
+
+      is_empty = (gboolean *) value;
+      node = g_hash_table_lookup (model->subdirs, thunar_file);
+
+      if (node == NULL)
+        continue;
+
+      item = THUNAR_TREE_MODEL_ITEM (node->data);
+
+      if (*is_empty)
+        {
+          item->can_expand = can_expand_no;
+          continue;
+        }
+
+      item->can_expand = can_expand_yes;
+
+      /* No dummy child and no files added yet */
+      if (!G_NODE_HAS_DUMMY (node) && g_node_n_children (node) == 0)
+        thunar_tree_model_node_insert_dummy (node, model);
+    }
+
+  /* cleanup hashtable */
+  g_hash_table_remove_all (model->files_for_empty_check);
+}
+
+
+
+/**
+ * thunar_tree_model_update_expand_arrows:
+ * @model : a #ThunarTreeModel
+ * @force : force an update, even if nodes already have expand states set
+ *
+ * Updates the expand state for nodes which have an unknown expand state
+ *
+ * Returns %FALSE if a job is still running, %TRUE otherwise
+ **/
+gboolean
+thunar_tree_model_update_expand_arrows (ThunarTreeModel *model,
+                                        GList           *files,
+                                        gboolean         force)
+{
+  /* If the job is still running, inform the caller on that */
+  if (G_UNLIKELY (model->check_empty_job != NULL))
+    return FALSE;
+
+  for (GList *lp = files; lp != NULL; lp = lp->next)
+    {
+      ThunarFile          *file = lp->data;
+      GNode               *node;
+      ThunarTreeModelItem *item;
+
+      /* only readable directories are relevant here */
+      if (!thunar_file_is_directory (file) || !thunar_file_is_readable (file))
+        continue;
+
+      node = g_hash_table_lookup (model->subdirs, file);
+
+      if (node == NULL)
+        continue;
+
+      item = THUNAR_TREE_MODEL_ITEM (node->data);
+
+      /* only load 'can_expand' for nodes which do not yet have a value for it */
+      if (!force && (item->can_expand == can_expand_yes || item->can_expand == can_expand_no))
+        continue;
+
+      item->can_expand = can_expand_loading;
+
+      /* actually it should not be possible that we alreay have that file */
+      if (g_hash_table_contains (model->files_for_empty_check, lp->data))
+        continue;
+
+      gboolean *is_empty = g_new (gboolean, 1);
+      *is_empty = TRUE;
+
+      g_hash_table_insert (model->files_for_empty_check, g_object_ref (lp->data), is_empty);
+    }
+
+  /* Dont start a job if there is nothing to do */
+  if (g_hash_table_size (model->files_for_empty_check) == 0)
+    return TRUE;
+
+  /* start a new job */
+  model->check_empty_job = thunar_io_jobs_check_empty (model->files_for_empty_check, TRUE, model->show_hidden);
+  g_signal_connect_swapped (model->check_empty_job, "finished", G_CALLBACK (_thunar_tree_model_node_check_empty_job_finished), model);
+
+  thunar_job_launch (THUNAR_JOB (model->check_empty_job));
+
+  return TRUE;
+}
+
+
+
+gboolean
+thunar_tree_model_is_node_loaded (ThunarTreeModel *model,
+                                  GNode           *node)
+{
+  return !G_NODE_HAS_DUMMY (node);
+}
+
+
+
+static gboolean
+thunar_tree_model_is_file_visible (ThunarTreeModel *model, ThunarFile *file)
+{
+  _thunar_return_val_if_fail (THUNAR_IS_TREE_MODEL (model), FALSE);
+
+  /* Note: File can be NULL for nodes which only have a ThunarDevice .. these always are shown */
+  if (file == NULL)
+    return TRUE;
+
+  /* If we are supposed to show all files, no file will be hidden */
+  if (model->show_hidden)
+    return TRUE;
+
+  /* Display all hidden files that are ancestors of the current directory .. otherwise it is not possible to open+select such a path */
+  if (model->current_directory != NULL && thunar_file_is_ancestor (model->current_directory, file))
+    return TRUE;
+
+  /* The current directory is always shown, even when hidden */
+  if (model->current_directory == file)
+    return TRUE;
+
+  if (thunar_file_is_hidden (file))
+    return FALSE;
+
+  return TRUE;
 }
