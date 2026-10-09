@@ -2099,9 +2099,14 @@ _thunar_job_check_empty (ThunarJob *job,
   GError          *err = NULL;
   GFileInfo       *info;
   gboolean        *is_empty;
+  gboolean         only_directories;
+  gboolean         show_hidden_enabled;
+  gboolean         has_children;
 
   map = g_value_get_pointer (&g_array_index (param_values, GValue, 0));
   g_files = g_value_get_pointer (&g_array_index (param_values, GValue, 1));
+  only_directories = g_value_get_boolean (&g_array_index (param_values, GValue, 2));
+  show_hidden_enabled = g_value_get_boolean (&g_array_index (param_values, GValue, 3));
 
   if (thunar_job_set_error_if_cancelled (THUNAR_JOB (job), error))
     {
@@ -2119,7 +2124,7 @@ _thunar_job_check_empty (ThunarJob *job,
 
       is_empty = value;
 
-      enumerator = g_file_enumerate_children (G_FILE (g_file), NULL,
+      enumerator = g_file_enumerate_children (G_FILE (g_file), G_FILE_ATTRIBUTE_STANDARD_TYPE "," G_FILE_ATTRIBUTE_STANDARD_IS_HIDDEN "," G_FILE_ATTRIBUTE_STANDARD_IS_BACKUP,
                                               G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS,
                                               NULL, &err);
 
@@ -2135,11 +2140,48 @@ _thunar_job_check_empty (ThunarJob *job,
 
       /* try to get the next element. A fail for whatever reason means, that there is no next element */
       /* Update the 'is_empty' state for the file in the hashtable of the caller */
-      if (g_file_enumerator_iterate (enumerator, &info, NULL, NULL, NULL) && info != NULL)
-        *is_empty = FALSE;
-      else
-        *is_empty = TRUE;
+      has_children = g_file_enumerator_iterate (enumerator, &info, NULL, NULL, NULL);
 
+      if (info == NULL || !has_children)
+        {
+          /* Failed to read the children for some reason, or folder has no children at all */
+          *is_empty = TRUE;
+        }
+      else
+        {
+          /* The first one is owneed by the enumerator, so just increase the ref count */
+          g_object_ref (info);
+
+          while (info != NULL)
+            {
+              /* abort on cancellation */
+              if (thunar_job_set_error_if_cancelled (THUNAR_JOB (job), error))
+                {
+                  g_object_unref (info);
+                  break;
+                }
+
+              /* ignore non-directory files, if requested */
+              if (only_directories && g_file_info_get_file_type (info) != G_FILE_TYPE_DIRECTORY)
+                {
+                  g_object_unref (info);
+                  info = g_file_enumerator_next_file (enumerator, NULL, NULL);
+                  continue;
+                }
+
+              /* ignore hidden files, if requested */
+              if (!show_hidden_enabled && (g_file_info_get_attribute_boolean (info, G_FILE_ATTRIBUTE_STANDARD_IS_HIDDEN) || g_file_info_get_attribute_boolean (info, G_FILE_ATTRIBUTE_STANDARD_IS_BACKUP)))
+                {
+                  g_object_unref (info);
+                  info = g_file_enumerator_next_file (enumerator, NULL, NULL);
+                  continue;
+                }
+
+              *is_empty = FALSE;
+              g_object_unref (info);
+              break;
+            }
+        }
       g_object_unref (enumerator);
 
       /* abort on cancellation */
@@ -2160,6 +2202,8 @@ _thunar_job_check_empty (ThunarJob *job,
 /**
  * thunar_io_jobs_check_empty:
  * @files: a #GHashMap which of [ThunarFile*, gboolean*]
+ * @only_directories: %TRUE, if only directories should be considered, ignoring other files
+ * @show_hidden_enabled: %TRUE, if hidden files should be considered
  *
  * Checks if the passed #ThunarFiles are empty in a separate thread.
  * The value 'is_empty_directory' is set during that process, so make sure to only use the map again, after the job has finished
@@ -2167,7 +2211,9 @@ _thunar_job_check_empty (ThunarJob *job,
  * Returns: (transfer none): the #ThunarJob which manages the separate thread
  **/
 ThunarJob *
-thunar_io_jobs_check_empty (GHashTable *map)
+thunar_io_jobs_check_empty (GHashTable *map,
+                            gboolean    only_directories,
+                            gboolean    show_hidden_enabled)
 {
   /* Create a table of [ThunarFile, GFile] before processing the job, because ThunarFile is not thread-save */
   GHashTable    *g_file_map = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, g_object_unref);
@@ -2178,9 +2224,11 @@ thunar_io_jobs_check_empty (GHashTable *map)
   while (g_hash_table_iter_next (&iter, &key, NULL))
     g_hash_table_insert (g_file_map, g_object_ref (key), g_object_ref (thunar_file_get_file (THUNAR_FILE (key))));
 
-  ThunarJob *job = thunar_simple_job_new (_thunar_job_check_empty, 2,
+  ThunarJob *job = thunar_simple_job_new (_thunar_job_check_empty, 4,
                                           G_TYPE_POINTER, map,
-                                          G_TYPE_POINTER, g_file_map);
+                                          G_TYPE_POINTER, g_file_map,
+                                          G_TYPE_BOOLEAN, only_directories,
+                                          G_TYPE_BOOLEAN, show_hidden_enabled);
 
   return job;
 }

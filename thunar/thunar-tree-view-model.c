@@ -2373,7 +2373,7 @@ thunar_tree_view_model_update_expand_arrows (ThunarTreeViewModel *model,
     }
 
   /* start a new job */
-  model->check_empty_job = thunar_io_jobs_check_empty (model->files_for_empty_check);
+  model->check_empty_job = thunar_io_jobs_check_empty (model->files_for_empty_check, FALSE, model->show_hidden);
   g_signal_connect_swapped (model->check_empty_job, "finished", G_CALLBACK (_thunar_tree_view_model_node_check_empty_job_finished), model);
 
   thunar_job_launch (THUNAR_JOB (model->check_empty_job));
