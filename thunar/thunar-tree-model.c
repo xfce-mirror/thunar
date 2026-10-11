@@ -192,9 +192,8 @@ thunar_tree_model_node_insert_dummy (GNode           *parent,
 static void
 thunar_tree_model_node_drop_dummy (GNode           *node,
                                    ThunarTreeModel *model);
-static gboolean
-thunar_tree_model_node_traverse_changed (GNode   *node,
-                                         gpointer user_data);
+static void
+thunar_tree_model_node_changed (ThunarTreeModel *model, GNode *node);
 static gboolean
 thunar_tree_model_node_traverse_sort (GNode   *node,
                                       gpointer user_data);
@@ -1053,15 +1052,18 @@ thunar_tree_model_item_files_changed (ThunarTreeModelItem *item,
 
       node = g_hash_table_lookup (item->model->subdirs, file);
 
+      if (node == NULL)
+        continue;
+
       /* if it is not hidden but has turned hidden hide it */
-      if (node != NULL && !thunar_tree_model_is_file_visible (item->model, file))
+      if (!thunar_tree_model_is_file_visible (item->model, file))
         {
           g_hash_table_add (item->hidden_files, g_object_ref (file));
           thunar_tree_model_remove_child (item->model, parent_node, node);
           continue;
         }
 
-      g_node_traverse (item->model->root, G_PRE_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_changed, file);
+      thunar_tree_model_node_changed (item->model, node);
     }
 }
 
@@ -1416,9 +1418,9 @@ thunar_tree_model_item_files_added (ThunarTreeModelItem *item,
   /* someone added files to trash ... let's just update the trash icon and return */
   if (thunar_file_is_trash (thunar_folder_get_corresponding_file (folder)))
     {
-      node = g_node_find (model->root, G_POST_ORDER, G_TRAVERSE_ALL, item);
-      
-      thunar_tree_model_node_traverse_changed (node, thunar_folder_get_corresponding_file (folder));
+      node = g_hash_table_lookup (model->subdirs, item->file);
+      if (node != NULL)
+        thunar_tree_model_node_changed (model, node);
       return;
     }
 
@@ -1476,7 +1478,7 @@ thunar_tree_model_item_files_removed (ThunarTreeModelItem *item,
   /* someone removed files from trash ..let's just update the trash icon */
   if (thunar_file_is_trash (thunar_folder_get_corresponding_file (folder)))
     {
-      thunar_tree_model_node_traverse_changed (node, thunar_folder_get_corresponding_file (folder));
+      thunar_tree_model_node_changed (model, node);
       return;
     }
 
@@ -1748,47 +1750,30 @@ thunar_tree_model_node_drop_dummy (GNode           *node,
 
 
 
-static gboolean
-thunar_tree_model_node_traverse_changed (GNode   *node,
-                                         gpointer user_data)
+static void
+thunar_tree_model_node_changed (ThunarTreeModel *model, GNode *node)
 {
-  ThunarTreeModel     *model;
-  GtkTreePath         *path;
-  GtkTreeIter          iter;
-  ThunarFile          *file = THUNAR_FILE (user_data);
-  ThunarTreeModelItem *item = THUNAR_TREE_MODEL_ITEM (node->data);
+  GtkTreePath *path;
+  GtkTreeIter  iter;
 
-  /* check if the node's file is the file that changed */
-  if (G_UNLIKELY (item != NULL && item->file == file))
+  /* determine the iterator for the node */
+  GTK_TREE_ITER_INIT (iter, model->stamp, node);
+
+  /* check if the changed node is not one of the root nodes */
+  if (G_LIKELY (node->parent != model->root))
     {
-      /* determine the tree model from the item */
-      model = THUNAR_TREE_MODEL_ITEM (node->data)->model;
-
-      /* determine the iterator for the node */
-      GTK_TREE_ITER_INIT (iter, model->stamp, node);
-
-      /* check if the changed node is not one of the root nodes */
-      if (G_LIKELY (node->parent != model->root))
-        {
-          /* need to re-sort as the name of the file may have changed */
-          thunar_tree_model_sort (model, node->parent);
-        }
-
-      /* determine the path for the node */
-      path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
-      if (G_LIKELY (path != NULL))
-        {
-          /* emit "row-changed" */
-          gtk_tree_model_row_changed (GTK_TREE_MODEL (model), path, &iter);
-          gtk_tree_path_free (path);
-        }
-
-      /* stop traversing */
-      return TRUE;
+      /* need to re-sort as the name of the file may have changed */
+      thunar_tree_model_sort (model, node->parent);
     }
 
-  /* continue traversing */
-  return FALSE;
+  /* determine the path for the node */
+  path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
+  if (G_LIKELY (path != NULL))
+    {
+      /* emit "row-changed" */
+      gtk_tree_model_row_changed (GTK_TREE_MODEL (model), path, &iter);
+      gtk_tree_path_free (path);
+    }
 }
 
 
