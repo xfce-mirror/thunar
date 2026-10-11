@@ -1408,19 +1408,21 @@ thunar_tree_model_item_files_added (ThunarTreeModelItem *item,
 {
   ThunarTreeModel *model = THUNAR_TREE_MODEL (item->model);
   ThunarFile      *file;
-  GNode           *node = NULL;
+  GNode           *parent_node = NULL;
   GHashTableIter   iter;
   gpointer         key;
 
   _thunar_return_if_fail (THUNAR_IS_FOLDER (folder));
   _thunar_return_if_fail (item->folder == folder);
 
+  parent_node = g_hash_table_lookup (model->subdirs, item->file);
+  if (parent_node == NULL)
+    return;
+
   /* someone added files to trash ... let's just update the trash icon and return */
   if (thunar_file_is_trash (thunar_folder_get_corresponding_file (folder)))
     {
-      node = g_hash_table_lookup (model->subdirs, item->file);
-      if (node != NULL)
-        thunar_tree_model_node_changed (model, node);
+      thunar_tree_model_node_changed (model, parent_node);
       return;
     }
 
@@ -1433,11 +1435,6 @@ thunar_tree_model_item_files_added (ThunarTreeModelItem *item,
       if (!thunar_file_is_directory (file))
         continue;
 
-      /* lookup the node for the item (on-demand) */
-      if (G_UNLIKELY (node == NULL))
-        node = g_node_find (model->root, G_POST_ORDER, G_TRAVERSE_ALL, item);
-      _thunar_return_if_fail (node != NULL);
-
       if (!thunar_tree_model_is_file_visible (model, file) && !g_hash_table_contains (item->hidden_files, file))
         {
           g_hash_table_add (item->hidden_files, g_object_ref (file));
@@ -1445,12 +1442,11 @@ thunar_tree_model_item_files_added (ThunarTreeModelItem *item,
         }
 
       if (!g_hash_table_contains (model->subdirs, file))
-        thunar_tree_model_add_child (model, node, file);
+        thunar_tree_model_add_child (model, parent_node, file);
     }
 
   /* sort the folders if any new ones were added */
-  if (G_LIKELY (node != NULL))
-    thunar_tree_model_sort (model, node);
+  thunar_tree_model_sort (model, parent_node);
 }
 
 
@@ -1464,21 +1460,21 @@ thunar_tree_model_item_files_removed (ThunarTreeModelItem *item,
   GtkTreePath     *path;
   GtkTreeIter      iter;
   GNode           *child_node = NULL;
-  GNode           *node;
+  GNode           *parent_node;
   GHashTableIter   file_iter;
   gpointer         key;
 
   _thunar_return_if_fail (THUNAR_IS_FOLDER (folder));
   _thunar_return_if_fail (item->folder == folder);
 
-  /* determine the node for the folder */
-  node = g_node_find (model->root, G_POST_ORDER, G_TRAVERSE_ALL, item);
-  _thunar_return_if_fail (node != NULL);
+  parent_node = g_hash_table_lookup (model->subdirs, item->file);
+  if (parent_node == NULL)
+    return;
 
   /* someone removed files from trash ..let's just update the trash icon */
   if (thunar_file_is_trash (thunar_folder_get_corresponding_file (folder)))
     {
-      thunar_tree_model_node_changed (model, node);
+      thunar_tree_model_node_changed (model, parent_node);
       return;
     }
 
@@ -1501,14 +1497,14 @@ thunar_tree_model_item_files_removed (ThunarTreeModelItem *item,
         continue;
 
       /* drop the child node (and all descendant nodes) from the model */
-      thunar_tree_model_remove_child (model, node, child_node);
+      thunar_tree_model_remove_child (model, parent_node, child_node);
     }
 
   /* check if all children of the node where dropped */
-  if (child_node != NULL && G_UNLIKELY (node->children == NULL))
+  if (child_node != NULL && G_UNLIKELY (parent_node->children == NULL))
     {
       /* determine the iterator for the folder node */
-      GTK_TREE_ITER_INIT (iter, model->stamp, node);
+      GTK_TREE_ITER_INIT (iter, model->stamp, parent_node);
 
       /* emit "row-has-child-toggled" for the folder node */
       path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
@@ -1534,8 +1530,9 @@ thunar_tree_model_item_drop_dummy (ThunarTreeModelItem *item,
   if (G_LIKELY (!thunar_folder_get_loading (folder)))
     {
       /* lookup the node for the item... */
-      node = g_node_find (item->model->root, G_POST_ORDER, G_TRAVERSE_ALL, item);
-      _thunar_return_if_fail (node != NULL);
+      node = g_hash_table_lookup (item->model->subdirs, item->file);
+      if (node == NULL)
+        return;
 
       /* ...and drop the dummy for the node */
       if (G_NODE_HAS_DUMMY (node))
