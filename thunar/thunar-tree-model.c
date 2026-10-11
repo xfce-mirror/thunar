@@ -199,8 +199,8 @@ static gboolean
 thunar_tree_model_node_traverse_sort (GNode   *node,
                                       gpointer user_data);
 static gboolean
-thunar_tree_model_node_traverse_free (GNode   *node,
-                                      gpointer user_data);
+thunar_tree_model_free_node (GNode   *node,
+                             gpointer user_data);
 static gboolean
 thunar_tree_model_get_case_sensitive (ThunarTreeModel *model);
 static void
@@ -470,7 +470,7 @@ thunar_tree_model_finalize (GObject *object)
   ThunarTreeModel *model = THUNAR_TREE_MODEL (object);
 
   /* release all resources allocated to the model */
-  g_node_traverse (model->root, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_node_traverse_free, NULL);
+  g_node_traverse (model->root, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_free_node, NULL);
   g_node_destroy (model->root);
 
   /* disconnect from the volume monitor */
@@ -1825,7 +1825,7 @@ thunar_tree_model_remove_child (ThunarTreeModel *model, GNode *parent, GNode *no
   gtk_tree_model_row_deleted (GTK_TREE_MODEL (model), path);
 
   /* release the item for the node */
-  thunar_tree_model_node_traverse_free (node, NULL);
+  thunar_tree_model_free_node (node, NULL);
 
   /* remove the node from the tree */
   g_node_destroy (node);
@@ -1834,7 +1834,7 @@ thunar_tree_model_remove_child (ThunarTreeModel *model, GNode *parent, GNode *no
   gtk_tree_path_free (path);
 
   /* if that was the last node of parent, we need to signal */
-  if (G_UNLIKELY (parent->children == NULL))
+  if (parent != NULL && G_UNLIKELY (parent->children == NULL))
     {
       GtkTreePath *parent_path;
 
@@ -1868,8 +1868,8 @@ thunar_tree_model_node_traverse_sort (GNode   *node,
 
 
 static gboolean
-thunar_tree_model_node_traverse_free (GNode   *node,
-                                      gpointer user_data)
+thunar_tree_model_free_node (GNode   *node,
+                             gpointer user_data)
 {
   if (G_LIKELY (node->data != NULL))
     thunar_tree_model_item_free (node->data);
