@@ -1087,6 +1087,10 @@ thunar_tree_model_device_changed (ThunarDeviceMonitor *device_monitor,
         {
           /* try to determine the file for the mount point */
           item->file = thunar_file_get (mount_point, NULL);
+          g_hash_table_insert (model->subdirs, item->file, node);
+
+          /* mounted volumes do get an expand arrow */
+          thunar_tree_model_node_insert_dummy (node, model);
 
           /* because the volume node is already reffed, we need to load the folder manually here */
           thunar_tree_model_load_node (model, node);
@@ -1098,6 +1102,10 @@ thunar_tree_model_device_changed (ThunarDeviceMonitor *device_monitor,
     {
       /* unload the item for the node */
       thunar_tree_model_item_unload_node (model, node);
+
+      /* no expand arrow for unmounted volumes */
+      if (G_NODE_HAS_DUMMY (node))
+        thunar_tree_model_node_drop_dummy (node, item->model);
     }
 
   /* generate an iterator for the item */
@@ -1136,6 +1144,10 @@ thunar_tree_model_device_pre_unmount (ThunarDeviceMonitor *device_monitor,
 
   /* unload the item for the node */
   thunar_tree_model_item_unload_node (model, node);
+
+  /* no expand arrow for unmounted volumes */
+  if (G_NODE_HAS_DUMMY (node))
+    thunar_tree_model_node_drop_dummy (node, model);
 }
 
 
@@ -1192,9 +1204,6 @@ thunar_tree_model_device_added (ThunarDeviceMonitor *device_monitor,
   path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
   gtk_tree_model_row_inserted (GTK_TREE_MODEL (model), path, &iter);
   gtk_tree_path_free (path);
-
-  /* add the dummy node */
-  thunar_tree_model_node_insert_dummy (node, model);
 }
 
 
@@ -1221,7 +1230,7 @@ thunar_tree_model_device_removed (ThunarDeviceMonitor *device_monitor,
   _thunar_assert (THUNAR_TREE_MODEL_ITEM (node->data)->device == device);
 
   /* drop the node from the model */
-  thunar_tree_model_remove_child (model, node, model->root);
+  thunar_tree_model_remove_child (model, model->root, node);
 }
 
 

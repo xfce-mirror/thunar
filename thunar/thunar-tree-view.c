@@ -1211,9 +1211,13 @@ thunar_tree_view_row_collapsed (GtkTreeView *tree_view,
                                 GtkTreeIter *iter,
                                 GtkTreePath *path)
 {
-  // GNode *node = (GNode *) (iter->user_data);
+  ThunarTreeView *view = THUNAR_TREE_VIEW (tree_view);
+  ThunarDevice   *device = NULL;
 
-  thunar_tree_model_unload_node (THUNAR_TREE_VIEW (tree_view)->model, iter->user_data);
+  /* device nodes are unloaded via  Thunardevice_monitor in the model */
+  gtk_tree_model_get (GTK_TREE_MODEL (view->model), iter, THUNAR_TREE_MODEL_COLUMN_DEVICE, &device, -1);
+  if (device == NULL)
+    thunar_tree_model_unload_node (THUNAR_TREE_VIEW (tree_view)->model, iter->user_data);
 }
 
 
@@ -2237,12 +2241,18 @@ thunar_tree_view_row_expanded (ThunarTreeView *tree_view,
                                GtkTreePath    *path,
                                ThunarTreeView *view)
 {
+  ThunarDevice *device = NULL;
+
+  /* If it is a device, mount it */
+  gtk_tree_model_get (GTK_TREE_MODEL (view->model), iter, THUNAR_TREE_MODEL_COLUMN_DEVICE, &device, -1);
+  if (device != NULL && !thunar_device_is_mounted (device))
+    {
+      g_object_set (G_OBJECT (view->action_mgr), "selected-device", device, NULL);
+      thunar_action_manager_action_mount (view->action_mgr);
+    }
+
   if (thunar_tree_model_is_node_loaded (THUNAR_TREE_MODEL (view->model), iter->user_data))
-    {
-      thunar_tree_view_update_visible_expand_arrows (tree_view);
-    }
+    thunar_tree_view_update_visible_expand_arrows (tree_view);
   else
-    {
-      thunar_tree_model_load_node (THUNAR_TREE_MODEL (view->model), iter->user_data);
-    }
+    thunar_tree_model_load_node (THUNAR_TREE_MODEL (view->model), iter->user_data);
 }
