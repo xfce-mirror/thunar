@@ -163,9 +163,9 @@ static ThunarTreeModelItem *
 thunar_tree_model_item_new_with_device (ThunarTreeModel *model,
                                         ThunarDevice    *device) G_GNUC_MALLOC;
 static void
-thunar_tree_model_item_free (ThunarTreeModelItem *item);
+thunar_tree_model_free_node (GNode *node);
 static void
-thunar_tree_model_item_reset (ThunarTreeModelItem *item);
+thunar_tree_model_item_unload_node (ThunarTreeModel *model, GNode *node);
 static void
 thunar_tree_model_item_files_added (ThunarTreeModelItem *item,
                                     GHashTable          *files,
@@ -197,9 +197,6 @@ thunar_tree_model_node_changed (ThunarTreeModel *model, GNode *node);
 static gboolean
 thunar_tree_model_node_traverse_sort (GNode   *node,
                                       gpointer user_data);
-static gboolean
-thunar_tree_model_free_node (GNode   *node,
-                             gpointer user_data);
 static gboolean
 thunar_tree_model_get_case_sensitive (ThunarTreeModel *model);
 static void
@@ -257,6 +254,9 @@ struct _ThunarTreeModel
   /* The 'is_empty' values of this GHashtable are filled by the 'check_empty_job' */
   /* As such, do not access the GHashTable while the job is running */
   GHashTable *files_for_empty_check;
+
+  /* TRUE during finalize of this GObject in order to prevent signal sending */
+  gboolean in_destruction;
 };
 
 struct _ThunarTreeModelItem
@@ -384,6 +384,7 @@ thunar_tree_model_init (ThunarTreeModel *model)
   /* initialize references to certain toplevel nodes */
   model->file_system = NULL;
   model->network = NULL;
+  model->in_destruction = FALSE;
 
   /* connect to the volume monitor */
   model->device_monitor = thunar_device_monitor_get ();
@@ -468,9 +469,10 @@ thunar_tree_model_finalize (GObject *object)
 {
   ThunarTreeModel *model = THUNAR_TREE_MODEL (object);
 
+  model->in_destruction = TRUE;
+
   /* release all resources allocated to the model */
-  g_node_traverse (model->root, G_POST_ORDER, G_TRAVERSE_ALL, -1, thunar_tree_model_free_node, NULL);
-  g_node_destroy (model->root);
+  thunar_tree_model_remove_child (model, NULL, model->root);
 
   /* disconnect from the volume monitor */
   g_signal_handlers_disconnect_by_data (model->device_monitor, model);
@@ -972,27 +974,7 @@ thunar_tree_model_item_unload_idle (gpointer user_data)
   GNode               *node = g_hash_table_lookup (item->model->subdirs, item->file);
 
   if (node != NULL)
-    {
-      ThunarFile *file = g_object_ref (item->file);
-      gboolean    has_children = node->children != NULL;
-
-      while (node->children)
-        thunar_tree_model_remove_child (item->model, node, node->children);
-
-      thunar_tree_model_item_reset (item);
-      item->file = file;
-
-      /* append the dummy node, so that the expand arrow will be shown */
-      if (has_children && !G_NODE_HAS_DUMMY (node))
-        {
-          thunar_tree_model_node_insert_dummy (node, item->model);
-          item->can_expand = can_expand_yes;
-        }
-      else
-        {
-          item->can_expand = can_expand_no;
-        }
-    }
+    thunar_tree_model_item_unload_node (item->model, node);
 
   return FALSE;
 }
@@ -1114,15 +1096,8 @@ thunar_tree_model_device_changed (ThunarDeviceMonitor *device_monitor,
     }
   else if (!thunar_device_is_mounted (device) && item->file != NULL)
     {
-      /* reset the item for the node */
-      thunar_tree_model_item_reset (item);
-
-      /* release all child nodes */
-      while (node->children != NULL)
-        thunar_tree_model_remove_child (model, node, node->children);
-
-      /* append the dummy node */
-      thunar_tree_model_node_insert_dummy (node, model);
+      /* unload the item for the node */
+      thunar_tree_model_item_unload_node (model, node);
     }
 
   /* generate an iterator for the item */
@@ -1159,15 +1134,8 @@ thunar_tree_model_device_pre_unmount (ThunarDeviceMonitor *device_monitor,
   if (G_UNLIKELY (node == NULL))
     return;
 
-  /* reset the item for the node */
-  thunar_tree_model_item_reset (node->data);
-
-  /* remove all child nodes */
-  while (node->children != NULL)
-    thunar_tree_model_remove_child (model, node, node->children);
-
-  /* add the dummy node */
-  thunar_tree_model_node_insert_dummy (node, model);
+  /* unload the item for the node */
+  thunar_tree_model_item_unload_node (model, node);
 }
 
 
@@ -1213,6 +1181,9 @@ thunar_tree_model_device_added (ThunarDeviceMonitor *device_monitor,
 
   /* insert the new node */
   node = g_node_insert_data_after (model->root, node, item);
+
+  if (item->file != NULL)
+    g_hash_table_insert (model->subdirs, item->file, node);
 
   /* determine the iterator for the new node */
   GTK_TREE_ITER_INIT (iter, model->stamp, node);
@@ -1315,43 +1286,20 @@ thunar_tree_model_item_new_with_device (ThunarTreeModel *model,
 
 
 static void
-thunar_tree_model_item_free (ThunarTreeModelItem *item)
+thunar_tree_model_free_node (GNode *node)
 {
+  ThunarTreeModelItem *item = THUNAR_TREE_MODEL_ITEM (node->data);
+
   /* disconnect from the volume */
   if (G_UNLIKELY (item->device != NULL))
     g_object_unref (item->device);
 
-  /* reset the remaining resources */
-  thunar_tree_model_item_reset (item);
+  /* unload the node */
+  thunar_tree_model_item_unload_node (item->model, node);
 
-  g_hash_table_destroy (item->hidden_files);
-
-  /* release the item */
-  g_slice_free (ThunarTreeModelItem, item);
-}
-
-
-
-static void
-thunar_tree_model_item_reset (ThunarTreeModelItem *item)
-{
-  /* cancel any pending load idle source */
-  if (G_UNLIKELY (item->load_idle_id != 0))
-    g_source_remove (item->load_idle_id);
-
-  /* cancel any pending unload idle source */
-  if (G_UNLIKELY (item->unload_idle_id != 0))
-    g_source_remove (item->unload_idle_id);
-
-  g_hash_table_remove_all (item->hidden_files);
-
-  /* disconnect from the folder */
-  if (G_LIKELY (item->folder != NULL))
-    {
-      g_signal_handlers_disconnect_by_data (G_OBJECT (item->folder), item);
-      g_object_unref (G_OBJECT (item->folder));
-      item->folder = NULL;
-    }
+  /* unload will add a dummy ... drop that */
+  if (G_NODE_HAS_DUMMY (node))
+    thunar_tree_model_node_drop_dummy (node, item->model);
 
   /* disconnect from the file */
   if (G_LIKELY (item->file != NULL))
@@ -1362,6 +1310,47 @@ thunar_tree_model_item_reset (ThunarTreeModelItem *item)
       item->file = NULL;
     }
 
+  g_hash_table_destroy (item->hidden_files);
+
+  /* release the item */
+  g_slice_free (ThunarTreeModelItem, item);
+}
+
+
+
+static void
+thunar_tree_model_item_unload_node (ThunarTreeModel *model, GNode *node)
+{
+  ThunarTreeModelItem *item = THUNAR_TREE_MODEL_ITEM (node->data);
+
+  /* remove all child nodes */
+  while (node->children)
+    thunar_tree_model_remove_child (item->model, node, node->children);
+
+  /* clear hidden files */
+  g_hash_table_remove_all (item->hidden_files);
+
+  /* cancel any pending load idle source */
+  if (G_UNLIKELY (item->load_idle_id != 0))
+    g_source_remove (item->load_idle_id);
+
+  /* cancel any pending unload idle source */
+  if (G_UNLIKELY (item->unload_idle_id != 0))
+    g_source_remove (item->unload_idle_id);
+
+  /* disconnect from the folder */
+  if (G_LIKELY (item->folder != NULL))
+    {
+      g_signal_handlers_disconnect_by_data (G_OBJECT (item->folder), item);
+      g_object_unref (G_OBJECT (item->folder));
+      item->folder = NULL;
+    }
+
+  /* append the dummy node, so that the expand arrow will be shown */
+  if (!model->in_destruction)
+    thunar_tree_model_node_insert_dummy (node, item->model);
+
+  /* reset expand state */
   item->can_expand = can_expand_unknown;
 }
 
@@ -1726,7 +1715,8 @@ thunar_tree_model_node_drop_dummy (GNode           *node,
   if (G_LIKELY (path != NULL))
     {
       /* notify the view */
-      gtk_tree_model_row_deleted (GTK_TREE_MODEL (model), path);
+      if (!model->in_destruction)
+        gtk_tree_model_row_deleted (GTK_TREE_MODEL (model), path);
 
       /* drop the dummy from the model */
       g_node_destroy (node->children);
@@ -1738,7 +1728,8 @@ thunar_tree_model_node_drop_dummy (GNode           *node,
       gtk_tree_path_up (path);
 
       /* emit a "row-has-child-toggled" for the parent */
-      gtk_tree_model_row_has_child_toggled (GTK_TREE_MODEL (model), path, &iter);
+      if (!model->in_destruction)
+        gtk_tree_model_row_has_child_toggled (GTK_TREE_MODEL (model), path, &iter);
 
       /* release the path */
       gtk_tree_path_free (path);
@@ -1804,10 +1795,12 @@ thunar_tree_model_remove_child (ThunarTreeModel *model, GNode *parent, GNode *no
     return TRUE;
 
   /* emit a "row-deleted" */
-  gtk_tree_model_row_deleted (GTK_TREE_MODEL (model), path);
+  if (!model->in_destruction)
+    gtk_tree_model_row_deleted (GTK_TREE_MODEL (model), path);
 
   /* release the item for the node */
-  thunar_tree_model_free_node (node, NULL);
+  if (node->data != NULL)
+    thunar_tree_model_free_node (node);
 
   /* remove the node from the tree */
   g_node_destroy (node);
@@ -1816,7 +1809,7 @@ thunar_tree_model_remove_child (ThunarTreeModel *model, GNode *parent, GNode *no
   gtk_tree_path_free (path);
 
   /* if that was the last node of parent, we need to signal */
-  if (parent != NULL && G_UNLIKELY (parent->children == NULL))
+  if (parent != NULL && G_UNLIKELY (parent->children == NULL) && !model->in_destruction)
     {
       GtkTreePath *parent_path;
 
@@ -1844,17 +1837,6 @@ thunar_tree_model_node_traverse_sort (GNode   *node,
   if (G_LIKELY (node != model->root))
     thunar_tree_model_sort (model, node);
 
-  return FALSE;
-}
-
-
-
-static gboolean
-thunar_tree_model_free_node (GNode   *node,
-                             gpointer user_data)
-{
-  if (G_LIKELY (node->data != NULL))
-    thunar_tree_model_item_free (node->data);
   return FALSE;
 }
 
