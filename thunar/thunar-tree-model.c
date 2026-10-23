@@ -992,6 +992,9 @@ thunar_tree_model_item_unload_idle (gpointer user_data)
   ThunarTreeModelItem *item = user_data;
   thunar_tree_model_item_unload_node (item->model, item->node);
 
+  /* append the dummy node, so that the expand arrow will be shown */
+  thunar_tree_model_node_insert_dummy (item->node, item->model);
+
   return FALSE;
 }
 
@@ -1120,10 +1123,6 @@ thunar_tree_model_device_changed (ThunarDeviceMonitor *device_monitor,
     {
       /* unload the item for the node */
       thunar_tree_model_item_unload_node (model, node);
-
-      /* no expand arrow for unmounted volumes */
-      if (G_NODE_HAS_DUMMY (node))
-        thunar_tree_model_node_drop_dummy (node, item->model);
     }
 
   /* generate an iterator for the item */
@@ -1162,10 +1161,6 @@ thunar_tree_model_device_pre_unmount (ThunarDeviceMonitor *device_monitor,
 
   /* unload the item for the node */
   thunar_tree_model_item_unload_node (model, node);
-
-  /* no expand arrow for unmounted volumes */
-  if (G_NODE_HAS_DUMMY (node))
-    thunar_tree_model_node_drop_dummy (node, model);
 }
 
 
@@ -1329,10 +1324,6 @@ thunar_tree_model_free_node (GNode *node)
   /* unload the node */
   thunar_tree_model_item_unload_node (item->model, node);
 
-  /* unload will add a dummy ... drop that */
-  if (G_NODE_HAS_DUMMY (node))
-    thunar_tree_model_node_drop_dummy (node, item->model);
-
   /* disconnect from the file */
   if (G_LIKELY (item->file != NULL))
     {
@@ -1376,10 +1367,6 @@ thunar_tree_model_item_unload_node (ThunarTreeModel *model, GNode *node)
       g_object_unref (G_OBJECT (item->folder));
       item->folder = NULL;
     }
-
-  /* append the dummy node, so that the expand arrow will be shown */
-  if (!model->in_destruction)
-    thunar_tree_model_node_insert_dummy (node, item->model);
 
   /* reset expand state */
   item->can_expand = can_expand_unknown;
