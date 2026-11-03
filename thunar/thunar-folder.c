@@ -388,6 +388,7 @@ thunar_folder_finalize (GObject *object)
   if (G_UNLIKELY (folder->content_type_job != NULL))
     {
       thunar_job_cancel (THUNAR_JOB (folder->content_type_job));
+      g_signal_handlers_disconnect_by_data (folder->content_type_job, folder);
       g_clear_object (&folder->content_type_job);
     }
 
