@@ -48,6 +48,8 @@ thunar_device_monitor_set_hidden (ThunarDeviceMonitor *monitor,
                                   ThunarDevice        *device,
                                   gboolean             hidden);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarDeviceMonitor, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_DEVICE_MONITOR_H__ */

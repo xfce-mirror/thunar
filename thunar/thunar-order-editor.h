@@ -72,6 +72,8 @@ void
 thunar_order_editor_show (ThunarOrderEditor *order_editor,
                           GtkWidget         *window);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarOrderEditor, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_ORDER_EDITOR_H__ */

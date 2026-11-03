@@ -40,6 +40,8 @@ thunar_emblem_chooser_get_type (void);
 GtkWidget *
 thunar_emblem_chooser_new (void) G_GNUC_MALLOC;
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarEmblemChooser, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_EMBLEM_CHOOSER_H__ */

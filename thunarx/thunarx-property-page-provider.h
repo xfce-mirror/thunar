@@ -68,6 +68,8 @@ GList *
 thunarx_property_page_provider_get_pages (ThunarxPropertyPageProvider *provider,
                                           GList                       *files);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxPropertyPageProvider, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNARX_PROPERTY_PAGE_PROVIDER_H__ */

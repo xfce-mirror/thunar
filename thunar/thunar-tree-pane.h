@@ -37,6 +37,8 @@ typedef struct _ThunarTreePane      ThunarTreePane;
 GType
 thunar_tree_pane_get_type (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarTreePane, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_TREE_PANE_H__ */

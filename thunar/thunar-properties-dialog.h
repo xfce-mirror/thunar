@@ -62,6 +62,8 @@ void
 thunar_properties_dialog_set_file (ThunarPropertiesDialog *dialog,
                                    ThunarFile             *file);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarPropertiesDialog, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_PROPERTIES_DIALOG_H__ */

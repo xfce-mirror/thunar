@@ -144,6 +144,8 @@ thunar_shortcuts_model_set_hidden (ThunarShortcutsModel *model,
 void
 thunar_shortcuts_model_reload (ThunarShortcutsModel *model);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarShortcutsModel, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_SHORTCUTS_MODEL_H__ */

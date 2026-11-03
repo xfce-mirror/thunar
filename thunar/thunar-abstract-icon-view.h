@@ -49,6 +49,8 @@ struct _ThunarAbstractIconView
 GType
 thunar_abstract_icon_view_get_type (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarAbstractIconView, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_ABSTRACT_ICON_VIEW_H__ */

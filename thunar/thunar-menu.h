@@ -77,6 +77,8 @@ thunar_menu_add_sections (ThunarMenu        *menu,
 GtkWidget *
 thunar_menu_get_action_manager (ThunarMenu *menu);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarMenu, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_CONTEXT_MENU_H__ */

@@ -44,6 +44,8 @@ thunar_show_renamer_dialog (gpointer     parent,
                             gboolean     standalone,
                             const gchar *startup_id);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarRenamerDialog, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_RENAMER_DIALOG_H__ */

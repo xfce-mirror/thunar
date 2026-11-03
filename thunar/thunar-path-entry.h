@@ -57,6 +57,8 @@ thunar_path_entry_get_search_mode (ThunarPathEntry *path_entry);
 gchar *
 thunar_path_entry_get_search_query (ThunarPathEntry *path_entry);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarPathEntry, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_PATH_ENTRY_H__ */

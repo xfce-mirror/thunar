@@ -212,6 +212,8 @@ thunar_window_queue_redraw (ThunarWindow *window);
 GList *
 thunar_window_get_right_click_context_menu_items (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarWindow, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_WINDOW_H__ */

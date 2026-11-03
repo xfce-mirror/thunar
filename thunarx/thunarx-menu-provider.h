@@ -98,6 +98,8 @@ thunarx_menu_provider_get_dnd_menu_items (ThunarxMenuProvider *provider,
 GList *
 thunarx_menu_provider_get_all_right_click_menu_items (ThunarxMenuProvider *provider);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxMenuProvider, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNARX_MENU_PROVIDER_H__ */

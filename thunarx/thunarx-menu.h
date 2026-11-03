@@ -128,6 +128,9 @@ void
 thunarx_menu_item_set_menu (ThunarxMenuItem *item,
                             ThunarxMenu     *menu);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxMenuItem, g_object_unref)
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxMenu, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNARX_MENU_H__ */

@@ -61,6 +61,8 @@ thunar_clipboard_manager_paste_files (ThunarClipboardManager *manager,
                                       GClosure               *new_files_closure,
                                       gboolean                as_links);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarClipboardManager, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_CLIPBOARD_MANAGER_H__ */

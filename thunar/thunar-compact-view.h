@@ -38,6 +38,8 @@ typedef struct _ThunarCompactView      ThunarCompactView;
 GType
 thunar_compact_view_get_type (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarCompactView, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_COMPACT_VIEW_H__ */

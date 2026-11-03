@@ -47,6 +47,8 @@ struct _ThunarAbstractDialog
 GType
 thunar_abstract_dialog_get_type (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarAbstractDialog, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_ABSTRACT_DIALOG_H__ */

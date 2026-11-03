@@ -77,6 +77,9 @@ gboolean
 thunar_tree_model_update_expand_arrows (ThunarTreeModel *model,
                                         GList           *files,
                                         gboolean         force);
+
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarTreeModel, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_TREE_MODEL_H__ */

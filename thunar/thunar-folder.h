@@ -53,6 +53,8 @@ void
 thunar_folder_reload (ThunarFolder *folder,
                       gboolean      reload_info);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarFolder, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_FOLDER_H__ */

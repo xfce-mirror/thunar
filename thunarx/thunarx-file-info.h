@@ -181,6 +181,8 @@ thunarx_file_info_list_copy (GList *file_infos);
 void
 thunarx_file_info_list_free (GList *file_infos);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxFileInfo, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNARX_FILE_INFO_H__ */

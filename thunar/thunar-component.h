@@ -51,6 +51,8 @@ void
 thunar_component_set_selected_files (ThunarComponent *component,
                                      GList           *selected_files);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarComponent, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_COMPONENT_H__ */

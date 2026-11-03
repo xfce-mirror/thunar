@@ -67,6 +67,8 @@ thunar_statusbar_append_accelerators (ThunarStatusbar *statusbar,
 XfceGtkActionEntry *
 thunar_statusbar_get_action_entries (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarStatusbar, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_STATUSBAR_H__ */

@@ -264,6 +264,8 @@ thunar_standard_view_get_loading (ThunarView *view);
 GList *
 thunar_standard_view_get_right_click_context_menu_items (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarStandardView, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_STANDARD_VIEW_H__ */

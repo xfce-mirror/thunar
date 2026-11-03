@@ -40,6 +40,8 @@ thunar_dbus_service_export_on_connection (ThunarDBusService *service,
                                           GDBusConnection   *connection,
                                           GError           **error);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarDBusService, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_DBUS_SERVICE_H__ */

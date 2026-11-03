@@ -44,6 +44,8 @@ void
 thunar_session_client_add_window (ThunarSessionClient *session_client,
                                   GtkWindow           *window);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarSessionClient, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_SESSION_CLIENT_H__ */

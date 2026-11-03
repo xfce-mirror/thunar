@@ -69,6 +69,8 @@ thunar_icon_factory_load_file_icon (ThunarIconFactory  *factory,
 void
 thunar_icon_factory_clear_pixmap_cache (ThunarFile *file);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarIconFactory, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_ICON_FACTORY_H__ */

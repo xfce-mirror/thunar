@@ -37,6 +37,8 @@ typedef struct _ThunarShortcutsNameRendererClass ThunarShortcutsNameRendererClas
 GType
 thunar_shortcuts_name_renderer_get_type (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarShortcutsNameRenderer, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_SHORTCUTS_NAME_RENDERER_H__ */

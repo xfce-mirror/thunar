@@ -140,6 +140,8 @@ thunarx_renamer_get_menu_items (ThunarxRenamer *renamer,
 void
 thunarx_renamer_changed (ThunarxRenamer *renamer);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxRenamer, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNARX_RENAMER_H__ */

@@ -97,6 +97,8 @@ thunar_renamer_model_remove (ThunarRenamerModel *renamer_model,
  **/
 #define thunar_renamer_model_append(model, file) thunar_renamer_model_insert (model, file, -1)
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarRenamerModel, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_RENAMER_MODEL_H__ */

@@ -39,6 +39,8 @@ typedef struct _ThunarToolbarOrderEditorClass ThunarToolbarOrderEditorClass;
 GType
 thunar_toolbar_order_editor_get_type (void);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarToolbarOrderEditor, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_TOOLBAR_ORDER_EDITOR_H__ */

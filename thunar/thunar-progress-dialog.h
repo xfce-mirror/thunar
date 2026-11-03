@@ -54,6 +54,8 @@ thunar_progress_dialog_has_jobs (ThunarProgressDialog *dialog);
 guint
 thunar_progress_dialog_n_jobs (ThunarProgressDialog *dialog);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarProgressDialog, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_PROGRESS_DIALOG_H__ */

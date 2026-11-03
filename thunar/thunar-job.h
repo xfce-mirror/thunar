@@ -178,6 +178,8 @@ const char *
 thunar_job_get_sound_name (ThunarJob *job);
 #endif
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarJob, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_JOB_H__ */

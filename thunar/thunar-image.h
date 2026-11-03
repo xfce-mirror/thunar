@@ -45,6 +45,8 @@ void
 thunar_image_set_file (ThunarImage *image,
                        ThunarFile  *file);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarImage, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_IMAGE_H__ */

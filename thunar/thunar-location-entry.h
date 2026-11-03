@@ -47,6 +47,8 @@ thunar_location_entry_cancel_search (ThunarLocationEntry *entry);
 gchar *
 thunar_location_entry_get_search_query (ThunarLocationEntry *entry);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarLocationEntry, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_LOCATION_ENTRY_H__ */

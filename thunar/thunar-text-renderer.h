@@ -42,6 +42,8 @@ thunar_text_renderer_get_type (void);
 GtkCellRenderer *
 thunar_text_renderer_new (void) G_GNUC_MALLOC;
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarTextRenderer, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_TEXT_RENDERER_H__ */

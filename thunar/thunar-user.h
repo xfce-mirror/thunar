@@ -94,6 +94,10 @@ thunar_user_manager_get_user_by_id (ThunarUserManager *manager,
 GList *
 thunar_user_manager_get_all_groups (ThunarUserManager *manager) G_GNUC_MALLOC G_GNUC_WARN_UNUSED_RESULT;
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarUserManager, g_object_unref)
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarUser, g_object_unref)
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarGroup, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_USER_H__ */

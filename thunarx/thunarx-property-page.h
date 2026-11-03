@@ -79,6 +79,8 @@ void
 thunarx_property_page_set_label_widget (ThunarxPropertyPage *property_page,
                                         GtkWidget           *label_widget);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxPropertyPage, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNARX_PROPERTY_PAGE_H__ */

@@ -44,6 +44,8 @@ thunar_show_chooser_dialog (gpointer     parent,
                             gboolean     preselect_default_checkbox,
                             const gchar *startup_id);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarChooserDialog, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_CHOOSER_DIALOG_H__ */

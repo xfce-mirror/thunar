@@ -54,6 +54,8 @@ thunar_progress_view_get_job (ThunarProgressView *view);
 void
 thunar_progress_view_launch_job (ThunarProgressView *view);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarProgressView, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_PROGRESS_VIEW_H__ */

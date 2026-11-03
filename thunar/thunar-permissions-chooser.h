@@ -40,6 +40,8 @@ thunar_permissions_chooser_get_type (void);
 GtkWidget *
 thunar_permissions_chooser_new (void) G_GNUC_MALLOC;
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarPermissionsChooser, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_PERMISSIONS_CHOOSER_H__ */

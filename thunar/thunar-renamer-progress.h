@@ -50,6 +50,8 @@ void
 thunar_renamer_progress_run (ThunarRenamerProgress *renamer_progress,
                              GList                 *pair_list);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarRenamerProgress, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_RENAMER_PROGRESS_H__ */

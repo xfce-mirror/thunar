@@ -76,6 +76,8 @@ void
 thunar_history_add (ThunarHistory *history,
                     ThunarFile    *directory);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarHistory, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_HISTORY_H__ */

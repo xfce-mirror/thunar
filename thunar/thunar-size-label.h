@@ -53,6 +53,8 @@ thunar_content_label_new (void) G_GNUC_MALLOC;
 GtkWidget *
 thunar_size_on_disk_label_new (void) G_GNUC_MALLOC;
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarSizeLabel, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_SIZE_LABEL_H__ */

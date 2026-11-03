@@ -123,6 +123,8 @@ thunar_context_menu_item_set_id_by_entry (GtkWidget                *menu_item,
 void
 thunar_context_menu_order_model_draw_item_free (ThunarContextMenuOrderModelDrawItem *item);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarContextMenuOrderModel, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_CONTEXT_MENU_ORDER_MODEL_H__ */

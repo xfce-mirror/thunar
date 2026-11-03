@@ -165,6 +165,8 @@ thunar_get_unqiue_id_from_uca_action_id (const gchar *id);
 gchar *
 thunar_normalize_plugin_action_id (const gchar *plugin_action_id);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarActionManager, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_ACTION_MANAGER_H__ */

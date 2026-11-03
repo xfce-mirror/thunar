@@ -62,6 +62,8 @@ thunar_simple_job_new (ThunarSimpleJobFunc func,
 GArray *
 thunar_simple_job_get_param_values (ThunarSimpleJob *job);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarSimpleJob, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_SIMPLE_JOB_H__ */

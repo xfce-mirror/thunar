@@ -51,6 +51,8 @@ thunar_shortcuts_view_toggle_padding (ThunarShortcutsView *view,
 void
 thunar_shortcuts_view_reload (ThunarShortcutsView *view);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarShortcutsView, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_SHORTCUTS_VIEW_H__ */

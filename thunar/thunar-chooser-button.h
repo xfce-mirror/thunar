@@ -44,6 +44,8 @@ void
 thunar_chooser_button_set_file (ThunarChooserButton *chooser_button,
                                 ThunarFile          *file);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarChooserButton, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_CHOOSER_BUTTON_H__ */

@@ -68,6 +68,8 @@ thunar_chooser_model_remove (ThunarChooserModel *model,
                              gboolean delete,
                              GError **error);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarChooserModel, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_CHOOSER_MODEL_H__ */

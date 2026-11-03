@@ -67,6 +67,8 @@ thunarx_renamer_provider_get_type (void);
 GList *
 thunarx_renamer_provider_get_renamers (ThunarxRenamerProvider *provider) G_GNUC_MALLOC;
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxRenamerProvider, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNARX_RENAMER_PROVIDER_H__ */

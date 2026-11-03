@@ -40,6 +40,8 @@ thunar_context_menu_order_editor_get_type (void);
 void
 thunar_context_menu_order_editor_show (GtkWidget *window);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarContextMenuOrderEditor, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_CONTEXT_MENU_ORDER_EDITOR_H__ */

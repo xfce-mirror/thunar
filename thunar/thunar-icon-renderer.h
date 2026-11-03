@@ -64,6 +64,8 @@ thunar_icon_renderer_get_type (void);
 GtkCellRenderer *
 thunar_icon_renderer_new (void) G_GNUC_MALLOC;
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarIconRenderer, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_ICON_RENDERER_H__ */

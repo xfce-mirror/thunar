@@ -51,6 +51,8 @@ void
 thunar_location_button_set_max_width (ThunarLocationButton *location_button,
                                       gint                  max_width);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarLocationButton, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_LOCATION_BUTTON_H__ */

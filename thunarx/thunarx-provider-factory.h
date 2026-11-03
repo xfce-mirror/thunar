@@ -52,6 +52,8 @@ thunarx_provider_factory_list_providers (ThunarxProviderFactory *factory,
 void
 thunarx_provider_factory_add_module (ThunarxProviderModule *module);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxProviderFactory, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNARX_PROVIDER_FACTORY_H__ */

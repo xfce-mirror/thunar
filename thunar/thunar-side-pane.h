@@ -56,6 +56,8 @@ thunar_side_pane_set_show_hidden (ThunarSidePane *side_pane,
 void
 thunar_side_pane_reload (ThunarSidePane *side_pane);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarSidePane, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_SIDE_PANE_H__ */

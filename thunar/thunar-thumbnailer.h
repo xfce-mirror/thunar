@@ -50,6 +50,8 @@ void
 thunar_thumbnailer_dequeue (ThunarThumbnailer *thumbnailer,
                             guint              request);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarThumbnailer, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_THUMBNAILER_H__ */

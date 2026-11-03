@@ -27,6 +27,8 @@
 
 #include <glib-object.h>
 
+G_BEGIN_DECLS
+
 typedef struct _ThunarxProviderModuleClass ThunarxProviderModuleClass;
 typedef struct _ThunarxProviderModule      ThunarxProviderModule;
 
@@ -61,5 +63,9 @@ thunarx_provider_module_list_types (const ThunarxProviderModule *module,
                                     gint                        *n_types);
 void
 thunarx_provider_module_unuse (ThunarxProviderModule *module);
+
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxProviderModule, g_object_unref)
+
+G_END_DECLS
 
 #endif /* !__THUNARX_PROVIDER_MODULE_H__ */

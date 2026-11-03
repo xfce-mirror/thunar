@@ -85,6 +85,8 @@ thunar_browser_poke_location (ThunarBrowser                *browser,
                               ThunarBrowserPokeLocationFunc func,
                               gpointer                      user_data);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarBrowser, g_object_unref)
+
 G_END_DECLS
 
 #endif /* !__THUNAR_BROWSER_H__ */

@@ -90,6 +90,8 @@ thunar_column_model_set_column_width (ThunarColumnModel *column_model,
 void
 thunar_column_model_reset (ThunarColumnModel *column_model);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarColumnModel, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_COLUMN_MODEL_H__ */

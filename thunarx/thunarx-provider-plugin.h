@@ -27,6 +27,8 @@
 
 #include <glib-object.h>
 
+G_BEGIN_DECLS
+
 typedef struct _ThunarxProviderPluginIface ThunarxProviderPluginIface;
 typedef struct _ThunarxProviderPlugin      ThunarxProviderPlugin;
 
@@ -109,5 +111,9 @@ GType
 thunarx_provider_plugin_register_flags (ThunarxProviderPlugin *plugin,
                                         const gchar           *name,
                                         const GFlagsValue     *const_static_values);
+
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarxProviderPlugin, g_object_unref)
+
+G_END_DECLS
 
 #endif /* !__THUNARX_PROVIDER_PLUGIN_H__ */

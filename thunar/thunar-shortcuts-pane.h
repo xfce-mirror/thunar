@@ -40,6 +40,8 @@ void
 thunar_shortcuts_pane_add_shortcut (ThunarShortcutsPane *shortcuts_pane,
                                     ThunarFile          *file);
 
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarShortcutsPane, g_object_unref)
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_SHORTCUTS_PANE_H__ */
