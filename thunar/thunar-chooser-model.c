@@ -134,6 +134,8 @@ thunar_chooser_model_constructed (GObject *object)
 
   /* start to load the applications installed on the system */
   thunar_chooser_model_reload (model);
+
+  (*G_OBJECT_CLASS (thunar_chooser_model_parent_class)->constructed) (object);
 }
 
 

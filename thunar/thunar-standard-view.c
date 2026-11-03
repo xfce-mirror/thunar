@@ -1231,6 +1231,8 @@ thunar_standard_view_constructed (GObject *object)
   g_object_bind_property (standard_view->model, "loading",
                           standard_view, "loading",
                           G_BINDING_SYNC_CREATE);
+
+  (*G_OBJECT_CLASS (thunar_standard_view_parent_class)->constructed) (object);
 }
 
 
