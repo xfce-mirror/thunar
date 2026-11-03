@@ -464,11 +464,10 @@ thunar_job_scheduler_job_func (GIOSchedulerJob *scheduler_job,
   if (!success)
     {
       /* clear existing error */
-      if (G_UNLIKELY (job->priv->error != NULL))
-        g_error_free (job->priv->error);
+      g_clear_error (&job->priv->error);
 
       /* take the error */
-      job->priv->error = error;
+      g_propagate_error (&job->priv->error, error);
     }
 
   job->priv->failed = !success;

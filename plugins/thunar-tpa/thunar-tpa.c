@@ -196,7 +196,10 @@ thunar_tpa_init (ThunarTpa *plugin)
   plugin->proxy = thunar_tpa_trash_proxy_new_for_bus_sync (G_BUS_TYPE_SESSION, G_DBUS_PROXY_FLAGS_NONE, "org.xfce.FileManager", "/org/xfce/FileManager", NULL, &error);
 
   if (error != NULL)
-    thunar_tpa_error (plugin, error);
+    {
+      thunar_tpa_error (plugin, error);
+      g_error_free (error);
+    }
 
   g_signal_connect (plugin->proxy, "trash-changed", G_CALLBACK (thunar_tpa_on_trash_changed), plugin);
 }
