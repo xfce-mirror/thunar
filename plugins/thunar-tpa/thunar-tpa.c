@@ -198,7 +198,7 @@ thunar_tpa_init (ThunarTpa *plugin)
   if (error != NULL)
     thunar_tpa_error (plugin, error);
 
-  g_signal_connect (plugin->proxy, "trash_changed", G_CALLBACK (thunar_tpa_on_trash_changed), plugin);
+  g_signal_connect (plugin->proxy, "trash-changed", G_CALLBACK (thunar_tpa_on_trash_changed), plugin);
 }
 
 static void

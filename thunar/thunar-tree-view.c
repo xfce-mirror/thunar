@@ -453,7 +453,7 @@ thunar_tree_view_init (ThunarTreeView *view)
   gtk_tree_selection_set_select_function (selection, thunar_tree_view_selection_func, view, NULL);
 
   /* custom keyboard handler for better navigation */
-  g_signal_connect (GTK_WIDGET (view), "key_press_event", G_CALLBACK (thunar_tree_view_key_press_event), NULL);
+  g_signal_connect (GTK_WIDGET (view), "key-press-event", G_CALLBACK (thunar_tree_view_key_press_event), NULL);
 
   /* enable drop support for the tree view */
   gtk_drag_dest_set (GTK_WIDGET (view), 0, drop_targets, G_N_ELEMENTS (drop_targets),
