@@ -74,7 +74,7 @@ thunar_permissions_chooser_set_property (GObject      *object,
                                          guint         prop_id,
                                          const GValue *value,
                                          GParamSpec   *pspec);
-static gint
+static gboolean
 thunar_permissions_chooser_ask_recursive (ThunarPermissionsChooser *chooser);
 static void
 thunar_permissions_chooser_change_group (ThunarPermissionsChooser *chooser,
