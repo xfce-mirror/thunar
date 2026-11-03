@@ -1140,7 +1140,7 @@ thunar_transfer_job_check_free_space (ThunarTransferJob *transfer_job,
           gchar     *dest_name = NULL;
 
           /* some info about the file */
-          dest_info = g_file_query_info (dest, G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME, 0,
+          dest_info = g_file_query_info (dest, G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME, G_FILE_QUERY_INFO_NONE,
                                          thunar_job_get_cancellable (THUNAR_JOB (transfer_job)),
                                          NULL);
           if (dest_info != NULL)
