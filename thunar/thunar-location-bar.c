@@ -385,9 +385,9 @@ thunar_location_bar_settings_changed (ThunarLocationBar *bar)
   g_object_get (bar->preferences, "last-location-bar", &last_location_bar, NULL);
 
   /* validate it */
-  if (!strcmp (last_location_bar, g_type_name (THUNAR_TYPE_LOCATION_BUTTONS)))
+  if (strcmp (last_location_bar, g_type_name (THUNAR_TYPE_LOCATION_BUTTONS)) == 0)
     type = THUNAR_TYPE_LOCATION_BUTTONS;
-  else if (!strcmp (last_location_bar, g_type_name (THUNAR_TYPE_LOCATION_ENTRY)))
+  else if (strcmp (last_location_bar, g_type_name (THUNAR_TYPE_LOCATION_ENTRY)) == 0)
     type = THUNAR_TYPE_LOCATION_ENTRY;
   else
     type = THUNAR_TYPE_LOCATION_ENTRY; /* fallback */
