@@ -1039,7 +1039,7 @@ thunar_thumbnailer_get (void)
 
 
 
-static gboolean
+static void
 thunar_thumbnailer_queue_job_after_timeout (gpointer user_data)
 {
   ThunarThumbnailerJob *job = user_data;
@@ -1047,7 +1047,7 @@ thunar_thumbnailer_queue_job_after_timeout (gpointer user_data)
   ThunarThumbnailSize   thumbnail_size = job->thumbnail_size;
   gboolean              success = FALSE;
 
-  _thunar_return_val_if_fail (THUNAR_IS_THUMBNAILER (thumbnailer), G_SOURCE_REMOVE);
+  _thunar_return_if_fail (THUNAR_IS_THUMBNAILER (thumbnailer));
 
   /* acquire the thumbnailer lock */
   _thumbnailer_lock (thumbnailer);
@@ -1077,8 +1077,6 @@ thunar_thumbnailer_queue_job_after_timeout (gpointer user_data)
 
   /* release the lock */
   _thumbnailer_unlock (thumbnailer);
-
-  return G_SOURCE_REMOVE;
 }
 
 
@@ -1116,7 +1114,7 @@ thunar_thumbnailer_queue_file (ThunarThumbnailer  *thumbnailer,
       job->request = request_no;
 
       thumbnailer->jobs_to_queue[size] = job;
-      thumbnailer->jobs_to_queue_source_id[size] = g_timeout_add (100, thunar_thumbnailer_queue_job_after_timeout, job);
+      thumbnailer->jobs_to_queue_source_id[size] = g_timeout_add_once (100, thunar_thumbnailer_queue_job_after_timeout, job);
     }
   else
     {

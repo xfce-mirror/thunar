@@ -4098,7 +4098,7 @@ thunar_standard_view_drag_end (GtkWidget          *view,
 
 
 
-static gboolean
+static void
 thunar_standard_view_restore_selection_idle (gpointer user_data)
 {
   ThunarStandardView *standard_view = user_data;
@@ -4106,7 +4106,7 @@ thunar_standard_view_restore_selection_idle (gpointer user_data)
   GtkAdjustment      *vadjustment;
   gdouble             h, v, hl, hu, vl, vu;
 
-  _thunar_return_val_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view), FALSE);
+  _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
 
   /* save the current scroll position and limits */
   hadjustment = gtk_scrolled_window_get_hadjustment (GTK_SCROLLED_WINDOW (standard_view));
@@ -4126,8 +4126,6 @@ thunar_standard_view_restore_selection_idle (gpointer user_data)
   /* unfreeze the scroll position */
   g_object_set (G_OBJECT (hadjustment), "value", h, "lower", hl, "upper", hu, NULL);
   g_object_set (G_OBJECT (vadjustment), "value", v, "lower", vl, "upper", vu, NULL);
-
-  return FALSE;
 }
 
 
@@ -4152,7 +4150,7 @@ thunar_standard_view_rows_reordered (ThunarTreeViewModel *model,
    * after letting row changes accumulate a bit */
   if (standard_view->priv->restore_selection_idle_id == 0)
     standard_view->priv->restore_selection_idle_id =
-    g_timeout_add (50, thunar_standard_view_restore_selection_idle, standard_view);
+    g_timeout_add_once (50, thunar_standard_view_restore_selection_idle, standard_view);
 }
 
 
@@ -4629,17 +4627,16 @@ _thunar_standard_view_selection_changed (ThunarStandardView *standard_view)
 
 
 
-static gboolean
+static void
 thunar_standard_view_selection_changed_timeout (ThunarStandardView *standard_view)
 {
-  _thunar_return_val_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view), FALSE);
+  _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
 
   if (standard_view->priv->selection_changed_requested)
     _thunar_standard_view_selection_changed (standard_view);
 
   standard_view->priv->selection_changed_timeout_source = 0;
   standard_view->priv->selection_changed_requested = FALSE;
-  return FALSE;
 }
 
 
@@ -4671,7 +4668,7 @@ thunar_standard_view_selection_changed (ThunarStandardView *standard_view)
   if (standard_view->priv->selected_files != NULL && g_list_length (standard_view->priv->selected_files) > 1)
     {
       standard_view->priv->selection_changed_timeout_source =
-      g_timeout_add (THUNAR_STANDARD_VIEW_SELECTION_CHANGED_DELAY_MS, (GSourceFunc) thunar_standard_view_selection_changed_timeout, standard_view);
+      g_timeout_add_once (THUNAR_STANDARD_VIEW_SELECTION_CHANGED_DELAY_MS, (GSourceOnceFunc) thunar_standard_view_selection_changed_timeout, standard_view);
     }
 }
 

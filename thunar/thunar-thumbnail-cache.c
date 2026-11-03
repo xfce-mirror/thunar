@@ -394,7 +394,7 @@ thunar_thumbnail_cache_process_copy_queue_destroy (gpointer user_data)
 
 
 
-static gboolean
+static void
 thunar_thumbnail_cache_process_delete_queue (gpointer user_data)
 {
   ThunarThumbnailCache *cache = user_data;
@@ -403,7 +403,7 @@ thunar_thumbnail_cache_process_delete_queue (gpointer user_data)
   guint                 n_uris;
   guint                 n;
 
-  _thunar_return_val_if_fail (THUNAR_IS_THUMBNAIL_CACHE (cache), FALSE);
+  _thunar_return_if_fail (THUNAR_IS_THUMBNAIL_CACHE (cache));
 
   /* acquire a cache lock */
   _thumbnail_cache_lock (cache);
@@ -440,13 +440,11 @@ thunar_thumbnail_cache_process_delete_queue (gpointer user_data)
 
   /* release the cache lock */
   _thumbnail_cache_unlock (cache);
-
-  return FALSE;
 }
 
 
 
-static gboolean
+static void
 thunar_thumbnail_cache_process_cleanup_queue (gpointer user_data)
 {
   ThunarThumbnailCache *cache = user_data;
@@ -455,7 +453,7 @@ thunar_thumbnail_cache_process_cleanup_queue (gpointer user_data)
   guint                 n_uris;
   guint                 n;
 
-  _thunar_return_val_if_fail (THUNAR_IS_THUMBNAIL_CACHE (cache), FALSE);
+  _thunar_return_if_fail (THUNAR_IS_THUMBNAIL_CACHE (cache));
 
   /* acquire a cache lock */
   _thumbnail_cache_lock (cache);
@@ -500,8 +498,6 @@ thunar_thumbnail_cache_process_cleanup_queue (gpointer user_data)
 
   /* release the cache lock */
   _thumbnail_cache_unlock (cache);
-
-  return FALSE;
 }
 
 
@@ -653,7 +649,7 @@ thunar_thumbnail_cache_delete_file (ThunarThumbnailCache *cache,
 
       /* process the delete queue in a 250ms timeout */
       cache->delete_queue_idle_id =
-      g_timeout_add (500, thunar_thumbnail_cache_process_delete_queue, cache);
+      g_timeout_add_once (500, thunar_thumbnail_cache_process_delete_queue, cache);
     }
 
   /* release the cache lock */
@@ -686,7 +682,7 @@ thunar_thumbnail_cache_cleanup_file (ThunarThumbnailCache *cache,
 
       /* process the cleanup queue in a 250ms timeout */
       cache->cleanup_queue_idle_id =
-      g_timeout_add (1000, thunar_thumbnail_cache_process_cleanup_queue, cache);
+      g_timeout_add_once (1000, thunar_thumbnail_cache_process_cleanup_queue, cache);
     }
 
   /* release the cache lock */
@@ -735,12 +731,12 @@ thunar_thumbnail_cache_proxy_created (GObject      *source,
   /* process the delete queue in a 250ms timeout */
   if (cache->delete_queue)
     cache->delete_queue_idle_id =
-    g_timeout_add (500, thunar_thumbnail_cache_process_delete_queue, cache);
+    g_timeout_add_once (500, thunar_thumbnail_cache_process_delete_queue, cache);
 
   /* process the cleanup queue in a 250ms timeout */
   if (cache->cleanup_queue)
     cache->cleanup_queue_idle_id =
-    g_timeout_add (1000, thunar_thumbnail_cache_process_cleanup_queue, cache);
+    g_timeout_add_once (1000, thunar_thumbnail_cache_process_cleanup_queue, cache);
 
   _thumbnail_cache_unlock (cache);
 

@@ -3137,7 +3137,7 @@ thunar_application_get_thumbnail_cache (ThunarApplication *application)
 
 
 
-static gboolean
+static void
 thunar_application_malloc_trim_idle (gpointer application_ptr)
 {
 #ifdef __GLIBC__
@@ -3146,8 +3146,6 @@ thunar_application_malloc_trim_idle (gpointer application_ptr)
   /* More information here: https://gitlab.xfce.org/xfce/thunar/-/issues/1552#note_101990 */
   malloc_trim (0);
 #endif
-
-  return FALSE;
 }
 
 
@@ -3157,7 +3155,7 @@ thunar_application_malloc_trim_on_idle (ThunarApplication *application)
 {
   _thunar_return_if_fail (THUNAR_IS_APPLICATION (application));
 
-  g_idle_add (thunar_application_malloc_trim_idle, application);
+  g_idle_add_once (thunar_application_malloc_trim_idle, application);
 }
 
 

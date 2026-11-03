@@ -64,7 +64,7 @@ static void
 thunar_column_model_notify_visible_columns (ThunarPreferences *preferences,
                                             GParamSpec        *pspec,
                                             ThunarColumnModel *column_model);
-static gboolean
+static void
 thunar_column_model_set_column_width_timer (gpointer user_data);
 
 
@@ -460,15 +460,13 @@ thunar_column_model_notify_visible_columns (ThunarPreferences *preferences,
 
 
 
-static gboolean
+static void
 thunar_column_model_set_column_width_timer (gpointer user_data)
 {
   ThunarColumnModel *column_model = THUNAR_COLUMN_MODEL (user_data);
 
   thunar_column_model_save_column_widths (column_model);
   column_model->save_width_timer_id = 0;
-
-  return FALSE;
 }
 
 
@@ -700,9 +698,9 @@ thunar_column_model_set_column_width (ThunarColumnModel *column_model,
       g_clear_handle_id (&column_model->save_width_timer_id, g_source_remove);
 
       /* ... asynchronously and only once to not overload xfconf */
-      column_model->save_width_timer_id = g_timeout_add (1000,
-                                                         thunar_column_model_set_column_width_timer,
-                                                         column_model);
+      column_model->save_width_timer_id = g_timeout_add_once (1000,
+                                                              thunar_column_model_set_column_width_timer,
+                                                              column_model);
     }
 }
 

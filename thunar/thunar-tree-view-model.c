@@ -2986,16 +2986,6 @@ thunar_tree_view_model_load_dir (Node *node)
 
 
 
-static gboolean
-_thunar_tree_view_model_cleanup_idle (Node *node)
-{
-  thunar_tree_view_model_node_destroy (node);
-
-  return G_SOURCE_REMOVE;
-}
-
-
-
 static void
 thunar_tree_view_model_cleanup_model (ThunarTreeViewModel *model)
 {
@@ -3036,7 +3026,7 @@ thunar_tree_view_model_cleanup_model (ThunarTreeViewModel *model)
   g_list_free (values);
 
   /* clean up the nodes in the background*/
-  g_idle_add ((GSourceFunc) _thunar_tree_view_model_cleanup_idle, model->root);
+  g_idle_add_once ((GSourceOnceFunc) thunar_tree_view_model_node_destroy, model->root);
   model->root = NULL;
 }
 

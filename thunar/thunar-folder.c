@@ -546,7 +546,7 @@ _thunar_folder_add_file (ThunarFolder *folder,
 }
 
 
-static gboolean
+static void
 _thunar_folder_files_update_timeout (gpointer data)
 {
   ThunarFolder  *folder = THUNAR_FOLDER (data);
@@ -618,8 +618,6 @@ _thunar_folder_files_update_timeout (gpointer data)
     }
 
   folder->files_update_timeout_source_id = 0;
-
-  return G_SOURCE_REMOVE;
 }
 
 
@@ -634,7 +632,7 @@ thunar_folder_file_changed (ThunarFolder *folder,
   g_hash_table_add (folder->changed_files_map, g_object_ref (file));
 
   if (folder->files_update_timeout_source_id == 0)
-    folder->files_update_timeout_source_id = g_timeout_add (THUNAR_FOLDER_UPDATE_TIMEOUT, (GSourceFunc) _thunar_folder_files_update_timeout, folder);
+    folder->files_update_timeout_source_id = g_timeout_add_once (THUNAR_FOLDER_UPDATE_TIMEOUT, _thunar_folder_files_update_timeout, folder);
 }
 
 
@@ -654,7 +652,7 @@ thunar_folder_add_file (ThunarFolder *folder,
   g_hash_table_add (folder->added_files_map, g_object_ref (file));
 
   if (folder->files_update_timeout_source_id == 0)
-    folder->files_update_timeout_source_id = g_timeout_add (THUNAR_FOLDER_UPDATE_TIMEOUT, (GSourceFunc) _thunar_folder_files_update_timeout, folder);
+    folder->files_update_timeout_source_id = g_timeout_add_once (THUNAR_FOLDER_UPDATE_TIMEOUT, _thunar_folder_files_update_timeout, folder);
 }
 
 
@@ -674,7 +672,7 @@ thunar_folder_remove_file (ThunarFolder *folder,
   g_hash_table_add (folder->removed_files_map, g_object_ref (file));
 
   if (folder->files_update_timeout_source_id == 0)
-    folder->files_update_timeout_source_id = g_timeout_add (THUNAR_FOLDER_UPDATE_TIMEOUT, (GSourceFunc) _thunar_folder_files_update_timeout, folder);
+    folder->files_update_timeout_source_id = g_timeout_add_once (THUNAR_FOLDER_UPDATE_TIMEOUT, _thunar_folder_files_update_timeout, folder);
 }
 
 
@@ -1328,7 +1326,7 @@ thunar_folder_reload (ThunarFolder *folder,
 
 
 
-static gboolean
+static void
 _thunar_folder_thumbnail_updated_timeout (gpointer data)
 {
   ThunarFolder *folder = THUNAR_FOLDER (data);
@@ -1337,8 +1335,6 @@ _thunar_folder_thumbnail_updated_timeout (gpointer data)
 
   g_clear_pointer (&folder->thumbnail_updated_files, thunar_g_list_free_full);
   folder->thumbnail_updated_timeout_source_id = 0;
-
-  return G_SOURCE_REMOVE;
 }
 
 
@@ -1355,5 +1351,5 @@ thunar_folder_thumbnail_updated (ThunarFolder       *folder,
   g_list_prepend (folder->thumbnail_updated_files, g_object_ref (file));
 
   if (folder->thumbnail_updated_timeout_source_id == 0)
-    folder->thumbnail_updated_timeout_source_id = g_timeout_add (THUNAR_FOLDER_UPDATE_TIMEOUT, (GSourceFunc) _thunar_folder_thumbnail_updated_timeout, folder);
+    folder->thumbnail_updated_timeout_source_id = g_timeout_add_once (THUNAR_FOLDER_UPDATE_TIMEOUT, _thunar_folder_thumbnail_updated_timeout, folder);
 }

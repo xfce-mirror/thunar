@@ -5461,11 +5461,11 @@ thunar_file_reset_thumbnail (ThunarFile         *file,
 
 
 
-static gboolean
+static void
 thunar_file_changed_signal_timeout (gpointer data)
 {
   ThunarFile *file = THUNAR_FILE (data);
-  _thunar_return_val_if_fail (THUNAR_IS_FILE (file), G_SOURCE_REMOVE);
+  _thunar_return_if_fail (THUNAR_IS_FILE (file));
 
   /* emit the changed signal on thunarx level, if required */
   if (file->signal_change_requested)
@@ -5473,8 +5473,6 @@ thunar_file_changed_signal_timeout (gpointer data)
 
   file->signal_change_requested = FALSE;
   file->signal_changed_source_id = 0;
-
-  return G_SOURCE_REMOVE;
 }
 
 
@@ -5500,6 +5498,6 @@ thunar_file_changed (ThunarFile *file)
   thunarx_file_info_changed (THUNARX_FILE_INFO (file));
 
   /* start a timer to throttle consecutive calls */
-  file->signal_changed_source_id = g_timeout_add (FILE_CHANGED_SIGNAL_RATE_LIMIT,
-                                                  thunar_file_changed_signal_timeout, file);
+  file->signal_changed_source_id = g_timeout_add_once (FILE_CHANGED_SIGNAL_RATE_LIMIT,
+                                                       thunar_file_changed_signal_timeout, file);
 }
