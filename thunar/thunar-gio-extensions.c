@@ -657,8 +657,7 @@ thunar_g_file_get_display_name_remote (GFile *mount_point)
           g_free (hostname);
         }
 
-      if (scheme != NULL)
-        g_free (scheme);
+      g_free (scheme);
       g_free (parse_name);
     }
 

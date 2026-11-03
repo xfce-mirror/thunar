@@ -2401,8 +2401,7 @@ thunar_shortcuts_model_rename (ThunarShortcutsModel *model,
   _thunar_assert (shortcut->group == THUNAR_SHORTCUT_GROUP_PLACES_BOOKMARKS);
 
   /* perform the rename */
-  if (G_UNLIKELY (shortcut->name != NULL))
-    g_free (shortcut->name);
+  g_free (shortcut->name);
   if (G_UNLIKELY (name == NULL || *name == '\0'))
     shortcut->name = NULL;
   else
