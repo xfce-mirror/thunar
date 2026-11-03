@@ -2016,6 +2016,10 @@ thunar_window_get_property (GObject    *object,
       g_value_set_enum (value, window->zoom_level);
       break;
 
+    case PROP_DIRECTORY_SPECIFIC_SETTINGS:
+      g_value_set_boolean (value, window->directory_specific_settings);
+      break;
+
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
       break;

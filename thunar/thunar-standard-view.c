@@ -1422,6 +1422,10 @@ thunar_standard_view_get_property (GObject    *object,
       g_value_set_enum (value, thunar_view_get_zoom_level (THUNAR_VIEW (object)));
       break;
 
+    case PROP_DIRECTORY_SPECIFIC_SETTINGS:
+      g_value_set_boolean (value, THUNAR_STANDARD_VIEW (object)->priv->directory_specific_settings);
+      break;
+
     case PROP_THUMBNAIL_DRAW_FRAMES:
       g_object_get (G_OBJECT (THUNAR_STANDARD_VIEW (object)->icon_factory), "thumbnail-draw-frames", &thumbnail_draw_frames, NULL);
       g_value_set_boolean (value, thumbnail_draw_frames);
