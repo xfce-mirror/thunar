@@ -388,8 +388,7 @@ thunar_folder_finalize (GObject *object)
   if (G_UNLIKELY (folder->content_type_job != NULL))
     {
       thunar_job_cancel (THUNAR_JOB (folder->content_type_job));
-      g_object_unref (folder->content_type_job);
-      folder->content_type_job = NULL;
+      g_clear_object (&folder->content_type_job);
     }
 
   /* stop any running tumbnailing timeout source */
@@ -427,8 +426,7 @@ thunar_folder_finalize (GObject *object)
     {
       thunar_job_cancel (folder->job);
       g_signal_handlers_disconnect_by_data (folder->job, folder);
-      g_object_unref (folder->job);
-      folder->job = NULL;
+      g_clear_object (&folder->job);
     }
 
   /* disconnect from the corresponding file */
@@ -838,8 +836,7 @@ thunar_folder_finished (ThunarJob    *job,
   if (G_LIKELY (folder->job != NULL))
     {
       g_signal_handlers_disconnect_by_data (folder->job, folder);
-      g_object_unref (folder->job);
-      folder->job = NULL;
+      g_clear_object (&folder->job);
     }
 
   /* Resume uncached content types after reload cancelled the previous batch. */
@@ -1043,8 +1040,7 @@ thunar_folder_monitor (GFileMonitor     *monitor,
       /* in case source and dest are already the same ThunarFile, just assume we have no source ThunarFile */
       if (event_file_thunar != NULL && event_file_thunar == other_file_thunar)
         {
-          g_object_unref (event_file_thunar);
-          event_file_thunar = NULL;
+          g_clear_object (&event_file_thunar);
         }
 
       /* if we dont have any of the two files in the cache yet, try to create the renamed file */
@@ -1310,8 +1306,7 @@ thunar_folder_reload (ThunarFolder *folder,
       /* disconnect from the job */
       thunar_job_cancel (folder->job);
       g_signal_handlers_disconnect_by_data (folder->job, folder);
-      g_object_unref (folder->job);
-      folder->job = NULL;
+      g_clear_object (&folder->job);
     }
 
   /* reset the loaded_files_map hash table */
@@ -1340,8 +1335,7 @@ _thunar_folder_thumbnail_updated_timeout (gpointer data)
 
   g_signal_emit (G_OBJECT (folder), folder_signals[THUMBNAILS_UPDATED], 0, folder->thumbnail_updated_files);
 
-  thunar_g_list_free_full (folder->thumbnail_updated_files);
-  folder->thumbnail_updated_files = NULL;
+  g_clear_pointer (&folder->thumbnail_updated_files, thunar_g_list_free_full);
   folder->thumbnail_updated_timeout_source_id = 0;
 
   return G_SOURCE_REMOVE;

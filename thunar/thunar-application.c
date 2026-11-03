@@ -895,11 +895,7 @@ thunar_application_accel_map_changed (ThunarApplication *application)
   _thunar_return_if_fail (THUNAR_IS_APPLICATION (application));
 
   /* stop pending save */
-  if (application->accel_map_save_id != 0)
-    {
-      g_source_remove (application->accel_map_save_id);
-      application->accel_map_save_id = 0;
-    }
+  g_clear_handle_id (&application->accel_map_save_id, g_source_remove);
 
   /* schedule new save */
   application->accel_map_save_id =
@@ -1373,8 +1369,7 @@ thunar_application_volman_idle (gpointer user_data)
   else
     {
       /* drop all pending HAL device UDIs */
-      g_slist_free_full (application->volman_udis, g_free);
-      application->volman_udis = NULL;
+      g_clear_slist (&application->volman_udis, g_free);
     }
 
   /* keep the idle source alive as long as no handler is
@@ -1923,8 +1918,7 @@ thunar_application_process_files_finish (ThunarBrowser *browser,
       /* unset the startup ids and stop processing any files */
       for (GList *lp = application->files_to_launch; lp != NULL; lp = lp->next)
         g_object_set_qdata (G_OBJECT (lp->data), thunar_application_startup_id_quark, NULL);
-      thunar_g_list_free_full (application->files_to_launch);
-      application->files_to_launch = NULL;
+      g_clear_pointer (&application->files_to_launch, thunar_g_list_free_full);
     }
   else
     {

@@ -619,7 +619,6 @@ thunar_uca_base_provider_child_watch_destroy (gpointer  user_data,
           g_closure_unref (child_watch);
         }
 
-      g_free (uca_provider->child_watch_path);
-      uca_provider->child_watch_path = NULL;
+      g_clear_pointer (&uca_provider->child_watch_path, g_free);
     }
 }

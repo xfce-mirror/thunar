@@ -697,11 +697,7 @@ thunar_column_model_set_column_width (ThunarColumnModel *column_model,
       column_model->width[column] = width;
 
       /* store the settings... */
-      if (column_model->save_width_timer_id != 0)
-        {
-          g_source_remove (column_model->save_width_timer_id);
-          column_model->save_width_timer_id = 0;
-        }
+      g_clear_handle_id (&column_model->save_width_timer_id, g_source_remove);
 
       /* ... asynchronously and only once to not overload xfconf */
       column_model->save_width_timer_id = g_timeout_add (1000,

@@ -687,8 +687,7 @@ thunar_util_change_working_directory (const gchar *new_directory)
   if (g_chdir (new_directory) != 0)
     {
       /* switching failed, we don't need to return the old directory */
-      g_free (old_directory);
-      old_directory = NULL;
+      g_clear_pointer (&old_directory, g_free);
     }
 
   return old_directory;

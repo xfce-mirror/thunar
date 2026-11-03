@@ -233,8 +233,7 @@ thunarx_provider_factory_timer (gpointer user_data)
       info = factory->infos + n;
       if (info->provider != NULL && info->provider->ref_count == 1)
         {
-          g_object_unref (info->provider);
-          info->provider = NULL;
+          g_clear_object (&info->provider);
         }
     }
 

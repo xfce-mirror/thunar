@@ -888,8 +888,7 @@ thunar_renamer_model_process_item (ThunarRenamerModel     *renamer_model,
   if (g_strcmp0 (name, file_name) == 0)
     {
       /* just return NULL then */
-      g_free (name);
-      name = NULL;
+      g_clear_pointer (&name, g_free);
     }
 
   return name;

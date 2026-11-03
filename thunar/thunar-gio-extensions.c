@@ -1877,8 +1877,7 @@ thunar_g_file_get_content_type (GFile        *gfile,
       if (is_symlink && !g_cancellable_is_cancelled (cancellable))
         {
           GFile *link_target = _thunar_g_file_resolve_symlink_internal (gfile, NULL, cancellable);
-          g_object_unref (info);
-          info = NULL;
+          g_clear_object (&info);
           if (link_target != NULL)
             {
               info = thunar_g_file_get_content_type_query_info (link_target, cancellable, &err);

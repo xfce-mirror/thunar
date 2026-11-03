@@ -1613,8 +1613,7 @@ thunar_dbus_freedesktop_show_items (ThunarOrgFreedesktopFileManager1 *object,
       gfiles = g_list_append (gfiles, thunar_file_get_file (thunar_file));
       thunar_window_show_and_select_files (THUNAR_WINDOW (window), gfiles);
 
-      g_list_free (gfiles);
-      gfiles = NULL;
+      g_clear_list (&gfiles, NULL);
       g_object_unref (G_OBJECT (thunar_file));
       g_object_unref (G_OBJECT (thunar_folder));
     }

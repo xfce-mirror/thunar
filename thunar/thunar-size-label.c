@@ -308,8 +308,7 @@ thunar_size_label_button_press_event (GtkWidget       *ebox,
         {
           g_signal_handlers_disconnect_by_data (size_label->job, size_label);
           thunar_job_cancel (THUNAR_JOB (size_label->job));
-          g_object_unref (size_label->job);
-          size_label->job = NULL;
+          g_clear_object (&size_label->job);
         }
 
       /* be sure to stop and hide the spinner */
@@ -343,8 +342,7 @@ thunar_size_label_files_changed (ThunarSizeLabel *size_label)
     {
       g_signal_handlers_disconnect_by_data (size_label->job, size_label);
       thunar_job_cancel (THUNAR_JOB (size_label->job));
-      g_object_unref (size_label->job);
-      size_label->job = NULL;
+      g_clear_object (&size_label->job);
     }
 
   /* check if there are multiple files or the single file is a directory */
@@ -427,8 +425,7 @@ thunar_size_label_finished (ThunarJob       *job,
 
   /* disconnect from the job */
   g_signal_handlers_disconnect_by_data (size_label->job, size_label);
-  g_object_unref (size_label->job);
-  size_label->job = NULL;
+  g_clear_object (&size_label->job);
 }
 
 

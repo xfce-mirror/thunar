@@ -198,8 +198,7 @@ thunarx_property_page_destroy (GtkWidget *object)
   if (G_LIKELY (property_page->priv->label_widget != NULL))
     {
       gtk_widget_destroy (GTK_WIDGET (property_page->priv->label_widget));
-      g_object_unref (G_OBJECT (property_page->priv->label_widget));
-      property_page->priv->label_widget = NULL;
+      g_clear_object (&property_page->priv->label_widget);
     }
 
   (*GTK_WIDGET_CLASS (thunarx_property_page_parent_class)->destroy) (object);

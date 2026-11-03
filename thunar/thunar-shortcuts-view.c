@@ -1312,8 +1312,7 @@ thunar_shortcuts_view_context_menu (ThunarShortcutsView *view,
       file = thunar_file_get (location, NULL);
       if (file != NULL && thunar_file_exists (file) == FALSE)
         {
-          g_object_unref (G_OBJECT (file));
-          file = NULL;
+          g_clear_object (&file);
         }
     }
 

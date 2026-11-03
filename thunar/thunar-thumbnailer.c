@@ -432,8 +432,7 @@ thunar_thumbnailer_begin_job (ThunarThumbnailer    *thumbnailer,
           /* disconnect from the thumbnailer proxy */
           g_signal_handlers_disconnect_by_data (thumbnailer->thumbnailer_proxy, thumbnailer);
           thumbnailer->proxy_state = THUNAR_THUMBNAILER_PROXY_WAITING;
-          g_object_unref (thumbnailer->thumbnailer_proxy);
-          thumbnailer->thumbnailer_proxy = NULL;
+          g_clear_object (&thumbnailer->thumbnailer_proxy);
         }
 
       /* Only try once a second, in order to prevent flooding in case the proxy always fails */
@@ -517,8 +516,7 @@ thunar_thumbnailer_begin_job (ThunarThumbnailer    *thumbnailer,
       g_strfreev (uris);
 
       /* free the list of files passed in */
-      g_list_free_full (job->files, g_object_unref);
-      job->files = NULL;
+      g_clear_list (&job->files, g_object_unref);
 
       /* we need to reload the files after the job is finished */
       job->files = supported_files;
@@ -667,8 +665,7 @@ thunar_thumbnailer_received_supported_types (ThunarThumbnailerDBus *proxy,
 
   if (!thunar_thumbnailer_dbus_call_get_supported_finish (proxy, &schemes, &types, result, &error))
     {
-      g_slist_free_full (thumbnailer->jobs, (GDestroyNotify) thunar_thumbnailer_free_job);
-      thumbnailer->jobs = NULL;
+      g_clear_slist (&thumbnailer->jobs, (GDestroyNotify) thunar_thumbnailer_free_job);
 
       g_warning ("ThunarThumbnailer: Failed to retrieve supported types: %s", error->message);
       g_clear_error (&error);
@@ -680,8 +677,7 @@ thunar_thumbnailer_received_supported_types (ThunarThumbnailerDBus *proxy,
           /* disconnect from the thumbnailer proxy */
           g_signal_handlers_disconnect_by_data (thumbnailer->thumbnailer_proxy, thumbnailer);
 
-          g_object_unref (thumbnailer->thumbnailer_proxy);
-          thumbnailer->thumbnailer_proxy = NULL;
+          g_clear_object (&thumbnailer->thumbnailer_proxy);
         }
 
       _thumbnailer_unlock (thumbnailer);
@@ -727,8 +723,7 @@ thunar_thumbnailer_received_supported_types (ThunarThumbnailerDBus *proxy,
     {
       if (!thunar_thumbnailer_begin_job (thumbnailer, lp->data))
         {
-          thunar_thumbnailer_free_job (lp->data);
-          lp->data = NULL;
+          g_clear_pointer (&lp->data, thunar_thumbnailer_free_job);
         }
     }
   thumbnailer->jobs = g_slist_remove_all (thumbnailer->jobs, NULL);
@@ -758,8 +753,7 @@ thunar_thumbnailer_proxy_created (GObject      *object,
       g_warning ("ThunarThumbnailer: failed to create proxy: %s", error->message);
       g_clear_error (&error);
 
-      g_slist_free_full (thumbnailer->jobs, (GDestroyNotify) thunar_thumbnailer_free_job);
-      thumbnailer->jobs = NULL;
+      g_clear_slist (&thumbnailer->jobs, (GDestroyNotify) thunar_thumbnailer_free_job);
 
       _thumbnailer_unlock (thumbnailer);
 

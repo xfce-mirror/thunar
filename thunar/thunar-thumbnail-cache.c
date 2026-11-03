@@ -437,8 +437,7 @@ thunar_thumbnail_cache_process_delete_queue (gpointer user_data)
   g_strfreev (uris);
 
   /* release the delete queue list */
-  g_list_free (cache->delete_queue);
-  cache->delete_queue = NULL;
+  g_clear_list (&cache->delete_queue, NULL);
 
   /* reset the delete queue idle ID */
   cache->delete_queue_idle_id = 0;
@@ -498,8 +497,7 @@ thunar_thumbnail_cache_process_cleanup_queue (gpointer user_data)
   g_strfreev (uris);
 
   /* release the cleanup queue list */
-  g_list_free (cache->cleanup_queue);
-  cache->cleanup_queue = NULL;
+  g_clear_list (&cache->cleanup_queue, NULL);
 
   /* reset the cleanup queue idle ID */
   cache->cleanup_queue_idle_id = 0;
@@ -565,11 +563,7 @@ thunar_thumbnail_cache_move_file (ThunarThumbnailCache *cache,
   if (cache->proxy_state == THUNAR_THUMBNAIL_CACHE_PROXY_AVAILABLE)
     {
       /* cancel any pending timeout to process the move queue */
-      if (cache->move_queue_idle_id > 0)
-        {
-          g_source_remove (cache->move_queue_idle_id);
-          cache->move_queue_idle_id = 0;
-        }
+      g_clear_handle_id (&cache->move_queue_idle_id, g_source_remove);
 
       /* process the move queue in a 250ms timeout */
       cache->move_queue_idle_id =
@@ -625,11 +619,7 @@ thunar_thumbnail_cache_copy_file (ThunarThumbnailCache *cache,
   if (cache->proxy_state == THUNAR_THUMBNAIL_CACHE_PROXY_AVAILABLE)
     {
       /* cancel any pending timeout to process the copy queue */
-      if (cache->copy_queue_idle_id > 0)
-        {
-          g_source_remove (cache->copy_queue_idle_id);
-          cache->copy_queue_idle_id = 0;
-        }
+      g_clear_handle_id (&cache->copy_queue_idle_id, g_source_remove);
 
       /* process the copy queue in a 250ms timeout */
       cache->copy_queue_idle_id =
@@ -663,11 +653,7 @@ thunar_thumbnail_cache_delete_file (ThunarThumbnailCache *cache,
   if (cache->proxy_state == THUNAR_THUMBNAIL_CACHE_PROXY_AVAILABLE)
     {
       /* cancel any pending timeout to process the delete queue */
-      if (cache->delete_queue_idle_id > 0)
-        {
-          g_source_remove (cache->delete_queue_idle_id);
-          cache->delete_queue_idle_id = 0;
-        }
+      g_clear_handle_id (&cache->delete_queue_idle_id, g_source_remove);
 
       /* process the delete queue in a 250ms timeout */
       cache->delete_queue_idle_id =
@@ -700,11 +686,7 @@ thunar_thumbnail_cache_cleanup_file (ThunarThumbnailCache *cache,
   if (cache->proxy_state == THUNAR_THUMBNAIL_CACHE_PROXY_AVAILABLE)
     {
       /* cancel any pending timeout to process the cleanup queue */
-      if (cache->cleanup_queue_idle_id > 0)
-        {
-          g_source_remove (cache->cleanup_queue_idle_id);
-          cache->cleanup_queue_idle_id = 0;
-        }
+      g_clear_handle_id (&cache->cleanup_queue_idle_id, g_source_remove);
 
       /* process the cleanup queue in a 250ms timeout */
       cache->cleanup_queue_idle_id =

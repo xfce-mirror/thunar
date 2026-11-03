@@ -796,8 +796,7 @@ thunar_renamer_dialog_unrealize (GtkWidget *widget)
   ThunarRenamerDialog *renamer_dialog = THUNAR_RENAMER_DIALOG (widget);
 
   /* release the reference on the icon factory */
-  g_object_unref (G_OBJECT (renamer_dialog->icon_factory));
-  renamer_dialog->icon_factory = NULL;
+  g_clear_object (&renamer_dialog->icon_factory);
 
   /* unrealize the dialog */
   (*GTK_WIDGET_CLASS (thunar_renamer_dialog_parent_class)->unrealize) (widget);
@@ -1691,8 +1690,7 @@ thunar_renamer_dialog_selection_changed (GtkTreeSelection    *selection,
   _thunar_return_if_fail (THUNAR_IS_RENAMER_DIALOG (renamer_dialog));
 
   /* release the list of previously selected files */
-  thunarx_file_info_list_free (renamer_dialog->selected_files);
-  renamer_dialog->selected_files = NULL;
+  g_clear_pointer (&renamer_dialog->selected_files, thunarx_file_info_list_free);
 
   /* determine the new list of selected files */
   rows = gtk_tree_selection_get_selected_rows (selection, &model);

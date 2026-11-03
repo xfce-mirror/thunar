@@ -914,32 +914,23 @@ thunar_file_info_clear (ThunarFile *file)
   _thunar_return_if_fail (THUNAR_IS_FILE (file));
 
   /* release the current file info */
-  if (file->info != NULL)
-    {
-      g_object_unref (file->info);
-      file->info = NULL;
-    }
+  g_clear_object (&file->info);
 
   /* unset */
   file->kind = G_FILE_TYPE_UNKNOWN;
 
   /* free the custom icon name */
-  g_free (file->custom_icon_name);
-  file->custom_icon_name = NULL;
+  g_clear_pointer (&file->custom_icon_name, g_free);
 
   /* free display name and basename */
-  g_free (file->display_name);
-  file->display_name = NULL;
+  g_clear_pointer (&file->display_name, g_free);
 
-  g_free (file->basename);
-  file->basename = NULL;
+  g_clear_pointer (&file->basename, g_free);
 
   /* content type */
-  g_free (file->content_type);
-  file->content_type = NULL;
+  g_clear_pointer (&file->content_type, g_free);
 
-  g_free (file->icon_name);
-  file->icon_name = NULL;
+  g_clear_pointer (&file->icon_name, g_free);
 
   /* device type */
   file->device_type = NULL;
@@ -949,8 +940,7 @@ thunar_file_info_clear (ThunarFile *file)
     g_free (file->collate_key_nocase);
   file->collate_key_nocase = NULL;
 
-  g_free (file->collate_key);
-  file->collate_key = NULL;
+  g_clear_pointer (&file->collate_key, g_free);
 
   file->is_thumbnail = FALSE;
 
@@ -1051,8 +1041,7 @@ thunar_file_info_reload (ThunarFile   *file,
             {
               /* make sure we set null if the string is empty else the assertion in
                * thunar_icon_factory_lookup_icon() will fail */
-              g_free (file->custom_icon_name);
-              file->custom_icon_name = NULL;
+              g_clear_pointer (&file->custom_icon_name, g_free);
             }
           else
             {
@@ -1082,8 +1071,7 @@ thunar_file_info_reload (ThunarFile   *file,
               /* drop the name if it's empty or has invalid encoding */
               if (xfce_str_is_empty (file->display_name) || !g_utf8_validate (file->display_name, -1, NULL))
                 {
-                  g_free (file->display_name);
-                  file->display_name = NULL;
+                  g_clear_pointer (&file->display_name, g_free);
                 }
             }
 
@@ -3982,8 +3970,7 @@ thunar_file_get_thumbnail_path_real (ThunarFile         *file,
 
           if (!g_file_test (thumbnail_path, G_FILE_TEST_EXISTS))
             {
-              g_free (thumbnail_path);
-              thumbnail_path = NULL;
+              g_clear_pointer (&thumbnail_path, g_free);
 
               if (thunar_file_is_directory (file) == FALSE)
                 {
@@ -3995,8 +3982,7 @@ thunar_file_get_thumbnail_path_real (ThunarFile         *file,
                   if (thumbnail_path != NULL && !g_file_test (thumbnail_path, G_FILE_TEST_EXISTS))
                     {
                       /* Thumbnail doesn't exist */
-                      g_free (thumbnail_path);
-                      thumbnail_path = NULL;
+                      g_clear_pointer (&thumbnail_path, g_free);
                     }
                 }
             }

@@ -1085,8 +1085,7 @@ retry_copy:
             }
 
           /* drop the target file, so that it will not be listed as 'new file' */
-          g_object_unref (node->target_file);
-          node->target_file = NULL;
+          g_clear_object (&node->target_file);
 
           /* adjust total size to account for the skipped node */
           thunar_transfer_job_skip_node (job, node);
@@ -1377,8 +1376,7 @@ thunar_transfer_job_move_file (ThunarJob            *job,
       else if (node->ask_for_action_response == THUNAR_JOB_RESPONSE_CANCEL)
         {
           /* Drop the taregt file, so it wont be shown as "new file" */
-          g_object_unref (node->target_file);
-          node->target_file = NULL;
+          g_clear_object (&node->target_file);
           return FALSE;
         }
       else if (node->ask_for_action_response == THUNAR_JOB_RESPONSE_SKIP)

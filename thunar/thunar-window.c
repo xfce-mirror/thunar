@@ -943,16 +943,8 @@ thunar_window_paned_notebooks_destroy (GtkWidget    *paned_notebooks,
                                        GtkWidget    *widget,
                                        ThunarWindow *window)
 {
-  if (window->notebook_left)
-    {
-      gtk_widget_destroy (window->notebook_left);
-      window->notebook_left = NULL;
-    }
-  if (window->notebook_right)
-    {
-      gtk_widget_destroy (window->notebook_right);
-      window->notebook_right = NULL;
-    }
+  g_clear_pointer (&window->notebook_left, gtk_widget_destroy);
+  g_clear_pointer (&window->notebook_right, gtk_widget_destroy);
 }
 
 
@@ -1827,8 +1819,7 @@ thunar_window_dispose (GObject *object)
     {
       gtk_accel_group_disconnect (window->accel_group, NULL);
       gtk_window_remove_accel_group (GTK_WINDOW (window), window->accel_group);
-      g_object_unref (window->accel_group);
-      window->accel_group = NULL;
+      g_clear_object (&window->accel_group);
     }
 
   /* destroy the save geometry timer source */
@@ -1836,11 +1827,7 @@ thunar_window_dispose (GObject *object)
     g_source_remove (window->save_geometry_timer_id);
 
   /* disconnect from the current-directory */
-  if (window->current_directory != NULL)
-    {
-      g_object_unref (window->current_directory);
-      window->current_directory = NULL;
-    }
+  g_clear_object (&window->current_directory);
 
   (*G_OBJECT_CLASS (thunar_window_parent_class)->dispose) (object);
 }
@@ -1860,16 +1847,11 @@ thunar_window_finalize (GObject *object)
   if (window->preview_image_file != NULL)
     {
       g_signal_handlers_disconnect_by_data (window->preview_image_file, window);
-      g_object_unref (window->preview_image_file);
-      window->preview_image_file = NULL;
+      g_clear_object (&window->preview_image_file);
     }
 
   /* clear image preview pixbuf */
-  if (window->preview_image_pixbuf != NULL)
-    {
-      g_object_unref (window->preview_image_pixbuf);
-      window->preview_image_pixbuf = NULL;
-    }
+  g_clear_object (&window->preview_image_pixbuf);
 
   /* disconnect from the volume monitor */
   g_signal_handlers_disconnect_by_data (window->device_monitor, window);
@@ -2478,8 +2460,7 @@ thunar_window_switch_current_view (ThunarWindow *window,
       if (window->signal_handler_id_history_changed != 0)
         {
           history = thunar_standard_view_get_history (THUNAR_STANDARD_VIEW (window->view));
-          g_signal_handler_disconnect (history, window->signal_handler_id_history_changed);
-          window->signal_handler_id_history_changed = 0;
+          g_clear_signal_handler (&window->signal_handler_id_history_changed, history);
         }
 
       /* disconnect all signal handlers on the old view */
@@ -3515,11 +3496,7 @@ thunar_window_install_sidepane (ThunarWindow      *window,
   _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
 
   /* drop the previous side pane (if any) */
-  if (G_UNLIKELY (window->sidepane != NULL))
-    {
-      gtk_widget_destroy (window->sidepane);
-      window->sidepane = NULL;
-    }
+  g_clear_pointer (&window->sidepane, gtk_widget_destroy);
 
   /* check if we have a new sidepane widget */
   if (G_LIKELY (type == THUNAR_SIDEPANE_TYPE_SHORTCUTS || type == THUNAR_SIDEPANE_TYPE_TREE))
@@ -3699,8 +3676,7 @@ thunar_window_free_bookmarks (ThunarWindow *window)
       g_free (bookmark->name);
       g_slice_free (ThunarBookmark, lp->data);
     }
-  g_list_free (window->bookmarks);
-  window->bookmarks = NULL;
+  g_clear_list (&window->bookmarks, NULL);
 }
 
 
@@ -3890,8 +3866,7 @@ thunar_window_cancel_search (ThunarWindow *window)
 
   thunar_location_bar_cancel_search (THUNAR_LOCATION_BAR (window->location_bar));
 
-  g_free (window->search_query);
-  window->search_query = NULL;
+  g_clear_pointer (&window->search_query, g_free);
   thunar_standard_view_set_searching (THUNAR_STANDARD_VIEW (window->view), NULL);
   thunar_action_manager_set_search_mode (window->action_mgr, FALSE);
   if (window->catfish_search_button != NULL)
@@ -4869,11 +4844,7 @@ thunar_window_open_user_folder (ThunarWindow  *window,
   if (G_UNLIKELY (user_file == NULL || !thunar_file_exists (user_file)))
     {
       /* release the instance if it does not exist */
-      if (user_file != NULL)
-        {
-          g_object_unref (user_file);
-          user_file = NULL;
-        }
+      g_clear_object (&user_file);
 
       /* ask the user to create the directory */
       parse_name = g_file_get_parse_name (user_dir);
@@ -5898,8 +5869,7 @@ thunar_window_set_current_directory (ThunarWindow *window,
   if (G_LIKELY (window->current_directory != NULL))
     {
       /* release reference */
-      g_object_unref (G_OBJECT (window->current_directory));
-      window->current_directory = NULL;
+      g_clear_object (&window->current_directory);
     }
 
   /* not much to do in this case */
@@ -6514,8 +6484,7 @@ thunar_window_preview_file_destroyed (ThunarWindow *window)
   if (window->preview_image_file != NULL)
     {
       g_signal_handlers_disconnect_by_data (window->preview_image_file, window);
-      g_object_unref (window->preview_image_file);
-      window->preview_image_file = NULL;
+      g_clear_object (&window->preview_image_file);
     }
 }
 
@@ -6542,16 +6511,11 @@ thunar_window_selection_changed (ThunarWindow *window)
       if (window->preview_image_file != NULL)
         {
           g_signal_handlers_disconnect_by_data (window->preview_image_file, window);
-          g_object_unref (window->preview_image_file);
-          window->preview_image_file = NULL;
+          g_clear_object (&window->preview_image_file);
         }
 
       /* clear image preview */
-      if (window->preview_image_pixbuf != NULL)
-        {
-          g_object_unref (window->preview_image_pixbuf);
-          window->preview_image_pixbuf = NULL;
-        }
+      g_clear_object (&window->preview_image_pixbuf);
 
       /* get or request a thumbnail */
       if (g_list_length (selected_files) >= 1)

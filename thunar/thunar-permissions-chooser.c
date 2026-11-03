@@ -470,8 +470,7 @@ thunar_permissions_chooser_finalize (GObject *object)
 
       /* disconnect from the job */
       g_signal_handlers_disconnect_by_data (chooser->job, chooser);
-      g_object_unref (chooser->job);
-      chooser->job = NULL;
+      g_clear_object (&chooser->job);
     }
 
   /* drop the reference on the file (if any) */
@@ -1265,8 +1264,7 @@ thunar_permissions_chooser_job_cancel (ThunarPermissionsChooser *chooser)
 
   /* disconnect from the job */
   g_signal_handlers_disconnect_by_data (chooser->job, chooser);
-  g_object_unref (G_OBJECT (chooser->job));
-  chooser->job = NULL;
+  g_clear_object (&chooser->job);
 
   /* hide the progress bar */
   gtk_widget_hide (chooser->job_progress);

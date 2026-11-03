@@ -504,8 +504,7 @@ thunar_tree_model_finalize (GObject *object)
     {
       g_signal_handlers_disconnect_by_data (model->check_empty_job, model);
       thunar_job_cancel (THUNAR_JOB (model->check_empty_job));
-      g_object_unref (model->check_empty_job);
-      model->check_empty_job = NULL;
+      g_clear_object (&model->check_empty_job);
     }
 
   g_hash_table_destroy (model->files_for_empty_check);
@@ -1328,8 +1327,7 @@ thunar_tree_model_free_node (GNode *node)
   if (G_LIKELY (item->file != NULL))
     {
       /* release and reset the file */
-      g_object_unref (G_OBJECT (item->file));
-      item->file = NULL;
+      g_clear_object (&item->file);
     }
 
   g_hash_table_destroy (item->hidden_files);
@@ -1364,8 +1362,7 @@ thunar_tree_model_item_unload_node (ThunarTreeModel *model, GNode *node)
   if (G_LIKELY (item->folder != NULL))
     {
       g_signal_handlers_disconnect_by_data (G_OBJECT (item->folder), item);
-      g_object_unref (G_OBJECT (item->folder));
-      item->folder = NULL;
+      g_clear_object (&item->folder);
     }
 
   /* reset expand state */
@@ -1984,11 +1981,7 @@ _thunar_tree_model_node_check_empty_job_finished (ThunarTreeModel *model,
 
   /* Note: This method will be called whenever the job finsihed. No matter if it finished sucesfully or was aborted in some way */
 
-  if (model->check_empty_job != NULL)
-    {
-      g_object_unref (model->check_empty_job);
-      model->check_empty_job = NULL;
-    }
+  g_clear_object (&model->check_empty_job);
 
   g_hash_table_iter_init (&iter_map, model->files_for_empty_check);
   while (g_hash_table_iter_next (&iter_map, &thunar_file, &value))

@@ -265,8 +265,7 @@ thunar_history_set_current_directory (ThunarNavigator *navigator,
   else
     {
       /* clear the "forward" list */
-      g_slist_free_full (history->forward_list, g_object_unref);
-      history->forward_list = NULL;
+      g_clear_slist (&history->forward_list, g_object_unref);
 
       /* prepend the previous current directory to the "back" list */
       if (G_LIKELY (history->current_directory != NULL))
@@ -358,8 +357,7 @@ thunar_history_go_back (ThunarHistory *history,
       gfile = thunar_history_get_gfile (history->current_directory);
       history->forward_list = g_slist_prepend (history->forward_list, gfile);
 
-      g_object_unref (history->current_directory);
-      history->current_directory = NULL;
+      g_clear_object (&history->current_directory);
     }
 
   /* add all the items of the back list to the "forward" list until
@@ -432,8 +430,7 @@ thunar_history_go_forward (ThunarHistory *history,
       gfile = thunar_history_get_gfile (history->current_directory);
       history->back_list = g_slist_prepend (history->back_list, gfile);
 
-      g_object_unref (history->current_directory);
-      history->current_directory = NULL;
+      g_clear_object (&history->current_directory);
     }
 
   for (lp = history->forward_list; lp != NULL; lp = lnext)

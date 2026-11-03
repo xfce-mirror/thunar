@@ -416,8 +416,7 @@ again:
         {
           if (err->code == G_IO_ERROR_EXISTS)
             {
-              g_error_free (err);
-              err = NULL;
+              g_clear_error (&err);
 
               /* abort if the job was cancelled */
               if (thunar_job_is_cancelled (THUNAR_JOB (job)))
@@ -476,8 +475,7 @@ again:
                                               display_name, err->message);
               g_free (display_name);
 
-              g_error_free (err);
-              err = NULL;
+              g_clear_error (&err);
 
               /* go back to the beginning if the user wants to retry */
               if (response == THUNAR_JOB_RESPONSE_RETRY)

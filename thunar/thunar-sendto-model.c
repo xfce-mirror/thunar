@@ -191,11 +191,7 @@ thunar_sendto_model_event (GFileMonitor     *monitor,
   ThunarSendtoModel *sendto_model = THUNAR_SENDTO_MODEL (user_data);
 
   /* release the previously loaded handlers */
-  if (G_LIKELY (sendto_model->handlers != NULL))
-    {
-      g_list_free_full (sendto_model->handlers, g_object_unref);
-      sendto_model->handlers = NULL;
-    }
+  g_clear_list (&sendto_model->handlers, g_object_unref);
 
   /* reload the handlers for the model */
   thunar_sendto_model_load (sendto_model);

@@ -690,11 +690,7 @@ thunar_context_menu_order_model_set_visibility (ThunarContextMenuOrderModel *ord
 void
 thunar_context_menu_order_model_reset (ThunarContextMenuOrderModel *order_model)
 {
-  if (order_model->items != NULL)
-    {
-      g_list_free_full (order_model->items, (GDestroyNotify) thunar_context_menu_order_model_item_free);
-      order_model->items = NULL;
-    }
+  g_clear_list (&order_model->items, (GDestroyNotify) thunar_context_menu_order_model_item_free);
 
   order_model->items = thunar_context_menu_order_model_get_items_default_order (order_model);
 
@@ -807,11 +803,7 @@ thunar_context_menu_order_model_load (ThunarContextMenuOrderModel *order_model)
   gchar *content = NULL;
 
   /* clearing previous data */
-  if (order_model->items != NULL)
-    {
-      g_list_free_full (order_model->items, (GDestroyNotify) thunar_context_menu_order_model_item_free);
-      order_model->items = NULL;
-    }
+  g_clear_list (&order_model->items, (GDestroyNotify) thunar_context_menu_order_model_item_free);
 
   g_object_get (order_model->preferences, "last-context-menu-items", &content, NULL);
   if (content != NULL)

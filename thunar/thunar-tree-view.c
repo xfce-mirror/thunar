@@ -709,8 +709,7 @@ thunar_tree_view_unrealize (GtkWidget *widget)
   ThunarTreeView *view = THUNAR_TREE_VIEW (widget);
 
   /* release the clipboard manager reference */
-  g_object_unref (G_OBJECT (view->clipboard));
-  view->clipboard = NULL;
+  g_clear_object (&view->clipboard);
 
   /* let the parent class unrealize the widget */
   (*GTK_WIDGET_CLASS (thunar_tree_view_parent_class)->unrealize) (widget);
@@ -795,8 +794,7 @@ thunar_tree_view_button_press_event (GtkWidget      *widget,
             }
           else
             {
-              gtk_tree_path_free (view->select_path);
-              view->select_path = NULL;
+              g_clear_pointer (&view->select_path, gtk_tree_path_free);
             }
           if (device)
             g_object_unref (device);
@@ -852,8 +850,7 @@ thunar_tree_view_button_release_event (GtkWidget      *widget,
           if (view->select_path != NULL)
             {
               gtk_tree_view_set_cursor (GTK_TREE_VIEW (view), view->select_path, NULL, FALSE);
-              gtk_tree_path_free (view->select_path);
-              view->select_path = NULL;
+              g_clear_pointer (&view->select_path, gtk_tree_path_free);
             }
         }
     }
@@ -1364,8 +1361,7 @@ thunar_tree_view_get_dest_actions (ThunarTreeView *view,
               if (G_UNLIKELY (actions == 0))
                 {
                   /* reset file */
-                  g_object_unref (G_OBJECT (file));
-                  file = NULL;
+                  g_clear_object (&file);
                 }
             }
         }
@@ -1663,8 +1659,7 @@ thunar_tree_view_set_cursor (gpointer user_data)
   if (view->select_path != NULL)
     {
       gtk_tree_view_set_cursor (GTK_TREE_VIEW (view), view->select_path, NULL, FALSE);
-      gtk_tree_path_free (view->select_path);
-      view->select_path = NULL;
+      g_clear_pointer (&view->select_path, gtk_tree_path_free);
       return FALSE;
     }
 
@@ -2023,8 +2018,7 @@ thunar_tree_view_get_preferred_toplevel_path (ThunarTreeView *view,
             }
         }
 
-      gtk_tree_path_free (path);
-      path = NULL;
+      g_clear_pointer (&path, gtk_tree_path_free);
     }
 
   /* check whether the root node is available */

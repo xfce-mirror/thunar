@@ -1745,8 +1745,7 @@ thunar_shortcuts_model_device_changed (ThunarDeviceMonitor  *device_monitor,
       shortcut = lp->data;
 
       /* cleanup tooltip */
-      g_free (shortcut->tooltip);
-      shortcut->tooltip = NULL;
+      g_clear_pointer (&shortcut->tooltip, g_free);
 
       if (shortcut->file == NULL)
         {
@@ -1804,8 +1803,7 @@ thunar_shortcuts_model_file_destroyed (ThunarFile           *file,
           /* Disconnect from relevant signals */
           thunar_file_unwatch (file);
           g_signal_handlers_disconnect_by_data (shortcut->file, model);
-          g_object_unref (shortcut->file);
-          shortcut->file = NULL;
+          g_clear_object (&shortcut->file);
 
           /* remove the thunar file from the list and set the g_file instead */
           if (shortcut->location == NULL)
@@ -1928,8 +1926,7 @@ thunar_shortcut_free (ThunarShortcut       *shortcut,
       /* disable monitoring for the file */
       thunar_file_unwatch (shortcut->file);
       g_signal_handlers_disconnect_by_data (shortcut->file, model);
-      g_object_unref (shortcut->file);
-      shortcut->file = NULL;
+      g_clear_object (&shortcut->file);
     }
 
   if (G_LIKELY (shortcut->device != NULL))

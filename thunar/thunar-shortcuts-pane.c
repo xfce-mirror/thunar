@@ -317,11 +317,7 @@ thunar_shortcuts_pane_set_current_directory (ThunarNavigator *navigator,
     g_object_unref (G_OBJECT (shortcuts_pane->current_directory));
 
   /* remove pending timeout */
-  if (shortcuts_pane->idle_select_directory != 0)
-    {
-      g_source_remove (shortcuts_pane->idle_select_directory);
-      shortcuts_pane->idle_select_directory = 0;
-    }
+  g_clear_handle_id (&shortcuts_pane->idle_select_directory, g_source_remove);
 
   /* activate the new directory */
   shortcuts_pane->current_directory = current_directory;

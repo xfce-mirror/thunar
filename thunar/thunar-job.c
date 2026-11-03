@@ -421,8 +421,7 @@ thunar_job_async_ready (gpointer user_data)
         thunar_job_error (job, job->priv->error);
 
       /* cleanup */
-      g_error_free (job->priv->error);
-      job->priv->error = NULL;
+      g_clear_error (&job->priv->error);
     }
 
   thunar_job_finished (job);

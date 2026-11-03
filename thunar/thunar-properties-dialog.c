@@ -1010,8 +1010,7 @@ thunar_properties_dialog_finalize (GObject *object)
   if (dialog->rename_job != NULL)
     {
       g_signal_handlers_disconnect_by_data (dialog->rename_job, dialog);
-      g_object_unref (dialog->rename_job);
-      dialog->rename_job = NULL;
+      g_clear_object (&dialog->rename_job);
     }
 
   (*G_OBJECT_CLASS (thunar_properties_dialog_parent_class)->finalize) (object);
@@ -1162,8 +1161,7 @@ thunar_properties_dialog_rename_finished (ThunarJob              *job,
   if (dialog->rename_job != NULL)
     {
       g_signal_handlers_disconnect_by_data (job, dialog);
-      g_object_unref (dialog->rename_job);
-      dialog->rename_job = NULL;
+      g_clear_object (&dialog->rename_job);
     }
 }
 
@@ -1744,8 +1742,7 @@ thunar_properties_dialog_update_multiple (ThunarPropertiesDialog *dialog)
               /* we only display the location if they are all equal */
               if (!g_file_equal (thunar_file_get_file (parent_file), thunar_file_get_file (tmp_parent)))
                 {
-                  g_object_unref (G_OBJECT (parent_file));
-                  parent_file = NULL;
+                  g_clear_object (&parent_file);
                 }
             }
 
@@ -2037,8 +2034,7 @@ _make_highlight_buttons_sensitive (gpointer data)
 
   thunar_properties_dialog_update_apply_button (dialog);
 
-  g_object_unref (dialog->highlight_change_job);
-  dialog->highlight_change_job = NULL;
+  g_clear_object (&dialog->highlight_change_job);
   dialog->highlight_change_job_finish_signal = 0;
 }
 
@@ -2064,10 +2060,8 @@ thunar_properties_dialog_reset_highlight (ThunarPropertiesDialog *dialog)
   thunar_job_launch (THUNAR_JOB (dialog->highlight_change_job));
 
   /* clear previouly set colors */
-  g_free (dialog->foreground_color);
-  dialog->foreground_color = NULL;
-  g_free (dialog->background_color);
-  dialog->background_color = NULL;
+  g_clear_pointer (&dialog->foreground_color, g_free);
+  g_clear_pointer (&dialog->background_color, g_free);
 
   thunar_properties_dialog_colorize_example_box (dialog, NULL, NULL);
 

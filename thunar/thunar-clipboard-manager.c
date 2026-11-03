@@ -605,8 +605,7 @@ thunar_clipboard_manager_clear_callback (GtkClipboard *clipboard,
       g_signal_handlers_disconnect_by_func (G_OBJECT (lp->data), thunar_clipboard_manager_file_destroyed, manager);
       g_object_unref (G_OBJECT (lp->data));
     }
-  g_list_free (manager->files);
-  manager->files = NULL;
+  g_clear_list (&manager->files, NULL);
 }
 
 

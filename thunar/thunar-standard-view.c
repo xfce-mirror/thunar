@@ -1241,67 +1241,29 @@ thunar_standard_view_dispose (GObject *object)
   ThunarStandardView *standard_view = THUNAR_STANDARD_VIEW (object);
 
   /* unregister the "loading" binding */
-  if (G_UNLIKELY (standard_view->loading_binding != NULL))
-    {
-      g_object_unref (standard_view->loading_binding);
-      standard_view->loading_binding = NULL;
-    }
-
-  if (G_UNLIKELY (standard_view->priv->drag_scroll_timer_id != 0))
-    {
-      g_source_remove (standard_view->priv->drag_scroll_timer_id);
-      standard_view->priv->drag_scroll_timer_id = 0;
-    }
-
-  if (G_UNLIKELY (standard_view->priv->drag_enter_timer_id != 0))
-    {
-      g_source_remove (standard_view->priv->drag_enter_timer_id);
-      standard_view->priv->drag_enter_timer_id = 0;
-    }
-
-  if (G_UNLIKELY (standard_view->priv->drag_timer_id != 0))
-    {
-      g_source_remove (standard_view->priv->drag_timer_id);
-      standard_view->priv->drag_timer_id = 0;
-    }
+  g_clear_object (&standard_view->loading_binding);
+  g_clear_handle_id (&standard_view->priv->drag_scroll_timer_id, g_source_remove);
+  g_clear_handle_id (&standard_view->priv->drag_enter_timer_id, g_source_remove);
+  g_clear_handle_id (&standard_view->priv->drag_timer_id, g_source_remove);
 
   /* disconnect from the list model */
   g_signal_handlers_disconnect_by_data (G_OBJECT (standard_view->model), standard_view);
 
 #ifdef HAVE_VTE
   /* cleanup terminal widget */
-  if (standard_view->terminal_widget != NULL)
-    {
-      g_object_unref (standard_view->terminal_widget);
-      standard_view->terminal_widget = NULL;
-    }
+  g_clear_object (&standard_view->terminal_widget);
 #endif
 
-  if (standard_view->priv->selection_changed_timeout_source != 0)
-    {
-      g_source_remove (standard_view->priv->selection_changed_timeout_source);
-      standard_view->priv->selection_changed_timeout_source = 0;
-    }
-
-  if (standard_view->priv->restore_selection_idle_id != 0)
-    {
-      g_source_remove (standard_view->priv->restore_selection_idle_id);
-      standard_view->priv->restore_selection_idle_id = 0;
-    }
-
-  if (standard_view->priv->statusbar_text_idle_id != 0)
-    {
-      g_source_remove (standard_view->priv->statusbar_text_idle_id);
-      standard_view->priv->statusbar_text_idle_id = 0;
-    }
+  g_clear_handle_id (&standard_view->priv->selection_changed_timeout_source, g_source_remove);
+  g_clear_handle_id (&standard_view->priv->restore_selection_idle_id, g_source_remove);
+  g_clear_handle_id (&standard_view->priv->statusbar_text_idle_id, g_source_remove);
 
   /* cancel pending statusbar job, if any */
   if (standard_view->priv->statusbar_job != NULL)
     {
       g_signal_handlers_disconnect_by_data (standard_view->priv->statusbar_job, standard_view);
       thunar_job_cancel (THUNAR_JOB (standard_view->priv->statusbar_job));
-      g_object_unref (standard_view->priv->statusbar_job);
-      standard_view->priv->statusbar_job = NULL;
+      g_clear_object (&standard_view->priv->statusbar_job);
     }
 
   /* disconnect from file */
@@ -1312,8 +1274,7 @@ thunar_standard_view_dispose (GObject *object)
       g_object_unref (folder);
 
       g_signal_handlers_disconnect_by_data (standard_view->priv->current_directory, standard_view);
-      g_object_unref (standard_view->priv->current_directory);
-      standard_view->priv->current_directory = NULL;
+      g_clear_object (&standard_view->priv->current_directory);
     }
 
   (*G_OBJECT_CLASS (thunar_standard_view_parent_class)->dispose) (object);
@@ -1364,8 +1325,7 @@ thunar_standard_view_finalize (GObject *object)
   if (G_UNLIKELY (standard_view->priv->new_files_closure != NULL))
     {
       g_closure_invalidate (standard_view->priv->new_files_closure);
-      g_closure_unref (standard_view->priv->new_files_closure);
-      standard_view->priv->new_files_closure = NULL;
+      g_clear_pointer (&standard_view->priv->new_files_closure, g_closure_unref);
     }
 
   /* drop any remaining "new-files" paths */
@@ -1624,8 +1584,7 @@ thunar_standard_view_unrealize (GtkWidget *widget)
   g_signal_handlers_disconnect_by_data (G_OBJECT (standard_view->icon_factory), standard_view);
 
   /* drop the reference on the icon factory */
-  g_object_unref (G_OBJECT (standard_view->icon_factory));
-  standard_view->icon_factory = NULL;
+  g_clear_object (&standard_view->icon_factory);
 
   /* let the GtkWidget do its work */
   GTK_WIDGET_CLASS (thunar_standard_view_parent_class)->unrealize (widget);
@@ -1760,11 +1719,7 @@ thunar_standard_view_set_selected_files_component (ThunarComponent *component,
     return;
 
   /* clear the current selection */
-  if (standard_view->priv->selected_files != NULL)
-    {
-      thunar_g_list_free_full (standard_view->priv->selected_files);
-      standard_view->priv->selected_files = NULL;
-    }
+  g_clear_pointer (&standard_view->priv->selected_files, thunar_g_list_free_full);
 
   /* The selection will either be updated directly, or after loading the folder got finished */
   if (thunar_view_get_loading (THUNAR_VIEW (standard_view)))
@@ -2062,8 +2017,7 @@ thunar_standard_view_set_loading (ThunarStandardView *standard_view,
   if (!loading && standard_view->priv->files_to_select != NULL)
     {
       thunar_standard_view_update_selected_files (standard_view, standard_view->priv->files_to_select);
-      thunar_g_list_free_full (standard_view->priv->files_to_select);
-      standard_view->priv->files_to_select = NULL;
+      g_clear_pointer (&standard_view->priv->files_to_select, thunar_g_list_free_full);
     }
 
   /* check if we're done loading and have a scheduled scroll_to_file
@@ -2144,11 +2098,7 @@ thunar_standard_view_load_statusbar_text_finished (ThunarJob          *job,
   /* tell everybody that the statusbar text may have changed */
   g_object_notify_by_pspec (G_OBJECT (standard_view), standard_view_props[PROP_STATUSBAR_TEXT]);
 
-  if (standard_view->priv->statusbar_job != NULL)
-    {
-      g_object_unref (standard_view->priv->statusbar_job);
-      standard_view->priv->statusbar_job = NULL;
-    }
+  g_clear_object (&standard_view->priv->statusbar_job);
 }
 
 
@@ -2521,11 +2471,7 @@ thunar_standard_view_scroll_to_file (ThunarView *view,
   GList              *paths;
 
   /* release the previous scroll_to_file reference (if any) */
-  if (G_UNLIKELY (standard_view->priv->scroll_to_file != NULL))
-    {
-      g_object_unref (G_OBJECT (standard_view->priv->scroll_to_file));
-      standard_view->priv->scroll_to_file = NULL;
-    }
+  g_clear_object (&standard_view->priv->scroll_to_file);
 
   /* check if we're still loading */
   if (thunar_view_get_loading (view))
@@ -2600,8 +2546,7 @@ thunar_standard_view_get_dest_actions (ThunarStandardView *standard_view,
   /* reset path if we cannot drop */
   if (G_UNLIKELY (action == 0 && path != NULL))
     {
-      gtk_tree_path_free (path);
-      path = NULL;
+      g_clear_pointer (&path, gtk_tree_path_free);
     }
 
   /* setup the drop-file for the icon renderer, so the user
@@ -2695,8 +2640,7 @@ thunar_standard_view_get_drop_file (ThunarStandardView *standard_view,
           file = parent;
 
           /* free the previous path */
-          gtk_tree_path_free (path);
-          path = NULL;
+          g_clear_pointer (&path, gtk_tree_path_free);
 
           if (file != NULL)
             {
@@ -2709,8 +2653,7 @@ thunar_standard_view_get_drop_file (ThunarStandardView *standard_view,
                 {
                   path = path_list->data;
                   /* only free the container */
-                  g_list_free (path_list);
-                  path_list = NULL;
+                  g_clear_list (&path_list, NULL);
                 }
             }
         }
@@ -2856,8 +2799,7 @@ thunar_standard_view_update_statusbar_text (ThunarStandardView *standard_view)
     {
       g_signal_handlers_disconnect_by_data (standard_view->priv->statusbar_job, standard_view);
       thunar_job_cancel (THUNAR_JOB (standard_view->priv->statusbar_job));
-      g_object_unref (standard_view->priv->statusbar_job);
-      standard_view->priv->statusbar_job = NULL;
+      g_clear_object (&standard_view->priv->statusbar_job);
     }
 
   /* stop pending timeout */
@@ -3212,11 +3154,7 @@ thunar_standard_view_new_files (ThunarStandardView *standard_view,
   _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
 
   /* release the previous "new-files" paths (if any) */
-  if (G_UNLIKELY (standard_view->priv->new_files_path_list != NULL))
-    {
-      thunar_g_list_free_full (standard_view->priv->new_files_path_list);
-      standard_view->priv->new_files_path_list = NULL;
-    }
+  g_clear_pointer (&standard_view->priv->new_files_path_list, thunar_g_list_free_full);
 
   /* check if the folder is currently being loaded */
   if (G_UNLIKELY (standard_view->loading))
@@ -3967,8 +3905,7 @@ thunar_standard_view_drag_leave (GtkWidget          *widget,
   /* reset the "drop data ready" status and free the URI list */
   if (G_LIKELY (standard_view->priv->drop_data_ready))
     {
-      thunar_g_list_free_full (standard_view->priv->drop_file_list);
-      standard_view->priv->drop_file_list = NULL;
+      g_clear_pointer (&standard_view->priv->drop_file_list, thunar_g_list_free_full);
       standard_view->priv->drop_data_ready = FALSE;
     }
 
@@ -4023,8 +3960,7 @@ thunar_standard_view_drag_motion (GtkWidget          *view,
           /* reset path if we cannot drop */
           if (G_UNLIKELY (action == 0 && path != NULL))
             {
-              gtk_tree_path_free (path);
-              path = NULL;
+              g_clear_pointer (&path, gtk_tree_path_free);
             }
 
           /* do the view highlighting */
@@ -4155,8 +4091,7 @@ thunar_standard_view_drag_end (GtkWidget          *view,
     g_source_remove (standard_view->priv->drag_scroll_timer_id);
 
   /* release the list of dragged URIs */
-  thunar_g_list_free_full (standard_view->priv->drag_g_file_list);
-  standard_view->priv->drag_g_file_list = NULL;
+  g_clear_pointer (&standard_view->priv->drag_g_file_list, thunar_g_list_free_full);
 }
 
 
@@ -4470,11 +4405,7 @@ thunar_standard_view_drag_enter_timer_destroy (gpointer user_data)
 {
   ThunarStandardView *standard_view = THUNAR_STANDARD_VIEW (user_data);
 
-  if (standard_view->priv->drag_enter_target != NULL)
-    {
-      g_object_unref (standard_view->priv->drag_enter_target);
-      standard_view->priv->drag_enter_target = NULL;
-    }
+  g_clear_object (&standard_view->priv->drag_enter_target);
 
   standard_view->priv->drag_enter_timer_id = 0;
 }
@@ -4505,11 +4436,7 @@ thunar_standard_view_drag_timer_destroy (gpointer user_data)
 
   /* reset drag data */
   standard_view->priv->drag_timer_id = 0;
-  if (standard_view->priv->drag_timer_event != NULL)
-    {
-      gdk_event_free (standard_view->priv->drag_timer_event);
-      standard_view->priv->drag_timer_event = NULL;
-    }
+  g_clear_pointer (&standard_view->priv->drag_timer_event, gdk_event_free);
 }
 
 
@@ -4573,8 +4500,7 @@ thunar_standard_view_context_menu (ThunarStandardView *standard_view)
   if (standard_view->priv->drag_timer_event != NULL)
     {
       thunar_gtk_menu_run_at_event (GTK_MENU (context_menu), standard_view->priv->drag_timer_event);
-      gdk_event_free (standard_view->priv->drag_timer_event);
-      standard_view->priv->drag_timer_event = NULL;
+      g_clear_pointer (&standard_view->priv->drag_timer_event, gdk_event_free);
     }
   else
     thunar_gtk_menu_run (GTK_MENU (context_menu));
@@ -4656,8 +4582,7 @@ _thunar_standard_view_selection_changed (ThunarStandardView *standard_view)
   if (G_UNLIKELY (standard_view->priv->new_files_closure != NULL))
     {
       g_closure_invalidate (standard_view->priv->new_files_closure);
-      g_closure_unref (standard_view->priv->new_files_closure);
-      standard_view->priv->new_files_closure = NULL;
+      g_clear_pointer (&standard_view->priv->new_files_closure, g_closure_unref);
     }
 
   /* release the previously selected files */
@@ -4953,8 +4878,7 @@ thunar_standard_view_disconnect_accelerators (ThunarStandardView *standard_view)
     (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->disconnect_accelerators) (standard_view, standard_view->accel_group);
 
   /* and release the accel group */
-  g_object_unref (standard_view->accel_group);
-  standard_view->accel_group = NULL;
+  g_clear_object (&standard_view->accel_group);
 }
 
 
@@ -5317,13 +5241,11 @@ thunar_standard_view_set_model (ThunarStandardView *standard_view)
   if (standard_view->model != NULL)
     {
       g_signal_handlers_disconnect_by_data (G_OBJECT (standard_view->model), standard_view);
-      g_object_unref (G_OBJECT (standard_view->model));
-      standard_view->model = NULL;
+      g_clear_object (&standard_view->model);
       if (G_LIKELY (standard_view->loading_binding != NULL))
         {
           /* this will free it as well */
-          g_binding_unbind (standard_view->loading_binding);
-          standard_view->loading_binding = NULL;
+          g_clear_pointer (&standard_view->loading_binding, g_binding_unbind);
         }
     }
 

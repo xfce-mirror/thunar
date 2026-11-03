@@ -3558,16 +3558,8 @@ thunar_action_manager_set_selection (ThunarActionManager *action_mgr,
   _thunar_return_if_fail (THUNAR_IS_ACTION_MANAGER (action_mgr));
 
   /* unref the current device/location */
-  if (action_mgr->device_to_process != NULL)
-    {
-      g_object_unref (action_mgr->device_to_process);
-      action_mgr->device_to_process = NULL;
-    }
-  if (action_mgr->location_to_process != NULL)
-    {
-      g_object_unref (action_mgr->location_to_process);
-      action_mgr->location_to_process = NULL;
-    }
+  g_clear_object (&action_mgr->device_to_process);
+  g_clear_object (&action_mgr->location_to_process);
 
   /* ref the new device/location */
   if (selected_device != NULL)

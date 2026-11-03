@@ -1068,11 +1068,7 @@ thunar_path_entry_common_prefix_lookup (ThunarPathEntry *path_entry,
                   *t = '\0';
 
                   /* release the file, since it's not a unique match */
-                  if (G_LIKELY (*file_return != NULL))
-                    {
-                      g_object_unref (G_OBJECT (*file_return));
-                      *file_return = NULL;
-                    }
+                  g_clear_object (file_return);
                 }
             }
 
@@ -1274,8 +1270,7 @@ thunar_path_entry_parse (ThunarPathEntry *path_entry,
           *file_part = g_filename_from_utf8 (last_slash + 1, -1, NULL, NULL, error);
           if (G_UNLIKELY (*file_part == NULL))
             {
-              g_free (*folder_part);
-              *folder_part = NULL;
+              g_clear_pointer (folder_part, g_free);
             }
         }
       else

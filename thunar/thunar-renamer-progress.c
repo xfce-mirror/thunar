@@ -380,12 +380,10 @@ thunar_renamer_progress_run_helper (ThunarRenamerProgress *renamer_progress,
     return;
 
   /* make sure to release the list of completed items */
-  thunar_renamer_pair_list_free (renamer_progress->pairs_renamed_current_run);
-  renamer_progress->pairs_renamed_current_run = NULL;
+  g_clear_pointer (&renamer_progress->pairs_renamed_current_run, thunar_renamer_pair_list_free);
 
   /* make sure to release the list of failed items */
-  thunar_renamer_pair_list_free (renamer_progress->pairs_failed_current_run);
-  renamer_progress->pairs_failed_current_run = NULL;
+  g_clear_pointer (&renamer_progress->pairs_failed_current_run, thunar_renamer_pair_list_free);
 
   /* set the pairs on the todo list */
   thunar_renamer_pair_list_free (renamer_progress->pairs_pending_current_run);
@@ -398,20 +396,17 @@ thunar_renamer_progress_run_helper (ThunarRenamerProgress *renamer_progress,
   /* run the inner main loop */
   renamer_progress->next_idle_loop = g_main_loop_new (NULL, FALSE);
   g_main_loop_run (renamer_progress->next_idle_loop);
-  g_main_loop_unref (renamer_progress->next_idle_loop);
-  renamer_progress->next_idle_loop = NULL;
+  g_clear_pointer (&renamer_progress->next_idle_loop, g_main_loop_unref);
 
   /* be sure to cancel any pending idle source */
   if (G_UNLIKELY (renamer_progress->next_idle_id != 0))
     g_source_remove (renamer_progress->next_idle_id);
 
   /* release the list of completed items */
-  thunar_renamer_pair_list_free (renamer_progress->pairs_renamed_current_run);
-  renamer_progress->pairs_renamed_current_run = NULL;
+  g_clear_pointer (&renamer_progress->pairs_renamed_current_run, thunar_renamer_pair_list_free);
 
   /* release the list of todo items */
-  thunar_renamer_pair_list_free (renamer_progress->pairs_pending_current_run);
-  renamer_progress->pairs_pending_current_run = NULL;
+  g_clear_pointer (&renamer_progress->pairs_pending_current_run, thunar_renamer_pair_list_free);
 }
 
 
@@ -451,8 +446,7 @@ thunar_renamer_progress_run (ThunarRenamerProgress *renamer_progress,
   renamer_progress->pairs_undo = FALSE;
 
   /* make sure to release the list of total renamed items first */
-  thunar_renamer_pair_list_free (renamer_progress->pairs_renamed_all_runs);
-  renamer_progress->pairs_renamed_all_runs = NULL;
+  g_clear_pointer (&renamer_progress->pairs_renamed_all_runs, thunar_renamer_pair_list_free);
 
   /* try to rename all the files for the first time */
   thunar_renamer_progress_run_helper (renamer_progress, pairs);
@@ -485,8 +479,7 @@ thunar_renamer_progress_run (ThunarRenamerProgress *renamer_progress,
     }
 
   /* release the list of completed items */
-  thunar_renamer_pair_list_free (renamer_progress->pairs_failed_current_run);
-  renamer_progress->pairs_failed_current_run = NULL;
+  g_clear_pointer (&renamer_progress->pairs_failed_current_run, thunar_renamer_pair_list_free);
 
   /* release the additional reference on the progress */
   g_object_unref (G_OBJECT (renamer_progress));

@@ -283,8 +283,7 @@ thunar_emblem_chooser_unrealize (GtkWidget *widget)
 
   /* release our reference on the icon theme */
   g_signal_handlers_disconnect_by_func (G_OBJECT (chooser->icon_theme), thunar_emblem_chooser_theme_changed, chooser);
-  g_object_unref (G_OBJECT (chooser->icon_theme));
-  chooser->icon_theme = NULL;
+  g_clear_object (&chooser->icon_theme);
 
   /* let the GtkWidget class perform the unrealization */
   (*GTK_WIDGET_CLASS (thunar_emblem_chooser_parent_class)->unrealize) (widget);
@@ -311,8 +310,7 @@ emblem_change_job_finished (gpointer data)
     thunar_window_queue_redraw (lp->data);
   g_list_free (windows);
 
-  g_object_unref (chooser->emblem_change_job);
-  chooser->emblem_change_job = NULL;
+  g_clear_object (&chooser->emblem_change_job);
   chooser->emblem_change_job_finish_signal = 0;
 }
 

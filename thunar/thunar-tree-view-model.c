@@ -1806,19 +1806,16 @@ _thunar_tree_view_model_search_finished (ThunarJob           *job,
   if (model->search_job)
     {
       g_signal_handlers_disconnect_by_data (model->search_job, model);
-      g_object_unref (model->search_job);
-      model->search_job = NULL;
+      g_clear_object (&model->search_job);
     }
 
   if (model->update_search_results_timeout_id > 0)
     {
       thunar_tree_view_model_update_search_files (model);
-      g_source_remove (model->update_search_results_timeout_id);
-      model->update_search_results_timeout_id = 0;
+      g_clear_handle_id (&model->update_search_results_timeout_id, g_source_remove);
     }
 
-  thunar_g_list_free_full (model->search_files);
-  model->search_files = NULL;
+  g_clear_pointer (&model->search_files, thunar_g_list_free_full);
 
   g_signal_emit_by_name (model, "search-done");
 }
@@ -1834,12 +1831,10 @@ _thunar_tree_view_model_cancel_search_job (ThunarTreeViewModel *model)
       thunar_job_cancel (THUNAR_JOB (model->search_job));
 
       g_signal_handlers_disconnect_by_data (model->search_job, model);
-      g_object_unref (model->search_job);
-      model->search_job = NULL;
+      g_clear_object (&model->search_job);
     }
 
-  thunar_g_list_free_full (model->search_files);
-  model->search_files = NULL;
+  g_clear_pointer (&model->search_files, thunar_g_list_free_full);
 }
 
 
@@ -1864,18 +1859,12 @@ thunar_tree_view_model_set_folder (ThunarTreeViewModel *model,
       thunar_job_cancel (THUNAR_JOB (model->check_empty_job));
 
       g_signal_handlers_disconnect_by_data (model->check_empty_job, model);
-      g_object_unref (model->check_empty_job);
-      model->check_empty_job = NULL;
+      g_clear_object (&model->check_empty_job);
     }
   g_hash_table_remove_all (model->files_for_empty_check);
 
-  if (_model->update_search_results_timeout_id != 0)
-    {
-      g_source_remove (_model->update_search_results_timeout_id);
-      _model->update_search_results_timeout_id = 0;
-    }
-  thunar_g_list_free_full (_model->search_files);
-  _model->search_files = NULL;
+  g_clear_handle_id (&_model->update_search_results_timeout_id, g_source_remove);
+  g_clear_pointer (&_model->search_files, thunar_g_list_free_full);
 
   thunar_tree_view_model_cleanup_model (_model);
   _model->root = NULL;
@@ -2272,11 +2261,7 @@ _thunar_tree_view_model_node_check_empty_job_finished (ThunarTreeViewModel *mode
 
   /* Note: This method will be called whenever the job finsihed. No matter if it finished sucesfully or was aborted in some way */
 
-  if (model->check_empty_job != NULL)
-    {
-      g_object_unref (model->check_empty_job);
-      model->check_empty_job = NULL;
-    }
+  g_clear_object (&model->check_empty_job);
 
   if (model->expandable_folders)
     {
@@ -3046,8 +3031,7 @@ thunar_tree_view_model_cleanup_model (ThunarTreeViewModel *model)
       THUNAR_WARN_VOID_RETURN (_node == NULL || _node->dir == NULL);
 
       g_signal_handlers_disconnect_by_data (G_OBJECT (_node->dir), _node);
-      g_object_unref (_node->dir);
-      _node->dir = NULL;
+      g_clear_object (&_node->dir);
     }
   g_list_free (values);
 
@@ -3107,11 +3091,7 @@ thunar_tree_view_model_node_destroy (Node *node)
       thunar_file_unwatch (node->file);
     }
 
-  if (node->scheduled_unload_id != 0)
-    {
-      g_source_remove (node->scheduled_unload_id);
-      node->scheduled_unload_id = 0;
-    }
+  g_clear_handle_id (&node->scheduled_unload_id, g_source_remove);
 
   if (node->file == NULL)
     {
@@ -3300,8 +3280,7 @@ _thunar_tree_view_model_dir_unload_timeout (Node *node)
   if (node->dir != NULL)
     {
       g_signal_handlers_disconnect_by_data (G_OBJECT (node->dir), node);
-      g_object_unref (node->dir);
-      node->dir = NULL;
+      g_clear_object (&node->dir);
     }
 
   GTK_TREE_ITER_INIT (tree_iter, node->model->stamp, node->ptr);
