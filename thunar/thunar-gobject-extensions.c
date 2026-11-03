@@ -300,7 +300,7 @@ thunar_g_object_set_guint_data (GObject     *object,
 {
   guint *data_ptr;
 
-  data_ptr = g_malloc (sizeof (gint));
+  data_ptr = g_new (guint, 1);
   *data_ptr = data;
   g_object_set_data_full (object, key, data_ptr, g_free);
 }

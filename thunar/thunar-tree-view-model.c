@@ -2383,7 +2383,7 @@ thunar_tree_view_model_new_node (ThunarFile *file)
 {
   THUNAR_WARN_RETURN_VAL (file == NULL, NULL);
 
-  Node *_node = g_malloc (sizeof (Node));
+  Node *_node = g_new (Node, 1);
 
   _node->file = g_object_ref (file);
 
@@ -2416,7 +2416,7 @@ thunar_tree_view_model_new_node (ThunarFile *file)
 static Node *
 thunar_tree_view_model_new_dummy_node (void)
 {
-  Node *_node = g_malloc (sizeof (Node));
+  Node *_node = g_new (Node, 1);
 
   _node->file = NULL;
 

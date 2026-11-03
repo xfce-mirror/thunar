@@ -7272,7 +7272,7 @@ _thunar_window_location_toolbar_add_ucas_menu_items (ThunarWindow *window,
               g_object_set_data_full (G_OBJECT (toolbar_item), "id", g_strdup (name), g_free);
               g_object_set_data_full (G_OBJECT (toolbar_item), "label", g_strdup (label_text), g_free);
               g_object_set_data_full (G_OBJECT (toolbar_item), "icon", g_strdup (icon_name), g_free);
-              item_order = g_malloc (sizeof (gint));
+              item_order = g_new (guint, 1);
               *item_order = (*item_count)++;
               g_object_set_data_full (G_OBJECT (toolbar_item), "default-order", item_order, g_free);
             }
