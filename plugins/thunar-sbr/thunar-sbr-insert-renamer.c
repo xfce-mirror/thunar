@@ -368,7 +368,7 @@ thunar_sbr_insert_renamer_process (ThunarxRenamer  *renamer,
   g_string_append (result, s);
 
   /* return the result */
-  return g_string_free (result, FALSE);
+  return g_string_free_and_steal (result);
 }
 
 

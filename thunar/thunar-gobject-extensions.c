@@ -231,7 +231,7 @@ thunar_g_utf8_normalize_for_search (const gchar *str,
         }
       g_free (tmp);
 
-      tmp = g_string_free (stripped, FALSE); /* transfers buffer ownership */
+      tmp = g_string_free_and_steal (stripped); /* transfers buffer ownership */
       normalized = g_utf8_normalize (tmp, -1, G_NORMALIZE_ALL_COMPOSE);
       g_free (tmp);
     }

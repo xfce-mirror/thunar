@@ -216,7 +216,7 @@ tscr_utf8_strcase (const gchar *text,
       g_string_append_unichar (result, c);
     }
 
-  return g_string_free (result, FALSE);
+  return g_string_free_and_steal (result);
 }
 
 

@@ -1885,5 +1885,5 @@ thunar_transfer_job_get_status (ThunarTransferJob *job)
       g_free (transfer_rate_str);
     }
 
-  return g_string_free (status, FALSE);
+  return g_string_free_and_steal (status);
 }

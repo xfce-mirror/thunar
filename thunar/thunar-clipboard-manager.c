@@ -532,7 +532,7 @@ thunar_clipboard_manager_g_file_list_to_string (GList       *list,
   if (len != NULL)
     *len = string->len;
 
-  return g_string_free (string, FALSE);
+  return g_string_free_and_steal (string);
 }
 
 

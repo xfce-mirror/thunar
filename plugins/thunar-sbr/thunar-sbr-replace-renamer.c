@@ -417,7 +417,7 @@ tsrr_replace (const gchar *text,
         }
     }
 
-  return g_string_free (result, FALSE);
+  return g_string_free_and_steal (result);
 }
 
 
@@ -506,7 +506,7 @@ thunar_sbr_replace_renamer_pcre_exec (ThunarSbrReplaceRenamer *replace_renamer,
   for (size_t i = 0; i < outlen; i++)
     g_string_append_c (result, output[i]);
 
-  return g_string_free (result, FALSE);
+  return g_string_free_and_steal (result);
 }
 
 

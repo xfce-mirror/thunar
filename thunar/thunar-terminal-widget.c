@@ -1434,7 +1434,7 @@ _initiate_ssh_connection (ThunarTerminalWidget  *self,
       g_string_append (remote_cmd_builder, " export PROMPT_COMMAND='echo -en \"\\033]7;file://$PWD\\007\"'; ");
     }
   g_string_append (remote_cmd_builder, "$SHELL -l");
-  remote_cmd = g_string_free (remote_cmd_builder, FALSE);
+  remote_cmd = g_string_free_and_steal (remote_cmd_builder);
 
   /* Build the argument vector (argv) for vte_terminal_spawn_async. */
   g_ptr_array_add (argv_array, g_strdup ("ssh"));
