@@ -296,17 +296,13 @@ thunar_thumbnail_cache_process_queue (ThunarThumbnailCache *cache,
   /* steal the lists */
   if (copy_async)
     {
-      source_queue = cache->copy_source_queue;
-      cache->copy_source_queue = NULL;
-      target_queue = cache->copy_target_queue;
-      cache->copy_target_queue = NULL;
+      source_queue = g_steal_pointer (&cache->copy_source_queue);
+      target_queue = g_steal_pointer (&cache->copy_target_queue);
     }
   else
     {
-      source_queue = cache->move_source_queue;
-      cache->move_source_queue = NULL;
-      target_queue = cache->move_target_queue;
-      cache->move_target_queue = NULL;
+      source_queue = g_steal_pointer (&cache->move_source_queue);
+      target_queue = g_steal_pointer (&cache->move_target_queue);
     }
 
   /* compute how many URIs there are */

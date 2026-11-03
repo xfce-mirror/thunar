@@ -545,8 +545,7 @@ tse_compress (GList  *infos,
       else
         {
           /* return the path to the compressed file */
-          *zipfile_return = zipfile;
-          zipfile = NULL;
+          *zipfile_return = g_steal_pointer (&zipfile);
         }
     }
 

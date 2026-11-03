@@ -2471,8 +2471,7 @@ thunar_window_switch_current_view (ThunarWindow *window,
     }
 
   /* disconnect existing bindings */
-  view_bindings = window->view_bindings;
-  window->view_bindings = NULL;
+  view_bindings = g_steal_pointer (&window->view_bindings);
   g_slist_free_full (view_bindings, g_object_unref);
 
   /* exit search mode (if the view has no ongoing search operation) */

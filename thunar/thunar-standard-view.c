@@ -2003,8 +2003,7 @@ thunar_standard_view_set_loading (ThunarStandardView *standard_view,
   if (G_UNLIKELY (!loading && standard_view->priv->new_files_path_list != NULL))
     {
       /* remember and reset the new_files_path_list */
-      new_files_path_list = standard_view->priv->new_files_path_list;
-      standard_view->priv->new_files_path_list = NULL;
+      new_files_path_list = g_steal_pointer (&standard_view->priv->new_files_path_list);
 
       /* and try again */
       thunar_standard_view_new_files (standard_view, new_files_path_list);
@@ -2034,8 +2033,7 @@ thunar_standard_view_set_loading (ThunarStandardView *standard_view,
           if (standard_view->priv->scroll_to_file != NULL)
             {
               /* remember and reset the scroll_to_file reference */
-              file = standard_view->priv->scroll_to_file;
-              standard_view->priv->scroll_to_file = NULL;
+              file = g_steal_pointer (&standard_view->priv->scroll_to_file);
 
               /* and try again */
               thunar_view_scroll_to_file (THUNAR_VIEW (standard_view), file,

@@ -212,8 +212,7 @@ thunar_renamer_progress_run_error_dialog (ThunarRenamerProgress *renamer_progres
 
       /* release the todo pairs and use the done as todo */
       thunar_renamer_pair_list_free (renamer_progress->pairs_pending_current_run);
-      renamer_progress->pairs_pending_current_run = renamer_progress->pairs_renamed_all_runs;
-      renamer_progress->pairs_renamed_all_runs = NULL;
+      renamer_progress->pairs_pending_current_run = g_steal_pointer (&renamer_progress->pairs_renamed_all_runs);
     }
   else if (response != GTK_RESPONSE_ACCEPT)
     {

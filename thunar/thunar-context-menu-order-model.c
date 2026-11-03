@@ -867,8 +867,7 @@ thunar_context_menu_order_model_load (ThunarContextMenuOrderModel *order_model)
   else /* content == NULL */
     {
       /* if the configuration value is not specified, the standard order of items is used */
-      order_model->items = items_default_order;
-      items_default_order = NULL;
+      order_model->items = g_steal_pointer (&items_default_order);
     }
 
   if (items_default_order != NULL)

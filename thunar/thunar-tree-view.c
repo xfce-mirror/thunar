@@ -1388,8 +1388,7 @@ thunar_tree_view_get_dest_actions (ThunarTreeView *view,
   /* return the file if requested */
   if (G_LIKELY (file_return != NULL))
     {
-      *file_return = file;
-      file = NULL;
+      *file_return = g_steal_pointer (&file);
     }
   else if (G_UNLIKELY (file != NULL))
     {

@@ -490,8 +490,7 @@ thunar_uca_base_provider_activated (ThunarUcaBaseProvider *uca_provider,
               /* if this is a folder menu item, we just use the filename as working directory */
               if (g_object_get_qdata (G_OBJECT (item), thunar_uca_folder_quark) != NULL)
                 {
-                  working_directory = filename;
-                  filename = NULL;
+                  working_directory = g_steal_pointer (&filename);
                 }
               else
                 {
@@ -528,8 +527,7 @@ thunar_uca_base_provider_activated (ThunarUcaBaseProvider *uca_provider,
           uca_provider->child_watch = child_watch;
 
           /* take over ownership of the working directory as child watch path */
-          uca_provider->child_watch_path = working_directory;
-          working_directory = NULL;
+          uca_provider->child_watch_path = g_steal_pointer (&working_directory);
         }
       else
         {
@@ -612,8 +610,7 @@ thunar_uca_base_provider_child_watch_destroy (gpointer  user_data,
       /* reset child watch and path */
       if (G_UNLIKELY (uca_provider->child_watch != NULL))
         {
-          child_watch = uca_provider->child_watch;
-          uca_provider->child_watch = NULL;
+          child_watch = g_steal_pointer (&uca_provider->child_watch);
 
           g_closure_invalidate (child_watch);
           g_closure_unref (child_watch);
