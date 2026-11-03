@@ -129,7 +129,7 @@ thunar_sbr_date_renamer_class_init (ThunarSbrDateRenamerClass *klass)
                                                       "mode",
                                                       THUNAR_SBR_TYPE_DATE_MODE,
                                                       THUNAR_SBR_DATE_MODE_NOW,
-                                                      G_PARAM_READWRITE));
+                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarSbrDateRenamer:format:
@@ -142,7 +142,7 @@ thunar_sbr_date_renamer_class_init (ThunarSbrDateRenamerClass *klass)
                                                         "format",
                                                         "format",
                                                         "%Y%m%d",
-                                                        G_PARAM_CONSTRUCT | G_PARAM_READWRITE));
+                                                        G_PARAM_CONSTRUCT | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarSbrDateRenamer:offset:
@@ -155,7 +155,7 @@ thunar_sbr_date_renamer_class_init (ThunarSbrDateRenamerClass *klass)
                                                       "offset",
                                                       "offset",
                                                       0, G_MAXUINT, 0,
-                                                      G_PARAM_READWRITE));
+                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarSbrDateRenamer:offset-mode:
@@ -169,7 +169,7 @@ thunar_sbr_date_renamer_class_init (ThunarSbrDateRenamerClass *klass)
                                                       "offset-mode",
                                                       THUNAR_SBR_TYPE_OFFSET_MODE,
                                                       THUNAR_SBR_OFFSET_MODE_LEFT,
-                                                      G_PARAM_READWRITE));
+                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 

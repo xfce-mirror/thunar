@@ -128,8 +128,7 @@ thunar_menu_class_init (ThunarMenuClass *klass)
                                                      "menu-type",
                                                      "menu-type",
                                                      0, N_THUNAR_MENU_TYPE - 1, 0, // min, max, default
-                                                     G_PARAM_WRITABLE
-                                                     | G_PARAM_CONSTRUCT_ONLY));
+                                                     G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS));
 
   g_object_class_install_property (gobject_class,
                                    PROP_ACTION_MANAGER,
@@ -137,8 +136,7 @@ thunar_menu_class_init (ThunarMenuClass *klass)
                                                         "action_mgr",
                                                         "action_mgr",
                                                         THUNAR_TYPE_ACTION_MANAGER,
-                                                        G_PARAM_WRITABLE
-                                                        | G_PARAM_CONSTRUCT_ONLY));
+                                                        G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS));
 
   g_object_class_install_property (gobject_class,
                                    PROP_FORCE_SECTION_OPEN,
@@ -146,8 +144,7 @@ thunar_menu_class_init (ThunarMenuClass *klass)
                                                          "force-section-open",
                                                          "force-section-open",
                                                          FALSE,
-                                                         G_PARAM_WRITABLE
-                                                         | G_PARAM_CONSTRUCT_ONLY));
+                                                         G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS));
 
   g_object_class_install_property (gobject_class,
                                    PROP_TAB_SUPPORT_DISABLED,
@@ -155,8 +152,7 @@ thunar_menu_class_init (ThunarMenuClass *klass)
                                                          "tab-support-disabled",
                                                          "tab-support-disabled",
                                                          FALSE,
-                                                         G_PARAM_WRITABLE
-                                                         | G_PARAM_CONSTRUCT_ONLY));
+                                                         G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS));
 
   g_object_class_install_property (gobject_class,
                                    PROP_CHANGE_DIRECTORY_SUPPORT_DISABLED,
@@ -164,8 +160,7 @@ thunar_menu_class_init (ThunarMenuClass *klass)
                                                          "change_directory-support-disabled",
                                                          "change_directory-support-disabled",
                                                          FALSE,
-                                                         G_PARAM_WRITABLE
-                                                         | G_PARAM_CONSTRUCT_ONLY));
+                                                         G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS));
 }
 
 

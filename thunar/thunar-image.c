@@ -99,7 +99,7 @@ thunar_image_class_init (ThunarImageClass *klass)
                                                         "file",
                                                         "file",
                                                         THUNAR_TYPE_FILE,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 

@@ -942,7 +942,7 @@ thunar_standard_view_class_init (ThunarStandardViewClass *klass)
                        "accel-group",
                        "accel-group",
                        GTK_TYPE_ACCEL_GROUP,
-                       G_PARAM_WRITABLE);
+                       G_PARAM_WRITABLE | G_PARAM_STATIC_STRINGS);
 
   /**
    * ThunarStandardView:statusbar-text:

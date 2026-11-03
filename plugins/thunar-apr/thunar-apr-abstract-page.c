@@ -87,7 +87,7 @@ thunar_apr_abstract_page_class_init (ThunarAprAbstractPageClass *klass)
                                    PROP_FILE,
                                    g_param_spec_object ("file", "file", "file",
                                                         THUNARX_TYPE_FILE_INFO,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarAprAbstractPage::file-changed:

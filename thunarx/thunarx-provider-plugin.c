@@ -80,7 +80,7 @@ thunarx_provider_plugin_class_init (gpointer klass)
                                                              _("Resident"),
                                                                _("Don't unload the plugin from memory"),
                                                              FALSE,
-                                                             G_PARAM_READWRITE));
+                                                             G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 

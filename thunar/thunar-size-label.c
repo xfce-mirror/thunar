@@ -137,8 +137,7 @@ thunar_size_label_class_init (ThunarSizeLabelClass *klass)
                                                      "label-type",
                                                      "label-type",
                                                      0, N_THUNAR_SIZE_LABEL - 1, 0, // min, max, default
-                                                     G_PARAM_WRITABLE
-                                                     | G_PARAM_CONSTRUCT_ONLY));
+                                                     G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarSizeLabel:file:

@@ -120,7 +120,7 @@ thunar_sbr_number_renamer_class_init (ThunarSbrNumberRenamerClass *klass)
                                    g_param_spec_enum ("mode", "mode", "mode",
                                                       THUNAR_SBR_TYPE_NUMBER_MODE,
                                                       THUNAR_SBR_NUMBER_MODE_123,
-                                                      G_PARAM_READWRITE));
+                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarSbrNumberRenamer:start:
@@ -133,7 +133,7 @@ thunar_sbr_number_renamer_class_init (ThunarSbrNumberRenamerClass *klass)
                                                         "start",
                                                         "start",
                                                         "1",
-                                                        G_PARAM_CONSTRUCT | G_PARAM_READWRITE));
+                                                        G_PARAM_CONSTRUCT | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarSbrNumberRenamer:text:
@@ -146,7 +146,7 @@ thunar_sbr_number_renamer_class_init (ThunarSbrNumberRenamerClass *klass)
                                                         "text",
                                                         "text",
                                                         ". ",
-                                                        G_PARAM_CONSTRUCT | G_PARAM_READWRITE));
+                                                        G_PARAM_CONSTRUCT | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarSbrNumberRenamer:text-mode:
@@ -160,7 +160,7 @@ thunar_sbr_number_renamer_class_init (ThunarSbrNumberRenamerClass *klass)
                                                       "text-mode",
                                                       THUNAR_SBR_TYPE_TEXT_MODE,
                                                       THUNAR_SBR_TEXT_MODE_NTO,
-                                                      G_PARAM_CONSTRUCT | G_PARAM_READWRITE));
+                                                      G_PARAM_CONSTRUCT | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 

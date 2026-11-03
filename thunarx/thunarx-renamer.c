@@ -155,7 +155,7 @@ thunarx_renamer_class_init (ThunarxRenamerClass *klass)
                                                         _("Help URL"),
                                                           _("The URL to the documentation of the renamer"),
                                                         NULL,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarxRenamer:name:
@@ -170,7 +170,7 @@ thunarx_renamer_class_init (ThunarxRenamerClass *klass)
                                                         _("Name"),
                                                           _("The user visible name of the renamer"),
                                                         NULL,
-                                                        G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE));
+                                                        G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarxRenamer::changed:

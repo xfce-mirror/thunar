@@ -127,21 +127,21 @@ thunarx_menu_item_class_init (ThunarxMenuItemClass *klass)
                                                         "Name",
                                                         "Name of the item",
                                                         NULL,
-                                                        G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_READABLE));
+                                                        G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
   g_object_class_install_property (gobject_class,
                                    PROP_LABEL,
                                    g_param_spec_string ("label",
                                                         "Label",
                                                         "Label to display to the user",
                                                         NULL,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
   g_object_class_install_property (gobject_class,
                                    PROP_TOOLTIP,
                                    g_param_spec_string ("tooltip",
                                                         "Tooltip",
                                                         "Tooltip for the menu item",
                                                         NULL,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
   g_object_class_install_property (gobject_class,
                                    PROP_ICON,
                                    g_param_spec_string ("icon",
@@ -149,28 +149,28 @@ thunarx_menu_item_class_init (ThunarxMenuItemClass *klass)
                                                         "Textual representation of the icon (as returned "
                                                         "by g_icon_to_string()) to display in the menu item",
                                                         NULL,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
   g_object_class_install_property (gobject_class,
                                    PROP_SENSITIVE,
                                    g_param_spec_boolean ("sensitive",
                                                          "Sensitive",
                                                          "Whether the menu item is sensitive",
                                                          TRUE,
-                                                         G_PARAM_READWRITE));
+                                                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
   g_object_class_install_property (gobject_class,
                                    PROP_PRIORITY,
                                    g_param_spec_boolean ("priority",
                                                          "Priority",
                                                          "Show priority text in toolbars",
                                                          TRUE,
-                                                         G_PARAM_READWRITE));
+                                                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
   g_object_class_install_property (gobject_class,
                                    PROP_MENU,
                                    g_param_spec_object ("menu",
                                                         "Menu",
                                                         "The menu belonging to this item. May be null.",
                                                         THUNARX_TYPE_MENU,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 

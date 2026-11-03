@@ -91,7 +91,7 @@ thunar_sbr_case_renamer_class_init (ThunarSbrCaseRenamerClass *klass)
                                    g_param_spec_enum ("mode", "mode", "mode",
                                                       THUNAR_SBR_TYPE_CASE_RENAMER_MODE,
                                                       THUNAR_SBR_CASE_RENAMER_MODE_LOWER,
-                                                      G_PARAM_READWRITE));
+                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 

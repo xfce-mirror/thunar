@@ -463,7 +463,7 @@ thunar_action_manager_class_init (ThunarActionManagerClass *klass)
   g_param_spec_pointer ("selected-device",
                         "selected-device",
                         "selected-device",
-                        G_PARAM_WRITABLE);
+                        G_PARAM_WRITABLE | G_PARAM_STATIC_STRINGS);
 
   /**
    * ThunarActionManager:select-device:
@@ -474,7 +474,7 @@ thunar_action_manager_class_init (ThunarActionManagerClass *klass)
   g_param_spec_pointer ("selected-location",
                         "selected-location",
                         "selected-location",
-                        G_PARAM_WRITABLE);
+                        G_PARAM_WRITABLE | G_PARAM_STATIC_STRINGS);
 
   /* Override ThunarNavigator's properties */
   g_iface = g_type_default_interface_peek (THUNAR_TYPE_NAVIGATOR);

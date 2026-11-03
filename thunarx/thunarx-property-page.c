@@ -111,7 +111,7 @@ thunarx_property_page_class_init (ThunarxPropertyPageClass *klass)
                                                         _("Label"),
                                                           _("Text of the page's label"),
                                                         NULL,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
   /**
    * ThunarxPropertyPage::label-widget:
@@ -124,7 +124,7 @@ thunarx_property_page_class_init (ThunarxPropertyPageClass *klass)
                                                         _("Label widget"),
                                                           _("A widget to display in place of the usual page label"),
                                                         GTK_TYPE_WIDGET,
-                                                        G_PARAM_READWRITE));
+                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 }
 
 
