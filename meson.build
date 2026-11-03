@@ -19,27 +19,25 @@ i18n = import('i18n')
 fs = import('fs')
 
 dependency_versions = {
-  'glib': '>= 2.72.0',
-  'gtk': '>= 3.24.0',
-  'gdk-pixbuf': '>= 2.42.8',
+  'glib': '>= 2.80.0',
+  'gtk': '>= 3.24.41',
+  'gdk-pixbuf': '>= 2.42.10',
+  'xfce4': '>= 4.20.0',
   'libxfce4ui': '>= 4.21.8',
-  'libxfce4util': '>= 4.17.2',
   'libxfce4session-client': '>= 4.21.2',
-  'xfconf': '>= 4.12.0',
-  'pango': '>= 1.38.0',
+  'pango': '>= 1.52.1',
 
-  'libx11': '>= 1.6.7',
+  'libx11': '>= 1.8.7',
 
-  'gir': '>= 1.72.0',
-  'gudev': '>= 145',
+  'gir': '>= 1.80.1',
+  'gudev': '>= 238',
   'libcanberra': '>= 0.30',
-  'libnotify': '>= 0.7.0',
-  'polkit': '>= 0.102',
-  'vte': '>= 0.70',
+  'libnotify': '>= 0.8.3',
+  'polkit': '>= 124',
+  'vte': '>= 0.76.0',
 
-  'gexiv2': '>= 0.14.0',
-  'pcre2': '>= 10.0',
-  'libxfce4panel': '>= 4.14.0',
+  'gexiv2': '>= 0.14.2',
+  'pcre2': '>= 10.42',
 }
 
 glib = dependency('glib-2.0', version: dependency_versions['glib'])
@@ -50,8 +48,8 @@ gtk = dependency('gtk+-3.0', version: dependency_versions['gtk'])
 gdk_pixbuf = dependency('gdk-pixbuf-2.0', version: dependency_versions['gdk-pixbuf'])
 libxfce4ui = dependency('libxfce4ui-2', version: dependency_versions['libxfce4ui'])
 libxfce4kbd = dependency('libxfce4kbd-private-3', version: dependency_versions['libxfce4ui'])
-libxfce4util = dependency('libxfce4util-1.0', version: dependency_versions['libxfce4util'])
-xfconf = dependency('libxfconf-0', version: dependency_versions['xfconf'])
+libxfce4util = dependency('libxfce4util-1.0', version: dependency_versions['xfce4'])
+xfconf = dependency('libxfconf-0', version: dependency_versions['xfce4'])
 pango = dependency('pango', version: dependency_versions['pango'])
 
 xdt_gen_visibility = find_program('xdt-gen-visibility', required: true)
@@ -114,7 +112,7 @@ if pcre2.found()
   feature_cflags += '-DHAVE_PCRE2=1'
 endif
 
-libxfce4panel = dependency('libxfce4panel-2.0', version: dependency_versions['libxfce4panel'], required: get_option('thunar-tpa'))
+libxfce4panel = dependency('libxfce4panel-2.0', version: dependency_versions['xfce4'], required: get_option('thunar-tpa'))
 
 gnu_symbol_visibility = 'default'
 if get_option('visibility')
