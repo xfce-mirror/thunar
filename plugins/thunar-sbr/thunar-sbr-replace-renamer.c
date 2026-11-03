@@ -689,8 +689,7 @@ thunar_sbr_replace_renamer_set_pattern (ThunarSbrReplaceRenamer *replace_renamer
   if (g_strcmp0 (replace_renamer->pattern, pattern) != 0)
     {
       /* apply the new value */
-      g_free (replace_renamer->pattern);
-      replace_renamer->pattern = g_strdup (pattern);
+      g_set_str (&replace_renamer->pattern, pattern);
 
 #ifdef HAVE_PCRE2
       /* pre-compile the pattern */
@@ -798,8 +797,7 @@ thunar_sbr_replace_renamer_set_replacement (ThunarSbrReplaceRenamer *replace_ren
   if (g_strcmp0 (replace_renamer->replacement, replacement) != 0)
     {
       /* apply the setting */
-      g_free (replace_renamer->replacement);
-      replace_renamer->replacement = g_strdup (replacement);
+      g_set_str (&replace_renamer->replacement, replacement);
 
       /* update the renamer */
       thunarx_renamer_changed (THUNARX_RENAMER (replace_renamer));

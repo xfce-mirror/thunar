@@ -562,8 +562,7 @@ thunar_sbr_insert_renamer_set_text (ThunarSbrInsertRenamer *insert_renamer,
   if (G_LIKELY (g_strcmp0 (insert_renamer->text, text) != 0))
     {
       /* apply the new text */
-      g_free (insert_renamer->text);
-      insert_renamer->text = g_strdup (text);
+      g_set_str (&insert_renamer->text, text);
 
       /* update the renamer */
       thunarx_renamer_changed (THUNARX_RENAMER (insert_renamer));

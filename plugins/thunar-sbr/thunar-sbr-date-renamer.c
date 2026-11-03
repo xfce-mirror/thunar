@@ -677,8 +677,7 @@ thunar_sbr_date_renamer_set_format (ThunarSbrDateRenamer *date_renamer,
   if (G_LIKELY (g_strcmp0 (date_renamer->format, format) != 0))
     {
       /* apply the new format */
-      g_free (date_renamer->format);
-      date_renamer->format = g_strdup (format);
+      g_set_str (&date_renamer->format, format);
 
       /* update the renamer */
       thunarx_renamer_changed (THUNARX_RENAMER (date_renamer));

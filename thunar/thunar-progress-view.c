@@ -744,8 +744,7 @@ thunar_progress_view_set_icon_name (ThunarProgressView *view,
   if (g_strcmp0 (view->icon_name, icon_name) == 0)
     return;
 
-  g_free (view->icon_name);
-  view->icon_name = g_strdup (icon_name);
+  g_set_str (&view->icon_name, icon_name);
 
   g_object_notify (G_OBJECT (view), "icon-name");
 }
@@ -761,8 +760,7 @@ thunar_progress_view_set_title (ThunarProgressView *view,
   if (g_strcmp0 (view->title, title) == 0)
     return;
 
-  g_free (view->title);
-  view->title = g_strdup (title);
+  g_set_str (&view->title, title);
 
   g_object_notify (G_OBJECT (view), "title");
 }

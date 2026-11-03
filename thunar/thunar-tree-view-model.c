@@ -2219,8 +2219,7 @@ thunar_tree_view_model_set_date_custom_style (ThunarTreeViewModel *model,
   if (g_strcmp0 (model->date_custom_style, date_custom_style) != 0)
     {
       /* apply the new setting */
-      g_free (model->date_custom_style);
-      model->date_custom_style = g_strdup (date_custom_style);
+      g_set_str (&model->date_custom_style, date_custom_style);
 
       /* notify listeners */
       g_object_notify_by_pspec (G_OBJECT (model), tree_model_props[PROP_DATE_CUSTOM_STYLE]);

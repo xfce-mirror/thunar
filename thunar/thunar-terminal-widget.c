@@ -374,8 +374,7 @@ thunar_terminal_widget_set_color_scheme (ThunarTerminalWidget *self,
   _thunar_return_if_fail (THUNAR_IS_TERMINAL_WIDGET (self));
   _thunar_return_if_fail (scheme != NULL);
 
-  g_free (priv->color_scheme);
-  priv->color_scheme = g_strdup (scheme);
+  g_set_str (&priv->color_scheme, scheme);
   g_object_set (priv->preferences, "terminal-color-scheme", priv->color_scheme, NULL);
   thunar_terminal_widget_apply_color_scheme (self);
 }

@@ -464,11 +464,8 @@ thunarx_renamer_set_help_url (ThunarxRenamer *renamer,
 {
   g_return_if_fail (THUNARX_IS_RENAMER (renamer));
 
-  /* release the previous value */
-  g_free (renamer->priv->help_url);
-
   /* apply the new value */
-  renamer->priv->help_url = g_strdup (help_url);
+  g_set_str (&renamer->priv->help_url, help_url);
 
   /* notify listeners */
   g_object_notify (G_OBJECT (renamer), "help-url");
@@ -509,11 +506,8 @@ thunarx_renamer_set_name (ThunarxRenamer *renamer,
 {
   g_return_if_fail (THUNARX_IS_RENAMER (renamer));
 
-  /* release the previous name */
-  g_free (renamer->priv->name);
-
   /* setup the new name */
-  renamer->priv->name = g_strdup (name);
+  g_set_str (&renamer->priv->name, name);
 
   /* notify listeners */
   g_object_notify (G_OBJECT (renamer), "name");

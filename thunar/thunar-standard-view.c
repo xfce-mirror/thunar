@@ -2075,8 +2075,7 @@ thunar_standard_view_set_loading (ThunarStandardView *standard_view,
       if (G_UNLIKELY (!loading))
         {
           /* If loading already is done, */
-          g_clear_pointer (&statusbar_text, g_free);
-          statusbar_text = g_strdup (_("Loading statusbar information..."));
+          g_set_str (&statusbar_text, _("Loading statusbar information..."));
 
           if (standard_view->priv->scroll_to_file != NULL)
             {
@@ -2159,8 +2158,7 @@ thunar_standard_view_set_statusbar_text (ThunarStandardView *standard_view,
 {
   _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
 
-  g_free (standard_view->priv->statusbar_text);
-  standard_view->priv->statusbar_text = g_strdup (text);
+  g_set_str (&standard_view->priv->statusbar_text, text);
 }
 
 
@@ -5040,8 +5038,7 @@ thunar_standard_view_set_searching (ThunarStandardView *standard_view,
     thunar_standard_view_search_done (standard_view->model, standard_view);
 
   /* save the new query (used for switching between views) */
-  g_free (standard_view->priv->search_query);
-  standard_view->priv->search_query = g_strdup (search_query);
+  g_set_str (&standard_view->priv->search_query, search_query);
 
   /* initiate the search */
   /* set_folder() can emit a large number of row-deleted signals for large folders,

@@ -1459,8 +1459,7 @@ thunar_transfer_job_fill_source_device_info (ThunarTransferJob *transfer_job,
                                             NULL);
   if (file_info != NULL)
     {
-      g_free (transfer_job->source_device_fs_id);
-      transfer_job->source_device_fs_id = g_strdup (g_file_info_get_attribute_string (file_info, G_FILE_ATTRIBUTE_ID_FILESYSTEM));
+      g_set_str (&transfer_job->source_device_fs_id, g_file_info_get_attribute_string (file_info, G_FILE_ATTRIBUTE_ID_FILESYSTEM));
       g_object_unref (file_info);
     }
   transfer_job->is_source_device_local = thunar_g_file_is_on_local_device (file);
@@ -1490,8 +1489,7 @@ thunar_transfer_job_fill_target_device_info (ThunarTransferJob *transfer_job,
                                      NULL);
       if (file_info != NULL)
         {
-          g_free (transfer_job->target_device_fs_id);
-          transfer_job->target_device_fs_id = g_strdup (g_file_info_get_attribute_string (file_info, G_FILE_ATTRIBUTE_ID_FILESYSTEM));
+          g_set_str (&transfer_job->target_device_fs_id, g_file_info_get_attribute_string (file_info, G_FILE_ATTRIBUTE_ID_FILESYSTEM));
           g_object_unref (file_info);
           break;
         }

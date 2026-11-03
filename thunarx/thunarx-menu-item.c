@@ -243,26 +243,22 @@ thunarx_menu_item_set_property (GObject      *object,
   switch (param_id)
     {
     case PROP_NAME:
-      g_free (item->priv->name);
-      item->priv->name = g_strdup (g_value_get_string (value));
+      g_set_str (&item->priv->name, g_value_get_string (value));
       g_object_notify (object, "name");
       break;
 
     case PROP_LABEL:
-      g_free (item->priv->label);
-      item->priv->label = g_strdup (g_value_get_string (value));
+      g_set_str (&item->priv->label, g_value_get_string (value));
       g_object_notify (object, "label");
       break;
 
     case PROP_TOOLTIP:
-      g_free (item->priv->tooltip);
-      item->priv->tooltip = g_strdup (g_value_get_string (value));
+      g_set_str (&item->priv->tooltip, g_value_get_string (value));
       g_object_notify (object, "tooltip");
       break;
 
     case PROP_ICON:
-      g_free (item->priv->icon);
-      item->priv->icon = g_strdup (g_value_get_string (value));
+      g_set_str (&item->priv->icon, g_value_get_string (value));
       g_object_notify (object, "icon");
       break;
 

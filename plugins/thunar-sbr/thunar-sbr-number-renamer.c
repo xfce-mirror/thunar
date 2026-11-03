@@ -606,8 +606,7 @@ thunar_sbr_number_renamer_set_start (ThunarSbrNumberRenamer *number_renamer,
   if (g_strcmp0 (number_renamer->start, start) != 0)
     {
       /* apply the new start */
-      g_free (number_renamer->start);
-      number_renamer->start = g_strdup (start);
+      g_set_str (&number_renamer->start, start);
 
       /* update the renamer */
       thunar_sbr_number_renamer_update (number_renamer);
@@ -653,8 +652,7 @@ thunar_sbr_number_renamer_set_text (ThunarSbrNumberRenamer *number_renamer,
   if (G_LIKELY (g_strcmp0 (number_renamer->text, text) != 0))
     {
       /* apply the new text */
-      g_free (number_renamer->text);
-      number_renamer->text = g_strdup (text);
+      g_set_str (&number_renamer->text, text);
 
       /* update the renamer */
       thunar_sbr_number_renamer_update (number_renamer);
