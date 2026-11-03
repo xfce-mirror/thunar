@@ -314,6 +314,7 @@ thunar_progress_view_dispose (GObject *object)
   if (view->job != NULL)
     {
       thunar_job_cancel (THUNAR_JOB (view->job));
+      g_signal_handlers_disconnect_by_data (view->job, view);
       thunar_progress_view_set_job (view, NULL);
     }
 
