@@ -932,9 +932,9 @@ thunar_renamer_dialog_context_menu (ThunarRenamerDialog *renamer_dialog)
   g_object_ref (G_OBJECT (renamer_dialog));
 
   menu = g_object_new (THUNAR_TYPE_MENU, "menu-type", THUNAR_MENU_TYPE_CONTEXT_RENAMER,
-                       "action_mgr", renamer_dialog->action_mgr,
+                       "action-mgr", renamer_dialog->action_mgr,
                        "tab-support-disabled", TRUE,
-                       "change_directory-support-disabled", TRUE, NULL);
+                       "change-directory-support-disabled", TRUE, NULL);
   thunar_menu_add_sections (menu, THUNAR_MENU_SECTION_OPEN | THUNAR_MENU_SECTION_SENDTO);
 
   /* determine the active renamer */

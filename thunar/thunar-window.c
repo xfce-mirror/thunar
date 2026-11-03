@@ -1490,7 +1490,7 @@ thunar_window_create_menu (ThunarWindow      *window,
 
   item = xfce_gtk_menu_item_new_from_action_entry (get_action_entry (action), G_OBJECT (window), GTK_MENU_SHELL (menu));
 
-  submenu = g_object_new (THUNAR_TYPE_MENU, "menu-type", THUNAR_MENU_TYPE_WINDOW, "action_mgr", window->action_mgr, NULL);
+  submenu = g_object_new (THUNAR_TYPE_MENU, "menu-type", THUNAR_MENU_TYPE_WINDOW, "action-mgr", window->action_mgr, NULL);
   gtk_menu_set_accel_group (GTK_MENU (submenu), window->accel_group);
   gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), GTK_WIDGET (submenu));
   g_signal_connect_swapped (G_OBJECT (submenu), "show", G_CALLBACK (cb_update_menu), window);
@@ -6452,7 +6452,7 @@ thunar_window_update_image_preview (ThunarWindow *window)
           gchar       *file_size;
           gboolean     file_size_binary;
 
-          g_object_get (G_OBJECT (window->preferences), "misc-file_size_binary", &file_size_binary, NULL);
+          g_object_get (G_OBJECT (window->preferences), "misc-file-size-binary", &file_size_binary, NULL);
 
           file_size = thunar_file_get_size_string_formatted (selected_files->data, file_size_binary);
 

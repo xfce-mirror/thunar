@@ -4464,7 +4464,7 @@ thunar_standard_view_context_menu (ThunarStandardView *standard_view)
   window = gtk_widget_get_toplevel (GTK_WIDGET (standard_view));
 
   context_menu = g_object_new (THUNAR_TYPE_MENU, "menu-type", THUNAR_MENU_TYPE_CONTEXT_STANDARD_VIEW,
-                               "action_mgr", thunar_window_get_action_manager (THUNAR_WINDOW (window)), NULL);
+                               "action-mgr", thunar_window_get_action_manager (THUNAR_WINDOW (window)), NULL);
   if (selected_items != NULL)
     {
       thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_OPEN

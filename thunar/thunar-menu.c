@@ -132,7 +132,7 @@ thunar_menu_class_init (ThunarMenuClass *klass)
 
   g_object_class_install_property (gobject_class,
                                    PROP_ACTION_MANAGER,
-                                   g_param_spec_object ("action_mgr",
+                                   g_param_spec_object ("action-mgr",
                                                         "action_mgr",
                                                         "action_mgr",
                                                         THUNAR_TYPE_ACTION_MANAGER,
@@ -156,7 +156,7 @@ thunar_menu_class_init (ThunarMenuClass *klass)
 
   g_object_class_install_property (gobject_class,
                                    PROP_CHANGE_DIRECTORY_SUPPORT_DISABLED,
-                                   g_param_spec_boolean ("change_directory-support-disabled",
+                                   g_param_spec_boolean ("change-directory-support-disabled",
                                                          "change_directory-support-disabled",
                                                          "change_directory-support-disabled",
                                                          FALSE,

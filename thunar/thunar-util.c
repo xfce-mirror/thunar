@@ -1501,7 +1501,7 @@ thunar_util_get_statusbar_text_for_single_file (ThunarFile *file)
 
   preferences = thunar_preferences_get ();
   g_object_get (G_OBJECT (preferences), "misc-date-style", &date_style,
-                "misc_date-custom-style", &date_custom_style,
+                "misc-date-custom-style", &date_custom_style,
                 "misc-status-bar-active-info", &active,
                 "misc-file-size-binary", &show_file_size_binary_format, NULL);
   show_size = thunar_status_bar_info_check_active (active, THUNAR_STATUS_BAR_INFO_SIZE);
