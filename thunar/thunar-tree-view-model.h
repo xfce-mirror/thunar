@@ -95,11 +95,8 @@ thunar_tree_view_model_get_paths_for_pattern (ThunarTreeViewModel *model,
                                               const gchar         *pattern,
                                               gboolean             case_sensitive,
                                               gboolean             match_diacritics);
-ThunarJob *
-thunar_tree_view_model_get_job (ThunarTreeViewModel *model);
 void
-thunar_tree_view_model_set_job (ThunarTreeViewModel *model,
-                                ThunarJob           *job);
+thunar_tree_view_model_stop_search (ThunarTreeViewModel *model);
 void
 thunar_tree_view_model_add_search_files (ThunarTreeViewModel *model,
                                          GList               *files);

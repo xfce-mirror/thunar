@@ -1781,11 +1781,13 @@ thunar_tree_view_model_get_paths_for_files (ThunarTreeViewModel *model,
 
 
 
-ThunarJob *
-thunar_tree_view_model_get_job (ThunarTreeViewModel *model)
+void
+thunar_tree_view_model_stop_search (ThunarTreeViewModel *model)
 {
-  _thunar_return_val_if_fail (THUNAR_IS_TREE_VIEW_MODEL (model), NULL);
-  return THUNAR_TREE_VIEW_MODEL (model)->search_job;
+  _thunar_return_if_fail (THUNAR_IS_TREE_VIEW_MODEL (model));
+
+  if (model->search_job != NULL)
+    thunar_job_cancel (model->search_job);
 }
 
 
@@ -2057,16 +2059,6 @@ thunar_tree_view_model_set_file_size_binary (ThunarTreeViewModel *model,
                               (GtkTreeModelForeachFunc) (void (*) (void)) gtk_tree_model_row_changed,
                               NULL);
     }
-}
-
-
-
-void
-thunar_tree_view_model_set_job (ThunarTreeViewModel *model,
-                                ThunarJob           *job)
-{
-  _thunar_return_if_fail (THUNAR_IS_TREE_VIEW_MODEL (model));
-  THUNAR_TREE_VIEW_MODEL (model)->search_job = job;
 }
 
 
