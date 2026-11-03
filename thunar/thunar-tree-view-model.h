@@ -57,9 +57,6 @@ typedef struct _ThunarTreeViewModel      ThunarTreeViewModel;
 GType
 thunar_tree_view_model_get_type (void);
 
-ThunarTreeViewModel *
-thunar_tree_view_model_new (void);
-
 ThunarFolder *
 thunar_tree_view_model_get_folder (ThunarTreeViewModel *model);
 void
