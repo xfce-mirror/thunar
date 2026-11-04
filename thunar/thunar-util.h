@@ -28,7 +28,7 @@
 
 G_BEGIN_DECLS;
 
-#define ALPHA_BACKDROP 0.5
+#define DEFAULT_ALPHA_BACKDROP 0.5
 #define ALPHA_FOCUSED 1.0
 
 /* if we need an array of size greater
@@ -133,6 +133,10 @@ gchar *
 thunar_util_get_statusbar_text_for_single_file (ThunarFile *file);
 gchar *
 thunar_util_accel_path_to_id (const gchar *accel_path);
+
+gdouble
+thunar_util_get_backdrop_foreground_alpha (GtkStyleContext *context,
+                                           GtkCssProvider  *provider);
 
 G_END_DECLS;
 

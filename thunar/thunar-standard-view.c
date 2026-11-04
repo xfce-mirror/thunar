@@ -486,6 +486,9 @@ struct _ThunarStandardViewPrivate
    * Thus we need to maintain the reference. */
   GtkCssProvider *css_provider;
 
+  /* Opacity for custom-coloured filenames in an inactive window. */
+  gdouble backdrop_foreground_alpha;
+
   GType model_type;
 
   /* Used in order to throttle selection changes to prevent lag */
@@ -1102,6 +1105,7 @@ thunar_standard_view_init (ThunarStandardView *standard_view)
   standard_view->priv->type = 0;
 
   standard_view->priv->css_provider = NULL;
+  standard_view->priv->backdrop_foreground_alpha = DEFAULT_ALPHA_BACKDROP;
 }
 
 static void
@@ -5117,6 +5121,9 @@ thunar_standard_view_highlight_option_changed (ThunarStandardView *standard_view
       g_object_set (G_OBJECT (standard_view->icon_renderer), "border-radius", border_radius, NULL);
       g_object_set (G_OBJECT (standard_view->name_renderer), "border-radius", border_radius, NULL);
 
+      standard_view->priv->backdrop_foreground_alpha =
+      thunar_util_get_backdrop_foreground_alpha (context, standard_view->priv->css_provider);
+
       /* Read selection colours before hiding the GTK selection background. */
       if (thunar_gtk_style_context_is_css_attribute_defined (standard_view->priv->css_provider,
                                                              context, GTK_STATE_FLAG_SELECTED,
@@ -5196,7 +5203,7 @@ thunar_standard_view_cell_layout_data_func (GtkCellLayout   *layout,
     {
       toplevel = gtk_widget_get_toplevel (view);
       if (GTK_IS_WINDOW (toplevel) && !gtk_window_is_active (GTK_WINDOW (toplevel)))
-        foreground_rgba.alpha = ALPHA_BACKDROP;
+        foreground_rgba.alpha = THUNAR_STANDARD_VIEW (view)->priv->backdrop_foreground_alpha;
     }
 
   /* since this function is being used for both icon & name renderers;

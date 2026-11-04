@@ -55,6 +55,7 @@
 
 #include "thunar/thunar-application.h"
 #include "thunar/thunar-folder.h"
+#include "thunar/thunar-gtk-extensions.h"
 #include "thunar/thunar-icon-renderer.h"
 #include "thunar/thunar-io-scan-directory.h"
 #include "thunar/thunar-preferences.h"
@@ -1090,7 +1091,7 @@ thunar_util_clip_view_background (GtkCellRenderer     *cell,
         /* CSS already specifies the opacity, including for backdrop selections. */
         cairo_paint (cr);
       else
-        cairo_paint_with_alpha (cr, window_is_backdrop ? ALPHA_BACKDROP : ALPHA_FOCUSED);
+        cairo_paint_with_alpha (cr, window_is_backdrop ? DEFAULT_ALPHA_BACKDROP : ALPHA_FOCUSED);
     }
 
   g_free (highlight_color);
@@ -1617,4 +1618,29 @@ thunar_util_accel_path_to_id (const gchar *accel_path)
     return NULL;
 
   return g_strdup (p);
+}
+
+
+
+/**
+ * thunar_util_get_backdrop_foreground_alpha:
+ * @context  : a #GtkStyleContext.
+ * @provider : a scratch #GtkCssProvider, not currently attached to @context.
+ *
+ * Checks if a backdrop colour is defined for the passed context.
+ *
+ * Return value: the backdrop alpha value, or DEFAULT_ALPHA_BACKDROP if no colour is defined for that context.
+ **/
+gdouble
+thunar_util_get_backdrop_foreground_alpha (GtkStyleContext *context,
+                                           GtkCssProvider  *provider)
+{
+  GdkRGBA backdrop_color;
+
+  if (!thunar_gtk_style_context_is_css_attribute_defined (provider, context,
+                                                          GTK_STATE_FLAG_BACKDROP, GTK_STYLE_PROPERTY_COLOR))
+    return DEFAULT_ALPHA_BACKDROP;
+
+  gtk_style_context_get_color (context, GTK_STATE_FLAG_BACKDROP, &backdrop_color);
+  return backdrop_color.alpha;
 }
