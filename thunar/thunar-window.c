@@ -943,8 +943,17 @@ thunar_window_paned_notebooks_destroy (GtkWidget    *paned_notebooks,
                                        GtkWidget    *widget,
                                        ThunarWindow *window)
 {
-  g_clear_pointer (&window->notebook_left, gtk_widget_destroy);
-  g_clear_pointer (&window->notebook_right, gtk_widget_destroy);
+  if (window->notebook_left != NULL)
+    {
+      g_signal_handlers_disconnect_by_data (window->notebook_left, window);
+      g_clear_pointer (&window->notebook_left, gtk_widget_destroy);
+    }
+
+  if (window->notebook_right != NULL)
+    {
+      g_signal_handlers_disconnect_by_data (window->notebook_right, window);
+      g_clear_pointer (&window->notebook_right, gtk_widget_destroy);
+    }
 }
 
 
