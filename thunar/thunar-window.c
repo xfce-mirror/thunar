@@ -3031,6 +3031,33 @@ _set_initial_terminal_height (GtkWidget *paned, GtkAllocation *allocation, gpoin
 
 
 static void
+thunar_window_notebook_update_view_for_page (ThunarWindow *window,
+                                             gint          current_page_n,
+                                             GtkWidget    *view)
+{
+  GtkWidget *page = gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_selected), current_page_n);
+
+  GtkWidget *label = g_object_get_data (G_OBJECT (page), "label");
+  GtkWidget *spinner = g_object_get_data (G_OBJECT (page), "spinner");
+
+
+  g_object_set_data (G_OBJECT (label), "window", window);
+  g_object_set_data (G_OBJECT (label), "view", view);
+  g_object_set_data (G_OBJECT (label), "binding", NULL);
+
+  g_object_bind_property (G_OBJECT (view), "full-parsed-path", G_OBJECT (label), "tooltip-text", G_BINDING_SYNC_CREATE);
+
+  g_object_bind_property (G_OBJECT (view), "searching",
+                          G_OBJECT (spinner), "active",
+                          G_BINDING_SYNC_CREATE);
+  g_object_bind_property (G_OBJECT (view), "loading",
+                          G_OBJECT (spinner), "active",
+                          G_BINDING_SYNC_CREATE);
+
+  thunar_window_notebook_update_title (label);
+}
+
+static void
 thunar_window_notebook_insert_page (ThunarWindow *window,
                                     gint          position,
                                     GtkWidget    *view)
@@ -3054,14 +3081,8 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
 
   label = gtk_label_new (NULL);
 
-  g_object_set_data (G_OBJECT (label), "window", window);
-  g_object_set_data (G_OBJECT (label), "view", view);
-  g_object_set_data (G_OBJECT (label), "binding", NULL);
-  thunar_window_notebook_update_title (label);
-
   g_signal_connect_object (window->preferences, "notify::misc-full-path-in-tab-title", G_CALLBACK (thunar_window_notebook_update_title), label, G_CONNECT_SWAPPED);
 
-  g_object_bind_property (G_OBJECT (view), "full-parsed-path", G_OBJECT (label), "tooltip-text", G_BINDING_SYNC_CREATE);
   gtk_widget_set_has_tooltip (label, TRUE);
   gtk_label_set_xalign (GTK_LABEL (label), 0.0f);
   gtk_widget_set_margin_start (GTK_WIDGET (label), 3);
@@ -3079,13 +3100,6 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   g_object_bind_property (G_OBJECT (spinner), "active",
                           G_OBJECT (spinner), "visible",
                           G_BINDING_SYNC_CREATE);
-  g_object_bind_property (G_OBJECT (view), "searching",
-                          G_OBJECT (spinner), "active",
-                          G_BINDING_SYNC_CREATE);
-  g_object_bind_property (G_OBJECT (view), "loading",
-                          G_OBJECT (spinner), "active",
-                          G_BINDING_SYNC_CREATE);
-
   button = gtk_button_new ();
   gtk_box_pack_start (GTK_BOX (label_box), button, FALSE, FALSE, 0);
   gtk_widget_set_can_default (button, FALSE);
@@ -3133,6 +3147,11 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (window->notebook_selected), tab_content_paned, TRUE);
   gtk_notebook_set_tab_detachable (GTK_NOTEBOOK (window->notebook_selected), tab_content_paned, TRUE);
   gtk_widget_show_all (tab_content_paned);
+
+  /* Link relevant widgets to the tab and update it according to the used view */
+  g_object_set_data (G_OBJECT (tab_content_paned), "label", label);
+  g_object_set_data (G_OBJECT (tab_content_paned), "spinner", spinner);
+  thunar_window_notebook_update_view_for_page (window, position, view);
 
 #ifdef HAVE_VTE
   /* Connect the one-shot handler to set the initial terminal height after layout. */
@@ -4605,6 +4624,7 @@ thunar_window_replace_view (ThunarWindow *window,
   ThunarFile *file = NULL;
   ThunarFile *current_directory = NULL;
   GtkWidget  *new_view;
+  gint        page_num;
 
   _thunar_return_if_fail (view_type != G_TYPE_NONE);
 
@@ -4676,6 +4696,10 @@ thunar_window_replace_view (ThunarWindow *window,
   /* If the replaced view was the active one, update the main window view pointer. */
   if (view_to_replace == window->view)
     thunar_window_switch_current_view (window, new_view, grab_focus);
+
+  /* re-bind the tab bindings to the new view */
+  page_num = gtk_notebook_get_current_page (GTK_NOTEBOOK (window->notebook_selected));
+  thunar_window_notebook_update_view_for_page (window, page_num, new_view);
 
   /* scroll to the previously visible file in the old view */
   if (G_UNLIKELY (file != NULL))
