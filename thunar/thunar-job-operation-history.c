@@ -469,7 +469,7 @@ thunar_job_operation_history_redo (GtkWindow *parent)
   operation_canceled = thunar_job_operation_execute (operation_marker, &err);
 
   if (err == NULL && !operation_canceled)
-    thunar_notify_undo (operation_marker);
+    thunar_notify_redo (operation_marker);
 
   if (err != NULL)
     {
