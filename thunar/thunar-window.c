@@ -7190,7 +7190,7 @@ thunar_window_location_toolbar_create (ThunarWindow *window)
   thunar_window_create_toolbar_item_from_action (window, THUNAR_WINDOW_ACTION_RELOAD, item_order++);
   window->location_toolbar_item_search = thunar_window_create_toolbar_toggle_item_from_action (window, THUNAR_WINDOW_ACTION_SEARCH, window->search_mode, item_order++);
 
-  /* add custom actions to the toolbar */
+  /* add custom actions and extension menu items to the toolbar */
   thunar_window_location_toolbar_add_ucas (window);
 
   /* display the toolbar */
@@ -7239,8 +7239,8 @@ thunar_window_update_location_toolbar_icons (ThunarWindow *window)
       gchar     *icon = g_object_get_data (G_OBJECT (item), "icon");
       gchar     *id = g_object_get_data (G_OBJECT (item), "id");
 
-      /* skip custom actions */
-      if (g_str_has_prefix (id, "uca-action"))
+      /* skip custom actions and extension menu items */
+      if (thunar_is_plugin_action_id (id))
         continue;
 
       if (GTK_IS_TOOL_BUTTON (item))
@@ -7280,6 +7280,23 @@ thunar_window_update_location_toolbar_icons (ThunarWindow *window)
 
 
 
+static gboolean
+thunar_window_location_toolbar_has_item (ThunarWindow *window,
+                                         const gchar  *id)
+{
+  GList   *children, *lp;
+  gboolean found = FALSE;
+
+  children = gtk_container_get_children (GTK_CONTAINER (window->location_toolbar));
+  for (lp = children; lp != NULL && !found; lp = lp->next)
+    found = g_strcmp0 (g_object_get_data (G_OBJECT (lp->data), "id"), id) == 0;
+  g_list_free (children);
+
+  return found;
+}
+
+
+
 static void
 _thunar_window_location_toolbar_add_ucas_menu_items (ThunarWindow *window,
                                                      GList        *thunarx_menu_items,
@@ -7306,19 +7323,26 @@ _thunar_window_location_toolbar_add_ucas_menu_items (ThunarWindow *window,
         }
       else
         {
-          if (g_str_has_prefix (name, "uca-action") == TRUE)
+          gchar *id = thunar_normalize_plugin_action_id (name);
+
+          /* skip names with ':' or ',', they would break the "last-toolbar-items"
+           * format; skip names which are already in the toolbar, e.g. from another
+           * provider */
+          if ((name == NULL || strpbrk (name, ":,") == NULL)
+              && !thunar_window_location_toolbar_has_item (window, id))
             {
               GtkWidget *toolbar_item;
               guint     *item_order;
 
               toolbar_item = thunar_window_location_toolbar_add_uca (window, lp_item->data);
-              g_object_set_data_full (G_OBJECT (toolbar_item), "id", g_strdup (name), g_free);
+              g_object_set_data_full (G_OBJECT (toolbar_item), "id", g_steal_pointer (&id), g_free);
               g_object_set_data_full (G_OBJECT (toolbar_item), "label", g_strdup (label_text), g_free);
               g_object_set_data_full (G_OBJECT (toolbar_item), "icon", g_strdup (icon_name), g_free);
               item_order = g_new (guint, 1);
               *item_order = (*item_count)++;
               g_object_set_data_full (G_OBJECT (toolbar_item), "default-order", item_order, g_free);
             }
+          g_free (id);
         }
 
       g_free (name);
