@@ -6723,17 +6723,20 @@ uca_activation_callback_free (gpointer  data,
 
 
 
-static void
+/* returns TRUE when an item named @action_name was found, even if it was not activated */
+static gboolean
 _thunar_window_check_activate_toolbar_uca_for_menu_items (GList       *thunarx_menu_items,
                                                           const gchar *action_name)
 {
   GList       *lp_item;
   gchar       *name;
+  gboolean     sensitive;
+  gboolean     found = FALSE;
   ThunarxMenu *submenu;
 
-  for (lp_item = thunarx_menu_items; lp_item != NULL; lp_item = lp_item->next)
+  for (lp_item = thunarx_menu_items; lp_item != NULL && !found; lp_item = lp_item->next)
     {
-      g_object_get (G_OBJECT (lp_item->data), "name", &name, "menu", &submenu, NULL);
+      g_object_get (G_OBJECT (lp_item->data), "name", &name, "sensitive", &sensitive, "menu", &submenu, NULL);
 
       if (submenu != NULL)
         {
@@ -6741,19 +6744,23 @@ _thunar_window_check_activate_toolbar_uca_for_menu_items (GList       *thunarx_m
           GList *thunarx_submenu_items = thunarx_menu_get_items (submenu);
           if (thunarx_submenu_items != NULL)
             {
-              _thunar_window_check_activate_toolbar_uca_for_menu_items (thunarx_submenu_items, action_name);
+              found = _thunar_window_check_activate_toolbar_uca_for_menu_items (thunarx_submenu_items, action_name);
               thunarx_menu_item_list_free (thunarx_submenu_items);
             }
           g_object_unref (submenu);
         }
-      else
+      else if (g_strcmp0 (action_name, name) == 0)
         {
-          if (g_strcmp0 (action_name, name) == 0)
+          /* like the context menu, do not run items the provider made insensitive */
+          if (sensitive)
             thunarx_menu_item_activate (lp_item->data);
+          found = TRUE;
         }
 
       g_free (name);
     }
+
+  return found;
 }
 
 
@@ -6767,6 +6774,7 @@ thunar_window_check_activate_toolbar_uca (UCAActivation *data)
   GList                  *providers;
   GList                  *thunarx_menu_items = NULL;
   GList                  *lp_provider;
+  gboolean                found = FALSE;
 
   /* load the menu providers from the provider factory */
   provider_factory = thunarx_provider_factory_get_default ();
@@ -6777,11 +6785,12 @@ thunar_window_check_activate_toolbar_uca (UCAActivation *data)
     return;
 
   /* load the menu items offered by the menu providers */
-  for (lp_provider = providers; lp_provider != NULL; lp_provider = lp_provider->next)
+  for (lp_provider = providers; lp_provider != NULL && !found; lp_provider = lp_provider->next)
     {
       thunarx_menu_items = thunarx_menu_provider_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window), THUNARX_FILE_INFO (window->current_directory));
 
-      _thunar_window_check_activate_toolbar_uca_for_menu_items (thunarx_menu_items, action_name);
+      /* only the first item with this name, the toolbar holds each id once */
+      found = _thunar_window_check_activate_toolbar_uca_for_menu_items (thunarx_menu_items, action_name);
 
       g_list_free_full (thunarx_menu_items, g_object_unref);
     }
