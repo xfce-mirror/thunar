@@ -149,6 +149,7 @@ enum
   PROP_MISC_SUPPORT_OVERLAY_SCROLLING,
   PROP_SMART_SORT,
   PROP_MISC_FILE_DRAG_MODE,
+  PROP_MISC_PASSWORD_SAVE,
   PROP_MISC_TEXT_SIZE_FOLLOWS_ZOOM_LEVEL,
 #ifdef HAVE_VTE
   PROP_TERMINAL_HEIGHT,
@@ -1530,6 +1531,19 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      NULL,
                      THUNAR_TYPE_FILE_DRAG_MODE,
                      THUNAR_FILE_DRAG_MODE_MENU_ALWAYS,
+                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  /**
+   * ThunarPreferences:misc-password-save:
+   *
+   * Controls whether passwords are saved when mounting encrypted volumes
+   **/
+  preferences_props[PROP_MISC_PASSWORD_SAVE] =
+  g_param_spec_enum ("misc-password-save",
+                     "MiscPasswordSave",
+                     NULL,
+                     G_TYPE_PASSWORD_SAVE,
+                     G_PASSWORD_SAVE_FOR_SESSION,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**

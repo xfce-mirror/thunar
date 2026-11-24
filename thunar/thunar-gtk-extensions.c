@@ -25,6 +25,7 @@
 
 #include "thunar/thunar-action-manager.h"
 #include "thunar/thunar-gtk-extensions.h"
+#include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-util.h"
 #include "thunarx/thunarx.h"
@@ -591,11 +592,15 @@ thunar_gtk_mount_operation_new (gpointer parent)
 {
   GMountOperation *operation;
   GtkWindow       *window;
+  GPasswordSave    password_save;
+  g_autoptr (ThunarPreferences) preferences = thunar_preferences_get ();
 
   window = thunar_util_find_associated_window (parent);
 
+  g_object_get (preferences, "misc-password-save", &password_save, NULL);
+
   operation = gtk_mount_operation_new (window);
-  g_mount_operation_set_password_save (G_MOUNT_OPERATION (operation), G_PASSWORD_SAVE_FOR_SESSION);
+  g_mount_operation_set_password_save (operation, password_save);
 
   /* If a specific screen is requested, we spawn the dialog on that screen */
   if (G_UNLIKELY (parent != NULL && GDK_IS_SCREEN (parent)))
