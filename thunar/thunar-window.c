@@ -6090,16 +6090,20 @@ thunar_window_update_standalone_image_preview (ThunarWindow *window)
 
   if (window->preview_image_pixbuf != NULL)
     {
-      const gchar *display_name = thunar_file_get_display_name (selected_files->data);
-      gchar       *file_size = thunar_file_get_size_string_formatted (selected_files->data, file_size_binary);
-
       image_preview_update (window->right_pane, NULL, window->right_pane_preview_image);
-      if (display_name != NULL)
-        gtk_label_set_text (GTK_LABEL (window->right_pane_image_label), display_name);
-      gtk_widget_show (window->right_pane_size_label);
-      gtk_label_set_text (GTK_LABEL (window->right_pane_size_value), file_size);
 
-      g_free (file_size);
+      if (selected_files != NULL)
+        {
+          const gchar *display_name = thunar_file_get_display_name (selected_files->data);
+          gchar       *file_size = thunar_file_get_size_string_formatted (selected_files->data, file_size_binary);
+
+          if (display_name != NULL)
+            gtk_label_set_text (GTK_LABEL (window->right_pane_image_label), display_name);
+          gtk_widget_show (window->right_pane_size_label);
+          gtk_label_set_text (GTK_LABEL (window->right_pane_size_value), file_size);
+
+          g_free (file_size);
+        }
     }
   else
     {
