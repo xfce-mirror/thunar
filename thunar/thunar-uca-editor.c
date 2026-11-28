@@ -34,6 +34,8 @@
 
 
 
+static void
+thunar_uca_editor_validate (ThunarUcaEditor *uca_editor);
 static const gchar *
 thunar_uca_editor_get_icon_name (const ThunarUcaEditor *uca_editor);
 static void
@@ -140,6 +142,7 @@ thunar_uca_editor_class_init (ThunarUcaEditorClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, thunar_uca_editor_command_clicked);
   gtk_widget_class_bind_template_callback (widget_class, thunar_uca_editor_shortcut_clicked);
   gtk_widget_class_bind_template_callback (widget_class, thunar_uca_editor_shortcut_clear_clicked);
+  gtk_widget_class_bind_template_callback (widget_class, thunar_uca_editor_validate);
 }
 
 
@@ -154,6 +157,9 @@ thunar_uca_editor_init (ThunarUcaEditor *uca_editor)
   gtk_dialog_add_button (GTK_DIALOG (uca_editor), _("_Cancel"), GTK_RESPONSE_CANCEL);
   gtk_dialog_add_button (GTK_DIALOG (uca_editor), _("_OK"), GTK_RESPONSE_OK);
   gtk_dialog_set_default_response (GTK_DIALOG (uca_editor), GTK_RESPONSE_OK);
+
+  /* initial validation */
+  thunar_uca_editor_validate (uca_editor);
 }
 
 
@@ -471,6 +477,19 @@ thunar_uca_editor_icon_clicked (ThunarUcaEditor *uca_editor)
 
   /* destroy the chooser */
   gtk_widget_destroy (chooser);
+}
+
+
+
+static void
+thunar_uca_editor_validate (ThunarUcaEditor *uca_editor)
+{
+  gboolean valid = TRUE;
+
+  if (gtk_entry_get_text_length (GTK_ENTRY (uca_editor->name_entry)) == 0)
+    valid = FALSE;
+
+  gtk_dialog_set_response_sensitive (GTK_DIALOG (uca_editor), GTK_RESPONSE_OK, valid);
 }
 
 

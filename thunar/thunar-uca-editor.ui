@@ -63,6 +63,7 @@
                     <property name="tooltip-text" translatable="yes">The name of the action that will be displayed in the context menu.</property>
                     <property name="hexpand">True</property>
                     <property name="activates-default">True</property>
+                    <signal name="notify::text" handler="thunar_uca_editor_validate" swapped="yes"/>
                   </object>
                   <packing>
                     <property name="left-attach">1</property>
