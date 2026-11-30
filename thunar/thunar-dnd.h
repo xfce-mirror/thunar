@@ -37,6 +37,16 @@ thunar_dnd_perform (GtkWidget    *widget,
                     GdkDragAction action,
                     GClosure     *new_files_closure);
 
+gchar *
+thunar_dnd_get_octet_stream_name (GdkAtom target);
+
+gboolean
+thunar_dnd_is_octet_stream_target (GdkAtom target);
+
+GdkAtom
+thunar_dnd_find_drop_target (GtkWidget      *widget,
+                             GdkDragContext *context);
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_DND_H__ */

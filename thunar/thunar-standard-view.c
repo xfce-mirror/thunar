@@ -3423,14 +3423,23 @@ thunar_standard_view_drag_drop (GtkWidget          *view,
                                 guint               timestamp,
                                 ThunarStandardView *standard_view)
 {
-  ThunarFile *file = NULL;
-  GdkAtom     target;
-  guchar     *prop_text;
-  GFile      *path;
-  gchar      *uri = NULL;
-  gint        prop_len;
+  ThunarFile    *file = NULL;
+  GdkAtom        target;
+  GtkTargetList *targets;
+  guchar        *prop_text;
+  GFile         *path;
+  gchar         *uri = NULL;
+  gint           prop_len;
 
-  target = gtk_drag_dest_find_target (view, context, NULL);
+  target = thunar_dnd_find_drop_target (view, context);
+  if (thunar_dnd_is_octet_stream_target (target))
+    {
+      /* GTK only delivers drop data for targets in the destination target list,
+       * the named target is removed again in drag_data_received() */
+      targets = gtk_drag_dest_get_target_list (view);
+      gtk_target_list_add (targets, target, 0, TARGET_APPLICATION_OCTET_STREAM);
+    }
+
   if (G_UNLIKELY (target == GDK_NONE))
     {
       /* we cannot handle the drag data */
@@ -3709,17 +3718,19 @@ thunar_standard_view_receive_application_octet_stream (GdkDragContext     *conte
     return FALSE;
 
   /* determine filename */
-  if (gdk_property_get (gdk_drag_context_get_source_window (context),
-                        gdk_atom_intern ("XdndDirectSave0", FALSE),
-                        gdk_atom_intern ("text/plain", FALSE), 0, 1024,
-                        FALSE, NULL, NULL, &length,
-                        (guchar **) &filename)
+  filename = thunar_dnd_get_octet_stream_name (gtk_selection_data_get_target (selection_data));
+  if (filename == NULL
+      && gdk_property_get (gdk_drag_context_get_source_window (context),
+                           gdk_atom_intern ("XdndDirectSave0", FALSE),
+                           gdk_atom_intern ("text/plain", FALSE), 0, 1024,
+                           FALSE, NULL, NULL, &length,
+                           (guchar **) &filename)
       && length > 0)
     {
       filename = g_realloc (filename, length + 1);
       filename[length] = '\0';
     }
-  else
+  else if (filename == NULL)
     filename = g_strdup (_("Untitled document"));
 
   /* determine filepath */
@@ -3872,7 +3883,13 @@ thunar_standard_view_drag_data_received (GtkWidget          *view,
       else if (G_UNLIKELY (info == TARGET_NETSCAPE_URL))
         succeed = thunar_standard_view_receive_netscape_url (view, context, x, y, selection_data, standard_view);
       else if (G_UNLIKELY (info == TARGET_APPLICATION_OCTET_STREAM))
-        succeed = thunar_standard_view_receive_application_octet_stream (context, x, y, selection_data, standard_view);
+        {
+          succeed = thunar_standard_view_receive_application_octet_stream (context, x, y, selection_data, standard_view);
+
+          /* remove the named target added in drag_drop() */
+          if (thunar_dnd_is_octet_stream_target (gtk_selection_data_get_target (selection_data)))
+            gtk_target_list_remove (gtk_drag_dest_get_target_list (view), gtk_selection_data_get_target (selection_data));
+        }
       else if (G_LIKELY (info == TARGET_TEXT_URI_LIST))
         succeed = thunar_standard_view_receive_text_uri_list (context, x, y, selection_data, timestamp, standard_view);
 
@@ -3940,7 +3957,7 @@ thunar_standard_view_drag_motion (GtkWidget          *view,
   if (G_UNLIKELY (!standard_view->priv->drop_data_ready))
     {
       /* check if we can handle that drag data (yet?) */
-      target = gtk_drag_dest_find_target (view, context, NULL);
+      target = thunar_dnd_find_drop_target (view, context);
 
       /* case 1: text/uri-list */
       if (target == gdk_atom_intern_static_string ("text/uri-list"))
@@ -3962,7 +3979,9 @@ thunar_standard_view_drag_motion (GtkWidget          *view,
                         && thunar_file_is_directory (file)
                         && thunar_file_is_writable (file)))
             {
-              action = gdk_drag_context_get_suggested_action (context);
+              action = thunar_dnd_is_octet_stream_target (target)
+                       ? GDK_ACTION_COPY
+                       : gdk_drag_context_get_suggested_action (context);
             }
 
           /* reset path if we cannot drop */

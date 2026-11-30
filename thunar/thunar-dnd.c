@@ -281,3 +281,86 @@ thunar_dnd_perform (GtkWidget    *widget,
 
   return succeed;
 }
+
+
+
+/**
+ * thunar_dnd_get_octet_stream_name:
+ * @target : a #GdkAtom offered by the drag source.
+ *
+ * Chromium-based browsers on Wayland offer dragged images as
+ * application/octet-stream;name="file.png". Returns the file name from
+ * such a @target, or %NULL if @target has none or it is not a plain file
+ * name. The caller must free the result.
+ *
+ * Return value: the file name, or %NULL.
+ **/
+gchar *
+thunar_dnd_get_octet_stream_name (GdkAtom target)
+{
+  static const gchar prefix[] = "application/octet-stream;name=\"";
+  gchar             *type = gdk_atom_name (target);
+  gchar             *name = NULL;
+  gsize              length = strlen (type);
+
+  if (length > sizeof (prefix) && g_str_has_prefix (type, prefix) && type[length - 1] == '"')
+    {
+      type[length - 1] = '\0';
+      name = g_strcompress (type + sizeof (prefix) - 1);
+    }
+  g_free (type);
+
+  /* only accept a plain file name, so the drop cannot write outside the target folder */
+  if (name != NULL && (strchr (name, G_DIR_SEPARATOR) != NULL || strcmp (name, ".") == 0 || strcmp (name, "..") == 0))
+    g_clear_pointer (&name, g_free);
+
+  return name;
+}
+
+
+
+/**
+ * thunar_dnd_is_octet_stream_target:
+ * @target : a #GdkAtom offered by the drag source.
+ *
+ * Return value: %TRUE if @target is an application/octet-stream target
+ *               with a usable file name, see thunar_dnd_get_octet_stream_name().
+ **/
+gboolean
+thunar_dnd_is_octet_stream_target (GdkAtom target)
+{
+  gchar   *name = thunar_dnd_get_octet_stream_name (target);
+  gboolean found = name != NULL;
+
+  g_free (name);
+  return found;
+}
+
+
+
+/**
+ * thunar_dnd_find_drop_target:
+ * @widget  : the drop destination #GtkWidget.
+ * @context : the #GdkDragContext of the drag.
+ *
+ * Like gtk_drag_dest_find_target(), but also finds the named
+ * application/octet-stream target offered by Chromium-based browsers on
+ * Wayland, which the destination target list cannot match.
+ *
+ * Return value: the target to use, or %GDK_NONE.
+ **/
+GdkAtom
+thunar_dnd_find_drop_target (GtkWidget      *widget,
+                             GdkDragContext *context)
+{
+  GdkAtom target = gtk_drag_dest_find_target (widget, context, NULL);
+
+  if (target != GDK_NONE && target != gdk_atom_intern_static_string ("application/octet-stream"))
+    return target;
+
+  for (GList *lp = gdk_drag_context_list_targets (context); lp != NULL; lp = lp->next)
+    if (thunar_dnd_is_octet_stream_target (GDK_POINTER_TO_ATOM (lp->data)))
+      return GDK_POINTER_TO_ATOM (lp->data);
+
+  return target;
+}
