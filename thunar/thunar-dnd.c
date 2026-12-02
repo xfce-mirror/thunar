@@ -311,7 +311,7 @@ thunar_dnd_get_octet_stream_name (GdkAtom target)
   g_free (type);
 
   /* only accept a plain file name, so the drop cannot write outside the target folder */
-  if (name != NULL && (strchr (name, G_DIR_SEPARATOR) != NULL || strcmp (name, ".") == 0 || strcmp (name, "..") == 0))
+  if (xfce_str_is_empty (name) || strchr (name, G_DIR_SEPARATOR) != NULL || strcmp (name, ".") == 0 || strcmp (name, "..") == 0)
     g_clear_pointer (&name, g_free);
 
   return name;
