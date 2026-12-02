@@ -250,6 +250,7 @@ static const GtkTargetEntry drag_targets[] = {
 static const GtkTargetEntry drop_targets[] = {
   { "GTK_TREE_MODEL_ROW", GTK_TARGET_SAME_WIDGET, GTK_TREE_MODEL_ROW },
   { "text/uri-list", 0, TEXT_URI_LIST },
+  { THUNAR_DND_MOZ_FILE_PROMISE_URL, 0, TEXT_URI_LIST },
 };
 
 /* #XfceGtkActionEntrys provided by this widget */
@@ -800,15 +801,28 @@ thunar_shortcuts_view_drag_data_received (GtkWidget        *widget,
   GtkTreeIter             iter;
   ThunarFile             *file;
   gboolean                succeed = FALSE;
+  ThunarDndUpdateStatus   status;
 
   _thunar_return_if_fail (THUNAR_IS_SHORTCUTS_VIEW (view));
 
   /* check if we don't already know the drop data */
   if (G_LIKELY (!view->drop_data_ready))
     {
-      /* extract the URI list from the selection data (if valid) */
-      if (info == TEXT_URI_LIST && gtk_selection_data_get_format (selection_data) == 8 && gtk_selection_data_get_length (selection_data) > 0)
-        view->drop_file_list = thunar_g_file_list_new_from_string ((const gchar *) gtk_selection_data_get_data (selection_data));
+      /* update the URI list from the selection data */
+      if (info == TEXT_URI_LIST)
+        {
+          status = thunar_dnd_update_file_list (context, selection_data, &view->drop_file_list);
+          /* ask Firefox for the image address, it arrives in a later "drag-data-received" */
+          if (status == THUNAR_DND_DRAG_DATA_MISSING)
+            gtk_drag_get_data (widget, context, gdk_atom_intern_static_string (THUNAR_DND_MOZ_FILE_PROMISE_URL), timestamp);
+          if (status != THUNAR_DND_SOURCE_LIST_UPDATED)
+            {
+              /* still waiting for the Firefox data: answer the drag motion with "no drop here for now" */
+              if (!view->drop_occurred)
+                gdk_drag_status (context, 0, timestamp);
+              return;
+            }
+        }
 
       /* reset the state */
       view->drop_data_ready = TRUE;
@@ -1073,7 +1087,7 @@ thunar_shortcuts_view_drag_leave (GtkWidget      *widget,
   g_object_set (G_OBJECT (view->icon_renderer), "drop-file", NULL, NULL);
 
   /* reset the "drop data ready" status and free the URI list */
-  if (G_LIKELY (view->drop_data_ready))
+  if (G_LIKELY (view->drop_data_ready || view->drop_file_list != NULL))
     {
       thunar_g_list_free_full (view->drop_file_list);
       view->drop_data_ready = FALSE;

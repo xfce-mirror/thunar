@@ -534,6 +534,7 @@ static const GtkTargetEntry drop_targets[] =
   { "application/octet-stream", 0, TARGET_APPLICATION_OCTET_STREAM, },
   { "XdndDirectSave0", 0, TARGET_XDND_DIRECT_SAVE0, },
   { "_NETSCAPE_URL", 0, TARGET_NETSCAPE_URL, },
+  { THUNAR_DND_MOZ_FILE_PROMISE_URL, 0, TARGET_TEXT_URI_LIST, },
 };
 /* clang-format on */
 
@@ -3861,15 +3862,21 @@ thunar_standard_view_drag_data_received (GtkWidget          *view,
                                          guint               timestamp,
                                          ThunarStandardView *standard_view)
 {
-  gboolean succeed = FALSE;
+  gboolean              succeed = FALSE;
+  ThunarDndUpdateStatus status;
 
   /* check if we don't already know the drop data */
   if (G_LIKELY (!standard_view->priv->drop_data_ready))
     {
-      /* extract the URI list from the selection data (if valid) */
-      if (info == TARGET_TEXT_URI_LIST && gtk_selection_data_get_format (selection_data) == 8 && gtk_selection_data_get_length (selection_data) > 0)
+      /* update the URI list from the selection data */
+      if (info == TARGET_TEXT_URI_LIST)
         {
-          standard_view->priv->drop_file_list = thunar_g_file_list_new_from_string ((gchar *) gtk_selection_data_get_data (selection_data));
+          status = thunar_dnd_update_file_list (context, selection_data, &standard_view->priv->drop_file_list);
+          /* ask Firefox for the image address, it arrives in a later "drag-data-received" */
+          if (status == THUNAR_DND_DRAG_DATA_MISSING)
+            gtk_drag_get_data (view, context, gdk_atom_intern_static_string (THUNAR_DND_MOZ_FILE_PROMISE_URL), timestamp);
+          if (status != THUNAR_DND_SOURCE_LIST_UPDATED)
+            return;
 
           /* reset the state */
           standard_view->priv->drop_data_ready = TRUE;
@@ -3933,7 +3940,7 @@ thunar_standard_view_drag_leave (GtkWidget          *widget,
     }
 
   /* reset the "drop data ready" status and free the URI list */
-  if (G_LIKELY (standard_view->priv->drop_data_ready))
+  if (G_LIKELY (standard_view->priv->drop_data_ready || standard_view->priv->drop_file_list != NULL))
     {
       g_clear_pointer (&standard_view->priv->drop_file_list, thunar_g_list_free_full);
       standard_view->priv->drop_data_ready = FALSE;

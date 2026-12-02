@@ -265,6 +265,8 @@ thunar_location_button_init (ThunarLocationButton *button)
   gtk_drag_source_set (GTK_WIDGET (button), GDK_BUTTON1_MASK, drag_targets, G_N_ELEMENTS (drag_targets), GDK_ACTION_LINK);
   gtk_drag_dest_set (GTK_WIDGET (button), GTK_DEST_DEFAULT_HIGHLIGHT | GTK_DEST_DEFAULT_MOTION, drag_targets,
                      G_N_ELEMENTS (drag_targets), GDK_ACTION_ASK | GDK_ACTION_COPY | GDK_ACTION_LINK | GDK_ACTION_MOVE);
+  /* also accept the image address Firefox offers next to text/uri-list */
+  gtk_target_list_add (gtk_drag_dest_get_target_list (GTK_WIDGET (button)), gdk_atom_intern_static_string (THUNAR_DND_MOZ_FILE_PROMISE_URL), 0, 0);
   g_signal_connect (G_OBJECT (button), "button-press-event", G_CALLBACK (thunar_location_button_button_press_event), NULL);
   g_signal_connect (G_OBJECT (button), "button-release-event", G_CALLBACK (thunar_location_button_button_release_event), NULL);
   g_signal_connect (G_OBJECT (button), "drag-drop", G_CALLBACK (thunar_location_button_drag_drop), NULL);
@@ -701,13 +703,18 @@ thunar_location_button_drag_data_received (GtkWidget        *button,
   GdkDragAction         action;
   gboolean              succeed = FALSE;
   ThunarLocationButton *location_button = THUNAR_LOCATION_BUTTON (button);
+  ThunarDndUpdateStatus status;
 
   /* check if we don't already know the drop data */
   if (G_LIKELY (!location_button->drop_data_ready))
     {
-      /* extract the URI list from the selection data (if valid) */
-      if (gtk_selection_data_get_format (selection_data) == 8 && gtk_selection_data_get_length (selection_data) > 0)
-        location_button->drop_file_list = thunar_g_file_list_new_from_string ((const gchar *) gtk_selection_data_get_data (selection_data));
+      /* update the URI list from the selection data */
+      status = thunar_dnd_update_file_list (context, selection_data, &location_button->drop_file_list);
+      /* ask Firefox for the image address, it arrives in a later "drag-data-received" */
+      if (status == THUNAR_DND_DRAG_DATA_MISSING)
+        gtk_drag_get_data (button, context, gdk_atom_intern_static_string (THUNAR_DND_MOZ_FILE_PROMISE_URL), timestamp);
+      if (status != THUNAR_DND_SOURCE_LIST_UPDATED)
+        return;
 
       /* reset the state */
       location_button->drop_data_ready = TRUE;
@@ -767,7 +774,7 @@ thunar_location_button_drag_leave (GtkWidget      *button,
     }
 
   /* reset the "drop data ready" status and free the path list */
-  if (G_LIKELY (location_button->drop_data_ready))
+  if (G_LIKELY (location_button->drop_data_ready || location_button->drop_file_list != NULL))
     {
       thunar_g_list_free_full (location_button->drop_file_list);
       location_button->drop_data_ready = FALSE;

@@ -364,3 +364,65 @@ thunar_dnd_find_drop_target (GtkWidget      *widget,
 
   return target;
 }
+
+
+
+/**
+ * thunar_dnd_update_file_list:
+ * @context               : the #GdkDragContext of the drag.
+ * @selection_data        : the received text/uri-list or
+ *                          application/x-moz-file-promise-url data.
+ * @drag_source_file_list : the list of dragged #GFile<!---->s, updated in place.
+ *
+ * Replaces @drag_source_file_list with the files in @selection_data. When
+ * Firefox drags an image, text/uri-list holds the link around the image, so
+ * the http(s) image address from application/x-moz-file-promise-url
+ * replaces @drag_source_file_list once it arrives.
+ *
+ * Return value: %THUNAR_DND_SOURCE_LIST_UPDATED if @drag_source_file_list
+ *               holds the final list of dragged files,
+ *               %THUNAR_DND_DRAG_DATA_MISSING if the caller still has to
+ *               request application/x-moz-file-promise-url, or
+ *               %THUNAR_DND_DRAG_LEFT_WIDGET if the data belongs to a drag
+ *               that already left.
+ **/
+ThunarDndUpdateStatus
+thunar_dnd_update_file_list (GdkDragContext   *context,
+                             GtkSelectionData *selection_data,
+                             GList           **drag_source_file_list)
+{
+  GdkAtom moz = gdk_atom_intern_static_string (THUNAR_DND_MOZ_FILE_PROMISE_URL);
+  gint    length = gtk_selection_data_get_length (selection_data);
+  gchar  *uri = NULL;
+
+  if (gtk_selection_data_get_target (selection_data) == moz)
+    {
+      /* a reply for a drag that already left has no pending file list */
+      if (*drag_source_file_list == NULL)
+        return THUNAR_DND_DRAG_LEFT_WIDGET;
+
+      /* Firefox sends the address as UTF-16 */
+      if (length > 0)
+        uri = g_utf16_to_utf8 ((const gunichar2 *) (gconstpointer) gtk_selection_data_get_data (selection_data), length / 2, NULL, NULL, NULL);
+      if (uri != NULL && (g_str_has_prefix (uri, "http://") || g_str_has_prefix (uri, "https://")))
+        {
+          thunar_g_list_free_full (*drag_source_file_list);
+          *drag_source_file_list = thunar_g_file_list_new_from_string (uri);
+        }
+      g_free (uri);
+      return THUNAR_DND_SOURCE_LIST_UPDATED;
+    }
+
+  thunar_g_list_free_full (*drag_source_file_list);
+  *drag_source_file_list = NULL;
+
+  /* text/uri-list is plain text, i.e. a format of 8 bits per unit */
+  if (gtk_selection_data_get_format (selection_data) == 8 && length > 0)
+    *drag_source_file_list = thunar_g_file_list_new_from_string ((const gchar *) gtk_selection_data_get_data (selection_data));
+
+  /* without the Firefox image address, the text/uri-list is all we get */
+  if (*drag_source_file_list == NULL || g_list_find (gdk_drag_context_list_targets (context), GDK_ATOM_TO_POINTER (moz)) == NULL)
+    return THUNAR_DND_SOURCE_LIST_UPDATED;
+
+  return THUNAR_DND_DRAG_DATA_MISSING;
+}

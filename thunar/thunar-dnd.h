@@ -24,6 +24,15 @@
 
 G_BEGIN_DECLS;
 
+#define THUNAR_DND_MOZ_FILE_PROMISE_URL "application/x-moz-file-promise-url"
+
+typedef enum
+{
+  THUNAR_DND_SOURCE_LIST_UPDATED,
+  THUNAR_DND_DRAG_DATA_MISSING,
+  THUNAR_DND_DRAG_LEFT_WIDGET,
+} ThunarDndUpdateStatus;
+
 GdkDragAction
 thunar_dnd_ask (GtkWidget    *widget,
                 ThunarFile   *folder,
@@ -46,6 +55,11 @@ thunar_dnd_is_octet_stream_target (GdkAtom target);
 GdkAtom
 thunar_dnd_find_drop_target (GtkWidget      *widget,
                              GdkDragContext *context);
+
+ThunarDndUpdateStatus
+thunar_dnd_update_file_list (GdkDragContext   *context,
+                             GtkSelectionData *selection_data,
+                             GList           **drag_source_file_list);
 
 G_END_DECLS;
 
