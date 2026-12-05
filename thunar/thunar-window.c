@@ -4225,6 +4225,13 @@ thunar_window_action_reload (ThunarWindow *window,
 
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
 
+  /* (re)mount directory first, folder reloads afterwards */
+  if (window->current_directory != NULL && !thunar_file_is_mounted (window->current_directory))
+    {
+      thunar_browser_poke_file (THUNAR_BROWSER (window), window->current_directory, window, NULL, NULL);
+      return TRUE;
+    }
+
   if (window->directory_specific_settings)
     {
       /* If required, swap the view-type (e.g. directory specific settings changed in other window) */
