@@ -24,6 +24,7 @@
 #endif
 
 #include "thunar/thunar-device-monitor.h"
+#include "thunar/thunar-file.h"
 #include "thunar/thunar-marshal.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
@@ -504,6 +505,11 @@ thunar_device_monitor_mount_added (GVolumeMonitor      *volume_monitor,
   _thunar_return_if_fail (monitor->volume_monitor == volume_monitor);
   _thunar_return_if_fail (G_IS_MOUNT (mount));
 
+  /* cached files on this mount are usable again */
+  location = g_mount_get_root (mount);
+  thunar_file_cache_update_mounted_flags (location, TRUE);
+  g_object_unref (location);
+
   /* check if the mount is not already known */
   if (g_hash_table_lookup (monitor->devices, mount) != NULL)
     return;
@@ -588,6 +594,11 @@ thunar_device_monitor_mount_removed (GVolumeMonitor      *volume_monitor,
   _thunar_return_if_fail (THUNAR_IS_DEVICE_MONITOR (monitor));
   _thunar_return_if_fail (monitor->volume_monitor == volume_monitor);
   _thunar_return_if_fail (G_IS_MOUNT (mount));
+
+  /* cached files on this mount must be remounted before they can be used again */
+  root_file = g_mount_get_root (mount);
+  thunar_file_cache_update_mounted_flags (root_file, FALSE);
+  g_object_unref (root_file);
 
   /* check if we have a device for this mount */
   device = g_hash_table_lookup (monitor->devices, mount);

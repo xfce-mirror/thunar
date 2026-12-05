@@ -4683,6 +4683,57 @@ thunar_file_cache_lookup (const GFile *file)
 
 
 
+/**
+ * thunar_file_cache_update_mounted_flags:
+ * @mount_root   : the root #GFile of an added or removed mount.
+ * @mounted_flag : the new mounted state.
+ *
+ * Updates the mounted state of all cached files on the mount at
+ * @mount_root, so that they get remounted when poked after the
+ * mount was removed.
+ **/
+void
+thunar_file_cache_update_mounted_flags (GFile   *mount_root,
+                                        gboolean mounted_flag)
+{
+  GHashTableIter iter;
+  gpointer       key;
+  gpointer       value;
+  ThunarFile    *file;
+  GList         *files = NULL;
+
+  _thunar_return_if_fail (G_IS_FILE (mount_root));
+
+  G_REC_LOCK (file_cache_mutex);
+
+  if (file_cache != NULL)
+    {
+      g_hash_table_iter_init (&iter, file_cache);
+      while (g_hash_table_iter_next (&iter, &key, &value))
+        {
+          if (!g_file_equal (key, mount_root) && !g_file_has_prefix (key, mount_root))
+            continue;
+
+          file = g_weak_ref_get (value);
+          if (file != NULL)
+            {
+              if (mounted_flag)
+                FLAG_SET (file, THUNAR_FILE_FLAG_IS_MOUNTED);
+              else
+                FLAG_UNSET (file, THUNAR_FILE_FLAG_IS_MOUNTED);
+              files = g_list_prepend (files, file);
+            }
+        }
+    }
+
+  G_REC_UNLOCK (file_cache_mutex);
+
+  /* unref outside of the iteration, finalizing a file removes it from the cache */
+  g_list_free_full (files, g_object_unref);
+}
+
+
+
 gchar *
 thunar_file_cached_display_name (const GFile *file)
 {

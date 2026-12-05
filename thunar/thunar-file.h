@@ -390,6 +390,9 @@ thunar_file_compare_by_name (const ThunarFile *file_a,
 
 ThunarFile *
 thunar_file_cache_lookup (const GFile *file);
+void
+thunar_file_cache_update_mounted_flags (GFile   *mount_root,
+                                        gboolean mounted_flag);
 gchar *
 thunar_file_cached_display_name (const GFile *file);
 

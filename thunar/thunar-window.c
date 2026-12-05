@@ -146,6 +146,10 @@ thunar_window_csd_update (ThunarWindow *window);
 static gboolean
 thunar_window_reload (ThunarWindow *window,
                       gboolean      reload_info);
+static void
+thunar_window_poke_and_set_current_directory (ThunarWindow *window,
+                                              ThunarFile   *directory,
+                                              gboolean      grab_focus);
 static gboolean
 thunar_window_toggle_sidepane (ThunarWindow *window);
 static gboolean
@@ -2510,7 +2514,7 @@ thunar_window_switch_current_view (ThunarWindow *window,
   /* connect signals to the new view */
   g_signal_connect (G_OBJECT (new_view), "notify::loading", G_CALLBACK (thunar_window_notify_loading), window);
   g_signal_connect_swapped (G_OBJECT (new_view), "start-open-location", G_CALLBACK (thunar_window_start_open_location), window);
-  g_signal_connect_swapped (G_OBJECT (new_view), "change-directory", G_CALLBACK (thunar_window_set_current_directory), window);
+  g_signal_connect_swapped (G_OBJECT (new_view), "change-directory", G_CALLBACK (thunar_window_poke_and_set_current_directory), window);
   g_signal_connect_swapped (G_OBJECT (new_view), "open-new-tab", G_CALLBACK (thunar_window_notebook_open_new_tab), window);
 
   /* connect to the sidepane (if any) */
@@ -2711,7 +2715,7 @@ thunar_window_notebook_page_added (GtkWidget    *notebook,
   /* connect signals */
   g_signal_connect (G_OBJECT (view), "notify::loading", G_CALLBACK (thunar_window_notify_loading), window);
   g_signal_connect_swapped (G_OBJECT (view), "start-open-location", G_CALLBACK (thunar_window_start_open_location), window);
-  g_signal_connect_swapped (G_OBJECT (view), "change-directory", G_CALLBACK (thunar_window_set_current_directory), window);
+  g_signal_connect_swapped (G_OBJECT (view), "change-directory", G_CALLBACK (thunar_window_poke_and_set_current_directory), window);
   g_signal_connect_swapped (G_OBJECT (view), "open-new-tab", G_CALLBACK (thunar_window_notebook_open_new_tab), window);
 
   /* update tab visibility */
@@ -3539,7 +3543,7 @@ thunar_window_install_sidepane (ThunarWindow      *window,
         window->sidepane = g_object_new (THUNAR_TYPE_TREE_PANE, NULL);
       gtk_widget_set_size_request (window->sidepane, 0, -1);
       g_object_bind_property (G_OBJECT (window), "current-directory", G_OBJECT (window->sidepane), "current-directory", G_BINDING_SYNC_CREATE);
-      g_signal_connect_swapped (G_OBJECT (window->sidepane), "change-directory", G_CALLBACK (thunar_window_set_current_directory), window);
+      g_signal_connect_swapped (G_OBJECT (window->sidepane), "change-directory", G_CALLBACK (thunar_window_poke_and_set_current_directory), window);
       g_signal_connect_swapped (G_OBJECT (window->sidepane), "open-new-tab", G_CALLBACK (thunar_window_notebook_open_new_tab), window);
       context = gtk_widget_get_style_context (window->sidepane);
       gtk_style_context_add_class (context, "sidebar");
@@ -4742,7 +4746,7 @@ thunar_window_action_go_up (ThunarWindow *window)
   parent = thunar_file_get_parent (window->current_directory, &error);
   if (G_LIKELY (parent != NULL))
     {
-      thunar_window_set_current_directory (window, parent, TRUE);
+      thunar_window_poke_and_set_current_directory (window, parent, TRUE);
       g_object_unref (G_OBJECT (parent));
     }
   else
@@ -5870,6 +5874,43 @@ thunar_window_get_current_directory (ThunarWindow *window)
 {
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), NULL);
   return window->current_directory;
+}
+
+
+
+static void
+thunar_window_poke_and_set_current_directory_finish (ThunarBrowser *browser,
+                                                     ThunarFile    *file,
+                                                     ThunarFile    *target_file,
+                                                     GError        *error,
+                                                     gpointer       grab_focus)
+{
+  _thunar_return_if_fail (THUNAR_IS_WINDOW (browser));
+
+  if (error != NULL)
+    {
+      thunar_dialogs_show_error (GTK_WIDGET (browser), error, _("Failed to open \"%s\""),
+                                 thunar_file_get_display_name (file));
+      return;
+    }
+
+  thunar_window_set_current_directory (THUNAR_WINDOW (browser), target_file, GPOINTER_TO_INT (grab_focus));
+}
+
+
+
+/* Like thunar_window_set_current_directory(), but (re)mounts @directory first */
+static void
+thunar_window_poke_and_set_current_directory (ThunarWindow *window,
+                                              ThunarFile   *directory,
+                                              gboolean      grab_focus)
+{
+  /* (re)mount the directory first, e.g. after its remote connection was lost */
+  if (directory != NULL && !thunar_file_is_mounted (directory))
+    thunar_browser_poke_file (THUNAR_BROWSER (window), directory, window,
+                              thunar_window_poke_and_set_current_directory_finish, GINT_TO_POINTER (grab_focus));
+  else
+    thunar_window_set_current_directory (window, directory, grab_focus);
 }
 
 
@@ -7114,7 +7155,7 @@ thunar_window_location_bar_create (ThunarWindow *window)
   gtk_widget_set_margin_start (window->location_bar, DEFAULT_LOCATION_BAR_MARGIN);
   gtk_widget_set_margin_end (window->location_bar, DEFAULT_LOCATION_BAR_MARGIN);
   g_object_bind_property (G_OBJECT (window), "current-directory", G_OBJECT (window->location_bar), "current-directory", G_BINDING_SYNC_CREATE);
-  g_signal_connect_swapped (G_OBJECT (window->location_bar), "change-directory", G_CALLBACK (thunar_window_set_current_directory), window);
+  g_signal_connect_swapped (G_OBJECT (window->location_bar), "change-directory", G_CALLBACK (thunar_window_poke_and_set_current_directory), window);
   g_signal_connect_swapped (G_OBJECT (window->location_bar), "open-new-tab", G_CALLBACK (thunar_window_notebook_open_new_tab), window);
   g_signal_connect_swapped (G_OBJECT (window->location_bar), "entry-done", G_CALLBACK (thunar_window_update_location_bar_visible), window);
   gtk_widget_show (window->location_bar);
