@@ -1684,7 +1684,6 @@ thunar_renamer_dialog_selection_changed (GtkTreeSelection    *selection,
   ThunarFile   *file;
   GList        *rows;
   GList        *lp;
-  gint          n_selected_files = 0;
 
   _thunar_return_if_fail (GTK_IS_TREE_SELECTION (selection));
   _thunar_return_if_fail (THUNAR_IS_RENAMER_DIALOG (renamer_dialog));
@@ -1694,7 +1693,7 @@ thunar_renamer_dialog_selection_changed (GtkTreeSelection    *selection,
 
   /* determine the new list of selected files */
   rows = gtk_tree_selection_get_selected_rows (selection, &model);
-  for (lp = g_list_last (rows); lp != NULL; lp = lp->prev, ++n_selected_files)
+  for (lp = g_list_last (rows); lp != NULL; lp = lp->prev)
     {
       /* determine the iter for this path */
       if (gtk_tree_model_get_iter (model, &iter, lp->data))
