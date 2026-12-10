@@ -192,7 +192,7 @@ typedef struct
   gboolean        startup_notify;
   gboolean        description_use;
   guint           description_match;
-  gboolean        unique_id_generated;
+  gboolean        save_needed;
   ThunarUcaTypes  types;
 } Parser;
 
@@ -522,7 +522,7 @@ thunar_uca_model_load_from_file (ThunarUcaModel *uca_model,
   parser.range = g_string_new (NULL);
   parser.description = g_string_new (NULL);
   parser.startup_notify = FALSE;
-  parser.unique_id_generated = FALSE;
+  parser.save_needed = FALSE;
   xfce_stack_push (parser.stack, PARSER_START);
 
   /* parse the file */
@@ -545,8 +545,7 @@ thunar_uca_model_load_from_file (ThunarUcaModel *uca_model,
   g_free (content);
 
   /* save model to store new ids */
-  if (succeed
-      && parser.unique_id_generated)
+  if (succeed && parser.save_needed)
     succeed = thunar_uca_model_save (uca_model, error);
 
   return succeed;
@@ -786,6 +785,14 @@ end_element_handler (GMarkupParseContext *context,
     case PARSER_ACTION:
       if (strcmp (element_name, "action") == 0)
         {
+          /* Migration to xfce 4.22 --> exo-open is deprecated now */
+          /* Should be dropped in thunar 4.23.x */
+          if (g_string_replace (parser->command, "exo-open", "xfce-open", 0) > 0)
+            {
+              g_warning ("Automatic migration of deprecated 'exo-open' to 'xfce-open' done for uca command : <%s>", parser->command->str);
+              parser->save_needed = TRUE;
+            }
+
           thunar_uca_model_append (parser->model, &iter);
           thunar_uca_model_update (parser->model, &iter,
                                    parser->name->str,
@@ -802,7 +809,7 @@ end_element_handler (GMarkupParseContext *context,
 
           /* check if a new id should've been generated */
           if (xfce_str_is_empty (parser->unique_id->str))
-            parser->unique_id_generated = TRUE;
+            parser->save_needed = TRUE;
         }
       else
         goto unknown_element;
