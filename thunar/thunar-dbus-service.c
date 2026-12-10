@@ -744,7 +744,7 @@ thunar_dbus_service_display_preferences_dialog (ThunarDBusFileManager *object,
     goto out;
 
   /* popup the preferences dialog... */
-  dialog = thunar_preferences_dialog_new (NULL);
+  dialog = g_object_new (THUNAR_TYPE_PREFERENCES_DIALOG, NULL);
   gtk_window_set_screen (GTK_WINDOW (dialog), screen);
   gtk_window_set_startup_id (GTK_WINDOW (dialog), startup_id);
   gtk_widget_show (GTK_WIDGET (dialog));

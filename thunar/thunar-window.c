@@ -4198,7 +4198,8 @@ thunar_window_action_preferences (ThunarWindow *window,
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
 
   /* allocate and display a preferences dialog */
-  dialog = thunar_preferences_dialog_new (GTK_WINDOW (window));
+  dialog = g_object_new (THUNAR_TYPE_PREFERENCES_DIALOG, NULL);
+  gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (window));
   gtk_widget_show (dialog);
 
   /* ...and let the application take care of it */

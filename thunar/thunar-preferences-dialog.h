@@ -37,9 +37,6 @@ typedef struct _ThunarPreferencesDialog      ThunarPreferencesDialog;
 GType
 thunar_preferences_dialog_get_type (void);
 
-GtkWidget *
-thunar_preferences_dialog_new (GtkWindow *parent) G_GNUC_MALLOC;
-
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarPreferencesDialog, g_object_unref)
 
 G_END_DECLS;
