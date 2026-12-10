@@ -1576,6 +1576,9 @@ thunar_standard_view_realize (GtkWidget *widget)
   /* apply/unapply the highlights to name & icon renderers whenever the property changes */
   g_signal_connect_swapped (standard_view->preferences, "notify::misc-highlighting-enabled",
                             G_CALLBACK (thunar_standard_view_highlight_option_changed), standard_view);
+  g_signal_connect_swapped (gtk_settings_get_for_screen (gtk_widget_get_screen (widget)),
+                            "notify::gtk-theme-name",
+                            G_CALLBACK (thunar_standard_view_highlight_option_changed), standard_view);
   thunar_standard_view_highlight_option_changed (standard_view);
 
   /* store sort information to keep indicators in menu in sync */
@@ -1591,6 +1594,8 @@ thunar_standard_view_unrealize (GtkWidget *widget)
 
   /* Disconnect from methods which make use of the icon factory */
   g_signal_handlers_disconnect_by_func (G_OBJECT (standard_view->preferences), thunar_standard_view_highlight_option_changed, standard_view);
+  g_signal_handlers_disconnect_by_func (G_OBJECT (gtk_settings_get_for_screen (gtk_widget_get_screen (widget))),
+                                        thunar_standard_view_highlight_option_changed, standard_view);
   g_signal_handlers_disconnect_by_data (G_OBJECT (standard_view->icon_factory), standard_view);
 
   /* drop the reference on the icon factory */
@@ -5121,6 +5126,12 @@ thunar_standard_view_highlight_option_changed (ThunarStandardView *standard_view
 
   if (show_highlight)
     function = (GtkCellLayoutDataFunc) THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->cell_layout_data_func;
+
+  if (standard_view->priv->css_provider != NULL)
+    {
+      gtk_style_context_remove_provider (context, GTK_STYLE_PROVIDER (standard_view->priv->css_provider));
+      g_clear_object (&standard_view->priv->css_provider);
+    }
 
   if (standard_view->priv->css_provider == NULL)
     {
