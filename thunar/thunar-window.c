@@ -491,10 +491,10 @@ thunar_window_update_location_toolbar (ThunarWindow *window);
 static void
 thunar_window_update_location_toolbar_icons (ThunarWindow *window);
 static void
-thunar_window_location_toolbar_add_ucas (ThunarWindow *window);
+thunar_window_location_toolbar_add_custom_and_plugin_items (ThunarWindow *window);
 GtkWidget *
-thunar_window_location_toolbar_add_uca (ThunarWindow *window,
-                                        GObject      *thunarx_menu_item);
+thunar_window_location_toolbar_add_toolbar_item_from_thunarx_item (ThunarWindow *window,
+                                                                   GObject      *thunarx_menu_item);
 static void
 thunar_window_location_toolbar_load_items (ThunarWindow *window);
 static guint
@@ -6800,8 +6800,8 @@ thunar_window_check_activate_toolbar_uca (UCAActivation *data)
 
 
 GtkWidget *
-thunar_window_location_toolbar_add_uca (ThunarWindow *window,
-                                        GObject      *thunarx_menu_item)
+thunar_window_location_toolbar_add_toolbar_item_from_thunarx_item (ThunarWindow *window,
+                                                                   GObject      *thunarx_menu_item)
 {
   gchar         *name, *label_text, *tooltip_text, *icon_name;
   GtkWidget     *image = NULL;
@@ -7200,7 +7200,7 @@ thunar_window_location_toolbar_create (ThunarWindow *window)
   window->location_toolbar_item_search = thunar_window_create_toolbar_toggle_item_from_action (window, THUNAR_WINDOW_ACTION_SEARCH, window->search_mode, item_order++);
 
   /* add custom actions and extension menu items to the toolbar */
-  thunar_window_location_toolbar_add_ucas (window);
+  thunar_window_location_toolbar_add_custom_and_plugin_items (window);
 
   /* display the toolbar */
   gtk_widget_show_all (window->location_toolbar);
@@ -7290,9 +7290,9 @@ thunar_window_update_location_toolbar_icons (ThunarWindow *window)
 
 
 static void
-_thunar_window_location_toolbar_add_ucas_menu_items (ThunarWindow *window,
-                                                     GList        *thunarx_menu_items,
-                                                     guint        *item_count)
+_thunar_window_location_toolbar_add_thunarx_menu_items (ThunarWindow *window,
+                                                        GList        *thunarx_menu_items,
+                                                        guint        *item_count)
 {
   GList       *lp_item;
   gchar       *name, *label_text, *icon_name;
@@ -7308,7 +7308,7 @@ _thunar_window_location_toolbar_add_ucas_menu_items (ThunarWindow *window,
           GList *thunarx_submenu_items = thunarx_menu_get_items (submenu);
           if (thunarx_submenu_items != NULL)
             {
-              _thunar_window_location_toolbar_add_ucas_menu_items (window, thunarx_submenu_items, item_count);
+              _thunar_window_location_toolbar_add_thunarx_menu_items (window, thunarx_submenu_items, item_count);
               thunarx_menu_item_list_free (thunarx_submenu_items);
             }
           g_object_unref (submenu);
@@ -7319,7 +7319,7 @@ _thunar_window_location_toolbar_add_ucas_menu_items (ThunarWindow *window,
           GtkWidget *toolbar_item;
           guint     *item_order;
 
-          toolbar_item = thunar_window_location_toolbar_add_uca (window, lp_item->data);
+          toolbar_item = thunar_window_location_toolbar_add_toolbar_item_from_thunarx_item (window, lp_item->data);
           g_object_set_data_full (G_OBJECT (toolbar_item), "id", g_steal_pointer (&id), g_free);
           g_object_set_data_full (G_OBJECT (toolbar_item), "label", g_strdup (label_text), g_free);
           g_object_set_data_full (G_OBJECT (toolbar_item), "icon", g_strdup (icon_name), g_free);
@@ -7338,7 +7338,7 @@ _thunar_window_location_toolbar_add_ucas_menu_items (ThunarWindow *window,
 
 
 static void
-thunar_window_location_toolbar_add_ucas (ThunarWindow *window)
+thunar_window_location_toolbar_add_custom_and_plugin_items (ThunarWindow *window)
 {
   ThunarxProviderFactory *provider_factory;
   ThunarFile             *home_folder;
@@ -7373,7 +7373,7 @@ thunar_window_location_toolbar_add_ucas (ThunarWindow *window)
         {
           thunarx_menu_items = thunarx_menu_provider_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window),
                                                                             THUNARX_FILE_INFO (home_folder));
-          _thunar_window_location_toolbar_add_ucas_menu_items (window, thunarx_menu_items, &item_count);
+          _thunar_window_location_toolbar_add_thunarx_menu_items (window, thunarx_menu_items, &item_count);
           g_list_free_full (thunarx_menu_items, g_object_unref);
         }
 
