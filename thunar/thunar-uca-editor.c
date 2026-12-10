@@ -484,9 +484,12 @@ thunar_uca_editor_icon_clicked (ThunarUcaEditor *uca_editor)
 static void
 thunar_uca_editor_validate (ThunarUcaEditor *uca_editor)
 {
-  gboolean valid = TRUE;
+  const gchar *name;
+  gboolean     valid = TRUE;
 
-  if (gtk_entry_get_text_length (GTK_ENTRY (uca_editor->name_entry)) == 0)
+  /* disallow empty string and separator symbols (used for xfconf property) */
+  name = gtk_entry_get_text (GTK_ENTRY (uca_editor->name_entry));
+  if (xfce_str_is_empty (name) || strpbrk (name, ":,") != NULL)
     valid = FALSE;
 
   gtk_dialog_set_response_sensitive (GTK_DIALOG (uca_editor), GTK_RESPONSE_OK, valid);
