@@ -17,9 +17,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thunar\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-18 00:49+0200\n"
+"POT-Creation-Date: 2026-12-11 12:49+0100\n"
 "PO-Revision-Date: 2013-07-02 20:11+0000\n"
-"Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>, 2024-2026\n"
+"Last-Translator: Yupy <yupy_17y@yahoo.com>, 2017\n"
 "Language-Team: Romanian (http://app.transifex.com/xfce/thunar/language/ro/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -35,7 +35,7 @@ msgstr "Thunar"
 #. change the accept button label text
 #: thunar/thunar-action-manager.c:325 thunar/thunar-chooser-dialog.c:903
 #: thunar/thunar-chooser-dialog.c:1314 thunar/thunar-dialogs.c:1355
-#: thunar/thunar-renamer-dialog.c:1109 thunar/thunar-uca-editor.c:200
+#: thunar/thunar-renamer-dialog.c:1108 thunar/thunar-uca-editor.c:206
 msgid "_Open"
 msgstr "_Deschide"
 
@@ -71,7 +71,7 @@ msgstr "Navigați la dosarul în care se află fișierul selectat"
 msgid "Ope_n With Other Application..."
 msgstr "_Deschide cu o altă aplicație..."
 
-#: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3496
+#: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3489
 msgid "Choose another application with which to open the selected file"
 msgstr "Alegeți o altă aplicație pentru deschiderea fișierului selectat"
 
@@ -131,7 +131,7 @@ msgid "_Rename..."
 msgstr "Rede_numește…"
 
 #. prepare the menu item
-#: thunar/thunar-action-manager.c:343 thunar/thunar-application.c:3018
+#: thunar/thunar-action-manager.c:343 thunar/thunar-application.c:3012
 #: plugins/thunar-tpa/thunar-tpa.c:187
 msgid "_Empty Trash"
 msgstr "_Golește coșul de gunoi"
@@ -176,8 +176,8 @@ msgstr "Restaurează și _afișează"
 msgid "Mo_ve to Trash"
 msgstr "M_ută în coșul de gunoi"
 
-#: thunar/thunar-action-manager.c:353 thunar/thunar-application.c:2763
-#: thunar/thunar-uca-editor.c:882
+#: thunar/thunar-action-manager.c:353 thunar/thunar-application.c:2757
+#: thunar/thunar-uca-editor.c:904
 msgid "_Delete"
 msgstr "Șt_erge"
 
@@ -289,19 +289,19 @@ msgstr[2] "Deschide %d de ferestre noi"
 
 #. add the "Cancel" button
 #. configure the dialog properties
-#: thunar/thunar-action-manager.c:1071 thunar/thunar-application.c:2762
-#: thunar/thunar-application.c:3017 thunar/thunar-chooser-dialog.c:311
+#: thunar/thunar-action-manager.c:1071 thunar/thunar-application.c:2756
+#: thunar/thunar-application.c:3011 thunar/thunar-chooser-dialog.c:311
 #: thunar/thunar-chooser-dialog.c:777 thunar/thunar-chooser-dialog.c:852
 #: thunar/thunar-chooser-dialog.c:902 thunar/thunar-dialogs.c:104
 #: thunar/thunar-dialogs.c:256 thunar/thunar-dialogs.c:714
 #: thunar/thunar-dialogs.c:825 thunar/thunar-dialogs.c:836
 #: thunar/thunar-dialogs.c:1112 thunar/thunar-dialogs.c:1260
-#: thunar/thunar-dnd.c:168 thunar/thunar-permissions-chooser.c:568
-#: thunar/thunar-permissions-chooser.c:1183
-#: thunar/thunar-properties-dialog.c:1244 thunar/thunar-renamer-dialog.c:1108
+#: thunar/thunar-dnd.c:168 thunar/thunar-permissions-chooser.c:567
+#: thunar/thunar-permissions-chooser.c:1182
+#: thunar/thunar-properties-dialog.c:1242 thunar/thunar-renamer-dialog.c:1107
 #: thunar/thunar-renamer-progress.c:186 thunar/thunar-renamer-progress.c:196
-#: thunar/thunar-uca-editor.c:154 thunar/thunar-uca-editor.c:199
-#: thunar/thunar-uca-editor.c:452 thunar/thunar-uca-editor.c:882
+#: thunar/thunar-uca-editor.c:157 thunar/thunar-uca-editor.c:205
+#: thunar/thunar-uca-editor.c:458 thunar/thunar-uca-editor.c:904
 #: plugins/thunar-sendto-email/main.c:216
 #: plugins/thunar-sendto-email/main.c:236
 #: plugins/thunar-sendto-email/main.c:300
@@ -314,9 +314,9 @@ msgid "Failed to mount \"%s\""
 msgstr "Nu s-a putut monta „%s”"
 
 #. tell the user that we were unable to launch the file specified
-#: thunar/thunar-action-manager.c:1212 thunar/thunar-application.c:1919
-#: thunar/thunar-application.c:2082 thunar/thunar-location-entry.c:371
-#: thunar/thunar-location-entry.c:404
+#: thunar/thunar-action-manager.c:1212 thunar/thunar-application.c:1914
+#: thunar/thunar-application.c:2076 thunar/thunar-location-entry.c:371
+#: thunar/thunar-location-entry.c:404 thunar/thunar-window.c:5899
 #, c-format
 msgid "Failed to open \"%s\""
 msgstr "Nu s-a putut deschide „%s”"
@@ -490,51 +490,51 @@ msgstr[1] "Trimite fișierele selectate către „%s”"
 msgstr[2] "Trimite fișierele selectate către „%s”"
 
 #. ask the user to enter a name for the new folder
-#: thunar/thunar-action-manager.c:2763 thunar/thunar-application.c:2270
+#: thunar/thunar-action-manager.c:2756 thunar/thunar-application.c:2264
 msgid "New Folder"
 msgstr "Dosar nou"
 
-#: thunar/thunar-action-manager.c:2768 thunar/thunar-application.c:2271
+#: thunar/thunar-action-manager.c:2761 thunar/thunar-application.c:2265
 msgid "Create New Folder"
 msgstr "Creează un dosar nou"
 
 #. generate a title for the create dialog
-#: thunar/thunar-action-manager.c:2821 thunar/thunar-application.c:2332
+#: thunar/thunar-action-manager.c:2814 thunar/thunar-application.c:2326
 #, c-format
 msgid "Create Document from template \"%s\""
 msgstr "Creează un document utilizând șablonul „%s”"
 
 #. ask the user to enter a name for the new empty file
-#: thunar/thunar-action-manager.c:2839
+#: thunar/thunar-action-manager.c:2832
 msgid "New Empty File"
 msgstr "Nou fișier gol"
 
-#: thunar/thunar-action-manager.c:2844
+#: thunar/thunar-action-manager.c:2837
 msgid "New Empty File..."
 msgstr "Nou fișier gol…"
 
-#: thunar/thunar-action-manager.c:3066
+#: thunar/thunar-action-manager.c:3059
 #, c-format
 msgid ""
 "No templates installed in\n"
 "\"%s\""
 msgstr "Nu există șabloane instalate în\n„%s”"
 
-#: thunar/thunar-action-manager.c:3079
+#: thunar/thunar-action-manager.c:3072
 msgid "_Empty File"
 msgstr "Fiși_er gol"
 
-#: thunar/thunar-action-manager.c:3244
+#: thunar/thunar-action-manager.c:3237
 #, c-format
 msgid "Failed to eject \"%s\""
 msgstr "Nu s-a putut ejecta „%s”"
 
-#: thunar/thunar-action-manager.c:3306
+#: thunar/thunar-action-manager.c:3299
 #, c-format
 msgid "Failed to unmount \"%s\""
 msgstr "Nu s-a putut demonta „%s”"
 
-#: thunar/thunar-action-manager.c:3369 thunar/thunar-action-manager.c:3451
+#: thunar/thunar-action-manager.c:3362 thunar/thunar-action-manager.c:3444
 #, c-format
 msgid "Use \"%s\" to open the selected file"
 msgid_plural "Use \"%s\" to open the selected files"
@@ -542,21 +542,21 @@ msgstr[0] "Utilizează „%s” pentru a deschide fișierul selectat"
 msgstr[1] "Utilizează „%s” pentru a deschide fișierele selectate"
 msgstr[2] "Utilizează „%s” pentru a deschide fișierele selectate"
 
-#: thunar/thunar-action-manager.c:3450
+#: thunar/thunar-action-manager.c:3443
 #, c-format
 msgid "_Open With \"%s\""
 msgstr "_Deschide cu „%s”"
 
 #. we can only show a generic "Open" action
-#: thunar/thunar-action-manager.c:3474
+#: thunar/thunar-action-manager.c:3467
 msgid "_Open With Default Applications"
 msgstr "_Deschide cu aplicațiile implicite"
 
-#: thunar/thunar-action-manager.c:3475
+#: thunar/thunar-action-manager.c:3468
 msgid "Open the selected files with the default applications"
 msgstr "Deschide fișierele selectate cu aplicațiile asociate implicit"
 
-#: thunar/thunar-action-manager.c:3495
+#: thunar/thunar-action-manager.c:3488
 msgid "Ope_n With"
 msgstr "_Deschide cu"
 
@@ -618,106 +618,106 @@ msgid "Please report bugs to <%s>."
 msgstr "Raportați problemele la <%s>."
 
 #. display an error message to the user
-#: thunar/thunar-application.c:1027
+#: thunar/thunar-application.c:1023
 msgid "Failed to launch operation"
 msgstr "Operația de lansare a eșuat"
 
-#: thunar/thunar-application.c:1915
+#: thunar/thunar-application.c:1910
 #, c-format
 msgid "Failed to open \"%s\" (%s)"
 msgstr "Nu s-a putut deschide „%s” (%s)."
 
-#: thunar/thunar-application.c:2086
+#: thunar/thunar-application.c:2080
 #, c-format
 msgid "Failed to open \"%s\": %s"
 msgstr "Nu s-a putut deschide „%s”: %s"
 
-#: thunar/thunar-application.c:2145 thunar/thunar-properties-dialog.c:1144
+#: thunar/thunar-application.c:2139 thunar/thunar-properties-dialog.c:1143
 #, c-format
 msgid "Failed to rename \"%s\" (%s)"
 msgstr "Redenumirea „%s” a eșuat (%s)"
 
-#: thunar/thunar-application.c:2149 thunar/thunar-properties-dialog.c:1148
+#: thunar/thunar-application.c:2143 thunar/thunar-properties-dialog.c:1147
 #, c-format
 msgid "Failed to rename \"%s\""
 msgstr "Redenumirea „%s” a eșuat"
 
-#: thunar/thunar-application.c:2195
+#: thunar/thunar-application.c:2189
 msgid "Rename Launcher Options"
 msgstr "Redenumiți opțiunile lansatorului"
 
-#: thunar/thunar-application.c:2198
+#: thunar/thunar-application.c:2192
 msgid "Do you want to rename the launcher, or the file itself?"
 msgstr "Doriți să redenumiți lansatorul sau însăși fișierul?"
 
-#: thunar/thunar-application.c:2199
+#: thunar/thunar-application.c:2193
 msgid "Rename _Launcher"
 msgstr "Redenumește _lansatorul"
 
-#: thunar/thunar-application.c:2200
+#: thunar/thunar-application.c:2194
 msgid "Rename _File"
 msgstr "Redenumește _fișierul"
 
-#: thunar/thunar-application.c:2275
+#: thunar/thunar-application.c:2269
 msgid "New File"
 msgstr "Fișier nou"
 
-#: thunar/thunar-application.c:2276
+#: thunar/thunar-application.c:2270
 msgid "Create New File"
 msgstr "Creează un fișier nou"
 
-#: thunar/thunar-application.c:2398
+#: thunar/thunar-application.c:2392
 msgid "Copying files..."
 msgstr "Se copiază fișierele…"
 
-#: thunar/thunar-application.c:2458
+#: thunar/thunar-application.c:2452
 #, c-format
 msgid "Copying files to \"%s\"..."
 msgstr "Se copiază fișierele în „%s”…"
 
-#: thunar/thunar-application.c:2517
+#: thunar/thunar-application.c:2511
 #, c-format
 msgid "Creating symbolic links in \"%s\"..."
 msgstr "Se creează legăturile simbolice în „%s”…"
 
-#: thunar/thunar-application.c:2607
+#: thunar/thunar-application.c:2601
 #, c-format
 msgid "Moving files into \"%s\"..."
 msgstr "Se mută fișierele în „%s”…"
 
-#: thunar/thunar-application.c:2654
+#: thunar/thunar-application.c:2648
 msgid "Moving files ..."
 msgstr "Se mută fișierele…"
 
-#: thunar/thunar-application.c:2716
+#: thunar/thunar-application.c:2710
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "permanently delete \"%s\"?"
 msgstr "Sunteți sigur că doriți să\nștergeți definitiv „%s”?"
 
-#: thunar/thunar-application.c:2719
+#: thunar/thunar-application.c:2713
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "permanently delete \"%s\" (%s)?"
 msgstr "Sunteți sigur că doriți să\nștergeți definitiv „%s” (%s)?"
 
-#: thunar/thunar-application.c:2723
+#: thunar/thunar-application.c:2717
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "move \"%s\" to trash ?"
 msgstr "Sunteți sigur că doriți să mutați\n„%s” în coșul de gunoi ?"
 
-#: thunar/thunar-application.c:2726
+#: thunar/thunar-application.c:2720
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "move \"%s\" (%s) to trash ?"
 msgstr "Sunteți sigur că doriți să mutați\n„%s” (%s) în coșul de gunoi ?"
 
-#: thunar/thunar-application.c:2735
+#: thunar/thunar-application.c:2729
 #, c-format
 msgid ""
 "Are you sure that you want to permanently\n"
@@ -729,7 +729,7 @@ msgstr[0] "Sunteți sigur că doriți să ștergeți pentru\ntotdeauna fișierul
 msgstr[1] "Sunteți sigur că doriți să ștergeți pentru\ntotdeauna cele %u fișiere selectate?"
 msgstr[2] "Sunteți sigur că doriți să ștergeți pentru\ntotdeauna cele %u de fișiere selectate?"
 
-#: thunar/thunar-application.c:2742
+#: thunar/thunar-application.c:2736
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
@@ -741,70 +741,70 @@ msgstr[0] "Sunteți sigur că doriți să mutați\nfișierul selectat în coșul
 msgstr[1] "Sunteți sigur că doriți să mutați\ncele %u fișiere selectate în coșul de gunoi?"
 msgstr[2] "Sunteți sigur că doriți să mutați\ncele %u de fișiere selectate în coșul de gunoi?"
 
-#: thunar/thunar-application.c:2760 thunar/thunar-dialogs.c:621
+#: thunar/thunar-application.c:2754 thunar/thunar-dialogs.c:621
 #: thunar/thunar-dialogs.c:1108
 msgid "Attention"
 msgstr "Atenție!"
 
-#: thunar/thunar-application.c:2768
+#: thunar/thunar-application.c:2762
 msgid "If you delete a file, it is permanently lost."
 msgstr "Fișierele astfel șterse nu mai pot fi recuperate."
 
-#: thunar/thunar-application.c:2821
+#: thunar/thunar-application.c:2815
 msgid "Deleting files..."
 msgstr "Se șterg fișierele…"
 
-#: thunar/thunar-application.c:2879
+#: thunar/thunar-application.c:2873
 msgid "Moving files into the trash..."
 msgstr "Se mută fișierele în coșul de gunoi…"
 
-#: thunar/thunar-application.c:2929
+#: thunar/thunar-application.c:2923
 msgid "Creating files..."
 msgstr "Se creează fișierele…"
 
-#: thunar/thunar-application.c:2970
+#: thunar/thunar-application.c:2964
 msgid "Creating directories..."
 msgstr "Se creează directoarele…"
 
-#: thunar/thunar-application.c:3008
+#: thunar/thunar-application.c:3002
 msgid "Remove all files and folders from the Trash?"
 msgstr "Doriți să ștergeți toate fișierele și dosarele din coșul de gunoi?"
 
-#: thunar/thunar-application.c:3015 thunar/thunar-window.c:1287
+#: thunar/thunar-application.c:3009 thunar/thunar-window.c:1292
 msgid "Empty Trash"
 msgstr "Golește coșul de gunoi"
 
-#: thunar/thunar-application.c:3022
+#: thunar/thunar-application.c:3016
 msgid ""
 "If you choose to empty the Trash, all items in it will be permanently lost. "
 "Please note that you can also delete them separately."
 msgstr "Dacă alegeți să goliți coșul de gunoi, toate elementele pe care le conține vor fi definitiv pierdute. Alternativ, le puteți șterge unul câte unul."
 
-#: thunar/thunar-application.c:3039
+#: thunar/thunar-application.c:3033
 msgid "Emptying the Trash..."
 msgstr "Se golește coșul de gunoi…"
 
-#: thunar/thunar-application.c:3087
+#: thunar/thunar-application.c:3081
 #, c-format
 msgid "Failed to determine the original path for \"%s\" (%s)"
 msgstr "Nu s-a reușit determinarea rutei originale pentru „%s” (%s)"
 
-#: thunar/thunar-application.c:3092
+#: thunar/thunar-application.c:3086
 #, c-format
 msgid "Failed to determine the original path for \"%s\""
 msgstr "Nu s-a reușit determinarea rutei originale pentru „%s”"
 
-#: thunar/thunar-application.c:3110
+#: thunar/thunar-application.c:3104
 #, c-format
 msgid "Could not restore \"%s\" (%s)"
 msgstr "Nu s-a putut restaura „%s” (%s)"
 
-#: thunar/thunar-application.c:3114
+#: thunar/thunar-application.c:3108
 #, c-format
 msgid "Could not restore \"%s\""
 msgstr "Nu s-a putut restaura „%s”"
 
-#: thunar/thunar-application.c:3122
+#: thunar/thunar-application.c:3116
 msgid "Restoring files..."
 msgstr "Se restaurează fișierele…"
 
@@ -860,8 +860,8 @@ msgstr "Utilizează ca _implicit pentru acest tip de fișier"
 
 #. add the "Ok"/"Open" button
 #: thunar/thunar-chooser-dialog.c:314 thunar/thunar-chooser-dialog.c:1314
-#: thunar/thunar-properties-dialog.c:1245 thunar/thunar-uca-editor.c:155
-#: thunar/thunar-uca-editor.c:453 thunar/thunar-window.c:5000
+#: thunar/thunar-properties-dialog.c:1243 thunar/thunar-uca-editor.c:158
+#: thunar/thunar-uca-editor.c:459 thunar/thunar-window.c:5019
 msgid "_OK"
 msgstr "_Ok"
 
@@ -961,32 +961,32 @@ msgstr "Această acțiune va anula asocierea lansatorului de aplicații pentru a
 msgid "Failed to forget \"%s\""
 msgstr "Uitarea de „%s” a eșuat"
 
-#: thunar/thunar-chooser-dialog.c:899 thunar/thunar-uca-editor.c:196
+#: thunar/thunar-chooser-dialog.c:899 thunar/thunar-uca-editor.c:202
 msgid "Select an Application"
 msgstr "Selectați o aplicație"
 
-#: thunar/thunar-chooser-dialog.c:909 thunar/thunar-renamer-dialog.c:1116
-#: thunar/thunar-uca-editor.c:207
+#: thunar/thunar-chooser-dialog.c:909 thunar/thunar-renamer-dialog.c:1115
+#: thunar/thunar-uca-editor.c:213
 msgid "All Files"
 msgstr "Toate fișierele"
 
-#: thunar/thunar-chooser-dialog.c:914 thunar/thunar-uca-editor.c:212
+#: thunar/thunar-chooser-dialog.c:914 thunar/thunar-uca-editor.c:218
 msgid "Executable Files"
 msgstr "Fișiere executabile"
 
-#: thunar/thunar-chooser-dialog.c:929 thunar/thunar-uca-editor.c:227
+#: thunar/thunar-chooser-dialog.c:929 thunar/thunar-uca-editor.c:233
 msgid "Perl Scripts"
 msgstr "Scripturi Perl"
 
-#: thunar/thunar-chooser-dialog.c:935 thunar/thunar-uca-editor.c:233
+#: thunar/thunar-chooser-dialog.c:935 thunar/thunar-uca-editor.c:239
 msgid "Python Scripts"
 msgstr "Scripturi Python"
 
-#: thunar/thunar-chooser-dialog.c:941 thunar/thunar-uca-editor.c:239
+#: thunar/thunar-chooser-dialog.c:941 thunar/thunar-uca-editor.c:245
 msgid "Ruby Scripts"
 msgstr "Scripturi Ruby"
 
-#: thunar/thunar-chooser-dialog.c:947 thunar/thunar-uca-editor.c:245
+#: thunar/thunar-chooser-dialog.c:947 thunar/thunar-uca-editor.c:251
 msgid "Shell Scripts"
 msgstr "Scripturi shell"
 
@@ -994,23 +994,23 @@ msgstr "Scripturi shell"
 msgid "Set Default Application"
 msgstr "Definiți aplicația implicită"
 
-#: thunar/thunar-chooser-model.c:251
+#: thunar/thunar-chooser-model.c:253
 msgid "None available"
 msgstr "Niciuna disponibilă"
 
-#: thunar/thunar-chooser-model.c:300
+#: thunar/thunar-chooser-model.c:302
 msgid "Default Application"
 msgstr "Aplicație implicită"
 
-#: thunar/thunar-chooser-model.c:311
+#: thunar/thunar-chooser-model.c:313
 msgid "Recommended Applications"
 msgstr "Aplicații recomandate"
 
-#: thunar/thunar-chooser-model.c:330
+#: thunar/thunar-chooser-model.c:332
 msgid "Other Applications"
 msgstr "Alte aplicații"
 
-#: thunar/thunar-chooser-model.c:425
+#: thunar/thunar-chooser-model.c:427
 #, c-format
 msgid "Failed to remove \"%s\"."
 msgstr "Nu s-a putut elimina „%s”."
@@ -1026,9 +1026,9 @@ msgstr "Selecție."
 
 #. reset page title
 #. tell the user that we're unable to determine the file info
-#: thunar/thunar-column-model.c:573 thunar/thunar-permissions-chooser.c:241
-#: thunar/thunar-properties-dialog.c:1572 thunar/thunar-uca-editor.c:447
-#: thunar/thunar-util.c:430 thunar/thunar-util.c:433
+#: thunar/thunar-column-model.c:571 thunar/thunar-permissions-chooser.c:241
+#: thunar/thunar-properties-dialog.c:1571 thunar/thunar-uca-editor.c:453
+#: thunar/thunar-util.c:431 thunar/thunar-util.c:434
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:725
 #: plugins/thunar-apr/thunar-apr-image-page.c:287
 #: plugins/thunar-apr/thunar-apr-image-page.c:288
@@ -1094,7 +1094,7 @@ msgid ""
 "other criteria."
 msgstr "Configurarea ordinii și a vizibilității elementelor din meniul contextual. Elementele din meniu sunt grupate în secțiuni. Rețineți că majoritatea elementelor din meniul contextual vor fi afișate doar în anumite condiții, în funcție de tipul fișierului, de numărul de elemente selectate și de alte criterii."
 
-#: thunar/thunar-context-menu-order-editor.c:127 thunar/thunar-window.c:700
+#: thunar/thunar-context-menu-order-editor.c:127 thunar/thunar-window.c:704
 msgid "Configure the context menu"
 msgstr "Configurați meniul contextual"
 
@@ -1149,27 +1149,27 @@ msgstr "Numărul numelor de fișiere sursă și țintă trebuie să fie identic"
 msgid "A destination directory must be specified"
 msgstr "Trebuie specificat un director de destinație"
 
-#: thunar/thunar-details-view.c:216
+#: thunar/thunar-details-view.c:229
 msgid "Configure _Columns..."
 msgstr "Configurați _coloanele…"
 
-#: thunar/thunar-details-view.c:216
+#: thunar/thunar-details-view.c:229
 msgid "Configure the columns in the detailed list view"
 msgstr "Configurați coloanele în vizualizarea listei detaliate"
 
-#: thunar/thunar-details-view.c:217
+#: thunar/thunar-details-view.c:230
 msgid "E_xpandable Folders"
 msgstr "Dosare e_xpandabile"
 
-#: thunar/thunar-details-view.c:217
+#: thunar/thunar-details-view.c:230
 msgid "Allow tree like expansion of folders"
 msgstr "Permite expandarea dosarelor ca într-un arbore al sistemului de fișiere"
 
-#: thunar/thunar-details-view.c:592
+#: thunar/thunar-details-view.c:623
 msgid "Detailed directory listing"
 msgstr "Afișare detaliată a directoarelor"
 
-#: thunar/thunar-details-view.c:593
+#: thunar/thunar-details-view.c:624
 msgid "Details view"
 msgstr "Vizualizare detaliată"
 
@@ -1223,13 +1223,13 @@ msgid "translator-credits"
 msgstr "Mișu Moldovan <dumol@xfce.org>, 2015,.\nRemus-Gabriel Chelu <remusgabriel.chelu@disroot.org>, 2024, 2025, 2026."
 
 #: thunar/thunar-dialogs.c:513 thunar/thunar-renamer-progress.c:173
-#: thunar/thunar-uca-editor.c:817 thunar-uca/thunar-uca-base-provider.c:545
+#: thunar/thunar-uca-editor.c:839 thunar-uca/thunar-uca-base-provider.c:554
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:840
 #: plugins/thunar-sendto-email/main.c:137
 msgid "Error"
 msgstr "Eroare"
 
-#: thunar/thunar-dialogs.c:639 thunar/thunar-permissions-chooser.c:570
+#: thunar/thunar-dialogs.c:639 thunar/thunar-permissions-chooser.c:569
 msgid "_Yes"
 msgstr "_Da"
 
@@ -1271,7 +1271,7 @@ msgstr "_Fuzionare"
 msgid "_Merge All"
 msgstr "_Fuzionează toate"
 
-#: thunar/thunar-dialogs.c:679 thunar/thunar-permissions-chooser.c:569
+#: thunar/thunar-dialogs.c:679 thunar/thunar-permissions-chooser.c:568
 msgid "_No"
 msgstr "_Nu"
 
@@ -1412,7 +1412,7 @@ msgstr "Atenționare"
 msgid "Close Pane"
 msgstr "Închide panoul"
 
-#: thunar/thunar-dialogs.c:1264 thunar/thunar-permissions-chooser.c:600
+#: thunar/thunar-dialogs.c:1264 thunar/thunar-permissions-chooser.c:599
 msgid "Do _not ask me again"
 msgstr "_Nu mai repeta această întrebare"
 
@@ -1451,12 +1451,12 @@ msgstr "_Mută aici"
 msgid "_Link Here"
 msgstr "_Legătură aici"
 
-#: thunar/thunar-emblem-chooser.c:372
+#: thunar/thunar-emblem-chooser.c:370
 #, c-format
 msgid "A maximum of %u emblems is supported per file."
 msgstr "Sunt acceptate maximum %u embleme per fișier."
 
-#: thunar/thunar-emblem-chooser.c:373
+#: thunar/thunar-emblem-chooser.c:371
 msgid "Too many emblems selected"
 msgstr "Prea multe embleme selectate"
 
@@ -1541,10 +1541,10 @@ msgid "File Name"
 msgstr "Nume de fișier"
 
 #: thunar/thunar-enum-types.c:773 thunar/thunar-enum-types.c:798
-#: thunar/thunar-enum-types.c:933 thunar/thunar-preferences-dialog.c:459
-#: thunar/thunar-preferences-dialog.c:1258
-#: thunar/thunar-preferences-dialog.c:1366
-#: thunar/thunar-preferences-dialog.c:1454
+#: thunar/thunar-enum-types.c:933 thunar/thunar-preferences-dialog.c:492
+#: thunar/thunar-preferences-dialog.c:1291
+#: thunar/thunar-preferences-dialog.c:1399
+#: thunar/thunar-preferences-dialog.c:1487
 msgid "Never"
 msgstr "Niciodată"
 
@@ -1553,10 +1553,11 @@ msgid "Only For Remote Location"
 msgstr "Doar pentru locațiile la distanță"
 
 #: thunar/thunar-enum-types.c:775 thunar/thunar-enum-types.c:800
-#: thunar/thunar-enum-types.c:935 thunar/thunar-preferences-dialog.c:461
-#: thunar/thunar-preferences-dialog.c:1254
-#: thunar/thunar-preferences-dialog.c:1364
-#: thunar/thunar-preferences-dialog.c:1455
+#: thunar/thunar-enum-types.c:935 thunar/thunar-enum-types.c:1084
+#: thunar/thunar-preferences-dialog.c:494
+#: thunar/thunar-preferences-dialog.c:1287
+#: thunar/thunar-preferences-dialog.c:1397
+#: thunar/thunar-preferences-dialog.c:1488
 msgid "Always"
 msgstr "Întotdeauna"
 
@@ -1584,7 +1585,7 @@ msgstr "Creează un dosar"
 msgid "Delete (opposite of create)"
 msgstr "Ștergere (opusul creării)"
 
-#: thunar/thunar-enum-types.c:864 thunar/thunar-file.c:1109
+#: thunar/thunar-enum-types.c:864 thunar/thunar-file.c:1097
 #: thunar/thunar-gio-extensions.c:574 thunar/thunar-shortcuts-model.c:1187
 #: thunar.desktop.in:25
 msgid "Trash"
@@ -1627,8 +1628,9 @@ msgstr "Încorporat"
 msgid "Only for local files"
 msgstr "Doar pentru fișierele locale"
 
-#: thunar/thunar-enum-types.c:1056 thunar/thunar-preferences-dialog.c:1036
-#: thunar/thunar-preferences-dialog.c:1076
+#: thunar/thunar-enum-types.c:1056 thunar/thunar-enum-types.c:1082
+#: thunar/thunar-preferences-dialog.c:1069
+#: thunar/thunar-preferences-dialog.c:1109
 msgid "Disabled"
 msgstr "Dezactivată"
 
@@ -1644,57 +1646,61 @@ msgstr "Terminal → Gestionar de fișiere"
 msgid "Both Ways"
 msgstr "În ambele moduri"
 
-#: thunar/thunar-file.c:1116 thunar/thunar-gio-extensions.c:572
+#: thunar/thunar-enum-types.c:1083
+msgid "On Hover"
+msgstr "La trecerea cursorului peste"
+
+#: thunar/thunar-file.c:1104 thunar/thunar-gio-extensions.c:572
 #: thunar/thunar-shortcuts-model.c:1069
 msgid "File System"
 msgstr "Sistem de fișiere"
 
-#: thunar/thunar-file.c:1590
+#: thunar/thunar-file.c:1578
 msgid "The root folder has no parent"
 msgstr "Directorul rădăcină nu are părinți"
 
-#: thunar/thunar-file.c:1688
+#: thunar/thunar-file.c:1676
 #, c-format
 msgid "Failed to parse the desktop file: %s"
 msgstr "Nu s-a putut prelucra fișierul .desktop: %s"
 
 #. if the .desktop file is not secure, ask user what to do
-#: thunar/thunar-file.c:1701
+#: thunar/thunar-file.c:1689
 msgid "Untrusted application launcher"
 msgstr "Lansator de aplicație nesigură"
 
-#: thunar/thunar-file.c:1732
+#: thunar/thunar-file.c:1720
 msgid "No Exec field specified"
 msgstr "Nu s-a specificat câmpul „Exec”"
 
 #. if the .desktop file is not secure, ask user what to do
-#: thunar/thunar-file.c:1741
+#: thunar/thunar-file.c:1729
 msgid "Untrusted link launcher"
 msgstr "Lansator de legătură nesigură"
 
-#: thunar/thunar-file.c:1757
+#: thunar/thunar-file.c:1745
 msgid "No URL field specified"
 msgstr "Nu s-a specificat un URL"
 
-#: thunar/thunar-file.c:1762
+#: thunar/thunar-file.c:1750
 msgid "Invalid desktop file"
 msgstr "Fișier .desktop nevalid"
 
-#: thunar/thunar-file.c:2619 thunar/thunar-util.c:1473
+#: thunar/thunar-file.c:2607 thunar/thunar-util.c:1541
 msgid "broken link"
 msgstr "legătură întreruptă"
 
-#: thunar/thunar-file.c:2626
+#: thunar/thunar-file.c:2614
 #, c-format
 msgid "%s (link to %s)"
 msgstr "%s (legătură la %s)"
 
-#: thunar/thunar-file.c:2628
+#: thunar/thunar-file.c:2616
 #, c-format
 msgid "%s (link)"
 msgstr "%s (legătură)"
 
-#: thunar/thunar-file.c:2637
+#: thunar/thunar-file.c:2625
 #, c-format
 msgid "%s (mount point)"
 msgstr "%s (punct de montare)"
@@ -1775,25 +1781,25 @@ msgstr "Telefon"
 msgid "%s on %s"
 msgstr "%s pe %s"
 
-#: thunar/thunar-gio-extensions.c:854
+#: thunar/thunar-gio-extensions.c:853
 #, c-format
 msgid "%s used (%.0f%%)  |  %s free (%.0f%%)"
 msgstr "%s utilizat (%.0f%%) | %s liber (%.0f%%)"
 
-#: thunar/thunar-history.c:307
+#: thunar/thunar-history.c:306
 msgid "The item will be removed from the history"
 msgstr "Elementul va fi eliminat din istoric"
 
-#: thunar/thunar-history.c:318
+#: thunar/thunar-history.c:317
 #, c-format
 msgid "Could not find \"%s\""
 msgstr "Nu s-a putut găsi „%s”"
 
-#: thunar/thunar-icon-view.c:178
+#: thunar/thunar-icon-view.c:182
 msgid "Icon based directory listing"
 msgstr "Afișare cu pictograme pentru directoare"
 
-#: thunar/thunar-icon-view.c:179
+#: thunar/thunar-icon-view.c:183
 msgid "Icon view"
 msgstr "Vizualizare pictograme"
 
@@ -1802,7 +1808,7 @@ msgstr "Vizualizare pictograme"
 msgid "Error removing file: %s"
 msgstr "Eroare la eliminarea fișierului: %s"
 
-#: thunar/thunar-io-jobs.c:269 thunar/thunar-io-jobs.c:452
+#: thunar/thunar-io-jobs.c:269 thunar/thunar-io-jobs.c:451
 #, c-format
 msgid "The file \"%s\" already exists"
 msgstr "Fișierul „%s” există deja"
@@ -1812,48 +1818,48 @@ msgstr "Fișierul „%s” există deja"
 msgid "Failed to create empty file \"%s\": %s"
 msgstr "Nu s-a putut crea fișierul gol „%s”: %s"
 
-#: thunar/thunar-io-jobs.c:475
+#: thunar/thunar-io-jobs.c:474
 #, c-format
 msgid "Failed to create directory \"%s\": %s"
 msgstr "Nu s-a putut crea directorul „%s”: %s"
 
 #. tell the user that we're preparing to unlink the files
-#: thunar/thunar-io-jobs.c:562
+#: thunar/thunar-io-jobs.c:560
 msgid "Preparing..."
 msgstr "Se pregătește..."
 
-#: thunar/thunar-io-jobs.c:608
+#: thunar/thunar-io-jobs.c:606
 #, c-format
 msgid "You do not have permission to delete the file \"%s\""
 msgstr "Nu aveți permisiunile necesare pentru a șterge fișierul „%s”"
 
-#: thunar/thunar-io-jobs.c:696
+#: thunar/thunar-io-jobs.c:694
 #, c-format
 msgid "Could not delete file \"%s\": %s"
 msgstr "Nu s-a putut șterge fișierul „%s”: %s"
 
 #. generate a useful error message
-#: thunar/thunar-io-jobs.c:1190
+#: thunar/thunar-io-jobs.c:1188
 #, c-format
 msgid "Failed to change the owner of \"%s\": %s"
 msgstr "Nu s-a putut schimba proprietarul pentru „%s”: %s"
 
-#: thunar/thunar-io-jobs.c:1191
+#: thunar/thunar-io-jobs.c:1189
 #, c-format
 msgid "Failed to change the group of \"%s\": %s"
 msgstr "Nu s-a putut schimba grupul pentru „%s”: %s"
 
-#: thunar/thunar-io-jobs.c:1344
+#: thunar/thunar-io-jobs.c:1342
 #, c-format
 msgid "Failed to change the permissions of \"%s\": %s"
 msgstr "Nu s-au putut schimba permisiunile pentru „%s”: %s"
 
-#: thunar/thunar-io-jobs.c:2234
+#: thunar/thunar-io-jobs.c:2280
 #, c-format
 msgid "Selection: %s"
 msgstr "Selecție: %s"
 
-#: thunar/thunar-io-jobs.c:2250
+#: thunar/thunar-io-jobs.c:2296
 #, c-format
 msgid "Free space: %s"
 msgstr "Spațiu liber: %s"
@@ -1870,7 +1876,7 @@ msgstr "%s (copie %u)%s"
 msgid "%s (copy %u)"
 msgstr "%s (copie %u)"
 
-#: thunar/thunar-job.c:847
+#: thunar/thunar-job.c:845
 #, c-format
 msgid ""
 "The file \"%s\" (%s) already exists. Would you like to replace it?\n"
@@ -1878,7 +1884,7 @@ msgid ""
 "If you replace an existing file, its contents will be overwritten."
 msgstr "Fișierul „%s” (%s) există deja. Doriți să îl înlocuiți?\n\nDacă înlocuiți un fișier existent, conținutul acestuia va fi suprascris."
 
-#: thunar/thunar-job.c:852
+#: thunar/thunar-job.c:850
 #, c-format
 msgid ""
 "The file \"%s\" already exists. Would you like to replace it?\n"
@@ -1886,30 +1892,30 @@ msgid ""
 "If you replace an existing file, its contents will be overwritten."
 msgstr "Fișierul „%s” există deja. Doriți să-l înlocuiți?\n\nDacă înlocuiți un fișier existent, conținutul acestuia va fi suprascris."
 
-#: thunar/thunar-job.c:938
+#: thunar/thunar-job.c:936
 msgid "Do you want to overwrite it?"
 msgstr "Doriți să-l suprascrieți?"
 
-#: thunar/thunar-job.c:995
+#: thunar/thunar-job.c:993
 msgid "Do you want to permanently delete it?"
 msgstr "Doriți să îl ștergeți definitiv?"
 
-#: thunar/thunar-job.c:1049
+#: thunar/thunar-job.c:1047
 msgid "Do you want to create it?"
 msgstr "Doriți să-l creați?"
 
-#: thunar/thunar-job.c:1168
+#: thunar/thunar-job.c:1166
 msgid "Do you want to skip it?"
 msgstr "Doriți să omiteți acest fișier?"
 
-#: thunar/thunar-job.c:1217
+#: thunar/thunar-job.c:1215
 msgid ""
 "There is not enough space on the destination. Try to remove files to make "
 "space."
 msgstr "Nu există suficient spațiu la destinație. Încercați să eliminați fișiere pentru a crea spațiu."
 
-#: thunar/thunar-job-operation.c:791 thunar/thunar-size-label.c:484
-#: thunar/thunar-util.c:1348
+#: thunar/thunar-job-operation.c:791 thunar/thunar-size-label.c:480
+#: thunar/thunar-util.c:1416
 #, c-format
 msgid "%d file"
 msgid_plural "%d files"
@@ -1997,7 +2003,7 @@ msgstr "Refacerea operației „%s” a eșuat"
 msgid "Undo the latest '%s' operation (%s)"
 msgstr "Anularea ultimei operații „%s” (%s)"
 
-#: thunar/thunar-job-operation-history.c:570 thunar/thunar-window.c:676
+#: thunar/thunar-job-operation-history.c:570 thunar/thunar-window.c:680
 msgid "Undo the latest operation"
 msgstr "Anularea ultimei operații"
 
@@ -2007,7 +2013,7 @@ msgstr "Anularea ultimei operații"
 msgid "Redo the latest '%s' operation (%s)"
 msgstr "Refacerea ultimei operații „%s” (%s)"
 
-#: thunar/thunar-job-operation-history.c:595 thunar/thunar-window.c:677
+#: thunar/thunar-job-operation-history.c:595 thunar/thunar-window.c:681
 msgid "Redo the latest operation"
 msgstr "Refacerea ultimei operații"
 
@@ -2074,7 +2080,7 @@ msgstr "_Închide"
 
 #. add the "Help" button
 #: thunar/thunar-order-editor.c:139 thunar/thunar-preferences-dialog.c:279
-#: thunar/thunar-properties-dialog.c:344 thunar/thunar-window.c:730
+#: thunar/thunar-properties-dialog.c:344 thunar/thunar-window.c:734
 msgid "_Help"
 msgstr "_Ajutor"
 
@@ -2086,12 +2092,12 @@ msgstr "Dimensiunea pictogramei"
 msgid "The icon size for the path entry"
 msgstr "Dimensiunea pictogramei din dreptul adresei"
 
-#: thunar/thunar-path-entry.c:1494
+#: thunar/thunar-path-entry.c:1489
 msgid "Stop Search"
 msgstr "Oprește căutarea"
 
 #. add a tooltip
-#: thunar/thunar-path-entry.c:1497
+#: thunar/thunar-path-entry.c:1492
 msgid ""
 "Search is in progress...\n"
 "Press the cancel button or the Escape key to stop."
@@ -2130,7 +2136,7 @@ msgid "Allow this file to _run as a program"
 msgstr "Permite acestui fișier să fie e_xecutat ca un program"
 
 #: thunar/thunar-permissions-chooser.c:397
-#: thunar/thunar-preferences-dialog.c:1469
+#: thunar/thunar-preferences-dialog.c:1502
 msgid ""
 "Allowing untrusted programs to run presents a security risk to your system."
 msgstr "Permiterea rulării programelor care nu sunt de încredere prezintă un risc de securitate pentru sistemul dvs."
@@ -2158,72 +2164,72 @@ msgid "Stop applying permissions recursively."
 msgstr "Nu mai aplica permisiunile recursiv."
 
 #. allocate the question dialog
-#: thunar/thunar-permissions-chooser.c:565
+#: thunar/thunar-permissions-chooser.c:564
 msgid "Question"
 msgstr "Întrebare"
 
-#: thunar/thunar-permissions-chooser.c:589
+#: thunar/thunar-permissions-chooser.c:588
 msgid "Apply recursively?"
 msgstr "Aplicare recursivă?"
 
-#: thunar/thunar-permissions-chooser.c:595
+#: thunar/thunar-permissions-chooser.c:594
 msgid ""
 "Do you want to apply your changes recursively to\n"
 "all files and subfolders below the selected folder?"
 msgstr "Doriți să aplicați schimbările recursiv pentru toate\nfișierele și subdosarele din dosarul selectat?"
 
-#: thunar/thunar-permissions-chooser.c:601
+#: thunar/thunar-permissions-chooser.c:600
 msgid ""
 "If you select this option your choice will be remembered and you won't be "
 "asked again. You can use the preferences dialog to alter your choice "
 "afterwards."
 msgstr "Dacă selectați această opțiune, alegerea vă va fi reținută și nu veți mai fi întrebat din nou. Puteți utiliza dialogul de preferințe pentru a vă modifica ulterior alegerea."
 
-#: thunar/thunar-permissions-chooser.c:969
+#: thunar/thunar-permissions-chooser.c:968
 msgid "Mixed file owners"
 msgstr "Proprietari diferiți ai fișierului"
 
-#: thunar/thunar-permissions-chooser.c:969
+#: thunar/thunar-permissions-chooser.c:968
 msgid "Unknown file owner"
 msgstr "Proprietar al fișierului necunoscut"
 
-#: thunar/thunar-permissions-chooser.c:1049 thunar/thunar-uca-editor.c:429
-#: thunar/thunar-uca-editor.c:641
+#: thunar/thunar-permissions-chooser.c:1048 thunar/thunar-uca-editor.c:435
+#: thunar/thunar-uca-editor.c:663
 msgid "None"
 msgstr "Niciunul"
 
 #. 0000
-#: thunar/thunar-permissions-chooser.c:1050
+#: thunar/thunar-permissions-chooser.c:1049
 msgid "Write only"
 msgstr "Doar scriere"
 
 #. 0002
-#: thunar/thunar-permissions-chooser.c:1051
+#: thunar/thunar-permissions-chooser.c:1050
 msgid "Read only"
 msgstr "Doar citire"
 
 #. 0004
-#: thunar/thunar-permissions-chooser.c:1052
+#: thunar/thunar-permissions-chooser.c:1051
 msgid "Read & Write"
 msgstr "Citire și scriere"
 
-#: thunar/thunar-permissions-chooser.c:1054
+#: thunar/thunar-permissions-chooser.c:1053
 msgid "Varying (no change)"
 msgstr "Variate (nemodificate)"
 
-#: thunar/thunar-permissions-chooser.c:1181
+#: thunar/thunar-permissions-chooser.c:1180
 msgid "Correct folder permissions automatically?"
 msgstr "Corectare automată a permisiunilor dosarelor?"
 
-#: thunar/thunar-permissions-chooser.c:1182
+#: thunar/thunar-permissions-chooser.c:1181
 msgid "Folder permissions"
 msgstr "Permisiuni pentru dosare"
 
-#: thunar/thunar-permissions-chooser.c:1184
+#: thunar/thunar-permissions-chooser.c:1183
 msgid "Correct _folder permissions"
 msgstr "Corectea_ză permisiunile dosarului"
 
-#: thunar/thunar-permissions-chooser.c:1186
+#: thunar/thunar-permissions-chooser.c:1185
 msgid ""
 "The folder permissions will be reset to a consistent state. Only users "
 "allowed to read the contents of this folder will be allowed to enter the "
@@ -2231,7 +2237,7 @@ msgid ""
 msgstr "Permisiunile dosarului vor fi reinițializate pentru consistență. Doar utilizatorii cu permisiune de citire a conținutului dosarului vor mai putea intra apoi în acest dosar.\nPermisiunile dosarului vor fi restabilite la o stare coerentă. Numai utilizatorii care aveau permisiunea de citire a conținutului acestui dosar vor putea intra ulterior în dosar."
 
 #. popup the error message dialog
-#: thunar/thunar-permissions-chooser.c:1301
+#: thunar/thunar-permissions-chooser.c:1299
 msgid "Error while changing file permissions"
 msgstr "Eroare la schimbarea permisiunilor fișierului"
 
@@ -2275,12 +2281,12 @@ msgid "View _new folders using:"
 msgstr "Vizualizați dosarele noi utilizând:"
 
 #: thunar/thunar-preferences-dialog.c:368
-#: thunar/thunar-preferences-dialog.c:524
+#: thunar/thunar-preferences-dialog.c:557
 msgid "Icon View"
 msgstr "Vizualizare pictograme"
 
 #: thunar/thunar-preferences-dialog.c:369
-#: thunar/thunar-preferences-dialog.c:1569
+#: thunar/thunar-preferences-dialog.c:1602
 msgid "List View"
 msgstr "Vizualizare listă"
 
@@ -2325,91 +2331,102 @@ msgid ""
 "when zooming in."
 msgstr "Selectați această opțiune pentru a mări dimensiunea fontului numelor de fișiere și a pictogramelor atunci când măriți vizualizarea."
 
-#: thunar/thunar-preferences-dialog.c:437
+#: thunar/thunar-preferences-dialog.c:436
+msgid "Item selection via Checkbox:"
+msgstr "Selectarea elementelor prin casete de bifare:"
+
+#: thunar/thunar-preferences-dialog.c:438
+msgid ""
+"- Disabled: Do not show item selection checkboxes at all\n"
+"- On Hover: Only show item selection boxes on mouse hover\n"
+"- Always: Always show icon selection checkboxes"
+msgstr "- Dezactivată: Nu se afișează deloc casetele de bifare a elementelor\n- La trecerea cursorului: Se afișează casetele de bifare a elementelor doar la trecerea cursorului peste ele\n- Întotdeauna: Se afișează întotdeauna casetele de bifare a elementelor"
+
+#: thunar/thunar-preferences-dialog.c:470
 msgid "Thumbnails"
 msgstr "Miniaturi"
 
-#: thunar/thunar-preferences-dialog.c:453
+#: thunar/thunar-preferences-dialog.c:486
 msgid "Show thumbnails:"
 msgstr "Afișează miniaturi:"
 
-#: thunar/thunar-preferences-dialog.c:460
-#: thunar/thunar-preferences-dialog.c:1255
-#: thunar/thunar-preferences-dialog.c:1365
+#: thunar/thunar-preferences-dialog.c:493
+#: thunar/thunar-preferences-dialog.c:1288
+#: thunar/thunar-preferences-dialog.c:1398
 msgid "Local Files Only"
 msgstr "Doar pentru fișierele locale"
 
-#: thunar/thunar-preferences-dialog.c:479
+#: thunar/thunar-preferences-dialog.c:512
 msgid "Only show thumbnails for files smaller than:"
 msgstr "Afișează miniaturi doar pentru fișierele mai mici de:"
 
-#: thunar/thunar-preferences-dialog.c:485
+#: thunar/thunar-preferences-dialog.c:518
 msgid "512KiB"
 msgstr "512Kio"
 
-#: thunar/thunar-preferences-dialog.c:486
+#: thunar/thunar-preferences-dialog.c:519
 msgid "1MiB"
 msgstr "1Mio"
 
-#: thunar/thunar-preferences-dialog.c:487
+#: thunar/thunar-preferences-dialog.c:520
 msgid "10MiB"
 msgstr "10Mio"
 
-#: thunar/thunar-preferences-dialog.c:488
+#: thunar/thunar-preferences-dialog.c:521
 msgid "100MiB"
 msgstr "100Mio"
 
-#: thunar/thunar-preferences-dialog.c:489
+#: thunar/thunar-preferences-dialog.c:522
 msgid "1GiB"
 msgstr "1Gio"
 
-#: thunar/thunar-preferences-dialog.c:490
+#: thunar/thunar-preferences-dialog.c:523
 msgid "10GiB"
 msgstr "10Gio"
 
-#: thunar/thunar-preferences-dialog.c:491
+#: thunar/thunar-preferences-dialog.c:524
 msgid "Unlimited"
 msgstr "Nelimitat"
 
-#: thunar/thunar-preferences-dialog.c:509
+#: thunar/thunar-preferences-dialog.c:542
 msgid "Draw frames around thumbnails"
 msgstr "Desenează cadre de contur în jurul miniaturilor"
 
-#: thunar/thunar-preferences-dialog.c:515
+#: thunar/thunar-preferences-dialog.c:548
 msgid "Select this option to draw black frames around thumbnails."
 msgstr "Selectați această opțiune pentru a desena cadre de contur negre în jurul miniaturilor."
 
-#: thunar/thunar-preferences-dialog.c:540
+#: thunar/thunar-preferences-dialog.c:573
 msgid "_Text beside icons"
 msgstr "_Text lângă pictograme"
 
-#: thunar/thunar-preferences-dialog.c:546
+#: thunar/thunar-preferences-dialog.c:579
 msgid ""
 "Select this option to place the icon captions for items beside the icon "
 "rather than below the icon."
 msgstr "Selectați această opțiune pentru a plasa legendele pictogramei pentru elemente lângă pictogramă, nu sub pictogramă."
 
-#: thunar/thunar-preferences-dialog.c:556
+#: thunar/thunar-preferences-dialog.c:589
 msgid "Date"
 msgstr "Dată"
 
-#: thunar/thunar-preferences-dialog.c:569
+#: thunar/thunar-preferences-dialog.c:602
 #: plugins/thunar-sbr/thunar-sbr-date-renamer.c:219
 msgid "_Format:"
 msgstr "_Format:"
 
 #. TRANSLATORS: custom date format
-#: thunar/thunar-preferences-dialog.c:582
+#: thunar/thunar-preferences-dialog.c:615
 msgid "Custom"
 msgstr "Personalizat"
 
-#: thunar/thunar-preferences-dialog.c:583
+#: thunar/thunar-preferences-dialog.c:616
 msgid "Today / Custom"
 msgstr "Azi / Personalizat"
 
 #. TRANSLATORS: Please do not translate the first column (specifiers),
 #. 'strftime' and of course '\n'
-#: thunar/thunar-preferences-dialog.c:600
+#: thunar/thunar-preferences-dialog.c:633
 msgid ""
 "Custom date format to apply.\n"
 "\n"
@@ -2425,171 +2442,171 @@ msgid ""
 msgstr "Format de dată personalizat de aplicat.\n\nCele mai frecvente specificații sunt:\n%d ziua lunii\n%m lună\n%Y an, inclusiv secolul\n%H oră\n%M minut\n%S secundă\n\nPentru o listă completă, căutați „Glib.DateTime.format”."
 
 #. Side Pane
-#: thunar/thunar-preferences-dialog.c:622
+#: thunar/thunar-preferences-dialog.c:655
 msgid "Side Pane"
 msgstr "Panou lateral"
 
-#: thunar/thunar-preferences-dialog.c:632
+#: thunar/thunar-preferences-dialog.c:665
 msgid "Shortcuts Pane"
 msgstr "Panou cu accese directe"
 
-#: thunar/thunar-preferences-dialog.c:648
+#: thunar/thunar-preferences-dialog.c:681
 msgid "_Icon Size:"
 msgstr "Dimensiunea p_ictogramelor:"
 
-#: thunar/thunar-preferences-dialog.c:654
-#: thunar/thunar-preferences-dialog.c:826
+#: thunar/thunar-preferences-dialog.c:687
+#: thunar/thunar-preferences-dialog.c:859
 msgid "16px"
 msgstr "16px"
 
-#: thunar/thunar-preferences-dialog.c:655
-#: thunar/thunar-preferences-dialog.c:827
+#: thunar/thunar-preferences-dialog.c:688
+#: thunar/thunar-preferences-dialog.c:860
 msgid "24px"
 msgstr "24px"
 
-#: thunar/thunar-preferences-dialog.c:656
-#: thunar/thunar-preferences-dialog.c:828
+#: thunar/thunar-preferences-dialog.c:689
+#: thunar/thunar-preferences-dialog.c:861
 msgid "32px"
 msgstr "32px"
 
-#: thunar/thunar-preferences-dialog.c:657
-#: thunar/thunar-preferences-dialog.c:829
+#: thunar/thunar-preferences-dialog.c:690
+#: thunar/thunar-preferences-dialog.c:862
 msgid "48px"
 msgstr "48px"
 
-#: thunar/thunar-preferences-dialog.c:658
-#: thunar/thunar-preferences-dialog.c:830
+#: thunar/thunar-preferences-dialog.c:691
+#: thunar/thunar-preferences-dialog.c:863
 msgid "64px"
 msgstr "64px"
 
-#: thunar/thunar-preferences-dialog.c:659
-#: thunar/thunar-preferences-dialog.c:831
+#: thunar/thunar-preferences-dialog.c:692
+#: thunar/thunar-preferences-dialog.c:864
 msgid "96px"
 msgstr "96px"
 
-#: thunar/thunar-preferences-dialog.c:660
-#: thunar/thunar-preferences-dialog.c:832
+#: thunar/thunar-preferences-dialog.c:693
+#: thunar/thunar-preferences-dialog.c:865
 msgid "128px"
 msgstr "128px"
 
-#: thunar/thunar-preferences-dialog.c:661
-#: thunar/thunar-preferences-dialog.c:833
+#: thunar/thunar-preferences-dialog.c:694
+#: thunar/thunar-preferences-dialog.c:866
 msgid "160px"
 msgstr "160px"
 
-#: thunar/thunar-preferences-dialog.c:662
-#: thunar/thunar-preferences-dialog.c:834
+#: thunar/thunar-preferences-dialog.c:695
+#: thunar/thunar-preferences-dialog.c:867
 msgid "192px"
 msgstr "192px"
 
-#: thunar/thunar-preferences-dialog.c:663
-#: thunar/thunar-preferences-dialog.c:835
+#: thunar/thunar-preferences-dialog.c:696
+#: thunar/thunar-preferences-dialog.c:868
 msgid "256px"
 msgstr "256px"
 
-#: thunar/thunar-preferences-dialog.c:664
-#: thunar/thunar-preferences-dialog.c:836
+#: thunar/thunar-preferences-dialog.c:697
+#: thunar/thunar-preferences-dialog.c:869
 msgid "512px"
 msgstr "512px"
 
-#: thunar/thunar-preferences-dialog.c:665
-#: thunar/thunar-preferences-dialog.c:837
+#: thunar/thunar-preferences-dialog.c:698
+#: thunar/thunar-preferences-dialog.c:870
 msgid "1024px"
 msgstr "1024px"
 
-#: thunar/thunar-preferences-dialog.c:683
+#: thunar/thunar-preferences-dialog.c:716
 msgid "Show icon _emblems"
 msgstr "Afișează _emblemele pictogramelor"
 
-#: thunar/thunar-preferences-dialog.c:689
+#: thunar/thunar-preferences-dialog.c:722
 msgid ""
 "Select this option to display icon emblems in the shortcuts pane for all "
 "folders for which emblems have been defined in the folders properties "
 "dialog."
 msgstr "Selectați această opțiune pentru a afișa emblemele pictogramelor în panoul de comenzi rapide pentru toate dosarele pentru care au fost definite embleme în dialogul de proprietăți al dosarelor."
 
-#: thunar/thunar-preferences-dialog.c:698
+#: thunar/thunar-preferences-dialog.c:731
 msgid "Show disk space _usage bar"
 msgstr "Afișează bara de _utilizare a spațiului pe disc"
 
-#: thunar/thunar-preferences-dialog.c:711
+#: thunar/thunar-preferences-dialog.c:744
 msgid "Use warning color when used disk space exceeds:"
 msgstr "Utilizează culoarea de avertizare când spațiul utilizat pe disc depășește:"
 
-#: thunar/thunar-preferences-dialog.c:737
-#: thunar/thunar-preferences-dialog.c:783
+#: thunar/thunar-preferences-dialog.c:770
+#: thunar/thunar-preferences-dialog.c:816
 msgid "Set the value to 0 to disable progress bar color changing"
 msgstr "Stabiliți valoarea la 0 pentru a dezactiva schimbarea culorii barei de progres."
 
-#: thunar/thunar-preferences-dialog.c:757
+#: thunar/thunar-preferences-dialog.c:790
 msgid "Use error color when used disk space exceeds:"
 msgstr "Utilizează culoarea de eroare când spațiul utilizat pe disc depășește:"
 
-#: thunar/thunar-preferences-dialog.c:805
+#: thunar/thunar-preferences-dialog.c:838
 msgid "Tree Pane"
 msgstr "Panou arborescent"
 
-#: thunar/thunar-preferences-dialog.c:821
+#: thunar/thunar-preferences-dialog.c:854
 msgid "Icon _Size:"
 msgstr "Dimen_siunea pictogramelor:"
 
-#: thunar/thunar-preferences-dialog.c:855
+#: thunar/thunar-preferences-dialog.c:888
 msgid "Show icon e_mblems"
 msgstr "Afișează e_mblemele pictogramelor"
 
-#: thunar/thunar-preferences-dialog.c:861
+#: thunar/thunar-preferences-dialog.c:894
 msgid ""
 "Select this option to display icon emblems in the tree pane for all folders "
 "for which emblems have been defined in the folders properties dialog."
 msgstr "Selectați această opțiune pentru a afișa emblemele pictogramelor în panoul arborescent pentru toate dosarele pentru care au fost definite embleme în dialogul de proprietăți al dosarelor."
 
-#: thunar/thunar-preferences-dialog.c:871
+#: thunar/thunar-preferences-dialog.c:904
 msgid "Icon Style"
 msgstr "Stilul pictogramei"
 
-#: thunar/thunar-preferences-dialog.c:887
+#: thunar/thunar-preferences-dialog.c:920
 msgid "Use symbolic folder icons"
 msgstr "Utilizează pictograme simbolice pentru dosare"
 
-#: thunar/thunar-preferences-dialog.c:893
+#: thunar/thunar-preferences-dialog.c:926
 msgid ""
 "Select this option to use symbolic folder icons instead of regular ones."
 msgstr "Selectați această opțiune pentru a utiliza pictograme simbolice de dosar în locul celor obișnuite."
 
-#: thunar/thunar-preferences-dialog.c:902
+#: thunar/thunar-preferences-dialog.c:935
 msgid "Image Preview"
 msgstr "Previzualizare imagine"
 
-#: thunar/thunar-preferences-dialog.c:918
+#: thunar/thunar-preferences-dialog.c:951
 msgid "Image Preview Mode:"
 msgstr "Modul de previzualizare a imaginii:"
 
-#: thunar/thunar-preferences-dialog.c:920
+#: thunar/thunar-preferences-dialog.c:953
 msgid ""
 "- Standalone: Image Preview uses a separate pane\n"
 "- Embedded: Image Preview is embedded in the left sidepane\n"
 msgstr "- Independent: Previzualizarea imaginii utilizează un panou separat\n- Integrat: Previzualizarea imaginilor este integrată în panoul lateral din stânga\n"
 
 #. Behavior
-#: thunar/thunar-preferences-dialog.c:949
+#: thunar/thunar-preferences-dialog.c:982
 msgid "Behavior"
 msgstr "Comportament"
 
-#: thunar/thunar-preferences-dialog.c:959
+#: thunar/thunar-preferences-dialog.c:992
 msgid "Mouse Interactions"
 msgstr "Interacțiuni cu mausul"
 
-#: thunar/thunar-preferences-dialog.c:975
+#: thunar/thunar-preferences-dialog.c:1008
 msgid "_Single click to activate items"
 msgstr "Un _singur clic pentru a activa elementele"
 
-#: thunar/thunar-preferences-dialog.c:1000
+#: thunar/thunar-preferences-dialog.c:1033
 msgid ""
 "Specify the d_elay before an item gets selected\n"
 "when the mouse pointer is paused over it:"
 msgstr "Specificați întârzi_erea cu care un element va fi\nselectat automat când se află sub cursorul mausului:"
 
-#: thunar/thunar-preferences-dialog.c:1013
+#: thunar/thunar-preferences-dialog.c:1046
 msgid ""
 "When single-click activation is enabled, pausing the mouse pointer over an "
 "item will automatically select that item after the chosen delay. You can "
@@ -2598,31 +2615,31 @@ msgid ""
 "to select the item without activating it."
 msgstr "Când utilizați activarea printr-un singur clic, oprirea cursorului de maus deasupra unui element va duce la selectarea sa automată după întârzierea aleasă. Puteți dezactiva acest comportament prin deplasarea glisorului până în marginea stângă. Acest comportament poate fi util atunci când un clic simplu ar activa elementul, dar se dorește doar selectarea elementului, fără activarea sa."
 
-#: thunar/thunar-preferences-dialog.c:1042
+#: thunar/thunar-preferences-dialog.c:1075
 msgid "Medium"
 msgstr "Medie"
 
-#: thunar/thunar-preferences-dialog.c:1047
+#: thunar/thunar-preferences-dialog.c:1080
 msgid "Long"
 msgstr "Lungă"
 
-#: thunar/thunar-preferences-dialog.c:1056
+#: thunar/thunar-preferences-dialog.c:1089
 msgid "_Double click to activate items"
 msgstr "_Dublu-clic pentru activarea elementelor"
 
-#: thunar/thunar-preferences-dialog.c:1070
+#: thunar/thunar-preferences-dialog.c:1103
 msgid "_File Drag and Drop behavior:"
 msgstr "Comportamentul de glisare și plasare a _fișierelor:"
 
-#: thunar/thunar-preferences-dialog.c:1077
+#: thunar/thunar-preferences-dialog.c:1110
 msgid "Show menu only on Right Click"
 msgstr "Afișarea meniului numai la apăsarea butonului din dreapta al mauseului"
 
-#: thunar/thunar-preferences-dialog.c:1078
+#: thunar/thunar-preferences-dialog.c:1111
 msgid "Always show menu"
 msgstr "Afișează întotdeauna meniul"
 
-#: thunar/thunar-preferences-dialog.c:1087
+#: thunar/thunar-preferences-dialog.c:1120
 msgid ""
 "Disabled:\n"
 "\t- Ignore file dragging.\n"
@@ -2641,77 +2658,77 @@ msgid ""
 "\t- [Ctrl]+[Shift]: Create a Link"
 msgstr "Dezactivat:\n\t- Ignoră glisarea fișierelor.\nAfișează meniul numai la clic dreapta:\n\t- Clic stânga + glisare:\n\t\tCătre aceeași unitate: Mutare\n\t\tSpre altă unitate: Copiere\n\t- Clic dreapta + glisare:\n\t\tAfișează un meniu pentru a selecta o acțiune.\nAfișează întotdeauna meniul:\n\t- Afișează un meniu pentru a selecta o acțiune.\n\nComenzi rapide de la tastatură pentru a selecta acțiunea înainte de plasare:\n\t- [Ctrl]: Copiere\n\t- [Shift]: Mutare\n\t- [Ctrl]+[Shift]: Creează o legătură"
 
-#: thunar/thunar-preferences-dialog.c:1112
+#: thunar/thunar-preferences-dialog.c:1145
 msgid "Tabs and Windows"
 msgstr "File și ferestre"
 
-#: thunar/thunar-preferences-dialog.c:1128
+#: thunar/thunar-preferences-dialog.c:1161
 msgid "Open folders in new tabs on middle click"
 msgstr "Deschide dosarele în file noi la apăsarea butonului din mijloc al mausului"
 
-#: thunar/thunar-preferences-dialog.c:1134
+#: thunar/thunar-preferences-dialog.c:1167
 msgid ""
 "Select this option to open a new tab on middle click instead of a new window"
 msgstr "Selectați această opțiune pentru a deschide o filă nouă la apăsarea butonului din mijloc al mausului în loc de o fereastră nouă"
 
-#: thunar/thunar-preferences-dialog.c:1141
+#: thunar/thunar-preferences-dialog.c:1174
 msgid "Open new thunar instances as tabs"
 msgstr "Deschide noi instanțe Thunar ca file"
 
-#: thunar/thunar-preferences-dialog.c:1147
+#: thunar/thunar-preferences-dialog.c:1180
 msgid ""
 "Select this option to open new thunar instances as tabs in an existing "
 "thunar window"
 msgstr "Selectați această opțiune pentru a deschide noi instanțe Thunar ca file într-o fereastră Thunar existentă"
 
-#: thunar/thunar-preferences-dialog.c:1155
+#: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
 msgstr "Afișează rutele complete ale directoarelor în titlurile filelor"
 
-#: thunar/thunar-preferences-dialog.c:1161
+#: thunar/thunar-preferences-dialog.c:1194
 msgid ""
 "Select this option to show the full directory path in the tab title instead "
 "of only the directory name"
 msgstr "Selectați această opțiune pentru a afișa ruta completă a directorului în titlul filei în loc de doar numele directorului"
 
-#: thunar/thunar-preferences-dialog.c:1168
+#: thunar/thunar-preferences-dialog.c:1201
 msgid "Restore tabs on startup"
 msgstr "Restaurează filele la pornire"
 
-#: thunar/thunar-preferences-dialog.c:1174
+#: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
 "Thunar"
 msgstr "Selectați această opțiune pentru a vă restaura filele așa cum erau ultima dată când ați folosit Thunar"
 
-#: thunar/thunar-preferences-dialog.c:1183
+#: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
 msgstr "Ruta către director"
 
-#: thunar/thunar-preferences-dialog.c:1199
+#: thunar/thunar-preferences-dialog.c:1232
 msgid "Resolve symbolic links"
 msgstr "Rezolvă legăturile simbolice"
 
-#: thunar/thunar-preferences-dialog.c:1205
+#: thunar/thunar-preferences-dialog.c:1238
 msgid ""
 "Resolve all symbolic links in the current directory and use their canonical "
 "filesystem paths when opening or navigating to them"
 msgstr "Rezolvă toate legăturile simbolice din directorul curent și utilizează rutele canonice din sistemul de fișiere ale acestora atunci când le deschizi sau când navighezi către acestea"
 
 #. Advanced
-#: thunar/thunar-preferences-dialog.c:1213
+#: thunar/thunar-preferences-dialog.c:1246
 msgid "Advanced"
 msgstr "Avansate"
 
-#: thunar/thunar-preferences-dialog.c:1223
+#: thunar/thunar-preferences-dialog.c:1256
 msgid "File Transfer"
 msgstr "Transfer de fișiere"
 
-#: thunar/thunar-preferences-dialog.c:1240
+#: thunar/thunar-preferences-dialog.c:1273
 msgid "Transfer files in parallel:"
 msgstr "Transferă fișiere în paralel:"
 
-#: thunar/thunar-preferences-dialog.c:1242
+#: thunar/thunar-preferences-dialog.c:1275
 msgid ""
 "Indicates the behavior during multiple copies:\n"
 "- Always: all copies are done simultaneously\n"
@@ -2721,30 +2738,30 @@ msgid ""
 "- Never: all copies are done sequentially"
 msgstr "Indică comportamentul în timpul copierii multiple:\n- Întotdeauna: toate copiile sunt efectuate simultan\n- Doar fișiere locale: copii simultane pentru fișierele locale (nu la distanță, nu atașate)\n- Doar fișiere locale (aceleași dispozitive): dacă toate fișierele sunt locale, dar pe dispozitive diferite (discuri, puncte de montare), copiile vor fi secvențiale\n- Doar fișiere locale (dispozitive inactive): dacă toate fișierele sunt locale, dar pe dispozitive ocupate (discuri, puncte de montare), copiile vor fi secvențiale\n- Niciodată: toate copiile sunt efectuate secvențial"
 
-#: thunar/thunar-preferences-dialog.c:1256
+#: thunar/thunar-preferences-dialog.c:1289
 msgid "Local Files Only (Same Devices)"
 msgstr "Doar fișiere locale (aceleași dispozitive)"
 
-#: thunar/thunar-preferences-dialog.c:1257
+#: thunar/thunar-preferences-dialog.c:1290
 msgid "Local Files Only (Idle Devices)"
 msgstr "Doar fișiere locale (dispozitive inactive)"
 
-#: thunar/thunar-preferences-dialog.c:1276
+#: thunar/thunar-preferences-dialog.c:1309
 msgid "Use intermediate file on copy:"
 msgstr "Utilizează un fișier intermediar la copiere:"
 
-#: thunar/thunar-preferences-dialog.c:1280
+#: thunar/thunar-preferences-dialog.c:1313
 msgid ""
 "Use intermediate file '*.partial~' to copy files. This will prevent "
 "fragmented files. The new file will only be shown after the copy was "
 "successfully finished."
 msgstr "Utilizează fișierul intermediar „*.partial~” pentru a copia fișiere. Acest lucru va preveni fragmentarea fișierelor. Noul fișier va fi afișat numai după ce copierea a fost finalizată cu succes."
 
-#: thunar/thunar-preferences-dialog.c:1307
+#: thunar/thunar-preferences-dialog.c:1340
 msgid "Verify file contents on copy:"
 msgstr "Verifică conținutul fișierului la copiere:"
 
-#: thunar/thunar-preferences-dialog.c:1311
+#: thunar/thunar-preferences-dialog.c:1344
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
@@ -2753,67 +2770,67 @@ msgid ""
 " will increase copy time."
 msgstr "Compară conținutul fișierului original și al copiei pentru a detecta corupția. Deși acest lucru va încerca să compare conținutul real care se află pe suportul de destinație, este posibil ca Thunar să nu poată ocoli memoria cache a sistemului de fișiere, astfel încât această comparație să nu poată detecta toate cazurile de corupție. Activarea acestei opțiuni va crește timpul de copiere."
 
-#: thunar/thunar-preferences-dialog.c:1341
+#: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
 msgstr "Căutare"
 
-#: thunar/thunar-preferences-dialog.c:1358
+#: thunar/thunar-preferences-dialog.c:1391
 msgid "Include subfolders:"
 msgstr "Include subdosarele:"
 
-#: thunar/thunar-preferences-dialog.c:1382
+#: thunar/thunar-preferences-dialog.c:1415
 msgid "Folder Permissions"
 msgstr "Permisiuni pentru dosare"
 
-#: thunar/thunar-preferences-dialog.c:1398
+#: thunar/thunar-preferences-dialog.c:1431
 msgid ""
 "When changing the permissions of a folder, you\n"
 "can also apply the changes to the contents of the\n"
 "folder. Select the default behavior below:"
 msgstr "Atunci când modificați permisiunile unui dosar,\nputeți aplica modificările și la conținutul dosarului.\nSelectați mai jos, comportamentul implicit:"
 
-#: thunar/thunar-preferences-dialog.c:1410
-#: thunar/thunar-preferences-dialog.c:1456
+#: thunar/thunar-preferences-dialog.c:1443
+#: thunar/thunar-preferences-dialog.c:1489
 msgid "Ask every time"
 msgstr "Întreabă de fiecare dată"
 
-#: thunar/thunar-preferences-dialog.c:1411
+#: thunar/thunar-preferences-dialog.c:1444
 msgid "Apply to Folder and Contents"
 msgstr "Aplică dosarului și conținutului său"
 
-#: thunar/thunar-preferences-dialog.c:1412
+#: thunar/thunar-preferences-dialog.c:1445
 msgid "Apply to Folder Only"
 msgstr "Aplică doar dosarului"
 
-#: thunar/thunar-preferences-dialog.c:1427
+#: thunar/thunar-preferences-dialog.c:1460
 msgid "Security"
 msgstr "Securitate"
 
-#: thunar/thunar-preferences-dialog.c:1444
+#: thunar/thunar-preferences-dialog.c:1477
 msgid "Execute shell scripts:"
 msgstr "Execută scripturi shell:"
 
-#: thunar/thunar-preferences-dialog.c:1479
+#: thunar/thunar-preferences-dialog.c:1512
 msgid "Volume Management"
 msgstr "Gestionare de volume"
 
 #. add check button to enable/disable auto mounting
-#: thunar/thunar-preferences-dialog.c:1496
+#: thunar/thunar-preferences-dialog.c:1529
 msgid "Enable _volume management"
 msgstr "Activează gestionarea _volumelor"
 
-#: thunar/thunar-preferences-dialog.c:1515
+#: thunar/thunar-preferences-dialog.c:1548
 msgid ""
 "<a href=\"volman-config:\">Configure</a> the management of removable drives,\n"
 "devices and media."
 msgstr "<a href=\"volman-config:\">Configurează</a> gestionarea unităților,\ndispozitivelor și mediilor amovibile."
 
-#: thunar/thunar-preferences-dialog.c:1529
+#: thunar/thunar-preferences-dialog.c:1562
 #: thunar/thunar-properties-dialog.c:855
 msgid "Missing dependencies"
 msgstr "Dependențe lipsă"
 
-#: thunar/thunar-preferences-dialog.c:1537
+#: thunar/thunar-preferences-dialog.c:1570
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
@@ -2822,34 +2839,34 @@ msgid ""
 msgstr "Se pare că situl web <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nu este disponibil.\nFuncțiile importante, inclusiv suportul pentru coșul de gunoi,\nmediile amovibile și navigarea în locații la distanță nu vor\nfuncționa. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Citiți mai multe]</a>"
 
 #. Shortcuts
-#: thunar/thunar-preferences-dialog.c:1552
+#: thunar/thunar-preferences-dialog.c:1585
 msgid "Shortcuts"
 msgstr "Taste de comenzi rapide"
 
-#: thunar/thunar-preferences-dialog.c:1567
+#: thunar/thunar-preferences-dialog.c:1600
 msgid "Window"
 msgstr "Fereastră"
 
-#: thunar/thunar-preferences-dialog.c:1568
+#: thunar/thunar-preferences-dialog.c:1601
 msgid "View"
 msgstr "Vizualizare"
 
-#: thunar/thunar-preferences-dialog.c:1570
+#: thunar/thunar-preferences-dialog.c:1603
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:546
 msgid "Launcher"
 msgstr "Lansator"
 
-#: thunar/thunar-preferences-dialog.c:1571
+#: thunar/thunar-preferences-dialog.c:1604
 msgid "Status Bar"
 msgstr "Bara de stare"
 
-#: thunar/thunar-preferences-dialog.c:1579
+#: thunar/thunar-preferences-dialog.c:1612
 msgid "The Shortcuts Editor requires a Thunar window to be present."
 msgstr "Editorul de taste de comenzi rapide necesită prezența unei ferestre a gestionarului de fișiere Thunar."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
-#: thunar/thunar-preferences-dialog.c:1643
+#: thunar/thunar-preferences-dialog.c:1676
 msgid "Failed to display the volume management settings"
 msgstr "Afișarea opțiunilor de gestionare a volumelor a eșuat"
 
@@ -2857,33 +2874,33 @@ msgstr "Afișarea opțiunilor de gestionare a volumelor a eșuat"
 msgid "File Operation Progress"
 msgstr "Progresul operațiilor asupra fișierelor"
 
-#: thunar/thunar-progress-view.c:399
+#: thunar/thunar-progress-view.c:400
 msgid "Paused"
 msgstr "În pauză"
 
-#: thunar/thunar-progress-view.c:421
+#: thunar/thunar-progress-view.c:422
 msgid "Starting... (User request)"
 msgstr "Se începe... (la cererea utilizatorului)"
 
-#: thunar/thunar-progress-view.c:424
+#: thunar/thunar-progress-view.c:425
 msgid "Resuming..."
 msgstr "Se reia..."
 
 #. update the status text
-#: thunar/thunar-progress-view.c:459
+#: thunar/thunar-progress-view.c:460
 msgid "Cancelling..."
 msgstr "Se anulează…"
 
 #. display the error message
-#: thunar/thunar-progress-view.c:541
+#: thunar/thunar-progress-view.c:542
 msgid "Error while processing file operation"
 msgstr "Eroare în timpul procesării operației asupra fișierului"
 
-#: thunar/thunar-progress-view.c:615
+#: thunar/thunar-progress-view.c:616
 msgid "Job queued"
 msgstr "Operație în așteptare"
 
-#: thunar/thunar-progress-view.c:634
+#: thunar/thunar-progress-view.c:635
 msgid "Resuming job..."
 msgstr "Se reia operația..."
 
@@ -2917,7 +2934,7 @@ msgstr "Ținta legăturii:"
 #. * where the trashed file/folder was located before it was moved to the
 #. trash), otherwise the
 #. * properties dialog width will be messed up.
-#: thunar/thunar-properties-dialog.c:496 thunar/thunar-util.c:1497
+#: thunar/thunar-properties-dialog.c:496 thunar/thunar-util.c:1565
 msgid "Original Path:"
 msgstr "Origine:"
 
@@ -3010,57 +3027,57 @@ msgstr "Stabilește culoarea de _prim-plan"
 msgid "Set _Background"
 msgstr "Sta_bilește culoarea de fundal"
 
-#: thunar/thunar-properties-dialog.c:1240
+#: thunar/thunar-properties-dialog.c:1238
 #, c-format
 msgid "Select an Icon for \"%s\" (%s)"
 msgstr "Selectați o pictogramă pentru „%s” (%s)"
 
 #. allocate the chooser dialog
-#: thunar/thunar-properties-dialog.c:1242 thunar/thunar-uca-editor.c:450
+#: thunar/thunar-properties-dialog.c:1240 thunar/thunar-uca-editor.c:456
 #, c-format
 msgid "Select an Icon for \"%s\""
 msgstr "Selectați o pictogramă pentru „%s”"
 
-#: thunar/thunar-properties-dialog.c:1268
+#: thunar/thunar-properties-dialog.c:1266
 #, c-format
 msgid "Failed to change icon of \"%s\" (%s)"
 msgstr "Schimbarea pictogramei pentru „%s” a eșuat (%s)"
 
-#: thunar/thunar-properties-dialog.c:1272
+#: thunar/thunar-properties-dialog.c:1270
 #, c-format
 msgid "Failed to change icon of \"%s\""
 msgstr "Schimbarea pictogramei pentru „%s” a eșuat"
 
-#: thunar/thunar-properties-dialog.c:1378
+#: thunar/thunar-properties-dialog.c:1376
 #, c-format
 msgid "%s (%s) - Properties"
 msgstr "%s (%s) - Proprietăți"
 
-#: thunar/thunar-properties-dialog.c:1380
+#: thunar/thunar-properties-dialog.c:1378
 #, c-format
 msgid "%s - Properties"
 msgstr "%s - Proprietăți"
 
-#: thunar/thunar-properties-dialog.c:1423 thunar/thunar-size-label.c:390
-#: thunar/thunar-size-label.c:475 thunar/thunar-tree-view-model.c:1472
+#: thunar/thunar-properties-dialog.c:1422 thunar/thunar-size-label.c:387
+#: thunar/thunar-size-label.c:471 thunar/thunar-tree-view-model.c:1472
 #: thunar/thunar-tree-view-model.c:1485
 msgid "unknown"
 msgstr "nu se cunoaște"
 
-#: thunar/thunar-properties-dialog.c:1583
+#: thunar/thunar-properties-dialog.c:1582
 msgid "usable"
 msgstr "utilizabilă"
 
 #. update the properties dialog title
-#: thunar/thunar-properties-dialog.c:1659
+#: thunar/thunar-properties-dialog.c:1658
 msgid "Properties"
 msgstr "Proprietăți"
 
-#: thunar/thunar-properties-dialog.c:1686
+#: thunar/thunar-properties-dialog.c:1685
 msgid "Link Targets:"
 msgstr "Ținte de legătură:"
 
-#: thunar/thunar-properties-dialog.c:1780
+#: thunar/thunar-properties-dialog.c:1778
 msgid "mixed"
 msgstr "amestecate"
 
@@ -3080,7 +3097,7 @@ msgstr "Golește"
 msgid "Clear the file list below"
 msgstr "Golește lista de fișiere de mai jos"
 
-#: thunar/thunar-renamer-dialog.c:232 thunar/thunar-window.c:732
+#: thunar/thunar-renamer-dialog.c:232 thunar/thunar-window.c:736
 msgid "_About"
 msgstr "_Despre"
 
@@ -3088,7 +3105,7 @@ msgstr "_Despre"
 msgid "Display information about Thunar Bulk Rename"
 msgstr "Afișează detalii despre redenumirea în masă Thunar"
 
-#: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
+#: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
 msgid "Rename Multiple Files"
 msgstr "Redenumire în masă de fișiere"
@@ -3121,14 +3138,14 @@ msgid ""
 "from source, be sure to enable the \"Simple Builtin Renamers\" plugin."
 msgstr "Nu s-a găsit nici un modul de redenumire. Verificați corectitudinea\ninstalării sau contactați administratorul de sistem. Dacă ați instalat\nThunar din surse, verificați activarea modulului „Simple Builtin Renamers”."
 
-#: thunar/thunar-renamer-dialog.c:907
+#: thunar/thunar-renamer-dialog.c:906
 msgid "Remove File"
 msgid_plural "Remove Files"
 msgstr[0] "Eliminați fișierul"
 msgstr[1] "Eliminați fișierele"
 msgstr[2] "Eliminați fișierele"
 
-#: thunar/thunar-renamer-dialog.c:908
+#: thunar/thunar-renamer-dialog.c:907
 msgid "Remove the selected file from the list of files to be renamed"
 msgid_plural "Remove the selected files from the list of files to be renamed"
 msgstr[0] "Eliminați fișierul selectat din lista de fișiere de redenumit"
@@ -3136,41 +3153,41 @@ msgstr[1] "Eliminați fișierele selectate din lista de fișiere de redenumit"
 msgstr[2] "Eliminați fișierele selectate din lista de fișiere de redenumit"
 
 #. tell the user that we failed
-#: thunar/thunar-renamer-dialog.c:1004
+#: thunar/thunar-renamer-dialog.c:1003
 msgid "Failed to open the documentation browser"
 msgstr "Nu s-a putut deschide navigatorul documentației"
 
 #. allocate the file chooser
-#: thunar/thunar-renamer-dialog.c:1105
+#: thunar/thunar-renamer-dialog.c:1104
 msgid "Select files to rename"
 msgstr "Selectați fișierele de redenumit"
 
-#: thunar/thunar-renamer-dialog.c:1121
+#: thunar/thunar-renamer-dialog.c:1120
 msgid "Audio Files"
 msgstr "Fișiere audio"
 
-#: thunar/thunar-renamer-dialog.c:1126
+#: thunar/thunar-renamer-dialog.c:1125
 msgid "Image Files"
 msgstr "Fișiere de imagine"
 
-#: thunar/thunar-renamer-dialog.c:1131
+#: thunar/thunar-renamer-dialog.c:1130
 msgid "Video Files"
 msgstr "Fișiere video"
 
 #. just popup the about dialog
-#: thunar/thunar-renamer-dialog.c:1267 thunar-bulk-rename.desktop.in:3
+#: thunar/thunar-renamer-dialog.c:1266 thunar-bulk-rename.desktop.in:3
 #: thunar-bulk-rename.desktop.in:5
 msgid "Bulk Rename"
 msgstr "Redenumire în masă"
 
-#: thunar/thunar-renamer-dialog.c:1267
+#: thunar/thunar-renamer-dialog.c:1266
 msgid ""
 "Thunar Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Redenumirea în masă este o unealtă flexibilă și\nextensibilă pentru redenumirea mai multor fișiere odată."
 
 #. change title to reflect the standalone status
-#: thunar/thunar-renamer-dialog.c:1841
+#: thunar/thunar-renamer-dialog.c:1838
 msgid "Bulk Rename - Rename Multiple Files"
 msgstr "Redenumire în masă - Redenumiți mai multe fișiere"
 
@@ -3200,7 +3217,7 @@ msgid ""
 msgstr "Doriți să omiteți acest fișier și să continuați acțiunea de redenumire?"
 
 #: thunar/thunar-shortcuts-model.c:678 thunar/thunar-shortcuts-model.c:1070
-#: thunar/thunar-window.c:716
+#: thunar/thunar-window.c:720
 msgid "Browse the file system"
 msgstr "Răsfoiți sistemul de fișiere"
 
@@ -3209,7 +3226,7 @@ msgstr "Răsfoiți sistemul de fișiere"
 msgid "Mount and open %s (%s)"
 msgstr "Montează și deschide %s (%s)"
 
-#: thunar/thunar-shortcuts-model.c:726 plugins/thunar-tpa/thunar-tpa.c:304
+#: thunar/thunar-shortcuts-model.c:726 plugins/thunar-tpa/thunar-tpa.c:307
 msgid "Trash is empty"
 msgstr "Coșul de gunoi este gol"
 
@@ -3233,7 +3250,7 @@ msgstr "Rețea"
 msgid "Browse Network"
 msgstr "Navigare în rețea"
 
-#: thunar/thunar-shortcuts-model.c:1115 thunar/thunar-window.c:726
+#: thunar/thunar-shortcuts-model.c:1115 thunar/thunar-window.c:730
 msgid "Browse local network connections"
 msgstr "Navigare în rețeaua locală"
 
@@ -3265,46 +3282,46 @@ msgstr "Recente"
 msgid "Browse recently used files"
 msgstr "Răsfoiți fișierele utilizate recent"
 
-#: thunar/thunar-shortcuts-view.c:265
+#: thunar/thunar-shortcuts-view.c:266
 msgid "Re_name Shortcut"
 msgstr "Rede_numește accesul direct"
 
-#: thunar/thunar-shortcuts-view.c:266
+#: thunar/thunar-shortcuts-view.c:267
 msgid "_Remove Shortcut"
 msgstr "Elimină accesul di_rect"
 
-#: thunar/thunar-shortcuts-view.c:1722
+#: thunar/thunar-shortcuts-view.c:1735
 #, c-format
 msgid "The path \"%s\" does not refer to a directory"
 msgstr "Ruta „%s” nu se referă la un director"
 
 #. display an error message to the user
-#: thunar/thunar-shortcuts-view.c:1742
+#: thunar/thunar-shortcuts-view.c:1755
 msgid "Failed to add new shortcut"
 msgstr "Nu s-a putut adăuga un nou acces direct"
 
-#: thunar/thunar-size-label.c:195
+#: thunar/thunar-size-label.c:194
 msgid "Click here to stop calculating the total size of the folder."
 msgstr "Dați clic aici pentru a opri calcularea dimensiunii totale a dosarului."
 
 #. add the label widget
 #. tell the user that we started calculation
-#: thunar/thunar-size-label.c:205 thunar/thunar-size-label.c:362
+#: thunar/thunar-size-label.c:204 thunar/thunar-size-label.c:359
 msgid "Calculating..."
 msgstr "Se calculează…"
 
 #. tell the user that the operation was canceled
-#: thunar/thunar-size-label.c:321
+#: thunar/thunar-size-label.c:319
 msgid "Calculation aborted"
 msgstr "Calcularea a fost întreruptă"
 
 #. setup the error text and tooltip
 #. nothing was readable
-#: thunar/thunar-size-label.c:411 thunar/thunar-size-label.c:506
+#: thunar/thunar-size-label.c:408 thunar/thunar-size-label.c:502
 msgid "unreadable"
 msgstr "nu poate fi citit"
 
-#: thunar/thunar-size-label.c:483 thunar/thunar-util.c:1379
+#: thunar/thunar-size-label.c:479 thunar/thunar-util.c:1447
 #, c-format
 msgid "%d folder"
 msgid_plural "%d folders"
@@ -3312,7 +3329,7 @@ msgstr[0] "un dosar"
 msgstr[1] "%d dosare"
 msgstr[2] "%d de dosare"
 
-#: thunar/thunar-size-label.c:485
+#: thunar/thunar-size-label.c:481
 #, c-format
 msgid "%u item (%s, %s)"
 msgid_plural "%u items (%s, %s)"
@@ -3322,146 +3339,147 @@ msgstr[2] "%u de elemente (%s, %s)"
 
 #. TRANSLATORS: this is shows if during the deep count size
 #. * directories were not accessible
-#: thunar/thunar-size-label.c:495
+#: thunar/thunar-size-label.c:491
 msgid "(some contents unreadable)"
 msgstr "(anumite elemente nu pot fi citite)"
 
-#: thunar/thunar-standard-view.c:502
+#: thunar/thunar-standard-view.c:506
 msgid "Select _all Files"
 msgstr "Selectează to_ate fișierele"
 
-#: thunar/thunar-standard-view.c:502
+#: thunar/thunar-standard-view.c:506
 msgid "Select all files in this window"
 msgstr "Selectează toate fișierele din această fereastră"
 
-#: thunar/thunar-standard-view.c:503
+#: thunar/thunar-standard-view.c:507
 msgid "Select _by Pattern..."
 msgstr "Selectează după un _model…"
 
-#: thunar/thunar-standard-view.c:503
+#: thunar/thunar-standard-view.c:507
 msgid "Select all files that match a certain pattern"
 msgstr "Selectează toate fișierele după un anumit model"
 
-#: thunar/thunar-standard-view.c:504
+#: thunar/thunar-standard-view.c:508
 msgid "_Invert Selection"
 msgstr "_Inversează selecția"
 
-#: thunar/thunar-standard-view.c:504
+#: thunar/thunar-standard-view.c:508
 msgid "Select all files but not those currently selected"
 msgstr "Selectează toate fișierele, dar nu și pe cele selectate în prezent"
 
-#: thunar/thunar-standard-view.c:505
+#: thunar/thunar-standard-view.c:509
 msgid "U_nselect all Files"
 msgstr "_Deselectează toate fișierele"
 
-#: thunar/thunar-standard-view.c:505
+#: thunar/thunar-standard-view.c:509
 msgid "Unselect all files in this window"
 msgstr "Deselectează toate fișierele din această fereastră"
 
-#: thunar/thunar-standard-view.c:506
+#: thunar/thunar-standard-view.c:510
 msgid "Arran_ge Items"
 msgstr "Aranjea_ză elementele"
 
-#: thunar/thunar-standard-view.c:507
+#: thunar/thunar-standard-view.c:511
 msgid "_Reversed Order"
 msgstr "Ordine inve_rsată"
 
-#: thunar/thunar-standard-view.c:507
+#: thunar/thunar-standard-view.c:511
 msgid "Reverse the sort order"
 msgstr "Inversează ordinea de sortare"
 
-#: thunar/thunar-standard-view.c:508
+#: thunar/thunar-standard-view.c:512
 msgid "By _Name"
 msgstr "După _nume"
 
-#: thunar/thunar-standard-view.c:508
+#: thunar/thunar-standard-view.c:512
 msgid "Keep items sorted by their name"
 msgstr "Sortează elementele după numele lor"
 
-#: thunar/thunar-standard-view.c:509
+#: thunar/thunar-standard-view.c:513
 msgid "By _Size"
 msgstr "După dimen_siune"
 
-#: thunar/thunar-standard-view.c:509
+#: thunar/thunar-standard-view.c:513
 msgid "Keep items sorted by their size"
 msgstr "Sortează elementele după dimensiunea acestora"
 
-#: thunar/thunar-standard-view.c:510
+#: thunar/thunar-standard-view.c:514
 msgid "By _Type"
 msgstr "După _tip"
 
-#: thunar/thunar-standard-view.c:510
+#: thunar/thunar-standard-view.c:514
 msgid "Keep items sorted by their type"
 msgstr "Sortează elementele după tipul acestora"
 
-#: thunar/thunar-standard-view.c:511
+#: thunar/thunar-standard-view.c:515
 msgid "By _Modification Date"
 msgstr "După data _modificării"
 
-#: thunar/thunar-standard-view.c:511
+#: thunar/thunar-standard-view.c:515
 msgid "Keep items sorted by their modification date"
 msgstr "Sortează elementele după data ultimei modificări"
 
-#: thunar/thunar-standard-view.c:512
+#: thunar/thunar-standard-view.c:516
 msgid "By D_eletion Date"
 msgstr "După data șt_ergerii"
 
-#: thunar/thunar-standard-view.c:512
+#: thunar/thunar-standard-view.c:516
 msgid "Keep items sorted by their deletion date"
 msgstr "Păstrează elementele sortate în funcție de data ștergerii lor"
 
-#: thunar/thunar-standard-view.c:513
+#: thunar/thunar-standard-view.c:517
 msgid "_Ascending"
 msgstr "_Ascendent"
 
-#: thunar/thunar-standard-view.c:513
+#: thunar/thunar-standard-view.c:517
 msgid "Sort items in ascending order"
 msgstr "Sortează elementele în ordine crescătoare"
 
-#: thunar/thunar-standard-view.c:514
+#: thunar/thunar-standard-view.c:518
 msgid "_Descending"
 msgstr "_Descendent"
 
-#: thunar/thunar-standard-view.c:514
+#: thunar/thunar-standard-view.c:518
 msgid "Sort items in descending order"
 msgstr "Sortează elementele în ordine descrescătoare"
 
-#: thunar/thunar-standard-view.c:515
+#: thunar/thunar-standard-view.c:519
 msgid "_Folders First"
 msgstr "Mai întâi _dosarele"
 
-#: thunar/thunar-standard-view.c:515
+#: thunar/thunar-standard-view.c:519
 msgid "Sort folders before files"
 msgstr "Sortează dosarele înaintea fișierelor"
 
-#: thunar/thunar-standard-view.c:516
+#: thunar/thunar-standard-view.c:520
 msgid "_Hidden Files Last"
 msgstr "_Fișierele ascunse, ultimele"
 
-#: thunar/thunar-standard-view.c:516
+#: thunar/thunar-standard-view.c:520
 msgid "Sort hidden files after other files"
 msgstr "Sortează fișierele ascunse după celelalte fișiere"
 
 #. TRANSLATORS: You can swap the order of the arguments if required.
-#: thunar/thunar-standard-view.c:1426
+#: thunar/thunar-standard-view.c:1415
 #, c-format
 msgid "Search for '%1$s' in %2$s"
 msgstr "Caută „%1$s” în %2$s"
 
-#: thunar/thunar-standard-view.c:1428
+#: thunar/thunar-standard-view.c:1417
 #, c-format
 msgid "Search in %s"
 msgstr "Caută în %s"
 
-#: thunar/thunar-standard-view.c:2067
+#: thunar/thunar-standard-view.c:2069
 msgid "Loading folder content..."
 msgstr "Se încarcă conținutul dosarului..."
 
-#: thunar/thunar-standard-view.c:2073
+#. If loading already is done,
+#: thunar/thunar-standard-view.c:2074
 msgid "Loading statusbar information..."
 msgstr "Se încarcă informațiile din bara de stare..."
 
-#: thunar/thunar-standard-view.c:2772
+#: thunar/thunar-standard-view.c:2760
 #, c-format
 msgid "%d file found"
 msgid_plural "%d files found"
@@ -3470,36 +3488,36 @@ msgstr[1] "%d fișiere găsite"
 msgstr[2] "%d de fișiere găsite"
 
 #. clear information from the statusbar
-#: thunar/thunar-standard-view.c:2818
+#: thunar/thunar-standard-view.c:2806
 msgid "Loading selection information..."
 msgstr "Se încarcă informațiile despre selecție..."
 
 #. display an error to the user
-#: thunar/thunar-standard-view.c:2959 thunar/thunar-window.c:4813
+#: thunar/thunar-standard-view.c:2943 thunar/thunar-window.c:4836
 msgid "Failed to open the home folder"
 msgstr "Nu s-a putut deschide dosarul Acasă"
 
-#: thunar/thunar-standard-view.c:3037
+#: thunar/thunar-standard-view.c:3021
 msgctxt "Select by Pattern dialog: title"
 msgid "Select by Pattern"
 msgstr "Selectare după un model"
 
-#: thunar/thunar-standard-view.c:3042
+#: thunar/thunar-standard-view.c:3026
 msgctxt "Select by Pattern dialog: buttons"
 msgid "_Cancel"
 msgstr "_Renunță"
 
-#: thunar/thunar-standard-view.c:3045
+#: thunar/thunar-standard-view.c:3029
 msgctxt "Select by Pattern dialog: buttons"
 msgid "_Select"
 msgstr "_Selectează"
 
-#: thunar/thunar-standard-view.c:3059
+#: thunar/thunar-standard-view.c:3043
 msgctxt "Select by Pattern dialog: labels: pattern entry textbox"
 msgid "_Pattern:"
 msgstr "_Model:"
 
-#: thunar/thunar-standard-view.c:3060
+#: thunar/thunar-standard-view.c:3044
 msgctxt ""
 "Select by Pattern dialog: tooltips on label for pattern entry textbox"
 msgid ""
@@ -3509,7 +3527,7 @@ msgstr "Fișierele al căror nume se potrivește cu modelul cu caractere Joker i
 
 #. TRANSLATORS: the * and ? characters are the ASCII wildcard special symbols,
 #. and they must not be localized.
-#: thunar/thunar-standard-view.c:3074
+#: thunar/thunar-standard-view.c:3058
 msgctxt "Select by Pattern dialog: tooltips: pattern entry text box"
 msgid ""
 "? matches exactly one character,\n"
@@ -3520,24 +3538,24 @@ msgid ""
 "Without any * or ? wildcards, the pattern will match anywhere in a name. With wildcards, the pattern must match at both the start and the end of a name."
 msgstr "? se potrivește cu exact un caracter,\n* corespunde oricărui număr de caractere, inclusiv zero.\n\nDe exemplu: *.txt, file??.png, pict\n\nFără caracterele joker * sau ?, modelul se va potrivi oriunde într-un nume. Cu caractere joker, modelul trebuie să se potrivească atât la începutul, cât și la sfârșitul unui nume."
 
-#: thunar/thunar-standard-view.c:3078
+#: thunar/thunar-standard-view.c:3062
 msgctxt "Select by Pattern dialog: labels: case sensitive checkbox"
 msgid "C_ase sensitive"
 msgstr "M_ajuscule semnificative"
 
-#: thunar/thunar-standard-view.c:3079
+#: thunar/thunar-standard-view.c:3063
 msgctxt "Select by Pattern dialog: tooltips: case sensitive checkbox"
 msgid ""
 "If enabled, letter case must match the pattern.\n"
 "Examp* would match Example.txt and not example.txt"
 msgstr "Dacă este activată, literele majuscule trebuie să corespundă modelului.\nExemp* se va potrivi cu Exemplu.txt și nu cu exemplu.txt"
 
-#: thunar/thunar-standard-view.c:3084
+#: thunar/thunar-standard-view.c:3068
 msgctxt "Select by Pattern dialog: labels: match diacritics checkbox"
 msgid "_Match diacritics"
 msgstr "_Potrivire diacritice"
 
-#: thunar/thunar-standard-view.c:3085
+#: thunar/thunar-standard-view.c:3069
 msgctxt "Select by Pattern dialog: tooltips: match diacritics checkbox"
 msgid ""
 "If enabled, require accents to match the pattern.\n"
@@ -3546,21 +3564,21 @@ msgstr "Dacă este activată, necesită accente pentru a se potrivi cu modelul.\
 
 #. tell the user that the file name provided by the X Direct Save source is
 #. invalid
-#: thunar/thunar-standard-view.c:3533
+#: thunar/thunar-standard-view.c:3522
 msgid "Invalid filename provided by XDS drag site"
 msgstr "Nume incorect de fișier de la sursa XDS (X Direct Save)"
 
 #. display an error dialog to the user
-#: thunar/thunar-standard-view.c:3729
+#: thunar/thunar-standard-view.c:3718
 #, c-format
 msgid "Failed to create a link for the URL \"%s\""
 msgstr "Nu s-a putut crea o legătură pentru adresa URL „%s”"
 
-#: thunar/thunar-standard-view.c:3776
+#: thunar/thunar-standard-view.c:3767
 msgid "Untitled document"
 msgstr "Document fără titlu"
 
-#: thunar/thunar-standard-view.c:4276 thunar/thunar-window.c:4910
+#: thunar/thunar-standard-view.c:4276 thunar/thunar-window.c:4929
 #, c-format
 msgid "Failed to open directory \"%s\""
 msgstr "Nu s-a putut deschide directorul „%s”"
@@ -3647,7 +3665,7 @@ msgstr "Mutarea fișierului „%s” a eșuat: %s"
 msgid "Failed to copy file \"%s\": %s"
 msgstr "Copierea fișierului „%s” a eșuat: %s"
 
-#: thunar/thunar-transfer-job.c:1163
+#: thunar/thunar-transfer-job.c:1162
 #, c-format
 msgid ""
 "Error while copying to \"%s\": %s more space is required to copy to the "
@@ -3655,45 +3673,45 @@ msgid ""
 msgstr "Eroare în timpul copierii către „%s”: se necesită încă %s de spațiu liber pentru a copia la destinație"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1196
+#: thunar/thunar-transfer-job.c:1195
 #, c-format
 msgid "Restoring \"%s\""
 msgstr "Se restaurează „%s”"
 
-#: thunar/thunar-transfer-job.c:1224
+#: thunar/thunar-transfer-job.c:1223
 #, c-format
 msgid ""
 "The folder \"%s\" does not exist anymore but is required to restore the file"
 " \"%s\" from the trash"
 msgstr "Dosarul „%s” nu mai există, dar este necesar pentru a restaura fișierul „%s” din coșul de gunoi"
 
-#: thunar/thunar-transfer-job.c:1250
+#: thunar/thunar-transfer-job.c:1249
 #, c-format
 msgid "Failed to restore the folder \"%s\""
 msgstr "Nu s-a putut restaura dosarul „%s”"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1327
+#: thunar/thunar-transfer-job.c:1326
 #, c-format
 msgid "Moving \"%s\""
 msgstr "Se mută „%s”"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1412
+#: thunar/thunar-transfer-job.c:1410
 #, c-format
 msgid "Could not move \"%s\" directly. Collecting files for copying..."
 msgstr "Nu s-a putut muta „%s” direct. Se colectează fișierele pentru copiere…"
 
-#: thunar/thunar-transfer-job.c:1678
+#: thunar/thunar-transfer-job.c:1674
 msgid "Collecting files..."
 msgstr "Se colectează fișierele…"
 
-#: thunar/thunar-transfer-job.c:1853
+#: thunar/thunar-transfer-job.c:1849
 #, c-format
 msgid "%s of %s"
 msgstr "%s din %s"
 
-#: thunar/thunar-transfer-job.c:1873
+#: thunar/thunar-transfer-job.c:1869
 #, c-format
 msgid "%lu hour remaining (%s/sec)"
 msgid_plural "%lu hours remaining (%s/sec)"
@@ -3701,7 +3719,7 @@ msgstr[0] "încă %lu oră (%s/sec)"
 msgstr[1] "încă %lu ore (%s/sec)"
 msgstr[2] "încă %lu de ore (%s/sec)"
 
-#: thunar/thunar-transfer-job.c:1879
+#: thunar/thunar-transfer-job.c:1875
 #, c-format
 msgid "%lu minute remaining (%s/sec)"
 msgid_plural "%lu minutes remaining (%s/sec)"
@@ -3709,7 +3727,7 @@ msgstr[0] "încă %lu minut (%s/sec)"
 msgstr[1] "încă %lu minute (%s/sec)"
 msgstr[2] "încă %lu de minute (%s/sec)"
 
-#: thunar/thunar-transfer-job.c:1884
+#: thunar/thunar-transfer-job.c:1880
 #, c-format
 msgid "%lu second remaining (%s/sec)"
 msgid_plural "%lu seconds remaining (%s/sec)"
@@ -3717,7 +3735,7 @@ msgstr[0] "încă %lu secundă (%s/sec)"
 msgstr[1] "încă %lu secunde (%s/sec)"
 msgstr[2] "încă %lu de secunde (%s/sec)"
 
-#: thunar/thunar-tree-model.c:643 thunar/thunar-tree-view-model.c:1401
+#: thunar/thunar-tree-model.c:755 thunar/thunar-tree-view-model.c:1401
 #: thunar/thunar-tree-view-model.c:1536
 msgid "Loading..."
 msgstr "Se încarcă…"
@@ -3743,49 +3761,49 @@ msgid "Custom Actions"
 msgstr "Acțiuni personalizate"
 
 #. skip leading slash
-#: thunar/thunar-uca-editor.c:371
+#: thunar/thunar-uca-editor.c:377
 #, c-format
 msgid "This keyboard shortcut is currently used by: '%s'"
 msgstr "Această comandă rapidă de la tastatură este utilizată în prezent de: «%s»"
 
-#: thunar/thunar-uca-editor.c:374
+#: thunar/thunar-uca-editor.c:380
 msgid "Keyboard shortcut already in use"
 msgstr "Această comandă rapidă de la tastatură este deja utilizată"
 
 #. setup a label to tell that no icon was selected
-#: thunar/thunar-uca-editor.c:525 thunar/thunar-uca-editor.ui:279
+#: thunar/thunar-uca-editor.c:547 thunar/thunar-uca-editor.ui:280
 msgid "No icon"
 msgstr "Fără pictogramă"
 
-#: thunar/thunar-uca-editor.c:751 thunar/thunar-uca-editor.ui:11
+#: thunar/thunar-uca-editor.c:773 thunar/thunar-uca-editor.ui:11
 msgid "Edit Action"
 msgstr "Editează acțiunea"
 
-#: thunar/thunar-uca-editor.c:751
+#: thunar/thunar-uca-editor.c:773
 msgid "Create Action"
 msgstr "Creează o acțiune"
 
-#: thunar/thunar-uca-editor.c:816
+#: thunar/thunar-uca-editor.c:838
 msgid "Failed to save actions to disk."
 msgstr "Nu s-au putut salva pe disc acțiunile."
 
-#: thunar/thunar-uca-editor.c:848
+#: thunar/thunar-uca-editor.c:870
 msgid "Editing is not possible"
 msgstr "Nu se poate edita"
 
-#: thunar/thunar-uca-editor.c:848
+#: thunar/thunar-uca-editor.c:870
 msgid "Unable to apply changes, close other settings dialogs before editing."
 msgstr "Nu se pot aplica modificările; închideți celelalte ferestre de configurare înainte de a începe editarea."
 
-#: thunar/thunar-uca-editor.c:878
+#: thunar/thunar-uca-editor.c:900
 msgid "Are you sure you want to delete the selected items?"
 msgstr "Sunteți sigur că doriți să ștergeți elementele selectate?"
 
-#: thunar/thunar-uca-editor.c:880
+#: thunar/thunar-uca-editor.c:902
 msgid "Delete selected items"
 msgstr "Șterge elementele selectate"
 
-#: thunar/thunar-uca-editor.c:881
+#: thunar/thunar-uca-editor.c:903
 msgid "Deleted items will be permanently lost."
 msgstr "Elementele șterse vor fi pierdute definitiv."
 
@@ -3802,31 +3820,31 @@ msgstr "Definiți acțiunile personalizate ce vor apărea în meniurile contextu
 msgid "The name of the action that will be displayed in the context menu."
 msgstr "Numele acțiunii care va fi afișată în meniul contextual."
 
-#: thunar/thunar-uca-editor.ui:76
+#: thunar/thunar-uca-editor.ui:77
 msgid "_Description:"
 msgstr "_Descriere:"
 
-#: thunar/thunar-uca-editor.ui:93
+#: thunar/thunar-uca-editor.ui:94
 msgid ""
 "The description of the action that will be displayed as tooltip in the "
 "statusbar when selecting the item from the context menu."
 msgstr "Descriere a acțiunii pentru afișarea ca indiciu în bara de stare când acest element este selectat în meniul contextual."
 
-#: thunar/thunar-uca-editor.ui:106
+#: thunar/thunar-uca-editor.ui:107
 msgid "_Submenu:"
 msgstr "_Submeniu:"
 
-#: thunar/thunar-uca-editor.ui:123
+#: thunar/thunar-uca-editor.ui:124
 msgid ""
 "The submenu in which the action will be displayed. Leave empty for no menu. "
 "Use '/' for nested menus."
 msgstr "Submeniul în care va fi afișată acțiunea. Lăsați gol pentru niciun meniu. Utilizați „/” pentru meniuri imbricate."
 
-#: thunar/thunar-uca-editor.ui:136
+#: thunar/thunar-uca-editor.ui:137
 msgid "_Command:"
 msgstr "C_omandă:"
 
-#: thunar/thunar-uca-editor.ui:157
+#: thunar/thunar-uca-editor.ui:158
 msgid ""
 "The command (including the necessary parameters) to perform the action. See "
 "the command parameter legend below for a list of supported parameter "
@@ -3836,89 +3854,89 @@ msgid ""
 "if exactly one item is selected."
 msgstr "Comanda (inclusiv parametrii necesari) pentru efectuarea acestei acțiuni. Consultați lista de mai jos a parametrilor acceptați pentru care se vor face substituiri la executarea comenzii. Când se utilizează litere mari (de ex.: %F, %D, %N), acțiunea va fi aplicată chiar dacă sunt selectate două sau mai multe elemente. Altfel, acțiunea se va aplica doar dacă un singur element este selectat."
 
-#: thunar/thunar-uca-editor.ui:172
+#: thunar/thunar-uca-editor.ui:173
 msgid ""
 "Browse the file system to select an application to use for this action."
 msgstr "Explorați sistemul de fișiere pentru a selecta un program de utilizat pentru această acțiune."
 
-#: thunar/thunar-uca-editor.ui:201
+#: thunar/thunar-uca-editor.ui:202
 msgid "Keyboard _Shortcut:"
 msgstr "Comandă rapidă de la tastatură:"
 
-#: thunar/thunar-uca-editor.ui:219
+#: thunar/thunar-uca-editor.ui:220
 msgid "The keyboard shortcut for the action."
 msgstr "Combinația de taste pentru acțiune."
 
-#: thunar/thunar-uca-editor.ui:234
+#: thunar/thunar-uca-editor.ui:235
 msgid "Clear the keyboard shortcut for this action."
 msgstr "Șterge combinația de taste pentru această acțiune."
 
-#: thunar/thunar-uca-editor.ui:263
+#: thunar/thunar-uca-editor.ui:264
 msgid "_Icon:"
 msgstr "P_ictogramă:"
 
-#: thunar/thunar-uca-editor.ui:283
+#: thunar/thunar-uca-editor.ui:284
 msgid ""
 "Click this button to select an icon file that will be displayed in the "
 "context menu in addition to the action name chosen above."
 msgstr "Apăsați acest buton pentru a selecta o pictogramă ce va fi afișată în meniul contextual în dreptul numelui acțiunii selectate mai sus."
 
-#: thunar/thunar-uca-editor.ui:294
+#: thunar/thunar-uca-editor.ui:295
 msgid "Use Startup Notification"
 msgstr "Utilizează notificarea la pornire"
 
-#: thunar/thunar-uca-editor.ui:298
+#: thunar/thunar-uca-editor.ui:299
 msgid ""
 "Enable this option if you want a waiting cursor to be shown while the action"
 " is launched. This is also highly recommended if you have focus stealing "
 "prevention enabled in your window manager."
 msgstr "Activați această opțiune dacă doriți ca un cursor de așteptare să fie afișat în timp ce acțiunea este lansată. De asemenea, această opțiune este foarte recomandată dacă aveți activată prevenirea pierderii focalizării în administratorul de ferestre."
 
-#: thunar/thunar-uca-editor.ui:351
+#: thunar/thunar-uca-editor.ui:352
 msgid ""
 "The following command parameters will be substituted when launching the "
 "action:"
 msgstr "Următorii parametri de comandă vor fi înlocuiți la lansarea acțiunii:"
 
-#: thunar/thunar-uca-editor.ui:461
+#: thunar/thunar-uca-editor.ui:462
 msgid ""
 "If no file is selected, the current directory will be treated as selected "
 "file."
 msgstr "Dacă nu este selectat niciun fișier, directorul curent va fi tratat ca fiind fișierul selectat."
 
-#: thunar/thunar-uca-editor.ui:478
+#: thunar/thunar-uca-editor.ui:479
 msgid "file name of the selected file"
 msgstr "numele fișierului selectat"
 
-#: thunar/thunar-uca-editor.ui:494
+#: thunar/thunar-uca-editor.ui:495
 msgid "file names of all selected files"
 msgstr "numele tuturor fișierelor selectate"
 
-#: thunar/thunar-uca-editor.ui:509
+#: thunar/thunar-uca-editor.ui:510
 msgid "path of the selected file's directory"
 msgstr "ruta către directorul fișierului selectat"
 
-#: thunar/thunar-uca-editor.ui:524
+#: thunar/thunar-uca-editor.ui:525
 msgid "paths of all selected files' directories"
 msgstr "rutele tuturor directoarelor fișierelor selectate"
 
-#: thunar/thunar-uca-editor.ui:539
+#: thunar/thunar-uca-editor.ui:540
 msgid "path of the selected file including the file name"
 msgstr "ruta fișierului selectat, inclusiv numele fișierului"
 
-#: thunar/thunar-uca-editor.ui:554
+#: thunar/thunar-uca-editor.ui:555
 msgid "paths of all selected files including the file names"
 msgstr "rutele tuturor fișierelor selectate, inclusiv numele fișierelor"
 
-#: thunar/thunar-uca-editor.ui:626
+#: thunar/thunar-uca-editor.ui:627
 msgid "Basic"
 msgstr "Bazic"
 
-#: thunar/thunar-uca-editor.ui:644
+#: thunar/thunar-uca-editor.ui:645
 msgid "_File Pattern:"
 msgstr "_Modele de fișiere:"
 
-#: thunar/thunar-uca-editor.ui:661
+#: thunar/thunar-uca-editor.ui:662
 msgid ""
 "Enter a list of patterns that will be used to determine whether this action "
 "should be displayed for a selected file. If you specify more than one "
@@ -3926,98 +3944,98 @@ msgid ""
 "*.txt;*.doc)."
 msgstr "Introduceți o listă cu tipuri de fișiere ce va fi utilizată pentru a determina dacă această acțiune va fi afișată pentru fișierul selectat. Dacă specificați mai mult de un tip de fișiere aici, elementele listei trebuie separate prin „punct și virgulă” (de exemplu: *.txt;*.doc)."
 
-#: thunar/thunar-uca-editor.ui:664 thunar/thunar-uca-editor.ui:695
+#: thunar/thunar-uca-editor.ui:665 thunar/thunar-uca-editor.ui:696
 msgid "*"
 msgstr "*"
 
-#: thunar/thunar-uca-editor.ui:675
+#: thunar/thunar-uca-editor.ui:676
 msgid "_Range (min-max):"
 msgstr "Inte_rvalul (min-max):"
 
-#: thunar/thunar-uca-editor.ui:692
+#: thunar/thunar-uca-editor.ui:693
 msgid ""
 "If the command should operate on say two or three files, enter the numerical"
 " range 2-3. If there are no limits, this string should be empty."
 msgstr "Dacă comanda trebuie să opereze pe două sau trei fișiere, introduceți intervalul numeric 2-3. Dacă nu există limite, acest șir trebuie să fie gol."
 
-#: thunar/thunar-uca-editor.ui:706
+#: thunar/thunar-uca-editor.ui:707
 msgid "Appears if selection contains:"
 msgstr "Apare dacă selecția conține:"
 
-#: thunar/thunar-uca-editor.ui:726
+#: thunar/thunar-uca-editor.ui:727
 msgid "_Directories **"
 msgstr "_Directoare **"
 
-#: thunar/thunar-uca-editor.ui:741
+#: thunar/thunar-uca-editor.ui:742
 msgid "_Audio Files"
 msgstr "Fișiere _audio"
 
-#: thunar/thunar-uca-editor.ui:755
+#: thunar/thunar-uca-editor.ui:756
 msgid "_Image Files"
 msgstr "Fișiere _imagine"
 
-#: thunar/thunar-uca-editor.ui:770
+#: thunar/thunar-uca-editor.ui:771
 msgid "_Text Files"
 msgstr "Fișiere _text"
 
-#: thunar/thunar-uca-editor.ui:784
+#: thunar/thunar-uca-editor.ui:785
 msgid "_Video Files"
 msgstr "Fișiere _video"
 
-#: thunar/thunar-uca-editor.ui:798
+#: thunar/thunar-uca-editor.ui:799
 msgid "_Other Files"
 msgstr "A_lte fișiere"
 
-#: thunar/thunar-uca-editor.ui:851
+#: thunar/thunar-uca-editor.ui:852
 msgid ""
 "This page lists the conditions under which the action will appear in the file managers context menus. The file patterns are specified as a list of simple file patterns separated by semicolons (e.g. *.txt;*.doc). For an action to appear in the context menu of a file or folder, at least one of these patterns must match the name of the file or folder. Additionally, you can specify that the action should only appear for certain kinds of files.\n"
 "\n"
 "** The custom action will be eligible to appear in the toolbar."
 msgstr "Această pagină enumeră condițiile în care acțiunea va apărea în meniurile contextuale ale gestionarului de fișiere. Modelele de fișiere sunt specificate ca o listă de modele simple de fișiere separate prin punct și virgulă (de exemplu: *.txt;*.doc). Pentru ca o acțiune să apară în meniul contextual al unui fișier sau dosar, cel puțin unul dintre aceste modele trebuie să corespundă cu numele fișierului sau al dosarului. În plus, puteți specifica faptul că acțiunea ar trebui să apară numai pentru anumite tipuri de fișiere.\n\n** Acțiunea personalizată va fi eligibilă pentru a apărea în bara de instrumente."
 
-#: thunar/thunar-uca-editor.ui:916
+#: thunar/thunar-uca-editor.ui:917
 msgid "Appearance Conditions"
 msgstr "Condiții de afișare"
 
-#: thunar/thunar-util.c:304
+#: thunar/thunar-util.c:305
 msgid "Invalid path"
 msgstr "Rută incorectă"
 
-#: thunar/thunar-util.c:339
+#: thunar/thunar-util.c:340
 #, c-format
 msgid "Unknown user \"%s\""
 msgstr "Utilizator necunoscut „%s”"
 
 #. TRANSLATORS: file was modified less than one day ago
-#: thunar/thunar-util.c:451
+#: thunar/thunar-util.c:452
 msgid "Today"
 msgstr "Azi"
 
 #. TRANSLATORS: file was modified less than one day ago
-#: thunar/thunar-util.c:456
+#: thunar/thunar-util.c:457
 #, c-format
 msgid "Today at %X"
 msgstr "Azi la %X"
 
 #. TRANSLATORS: file was modified less than two days ago
-#: thunar/thunar-util.c:464
+#: thunar/thunar-util.c:465
 msgid "Yesterday"
 msgstr "Ieri"
 
 #. TRANSLATORS: file was modified less than two days ago
-#: thunar/thunar-util.c:469
+#: thunar/thunar-util.c:470
 #, c-format
 msgid "Yesterday at %X"
 msgstr "Ieri la %X"
 
 #. Days from last week
-#: thunar/thunar-util.c:487
+#: thunar/thunar-util.c:488
 #, c-format
 msgid "%A at %X"
 msgstr "%A la %X"
 
 #. Any other date
-#: thunar/thunar-util.c:492
+#: thunar/thunar-util.c:493
 #, c-format
 msgid "%x at %X"
 msgstr "%x la %X"
@@ -4048,7 +4066,7 @@ msgstr "Caută:"
 
 #. TRANSLATORS: Using ngettext here, since some languages do require a
 #. different plural form here
-#: thunar/thunar-util.c:1353 thunar/thunar-util.c:1387
+#: thunar/thunar-util.c:1421 thunar/thunar-util.c:1455
 #, c-format
 msgid "%s (%d hidden)"
 msgid_plural "%s (%d hidden)"
@@ -4056,585 +4074,585 @@ msgstr[0] "%s (%d ascuns)"
 msgstr[1] "%s (%d ascunse)"
 msgstr[2] "%s (%d ascunse)"
 
-#: thunar/thunar-util.c:1370
+#: thunar/thunar-util.c:1438
 #, c-format
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: thunar/thunar-util.c:1394
+#: thunar/thunar-util.c:1462
 msgid "0 items"
 msgstr "0 elemente"
 
-#: thunar/thunar-util.c:1403 thunar/thunar-util.c:1525
+#: thunar/thunar-util.c:1471 thunar/thunar-util.c:1593
 #, c-format
 msgid "Last Modified: %s"
 msgstr "Ultima modificare: %s"
 
-#: thunar/thunar-util.c:1452
+#: thunar/thunar-util.c:1520
 #, c-format
 msgid "\"%s\" (%s)"
 msgstr "„%s” (%s)"
 
-#: thunar/thunar-util.c:1454
+#: thunar/thunar-util.c:1522
 #, c-format
 msgid "\"%s\""
 msgstr "„%s”"
 
-#: thunar/thunar-util.c:1475
+#: thunar/thunar-util.c:1543
 #, c-format
 msgid "link to %s"
 msgstr "legătură către %s"
 
-#: thunar/thunar-util.c:1477
+#: thunar/thunar-util.c:1545
 msgid "shortcut"
 msgstr "acces direct"
 
-#: thunar/thunar-util.c:1479
+#: thunar/thunar-util.c:1547
 msgid "mountable"
 msgstr "poate fi montat"
 
-#: thunar/thunar-util.c:1481
+#: thunar/thunar-util.c:1549
 msgid "mount point"
 msgstr "punctul de montare"
 
 #. append the image dimensions to the statusbar text
-#: thunar/thunar-util.c:1515 plugins/thunar-apr/thunar-apr-image-page.c:154
+#: thunar/thunar-util.c:1583 plugins/thunar-apr/thunar-apr-image-page.c:154
 msgid "Image Size:"
 msgstr "Dimensiunea imaginii:"
 
-#: thunar/thunar-window.c:667
+#: thunar/thunar-window.c:671
 msgid "_File"
 msgstr "_Fișier"
 
-#: thunar/thunar-window.c:668
+#: thunar/thunar-window.c:672
 msgid "New _Tab"
 msgstr "_Filă nouă"
 
-#: thunar/thunar-window.c:668
+#: thunar/thunar-window.c:672
 msgid "Open a new tab for the displayed location"
 msgstr "Deschide o filă nouă pentru locația afișată"
 
-#: thunar/thunar-window.c:669
+#: thunar/thunar-window.c:673
 msgid "New _Window"
 msgstr "_Fereastră nouă"
 
-#: thunar/thunar-window.c:669
+#: thunar/thunar-window.c:673
 msgid "Open a new Thunar window for the displayed location"
 msgstr "Deschide o nouă fereastră Thunar pentru locația afișată"
 
-#: thunar/thunar-window.c:670
+#: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
 msgstr "_Detașare filă"
 
-#: thunar/thunar-window.c:670
+#: thunar/thunar-window.c:674
 msgid "Open current folder in a new window"
 msgstr "Deschide dosarul curent într-o nouă fereastră"
 
-#: thunar/thunar-window.c:671
+#: thunar/thunar-window.c:675
 msgid "Close Ta_b"
 msgstr "Închide _fila"
 
-#: thunar/thunar-window.c:671
+#: thunar/thunar-window.c:675
 msgid "Close this folder"
 msgstr "Închide acest dosar"
 
-#: thunar/thunar-window.c:672
+#: thunar/thunar-window.c:676
 msgid "_Close Window"
 msgstr "În_chide fereastra"
 
-#: thunar/thunar-window.c:672
+#: thunar/thunar-window.c:676
 msgid "Close this window"
 msgstr "Închide această fereastră"
 
-#: thunar/thunar-window.c:673
+#: thunar/thunar-window.c:677
 msgid "Close _All Windows"
 msgstr "Înc_hide toate ferestrele"
 
-#: thunar/thunar-window.c:673
+#: thunar/thunar-window.c:677
 msgid "Close all Thunar windows"
 msgstr "Închide toate ferestrele Thunar"
 
-#: thunar/thunar-window.c:675
+#: thunar/thunar-window.c:679
 msgid "_Edit"
 msgstr "_Editare"
 
-#: thunar/thunar-window.c:676
+#: thunar/thunar-window.c:680
 msgid "_Undo"
 msgstr "An_ulează"
 
-#: thunar/thunar-window.c:677
+#: thunar/thunar-window.c:681
 msgid "Red_o"
 msgstr "Refă"
 
-#: thunar/thunar-window.c:678
+#: thunar/thunar-window.c:682
 msgid "Pr_eferences..."
 msgstr "_Preferințe…"
 
-#: thunar/thunar-window.c:678
+#: thunar/thunar-window.c:682
 msgid "Edit Thunar's Preferences"
 msgstr "Editează preferințele pentru Thunar"
 
-#: thunar/thunar-window.c:680
+#: thunar/thunar-window.c:684
 msgid "_View"
 msgstr "_Vizualizare"
 
-#: thunar/thunar-window.c:681
+#: thunar/thunar-window.c:685
 msgid "_Reload"
 msgstr "R_eîncarcă"
 
-#: thunar/thunar-window.c:681
+#: thunar/thunar-window.c:685
 msgid "Reload the current folder"
 msgstr "Reîncarcă dosarul curent"
 
-#: thunar/thunar-window.c:684
+#: thunar/thunar-window.c:688
 msgid "S_plit View"
 msgstr "Vizualizare se_parată (divizată)"
 
-#: thunar/thunar-window.c:684
+#: thunar/thunar-window.c:688
 msgid "Open/Close Split View"
 msgstr "Deschide/închide vizualizarea separată"
 
-#: thunar/thunar-window.c:685
+#: thunar/thunar-window.c:689
 msgid "Switch Focused Split View Pane"
 msgstr "Schimbă focalizarea panoului de vizualizare separată"
 
-#: thunar/thunar-window.c:686
+#: thunar/thunar-window.c:690
 msgid "Locatio_n Selector"
 msgstr "Selector de locați_e"
 
-#: thunar/thunar-window.c:687
+#: thunar/thunar-window.c:691
 msgid "_Text Style"
 msgstr "Stil _text"
 
-#: thunar/thunar-window.c:687
+#: thunar/thunar-window.c:691
 msgid "Traditional text box showing the current path"
 msgstr "Caseta de text tradițională care afișează ruta curentă"
 
-#: thunar/thunar-window.c:688
+#: thunar/thunar-window.c:692
 msgid "_Buttons Style"
 msgstr "Stil _butoane"
 
-#: thunar/thunar-window.c:688
+#: thunar/thunar-window.c:692
 msgid "Modern approach with buttons that correspond to folders"
 msgstr "Stil modern cu butoane care corespund dosarelor"
 
-#: thunar/thunar-window.c:689
+#: thunar/thunar-window.c:693
 msgid "_Side Pane"
 msgstr "Panou _lateral"
 
-#: thunar/thunar-window.c:690
+#: thunar/thunar-window.c:694
 msgid "_Shortcuts"
 msgstr "Acce_se directe"
 
-#: thunar/thunar-window.c:690
+#: thunar/thunar-window.c:694
 msgid "Toggles the visibility of the shortcuts pane"
 msgstr "Afișează/ascunde panoul cu accese directe"
 
-#: thunar/thunar-window.c:691
+#: thunar/thunar-window.c:695
 msgid "_Tree"
 msgstr "Ar_bore"
 
-#: thunar/thunar-window.c:691
+#: thunar/thunar-window.c:695
 msgid "Toggles the visibility of the tree pane"
 msgstr "Afișează/ascunde panoul cu vizualizarea arborescentă"
 
-#: thunar/thunar-window.c:693
+#: thunar/thunar-window.c:697
 msgid "_Image Preview"
 msgstr "Previzualizare _imagine"
 
-#: thunar/thunar-window.c:693
+#: thunar/thunar-window.c:697
 msgid "Change the visibility of this window's image preview"
 msgstr "Schimbă vizibilitatea previzualizării imaginii acestei ferestre"
 
-#: thunar/thunar-window.c:694
+#: thunar/thunar-window.c:698
 msgid "St_atusbar"
 msgstr "_Bară de stare"
 
-#: thunar/thunar-window.c:694
+#: thunar/thunar-window.c:698
 msgid "Change the visibility of this window's statusbar"
 msgstr "Afișează sau ascunde bara de stare a ferestrei"
 
-#: thunar/thunar-window.c:695
+#: thunar/thunar-window.c:699
 msgid "_Menubar"
 msgstr "Bară de _meniu"
 
-#: thunar/thunar-window.c:695
+#: thunar/thunar-window.c:699
 msgid "Change the visibility of this window's menubar"
 msgstr "Afișează sau ascunde bara de meniu a ferestrei"
 
-#: thunar/thunar-window.c:697
+#: thunar/thunar-window.c:701
 msgid "_Terminal"
 msgstr "_Terminal"
 
-#: thunar/thunar-window.c:697
+#: thunar/thunar-window.c:701
 msgid "Toggle the visibility of the terminal emulator"
 msgstr "Activează sau dezactivează vizibilitatea emulatorului de terminal"
 
-#: thunar/thunar-window.c:699
+#: thunar/thunar-window.c:703
 msgid "Configure _Toolbar..."
 msgstr "Configurează bara de ins_trumente..."
 
-#: thunar/thunar-window.c:699
+#: thunar/thunar-window.c:703
 msgid "Configure the toolbar"
 msgstr "Configurează bara de instrumente"
 
-#: thunar/thunar-window.c:700
+#: thunar/thunar-window.c:704
 msgid "Configure context _menu..."
 msgstr "Configurează meniul contextual..."
 
-#: thunar/thunar-window.c:701
+#: thunar/thunar-window.c:705
 msgid "Cl_ear Saved Folder View Settings"
 msgstr "Șterg_e configurările de vizualizare a dosarului salvat"
 
-#: thunar/thunar-window.c:701
+#: thunar/thunar-window.c:705
 msgid "Delete saved view settings for this folder"
 msgstr "Șterge configurările de vizualizare salvate pentru acest dosar"
 
-#: thunar/thunar-window.c:702
+#: thunar/thunar-window.c:706
 msgid "Show _Hidden Files"
 msgstr "Afișează fișierele _ascunse"
 
-#: thunar/thunar-window.c:702
+#: thunar/thunar-window.c:706
 msgid "Toggles the display of hidden files in the current tab"
 msgstr "Afișează/ascunde fișierele ascunse din fila curentă"
 
-#: thunar/thunar-window.c:703
+#: thunar/thunar-window.c:707
 msgid "Show _File Highlight"
 msgstr "Afișează evidențierea _fișierului"
 
-#: thunar/thunar-window.c:703
+#: thunar/thunar-window.c:707
 msgid ""
 "Toggles the display of file highlight which can be configured in the file "
 "specific property dialog"
 msgstr "Afișează/ascunde evidențierea fișierului, care poate fi configurată în dialogul de proprietăți specifice fișierului"
 
-#: thunar/thunar-window.c:704
+#: thunar/thunar-window.c:708
 msgid "Zoom I_n"
 msgstr "Mă_rește"
 
-#: thunar/thunar-window.c:704
+#: thunar/thunar-window.c:708
 msgid "Show the contents in more detail"
 msgstr "Afișează conținutul cu mai multe detalii"
 
-#: thunar/thunar-window.c:707
+#: thunar/thunar-window.c:711
 msgid "Zoom _Out"
 msgstr "Mi_cșorează"
 
-#: thunar/thunar-window.c:707
+#: thunar/thunar-window.c:711
 msgid "Show the contents in less detail"
 msgstr "Afișează conținutul cu mai puține detalii"
 
-#: thunar/thunar-window.c:709
+#: thunar/thunar-window.c:713
 msgid "Normal Si_ze"
 msgstr "Mărime n_ormală"
 
-#: thunar/thunar-window.c:709
+#: thunar/thunar-window.c:713
 msgid "Show the contents at the normal size"
 msgstr "Arată conținutul la mărimea normală"
 
-#: thunar/thunar-window.c:711
+#: thunar/thunar-window.c:715
 msgid "_Icon View"
 msgstr "Vizualizare p_ictograme"
 
-#: thunar/thunar-window.c:711
+#: thunar/thunar-window.c:715
 msgid "Display folder content in an icon view"
 msgstr "Afișează conținutul dosarului ca pictograme"
 
-#: thunar/thunar-window.c:712
+#: thunar/thunar-window.c:716
 msgid "_List View"
 msgstr "Vizualizare _listă"
 
-#: thunar/thunar-window.c:712
+#: thunar/thunar-window.c:716
 msgid "Display folder content in a detailed list view"
 msgstr "Afișează conținutul dosarului ca listă detaliată"
 
-#: thunar/thunar-window.c:713
+#: thunar/thunar-window.c:717
 msgid "_Compact View"
 msgstr "Vizualizare _compactă"
 
-#: thunar/thunar-window.c:713
+#: thunar/thunar-window.c:717
 msgid "Display folder content in a compact list view"
 msgstr "Afișează conținutul dosarului ca listă compactă"
 
-#: thunar/thunar-window.c:715
+#: thunar/thunar-window.c:719
 msgid "_Go"
 msgstr "Navi_gare"
 
-#: thunar/thunar-window.c:716
+#: thunar/thunar-window.c:720
 msgid "F_ile System"
 msgstr "S_istemul de fișiere"
 
-#: thunar/thunar-window.c:717
+#: thunar/thunar-window.c:721
 msgid "_Home"
 msgstr "_Acasă"
 
-#: thunar/thunar-window.c:717
+#: thunar/thunar-window.c:721
 msgid "Go to the home folder"
 msgstr "Explorează dosarul Acasă"
 
-#: thunar/thunar-window.c:718
+#: thunar/thunar-window.c:722
 msgid "_Desktop"
 msgstr "_Birou"
 
-#: thunar/thunar-window.c:718
+#: thunar/thunar-window.c:722
 msgid "Go to the desktop folder"
 msgstr "Explorează dosarul Birou"
 
-#: thunar/thunar-window.c:719
+#: thunar/thunar-window.c:723
 msgid "_Computer"
 msgstr "_Calculator"
 
-#: thunar/thunar-window.c:719
+#: thunar/thunar-window.c:723
 msgid ""
 "Browse all local and remote disks and folders accessible from this computer"
 msgstr "Explorează toate discurile și dosarele locale și la distanță accesibile de la acest calculator"
 
-#: thunar/thunar-window.c:720
+#: thunar/thunar-window.c:724
 msgid "_Recent"
 msgstr "_Recente"
 
-#: thunar/thunar-window.c:720
+#: thunar/thunar-window.c:724
 msgid "Display recently used files"
 msgstr "Afișează fișierele utilizate recent"
 
-#: thunar/thunar-window.c:721
+#: thunar/thunar-window.c:725
 msgid "_Trash"
 msgstr "_Coș de gunoi"
 
-#: thunar/thunar-window.c:721
+#: thunar/thunar-window.c:725
 msgid "Display the contents of the trash can"
 msgstr "Afișează conținutul coșului de gunoi"
 
-#: thunar/thunar-window.c:722
+#: thunar/thunar-window.c:726
 msgid "Open _Parent"
 msgstr "În _sus"
 
-#: thunar/thunar-window.c:722
+#: thunar/thunar-window.c:726
 msgid "Open the parent folder"
 msgstr "Deschide dosarul părinte"
 
-#: thunar/thunar-window.c:723
+#: thunar/thunar-window.c:727
 msgid "_Open Location..."
 msgstr "Deschide l_ocația…"
 
-#: thunar/thunar-window.c:723
+#: thunar/thunar-window.c:727
 msgid "Specify a location to open"
 msgstr "Specificați o locație de deschis"
 
-#: thunar/thunar-window.c:725
+#: thunar/thunar-window.c:729
 msgid "T_emplates"
 msgstr "Șabloan_e"
 
-#: thunar/thunar-window.c:725
+#: thunar/thunar-window.c:729
 msgid "Go to the templates folder"
 msgstr "Explorează dosarul șabloanelor"
 
-#: thunar/thunar-window.c:726
+#: thunar/thunar-window.c:730
 msgid "Browse _Network"
 msgstr "Explorează _rețeaua"
 
-#: thunar/thunar-window.c:728
+#: thunar/thunar-window.c:732
 msgid "_Bookmarks"
 msgstr "_Semne de carte"
 
-#: thunar/thunar-window.c:731
+#: thunar/thunar-window.c:735
 msgid "_Contents"
 msgstr "_Conținut"
 
-#: thunar/thunar-window.c:731
+#: thunar/thunar-window.c:735
 msgid "Display Thunar user manual"
 msgstr "Deschide manualul Thunar"
 
-#: thunar/thunar-window.c:732
+#: thunar/thunar-window.c:736
 msgid "Display information about Thunar"
 msgstr "Afișează detalii despre Thunar"
 
-#: thunar/thunar-window.c:734
+#: thunar/thunar-window.c:738
 msgid "_Back"
 msgstr "În_apoi"
 
-#: thunar/thunar-window.c:734
+#: thunar/thunar-window.c:738
 msgid "Go to the previous visited folder"
 msgstr "Înapoi la precedentul dosar vizitat"
 
-#: thunar/thunar-window.c:737
+#: thunar/thunar-window.c:741
 msgid "_Forward"
 msgstr "Î_nainte"
 
-#: thunar/thunar-window.c:737
+#: thunar/thunar-window.c:741
 msgid "Go to the next visited folder"
 msgstr "Înainte la următorul dosar vizitat"
 
-#: thunar/thunar-window.c:739
+#: thunar/thunar-window.c:743
 msgid "_Previous Tab"
 msgstr "Fila _precedentă"
 
-#: thunar/thunar-window.c:739
+#: thunar/thunar-window.c:743
 msgid "Switch to Previous Tab"
 msgstr "Schimbă la fila precedentă"
 
-#: thunar/thunar-window.c:741
+#: thunar/thunar-window.c:745
 msgid "_Next Tab"
 msgstr "Fila _următoare"
 
-#: thunar/thunar-window.c:741
+#: thunar/thunar-window.c:745
 msgid "Switch to Next Tab"
 msgstr "Schimbă la fila următoare"
 
-#: thunar/thunar-window.c:744
+#: thunar/thunar-window.c:748
 msgid "_Search for Files..."
 msgstr "_Căutare de fișiere..."
 
-#: thunar/thunar-window.c:744
+#: thunar/thunar-window.c:748
 msgid "Search for a specific file in the current folder and Recent"
 msgstr "Caută un fișier specific în dosarul curent și în cel de fișiere recente"
 
-#: thunar/thunar-window.c:746
+#: thunar/thunar-window.c:750
 msgid "Stop search for files"
 msgstr "Oprește căutarea fișierelor"
 
-#: thunar/thunar-window.c:748
+#: thunar/thunar-window.c:752
 msgid "Menu"
 msgstr "Meniu"
 
-#: thunar/thunar-window.c:748
+#: thunar/thunar-window.c:752
 msgid "Show the menu"
 msgstr "Afișează meniul"
 
 #. add the label with the root warning
-#: thunar/thunar-window.c:1097
+#: thunar/thunar-window.c:1102
 msgid "Warning: you are using the root account. You may harm your system."
 msgstr "Atenție: utilizați contul de administrator (root). Vă puteți deteriora sistemul."
 
-#: thunar/thunar-window.c:1168
+#: thunar/thunar-window.c:1173
 msgid "Size: "
 msgstr "Dimensiune: "
 
 #. TRANSLATORS: `Catfish' is a software package, please don't translate it.
-#: thunar/thunar-window.c:1273
+#: thunar/thunar-window.c:1278
 msgid "Search with Catfish..."
 msgstr "Căutare cu Catfish..."
 
-#: thunar/thunar-window.c:1285
+#: thunar/thunar-window.c:1290
 msgid "Restore Selected Items"
 msgstr "Restaurează elementele selectate"
 
-#: thunar/thunar-window.c:3101
+#: thunar/thunar-window.c:3112
 msgid "Close tab"
 msgstr "Închide fila"
 
-#: thunar/thunar-window.c:3629
+#: thunar/thunar-window.c:3641
 #, c-format
 msgid "Open the location \"%s\""
 msgstr "Deschide locația „%s”"
 
-#: thunar/thunar-window.c:4741
+#: thunar/thunar-window.c:4764
 msgid "Failed to open parent folder"
 msgstr "Nu s-a putut deschide dosarul părinte"
 
-#: thunar/thunar-window.c:4884
+#: thunar/thunar-window.c:4903
 #, c-format
 msgid "The directory \"%s\" does not exist. Do you want to create it?"
 msgstr "Directorul „%s” nu există. Doriți să-l creați?"
 
-#: thunar/thunar-window.c:4886
+#: thunar/thunar-window.c:4905
 msgid "Create directory"
 msgstr "Creează director"
 
 #. display an error to the user
-#: thunar/thunar-window.c:4955
+#: thunar/thunar-window.c:4974
 msgid "Failed to browse the computer"
 msgstr "Explorarea calculatorului a eșuat"
 
 #. display the "About Templates" dialog
-#: thunar/thunar-window.c:4998
+#: thunar/thunar-window.c:5017
 msgid "About Templates"
 msgstr "Despre șabloane"
 
-#: thunar/thunar-window.c:5020
+#: thunar/thunar-window.c:5039
 msgid "All files in this folder will appear in the \"Create Document\" menu."
 msgstr "Toate fișierele din acest dosar vor apărea în meniul «Creează un document»."
 
-#: thunar/thunar-window.c:5027
+#: thunar/thunar-window.c:5046
 msgid ""
 "If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "În cazul în care creați frecvent un anumit tip de document, copiați acel tip de document în acest dosar. Thunar va adăuga o intrare pentru acest document în meniul «Creează un document».\n\nApoi, prin selectarea noii intrări din meniul «Creează un document», o copie a documentului va fi creată în directorul curent."
 
-#: thunar/thunar-window.c:5039
+#: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"
 msgstr "_Nu arăta din nou acest mesaj"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5073
+#: thunar/thunar-window.c:5092
 msgid "Failed to open the file system root folder"
 msgstr "Nu s-a putut deschide dosarul rădăcină al sistemului"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5109
+#: thunar/thunar-window.c:5128
 msgid "Failed to display `Recent`"
 msgstr "Afișarea elementelor «Recente» a eșuat"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5145
+#: thunar/thunar-window.c:5164
 msgid "Failed to display the contents of the trash can"
 msgstr "Afișarea conținutului coșului de gunoi a eșuat"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5181
+#: thunar/thunar-window.c:5200
 msgid "Failed to browse the network"
 msgstr "Explorarea rețelei a eșuat"
 
-#: thunar/thunar-window.c:5340
+#: thunar/thunar-window.c:5359
 msgid ""
 "Thunar is a fast and easy to use file manager\n"
 "for the Xfce Desktop Environment."
 msgstr "Acesta este un gestionar de fișiere rapid și\nușor de utilizat pentru mediul grafic de birou Xfce."
 
-#: thunar/thunar-window.c:6502
+#: thunar/thunar-window.c:6562
 msgid "Select an image to preview"
 msgstr "Selectați o imagine pentru previzualizare"
 
-#: thunar/thunar-window.c:6646
+#: thunar/thunar-window.c:6700
 msgid "Failed to launch search with Catfish"
 msgstr "Lansarea căutării cu Catfish a eșuat"
 
-#: thunar/thunar-window.c:6977
+#: thunar/thunar-window.c:7040
 msgid "Change the active view type"
 msgstr "Schimbă tipul de vizualizare activă"
 
 #. add a proxy menu item for the view switcher to be represent in the overflow
 #. menu
-#: thunar/thunar-window.c:6980 thunar/thunar-window.c:7005
+#: thunar/thunar-window.c:7043 thunar/thunar-window.c:7068
 msgid "View Switcher"
 msgstr "Comutator vizualizare"
 
 #. add a proxy menu item for the location bar to represent the bar in the
 #. overflow menu
-#: thunar/thunar-window.c:7174 thunar/thunar-window.c:7179
+#: thunar/thunar-window.c:7237 thunar/thunar-window.c:7242
 msgid "Location Bar"
 msgstr "Bara de locație"
 
-#: thunar-uca/thunar-uca-base-provider.c:544
+#: thunar-uca/thunar-uca-base-provider.c:553
 #, c-format
 msgid "Failed to launch action \"%s\"."
 msgstr "Nu s-a putut lansa acțiunea „%s”."
 
-#: thunar-uca/thunar-uca-model.c:758
+#: thunar-uca/thunar-uca-model.c:777
 msgid "End element handler called while in root context"
 msgstr "Gestionarul elementului final apelat în contextul de administrator (root)"
 
-#: thunar-uca/thunar-uca-model.c:879
+#: thunar-uca/thunar-uca-model.c:906
 #, c-format
 msgid "Unknown closing element <%s>"
 msgstr "Element de închidere necunoscut <%s>"
 
-#: thunar-uca/thunar-uca-model.c:1310
+#: thunar-uca/thunar-uca-model.c:1337
 msgid "Failed to determine save location for uca.xml"
 msgstr "Nu s-a putut determina locația de salvare pentru uca.xml"
 
-#: thunar-uca/thunar-uca-model.c:1443
+#: thunar-uca/thunar-uca-model.c:1470
 msgid "Command not configured"
 msgstr "Comandă neconfigurată"
 
@@ -5115,7 +5133,7 @@ msgstr[1] "Nu s-au putut comprima cele %d fișiere"
 msgstr[2] "Nu s-au putut comprima cele %d de fișiere"
 
 #. tell the user that we failed
-#: plugins/thunar-sendto-email/main.c:675
+#: plugins/thunar-sendto-email/main.c:674
 msgid "Failed to compose new email"
 msgstr "Nu s-a putut compune un mesaj nou"
 
@@ -5124,13 +5142,13 @@ msgid "Mail Recipient"
 msgstr "Destinatarul mesajului"
 
 #. tell the user that we failed to connect to the trash
-#: plugins/thunar-tpa/thunar-tpa.c:289 plugins/thunar-tpa/thunar-tpa.c:329
-#: plugins/thunar-tpa/thunar-tpa.c:356 plugins/thunar-tpa/thunar-tpa.c:383
+#: plugins/thunar-tpa/thunar-tpa.c:292 plugins/thunar-tpa/thunar-tpa.c:332
+#: plugins/thunar-tpa/thunar-tpa.c:359 plugins/thunar-tpa/thunar-tpa.c:386
 msgid "Failed to connect to the Trash"
 msgstr "Conectarea la coșul de gunoi a eșuat"
 
 #. tell the user whether the trash is full or empty
-#: plugins/thunar-tpa/thunar-tpa.c:304
+#: plugins/thunar-tpa/thunar-tpa.c:307
 msgid "Trash contains files"
 msgstr "Coșul de gunoi conține fișiere"
 
