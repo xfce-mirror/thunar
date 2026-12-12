@@ -196,7 +196,7 @@ twp_action_set_wallpaper (ThunarxMenuItem *item,
   gchar           *image_path_prop;
   gchar           *image_show_prop;
   gchar           *image_style_prop;
-  const char      *monitor_name;
+  gchar           *monitor_name = NULL;
   gchar           *file_uri;
   gchar           *escaped_file_name;
   gchar           *file_name = NULL;
@@ -239,7 +239,19 @@ twp_action_set_wallpaper (ThunarxMenuItem *item,
       monitor = gdk_display_get_monitor (display, monitor_nr);
     }
 
-  monitor_name = gdk_monitor_get_model (monitor);
+  /* xfdesktop stores the wallpaper under the connector name (like DP-1), not the model name */
+  for (gint i = 0; i < n_monitors; i++)
+    {
+      if (gdk_display_get_monitor (display, i) == monitor)
+        {
+          G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+          monitor_name = gdk_screen_get_monitor_plug_name (screen, i);
+          G_GNUC_END_IGNORE_DEPRECATIONS
+          break;
+        }
+    }
+  if (monitor_name == NULL)
+    monitor_name = g_strdup (gdk_monitor_get_model (monitor));
   escaped_file_name = g_shell_quote (file_name);
 
   if (g_strcmp0 (desktop_type, "XFCE") == 0)
@@ -334,6 +346,7 @@ twp_action_set_wallpaper (ThunarxMenuItem *item,
       g_warning (("Failed to set wallpaper: $XDG_CURRENT_DESKTOP Desktop type '%s' not supported by thunar wallpaper plugin."), desktop_type);
     }
 
+  g_free (monitor_name);
   g_free (escaped_file_name);
   g_free (file_name);
   g_free (file_uri);
