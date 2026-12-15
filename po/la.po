@@ -2710,6 +2710,12 @@ msgid ""
 "- Local Files Only (Idle Devices): if all files are local but on busy devices (disks, mount points), copies will be sequential\n"
 "- Never: all copies are done sequentially"
 msgstr ""
+"Indicat quōmodo plūrēs plicae duplicentur:\n"
+"- Semper: omnēs plicae simul duplicantur.\n"
+"- Tantum plicae locālēs: plicae locālēs (nōn remōtae neque in apparātibus adiūnctīs) simul duplicantur.\n"
+"- Tantum plicae locālēs (iīdem apparātūs): sī omnēs plicae locālēs sunt, sed in variīs apparātibus (discīs, locīs colligātiōnis), duplicātiōnēs alia post aliam fīent.\n"
+"- Tantum plicae locālēs (apparātūs ōtiōsī): sī omnēs plicae locālēs sunt, sed in apparātibus occupātīs (discīs, locīs colligātiōnis), duplicātiōnēs alia post aliam fīent.\n"
+"- Numquam: omnēs duplicātiōnēs alia post aliam fīent"
 
 #: thunar/thunar-preferences-dialog.c:1121
 msgid "Local Files Only (Same Devices)"
@@ -2769,6 +2775,9 @@ msgid ""
 "can also apply the changes to the contents of the\n"
 "folder. Select the default behavior below:"
 msgstr ""
+"Cum mūtātiō permissiōnem directōriī, \n"
+"mūtātiōnēs ad contenōs directōriī adhibere potes.\n"
+"Sēlige praefens mores infra:"
 
 #: thunar/thunar-preferences-dialog.c:1275
 #: thunar/thunar-preferences-dialog.c:1321
@@ -2789,11 +2798,11 @@ msgstr "Sēcūritās"
 
 #: thunar/thunar-preferences-dialog.c:1309
 msgid "Execute shell scripts:"
-msgstr ""
+msgstr "Exsequere mandāta scrīpta:"
 
 #: thunar/thunar-preferences-dialog.c:1344
 msgid "Volume Management"
-msgstr ""
+msgstr "Administrātor volūmenis"
 
 #. add check button to enable/disable auto mounting
 #: thunar/thunar-preferences-dialog.c:1361
@@ -2805,11 +2814,13 @@ msgid ""
 "<a href=\"volman-config:\">Configure</a> the management of removable drives,\n"
 "devices and media."
 msgstr ""
+"<a href=\"volman-config:\">Configare</a> administrātōr discōrum removabilis,\\n\n"
+"appārātōrum et mediārum."
 
 #: thunar/thunar-preferences-dialog.c:1394
 #: thunar/thunar-properties-dialog.c:831
 msgid "Missing dependencies"
-msgstr ""
+msgstr "Dependentiae dēsunt"
 
 #: thunar/thunar-preferences-dialog.c:1402
 msgid ""
@@ -2818,6 +2829,10 @@ msgid ""
 "removable media and remote location browsing\n"
 "will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
 msgstr ""
+"Vidētur <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nōn adesse.\n"
+"Sine gvfs purgāmentīs et mediīs mōbilibus ūtī\n"
+"neque locōs remōtōs explōrāre poterīs.\n"
+"<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Plūra lege]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1417
@@ -2839,51 +2854,51 @@ msgstr "Iaculātōr"
 
 #: thunar/thunar-preferences-dialog.c:1435
 msgid "Status Bar"
-msgstr ""
+msgstr "Virga Statūs"
 
 #: thunar/thunar-preferences-dialog.c:1443
 msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr ""
+msgstr "Editorum compendiae fenestram Thunar requiret."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
 #: thunar/thunar-preferences-dialog.c:1507
 msgid "Failed to display the volume management settings"
-msgstr ""
+msgstr "Optiōnēs administrātiōnis volūminum ostendere nōn potuit"
 
 #: thunar/thunar-progress-dialog.c:99
 msgid "File Operation Progress"
-msgstr ""
+msgstr "Prōgressus Operātiōnis Plicārum"
 
 #: thunar/thunar-progress-view.c:404
 msgid "Paused"
-msgstr ""
+msgstr "Intermissum"
 
 #: thunar/thunar-progress-view.c:426
 msgid "Starting... (User request)"
-msgstr ""
+msgstr "Incipit… (rogātū ūsōris)"
 
 #: thunar/thunar-progress-view.c:429
 msgid "Resuming..."
-msgstr ""
+msgstr "Resūmit..."
 
 #. update the status text
 #: thunar/thunar-progress-view.c:464
 msgid "Cancelling..."
-msgstr ""
+msgstr "Rescindit..."
 
 #. display the error message
 #: thunar/thunar-progress-view.c:546
 msgid "Error while processing file operation"
-msgstr ""
+msgstr "Error dum operātiō plicārum peragitur"
 
 #: thunar/thunar-progress-view.c:620
 msgid "Job queued"
-msgstr ""
+msgstr "Opus in ōrdine exspectat"
 
 #: thunar/thunar-progress-view.c:639
 msgid "Resuming job..."
-msgstr ""
+msgstr "Opum resūmit..."
 
 #: thunar/thunar-properties-dialog.c:358
 msgid "General"
@@ -2909,7 +2924,7 @@ msgstr "_Aperi cum:"
 
 #: thunar/thunar-properties-dialog.c:486
 msgid "Link Target:"
-msgstr ""
+msgstr "Scopem Vinculi:"
 
 #. TRANSLATORS: Try to come up with a short translation of "Original Path"
 #. (which is the path
@@ -2918,7 +2933,7 @@ msgstr ""
 #. * properties dialog width will be messed up.
 #: thunar/thunar-properties-dialog.c:508 thunar/thunar-util.c:1475
 msgid "Original Path:"
-msgstr ""
+msgstr "Pristina Via:"
 
 #: thunar/thunar-properties-dialog.c:525
 msgid "Location:"
@@ -2926,33 +2941,33 @@ msgstr "Locātiō:"
 
 #: thunar/thunar-properties-dialog.c:542
 msgid "Volume:"
-msgstr ""
+msgstr "Volūmen:"
 
 #. Third box (deleted, modified, accessed)
 #: thunar/thunar-properties-dialog.c:584
 msgid "Deleted:"
-msgstr ""
+msgstr "Delea:"
 
 #: thunar/thunar-properties-dialog.c:601
 msgid "Created:"
-msgstr ""
+msgstr "Creāta:"
 
 #: thunar/thunar-properties-dialog.c:635
 msgid "Accessed:"
-msgstr ""
+msgstr "Acessa:"
 
 #: thunar/thunar-properties-dialog.c:681
 msgid "Size on Disk:"
-msgstr ""
+msgstr "Magnitūdiō in Discō:"
 
 #. Fifth box (content, capacity, free space)
 #: thunar/thunar-properties-dialog.c:708
 msgid "Content:"
-msgstr ""
+msgstr "Contentum:"
 
 #: thunar/thunar-properties-dialog.c:726
 msgid "Capacity:"
-msgstr ""
+msgstr "Capācitās:"
 
 #: thunar/thunar-properties-dialog.c:748
 msgid "Usage:"
@@ -2965,17 +2980,19 @@ msgstr "Signa"
 
 #: thunar/thunar-properties-dialog.c:800
 msgid "Highlight"
-msgstr ""
+msgstr "Illūstrā"
 
 #: thunar/thunar-properties-dialog.c:839
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
 msgstr ""
+"Vidētur <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nōn adesse.\n"
+"Haec fūnctiō nōn operābitur. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lege plūs]</a>"
 
 #: thunar/thunar-properties-dialog.c:867
 msgid "Example.txt"
-msgstr ""
+msgstr "Exemplum.txt"
 
 #: thunar/thunar-properties-dialog.c:884
 msgid "_Apply"
@@ -2987,11 +3004,11 @@ msgstr "_Restitue"
 
 #: thunar/thunar-properties-dialog.c:907
 msgid "Set _Foreground"
-msgstr ""
+msgstr "Pōne colōrem _litterārum"
 
 #: thunar/thunar-properties-dialog.c:915
 msgid "Set _Background"
-msgstr ""
+msgstr "Pōne colōrem _fundī"
 
 #: thunar/thunar-properties-dialog.c:1216
 #, c-format
@@ -3008,12 +3025,12 @@ msgstr "Sēlige īcōnem prō \"%s\""
 #: thunar/thunar-properties-dialog.c:1244
 #, c-format
 msgid "Failed to change icon of \"%s\" (%s)"
-msgstr ""
+msgstr "Īconem \"%s\" mūtāre nōn potuit (%s)"
 
 #: thunar/thunar-properties-dialog.c:1248
 #, c-format
 msgid "Failed to change icon of \"%s\""
-msgstr ""
+msgstr "Īconem \"%s\" mūtāre nōn potuit"
 
 #: thunar/thunar-properties-dialog.c:1356
 #, c-format
@@ -3032,11 +3049,11 @@ msgstr "Proprietātiōnēs"
 
 #: thunar/thunar-properties-dialog.c:1652
 msgid "Link Targets:"
-msgstr ""
+msgstr "Dēstinātiōnēs vinculōrum:"
 
 #: thunar/thunar-properties-dialog.c:1746
 msgid "mixed"
-msgstr ""
+msgstr "mixtus"
 
 #: thunar/thunar-renamer-dialog.c:233
 msgid "_Add Files..."
@@ -3044,7 +3061,7 @@ msgstr "_Adde Plicae..."
 
 #: thunar/thunar-renamer-dialog.c:233
 msgid "Include additional files in the list of files to be renamed"
-msgstr ""
+msgstr "Adde plūrēs plicās in indicem plicārum trānsnōminārum"
 
 #: thunar/thunar-renamer-dialog.c:235
 msgid "Clear"
@@ -3052,7 +3069,7 @@ msgstr "Purgā"
 
 #: thunar/thunar-renamer-dialog.c:235
 msgid "Clear the file list below"
-msgstr ""
+msgstr "Purgā indice plicārum infra"
 
 #: thunar/thunar-renamer-dialog.c:236 thunar/thunar-window.c:709
 msgid "_About"
@@ -3060,20 +3077,20 @@ msgstr "_Dē"
 
 #: thunar/thunar-renamer-dialog.c:236
 msgid "Display information about Thunar Bulk Rename"
-msgstr ""
+msgstr "Ostende infōrmātiōnem dē trānsnōminātiōne multārum plicārum in Thunar"
 
 #: thunar/thunar-renamer-dialog.c:412 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in.in:4
 msgid "Rename Multiple Files"
-msgstr ""
+msgstr "Trānsnōmina multās plicās"
 
 #: thunar/thunar-renamer-dialog.c:416
 msgid "Close this window, cancel further changes."
-msgstr ""
+msgstr "Claude has fenestra, rescinde mūtātiōnēs futurēs."
 
 #: thunar/thunar-renamer-dialog.c:424
 msgid "Rename items listed above, keep this window open."
-msgstr ""
+msgstr "Trānsnōminā rēs suprā indicātās, servā hanc fenestram apertam."
 
 #: thunar/thunar-renamer-dialog.c:494
 msgid "New Name"
@@ -3082,7 +3099,7 @@ msgstr "Novum Nōmen"
 #: thunar/thunar-renamer-dialog.c:559
 msgid ""
 "Click here to view the documentation for the selected rename operation."
-msgstr ""
+msgstr "Preme hīc ut documenta dē operātiōne trānsnōminandī sēlēctā videās."
 
 #. TRANSLATORS: You can test this string by temporarily removing thunar-sbr.*
 #. from $libdir/thunarx-2/,
@@ -3094,6 +3111,10 @@ msgid ""
 "installation or contact your system administrator. If you install Thunar\n"
 "from source, be sure to enable the \"Simple Builtin Renamers\" plugin."
 msgstr ""
+"Nūllī modulī trānsnōminandī in systēmate tuō inventī sunt. Quaesō, \n"
+"inspice quōmodo Thunar constitūtum sit, aut administrātōrem systēmatis \n"
+"tuī cōnsule. Sī Thunar ex cōdice fontis constituis, cūrā ut insertum \"Simple\n"
+" Builtin Renamers\" activēs."
 
 #: thunar/thunar-renamer-dialog.c:907
 msgid "Remove File"
@@ -3104,18 +3125,18 @@ msgstr[1] "Removē plicās"
 #: thunar/thunar-renamer-dialog.c:908
 msgid "Remove the selected file from the list of files to be renamed"
 msgid_plural "Remove the selected files from the list of files to be renamed"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Removē sēlēctam plicam ex indice plicārum trānsnōminandārum"
+msgstr[1] "Removē sēlēctās plicās ex indice plicārum trānsnōminandārum"
 
 #. tell the user that we failed
 #: thunar/thunar-renamer-dialog.c:1004
 msgid "Failed to open the documentation browser"
-msgstr ""
+msgstr "Nāvigātrum documentōrum aperire nōn potuit"
 
 #. allocate the file chooser
 #: thunar/thunar-renamer-dialog.c:1105
 msgid "Select files to rename"
-msgstr ""
+msgstr "Sēlige plicās prō trānsnōminis"
 
 #: thunar/thunar-renamer-dialog.c:1121
 msgid "Audio Files"
@@ -3133,23 +3154,25 @@ msgstr "Plicae Peliculārum"
 #: thunar/thunar-renamer-dialog.c:1267 thunar-bulk-rename.desktop.in.in:3
 #: thunar-bulk-rename.desktop.in.in:5
 msgid "Bulk Rename"
-msgstr ""
+msgstr "Multā Trānsnōmina"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
 "Thunar Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr ""
+"Thunar Trānsnōminātor Multārum Plicārum est īnstrūmentum potēns et "
+"extēnsibile ad multās plicās simul trānsnōminandās."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
 msgid "Bulk Rename - Rename Multiple Files"
-msgstr ""
+msgstr "Multa trānsnōmina - multās plicās trānsnōminat"
 
 #: thunar/thunar-renamer-progress.c:172
 #, c-format
 msgid "Failed to rename \"%s\" to \"%s\"."
-msgstr ""
+msgstr "\"%s\" ad \"%s\" trānsnōminare nōn potuit."
 
 #: thunar/thunar-renamer-progress.c:184
 msgid ""
@@ -3157,19 +3180,23 @@ msgid ""
 " files, or revert the previously renamed files to their previous names, or "
 "cancel the operation without reverting previous changes."
 msgstr ""
+"Potes aut hanc plicam praeterīre et reliquās plicās trānsnōmināre pergere, "
+"aut plicīs iam trānsnōminātīs prīstina nōmina restituere, aut operātiōnem "
+"interrumpere neque mūtātiōnēs iam factās revocāre."
 
 #: thunar/thunar-renamer-progress.c:189
 msgid "_Revert Changes"
-msgstr ""
+msgstr "_Revocā mūtātiōnēs"
 
 #: thunar/thunar-renamer-progress.c:190 thunar/thunar-renamer-progress.c:199
 msgid "_Skip This File"
-msgstr ""
+msgstr "_Praeterī hanc plicam"
 
 #: thunar/thunar-renamer-progress.c:196
 msgid ""
 "Do you want to skip this file and continue to rename the remaining files?"
 msgstr ""
+"Vīsne hanc plicam praeterīre et reliquās plicās trānsnōmināre pergere?"
 
 #: thunar/thunar-shortcuts-model.c:675 thunar/thunar-shortcuts-model.c:1040
 #: thunar/thunar-window.c:693
@@ -3189,8 +3216,8 @@ msgstr "Cista purgāmentōrum vacua est"
 #, c-format
 msgid "Trash contains %d file"
 msgid_plural "Trash contains %d files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Cista purgāmentōrum %d plicam continet"
+msgstr[1] "Cista purgāmentōrum %d plicās continet"
 
 #: thunar/thunar-shortcuts-model.c:1033
 msgid "Devices"
@@ -3198,27 +3225,27 @@ msgstr "Apparātūs"
 
 #: thunar/thunar-shortcuts-model.c:1076
 msgid "Network"
-msgstr ""
+msgstr "Rēte"
 
 #: thunar/thunar-shortcuts-model.c:1084
 msgid "Browse Network"
-msgstr ""
+msgstr "Explōrā rēte"
 
 #: thunar/thunar-shortcuts-model.c:1085 thunar/thunar-window.c:703
 msgid "Browse local network connections"
-msgstr ""
+msgstr "Explōrā connectiōnēs rētis localīs"
 
 #: thunar/thunar-shortcuts-model.c:1107
 msgid "Places"
-msgstr ""
+msgstr "Loci"
 
 #: thunar/thunar-shortcuts-model.c:1119
 msgid "Open the home folder"
-msgstr ""
+msgstr "Aperī directōrium domi"
 
 #: thunar/thunar-shortcuts-model.c:1136
 msgid "Open the desktop folder"
-msgstr ""
+msgstr "Aperī directōrium mēnsae"
 
 #: thunar/thunar-shortcuts-model.c:1184 thunar.desktop.in.in:21
 msgid "Computer"
@@ -3226,48 +3253,48 @@ msgstr "Computātrum"
 
 #: thunar/thunar-shortcuts-model.c:1185
 msgid "Browse the computer"
-msgstr ""
+msgstr "Explōrā computātrum"
 
 #: thunar/thunar-shortcuts-model.c:1197
 msgid "Recent"
-msgstr ""
+msgstr "Nuper"
 
 #: thunar/thunar-shortcuts-model.c:1198
 msgid "Browse recently used files"
-msgstr ""
+msgstr "_Explōrā recentiās plicās"
 
 #: thunar/thunar-shortcuts-view.c:265
 msgid "Re_name Shortcut"
-msgstr ""
+msgstr "_Trānsnōmina compendiam"
 
 #: thunar/thunar-shortcuts-view.c:266
 msgid "_Remove Shortcut"
-msgstr ""
+msgstr "Trāns_nōmina compendiam"
 
 #: thunar/thunar-shortcuts-view.c:1693
 #, c-format
 msgid "The path \"%s\" does not refer to a directory"
-msgstr ""
+msgstr "Via \"%s\" nōn directōrium est"
 
 #. display an error message to the user
 #: thunar/thunar-shortcuts-view.c:1713
 msgid "Failed to add new shortcut"
-msgstr ""
+msgstr "Compendium addere nōn potuit"
 
 #: thunar/thunar-size-label.c:197
 msgid "Click here to stop calculating the total size of the folder."
-msgstr ""
+msgstr "Preme hīc ut tōtam magnitūdinem directōriī computāre dēsinās."
 
 #. add the label widget
 #. tell the user that we started calculation
 #: thunar/thunar-size-label.c:207 thunar/thunar-size-label.c:364
 msgid "Calculating..."
-msgstr ""
+msgstr "Computat..."
 
 #. tell the user that the operation was canceled
 #: thunar/thunar-size-label.c:323
 msgid "Calculation aborted"
-msgstr ""
+msgstr "Computātiōnem rescindit"
 
 #: thunar/thunar-size-label.c:481 thunar/thunar-util.c:1358
 #, c-format
@@ -3287,7 +3314,7 @@ msgstr[1] "%u rēs (%s, %s)"
 #. * directories were not accessible
 #: thunar/thunar-size-label.c:493
 msgid "(some contents unreadable)"
-msgstr ""
+msgstr "(nōnnūlla contenta legere nōn potuit)"
 
 #. nothing was readable, so permission was denied
 #: thunar/thunar-size-label.c:504
@@ -3300,99 +3327,99 @@ msgstr "Sēlige _omnēs plicās"
 
 #: thunar/thunar-standard-view.c:485
 msgid "Select all files in this window"
-msgstr ""
+msgstr "Sēlige omnēs plicās in hāc fenestrā"
 
 #: thunar/thunar-standard-view.c:486
 msgid "Select _by Pattern..."
-msgstr ""
+msgstr "Sēlige _secundum formam..."
 
 #: thunar/thunar-standard-view.c:486
 msgid "Select all files that match a certain pattern"
-msgstr ""
+msgstr "Sēlige omnēs plicās qui secundum formam"
 
 #: thunar/thunar-standard-view.c:487
 msgid "_Invert Selection"
-msgstr ""
+msgstr "_Inverte Sēlēctiōnem"
 
 #: thunar/thunar-standard-view.c:487
 msgid "Select all files but not those currently selected"
-msgstr ""
+msgstr "Sēlige omnēs plicās sed nōn iam sēlectā sunt"
 
 #: thunar/thunar-standard-view.c:488
 msgid "U_nselect all Files"
-msgstr ""
+msgstr "Sēlige nullās plicās"
 
 #: thunar/thunar-standard-view.c:488
 msgid "Unselect all files in this window"
-msgstr ""
+msgstr "Sēlige nūllās plicās in hac fenestrā"
 
 #: thunar/thunar-standard-view.c:489
 msgid "Arran_ge Items"
-msgstr ""
+msgstr "Ordinā rēs"
 
 #: thunar/thunar-standard-view.c:490
 msgid "_Reversed Order"
-msgstr ""
+msgstr "_Inverte ordinem"
 
 #: thunar/thunar-standard-view.c:490
 msgid "Reverse the sort order"
-msgstr ""
+msgstr "Inverte ordinem"
 
 #: thunar/thunar-standard-view.c:491
 msgid "By _Name"
-msgstr ""
+msgstr "Secundum nōmen"
 
 #: thunar/thunar-standard-view.c:491
 msgid "Keep items sorted by their name"
-msgstr ""
+msgstr "Retine rēs secundum nōmen ordinātās"
 
 #: thunar/thunar-standard-view.c:492
 msgid "By _Size"
-msgstr ""
+msgstr "Secundum _magnitūdiōnem"
 
 #: thunar/thunar-standard-view.c:492
 msgid "Keep items sorted by their size"
-msgstr ""
+msgstr "Retine rēs secundum magnitūdiōnem ordinātās"
 
 #: thunar/thunar-standard-view.c:493
 msgid "By _Type"
-msgstr ""
+msgstr "Secundum _Genum"
 
 #: thunar/thunar-standard-view.c:493
 msgid "Keep items sorted by their type"
-msgstr ""
+msgstr "Retine rēs secundum genera ordinātās"
 
 #: thunar/thunar-standard-view.c:494
 msgid "By _Modification Date"
-msgstr ""
+msgstr "Secundum Diem _Mūtātiōnis"
 
 #: thunar/thunar-standard-view.c:494
 msgid "Keep items sorted by their modification date"
-msgstr ""
+msgstr "Retine rēs secundum diem mūtātiōnis ordinātās"
 
 #: thunar/thunar-standard-view.c:495
 msgid "By D_eletion Date"
-msgstr ""
+msgstr "Secundum Di_em dēlētiōnis"
 
 #: thunar/thunar-standard-view.c:495
 msgid "Keep items sorted by their deletion date"
-msgstr ""
+msgstr "Retine rēs secundum diem dēletiō ordinātās"
 
 #: thunar/thunar-standard-view.c:496
 msgid "_Ascending"
-msgstr ""
+msgstr "_Ascendēns"
 
 #: thunar/thunar-standard-view.c:496
 msgid "Sort items in ascending order"
-msgstr ""
+msgstr "Ordinā rēs in ordine ascendente"
 
 #: thunar/thunar-standard-view.c:497
 msgid "_Descending"
-msgstr ""
+msgstr "_Dēscendēns"
 
 #: thunar/thunar-standard-view.c:497
 msgid "Sort items in descending order"
-msgstr ""
+msgstr "Ordinā rēs in ordine dēscendente"
 
 #: thunar/thunar-standard-view.c:1847
 msgid "Loading folder contents..."
@@ -3402,8 +3429,8 @@ msgstr ""
 #, c-format
 msgid "%d file found"
 msgid_plural "%d files found"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Plicam %d invenit"
+msgstr[1] "%d plicās invenit"
 
 #. display an error to the user
 #: thunar/thunar-standard-view.c:2661 thunar/thunar-window.c:4514
@@ -4088,7 +4115,7 @@ msgstr "_Signācula"
 
 #: thunar/thunar-window.c:708
 msgid "_Contents"
-msgstr ""
+msgstr "_Contenta"
 
 #: thunar/thunar-window.c:708
 msgid "Display Thunar user manual"
@@ -4132,7 +4159,7 @@ msgstr ""
 
 #: thunar/thunar-window.c:721
 msgid "_Search for Files..."
-msgstr ""
+msgstr "_Quaere pro plicīs..."
 
 #: thunar/thunar-window.c:721
 msgid "Search for a specific file in the current folder and Recent"
@@ -4166,7 +4193,7 @@ msgstr "Quaere cum Catfish..."
 
 #: thunar/thunar-window.c:1258
 msgid "Restore Selected Items"
-msgstr ""
+msgstr "Restitute Sēlegās rēs"
 
 #: thunar/thunar-window.c:2959
 msgid "Close tab"
@@ -4175,7 +4202,7 @@ msgstr "Claude tabulam"
 #: thunar/thunar-window.c:3418
 #, c-format
 msgid "Open the location \"%s\""
-msgstr ""
+msgstr "Aperī locātiōnem \"%s\""
 
 #: thunar/thunar-window.c:4454
 msgid "Failed to open parent folder"
@@ -4188,7 +4215,7 @@ msgstr ""
 
 #: thunar/thunar-window.c:4587
 msgid "Create directory"
-msgstr ""
+msgstr "Creā Directōrium"
 
 #. display an error to the user
 #: thunar/thunar-window.c:4656
@@ -4322,7 +4349,7 @@ msgstr ""
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:311
 msgid "Working Directory:"
-msgstr ""
+msgstr "Directōrium labōris:"
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:318
 msgid "The working directory for the program."
@@ -4374,7 +4401,7 @@ msgstr "Sēlige hanc optiōnem ut mandātum in fenestrā terminālis exsequāris
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:448
 msgid "Security:"
-msgstr ""
+msgstr "Sēcūritās:"
 
 #. same function as in thunar-permission-chooser.c
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:455
