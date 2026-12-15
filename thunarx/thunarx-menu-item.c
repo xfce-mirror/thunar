@@ -232,6 +232,59 @@ thunarx_menu_item_get_property (GObject    *object,
 
 
 
+static gboolean
+_is_valid_name_char (const gchar c)
+{
+  /* see the list of allowed characters in the comment for ThunarxMenuItem:name */
+  return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-';
+}
+
+
+
+static void
+_set_name (ThunarxMenuItem *item,
+           const gchar     *value)
+{
+  gboolean invalid_chr = FALSE;
+
+  if (value != NULL)
+    {
+      /* determine whether the string contains any invalid characters */
+      for (gsize i = 0; value[i] != '\0'; ++i)
+        {
+          if (!_is_valid_name_char (value[i]))
+            {
+              invalid_chr = TRUE;
+              break;
+            }
+        }
+    }
+
+  if (invalid_chr)
+    {
+      /* invalid characters found, fixing the string */
+      gchar *fixed_value = g_strdup (value);
+
+      g_warning ("An invalid character was found in the value (%s) when setting the ThunarxMenuItem:name property", value);
+      for (gsize i = 0; fixed_value[i] != '\0'; ++i)
+        {
+          /* replace all invalid characters with '_' */
+          if (!_is_valid_name_char (fixed_value[i]))
+            fixed_value[i] = '_';
+        }
+
+      g_set_str (&item->priv->name, fixed_value);
+      g_free (fixed_value);
+    }
+  else
+    {
+      /* no invalid characters present, using the original string */
+      g_set_str (&item->priv->name, value);
+    }
+}
+
+
+
 static void
 thunarx_menu_item_set_property (GObject      *object,
                                 guint         param_id,
@@ -243,7 +296,7 @@ thunarx_menu_item_set_property (GObject      *object,
   switch (param_id)
     {
     case PROP_NAME:
-      g_set_str (&item->priv->name, g_value_get_string (value));
+      _set_name (item, g_value_get_string (value));
       g_object_notify (object, "name");
       break;
 
