@@ -14,9 +14,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thunar\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-18 00:49+0200\n"
+"POT-Creation-Date: 2026-12-11 12:49+0100\n"
 "PO-Revision-Date: 2013-07-02 20:11+0000\n"
-"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>, 2007-2009,2026\n"
+"Last-Translator: Rihards Skuja <rssk@protonmail.com>, 2018\n"
 "Language-Team: Latvian (http://app.transifex.com/xfce/thunar/language/lv/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -32,7 +32,7 @@ msgstr "Thunar"
 #. change the accept button label text
 #: thunar/thunar-action-manager.c:325 thunar/thunar-chooser-dialog.c:903
 #: thunar/thunar-chooser-dialog.c:1314 thunar/thunar-dialogs.c:1355
-#: thunar/thunar-renamer-dialog.c:1109 thunar/thunar-uca-editor.c:200
+#: thunar/thunar-renamer-dialog.c:1108 thunar/thunar-uca-editor.c:206
 msgid "_Open"
 msgstr "_Atvērt"
 
@@ -68,7 +68,7 @@ msgstr "Pāriet uz mapi, kurā atrodas atlasītā datne"
 msgid "Ope_n With Other Application..."
 msgstr "Atvērt ar _citu lietotni..."
 
-#: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3496
+#: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3489
 msgid "Choose another application with which to open the selected file"
 msgstr "Izvēlēties citu lietotni, ar kuru atvērt atlasīto datni"
 
@@ -128,7 +128,7 @@ msgid "_Rename..."
 msgstr "_Pārdēvēt..."
 
 #. prepare the menu item
-#: thunar/thunar-action-manager.c:343 thunar/thunar-application.c:3018
+#: thunar/thunar-action-manager.c:343 thunar/thunar-application.c:3012
 #: plugins/thunar-tpa/thunar-tpa.c:187
 msgid "_Empty Trash"
 msgstr "_Iztukšot atkritni"
@@ -173,8 +173,8 @@ msgstr "Atjaunot un _parādīt"
 msgid "Mo_ve to Trash"
 msgstr "Pār_vietot uz atkritni"
 
-#: thunar/thunar-action-manager.c:353 thunar/thunar-application.c:2763
-#: thunar/thunar-uca-editor.c:882
+#: thunar/thunar-action-manager.c:353 thunar/thunar-application.c:2757
+#: thunar/thunar-uca-editor.c:904
 msgid "_Delete"
 msgstr "_Dzēst"
 
@@ -286,19 +286,19 @@ msgstr[2] "Atvērt %d jaunu logu"
 
 #. add the "Cancel" button
 #. configure the dialog properties
-#: thunar/thunar-action-manager.c:1071 thunar/thunar-application.c:2762
-#: thunar/thunar-application.c:3017 thunar/thunar-chooser-dialog.c:311
+#: thunar/thunar-action-manager.c:1071 thunar/thunar-application.c:2756
+#: thunar/thunar-application.c:3011 thunar/thunar-chooser-dialog.c:311
 #: thunar/thunar-chooser-dialog.c:777 thunar/thunar-chooser-dialog.c:852
 #: thunar/thunar-chooser-dialog.c:902 thunar/thunar-dialogs.c:104
 #: thunar/thunar-dialogs.c:256 thunar/thunar-dialogs.c:714
 #: thunar/thunar-dialogs.c:825 thunar/thunar-dialogs.c:836
 #: thunar/thunar-dialogs.c:1112 thunar/thunar-dialogs.c:1260
-#: thunar/thunar-dnd.c:168 thunar/thunar-permissions-chooser.c:568
-#: thunar/thunar-permissions-chooser.c:1183
-#: thunar/thunar-properties-dialog.c:1244 thunar/thunar-renamer-dialog.c:1108
+#: thunar/thunar-dnd.c:168 thunar/thunar-permissions-chooser.c:567
+#: thunar/thunar-permissions-chooser.c:1182
+#: thunar/thunar-properties-dialog.c:1242 thunar/thunar-renamer-dialog.c:1107
 #: thunar/thunar-renamer-progress.c:186 thunar/thunar-renamer-progress.c:196
-#: thunar/thunar-uca-editor.c:154 thunar/thunar-uca-editor.c:199
-#: thunar/thunar-uca-editor.c:452 thunar/thunar-uca-editor.c:882
+#: thunar/thunar-uca-editor.c:157 thunar/thunar-uca-editor.c:205
+#: thunar/thunar-uca-editor.c:458 thunar/thunar-uca-editor.c:904
 #: plugins/thunar-sendto-email/main.c:216
 #: plugins/thunar-sendto-email/main.c:236
 #: plugins/thunar-sendto-email/main.c:300
@@ -311,9 +311,9 @@ msgid "Failed to mount \"%s\""
 msgstr "Neizdevās piemontēt „%s”"
 
 #. tell the user that we were unable to launch the file specified
-#: thunar/thunar-action-manager.c:1212 thunar/thunar-application.c:1919
-#: thunar/thunar-application.c:2082 thunar/thunar-location-entry.c:371
-#: thunar/thunar-location-entry.c:404
+#: thunar/thunar-action-manager.c:1212 thunar/thunar-application.c:1914
+#: thunar/thunar-application.c:2076 thunar/thunar-location-entry.c:371
+#: thunar/thunar-location-entry.c:404 thunar/thunar-window.c:5899
 #, c-format
 msgid "Failed to open \"%s\""
 msgstr "Neizdevās atvērt „%s”"
@@ -487,51 +487,51 @@ msgstr[1] "Sūtīt atlasītās datnes uz „%s”"
 msgstr[2] "Sūtīt atlasītās datnes uz „%s”"
 
 #. ask the user to enter a name for the new folder
-#: thunar/thunar-action-manager.c:2763 thunar/thunar-application.c:2270
+#: thunar/thunar-action-manager.c:2756 thunar/thunar-application.c:2264
 msgid "New Folder"
 msgstr "Jauna mape"
 
-#: thunar/thunar-action-manager.c:2768 thunar/thunar-application.c:2271
+#: thunar/thunar-action-manager.c:2761 thunar/thunar-application.c:2265
 msgid "Create New Folder"
 msgstr "Izveidot jaunu mapi"
 
 #. generate a title for the create dialog
-#: thunar/thunar-action-manager.c:2821 thunar/thunar-application.c:2332
+#: thunar/thunar-action-manager.c:2814 thunar/thunar-application.c:2326
 #, c-format
 msgid "Create Document from template \"%s\""
 msgstr "Izveidot dokumentu no veidnes „%s”"
 
 #. ask the user to enter a name for the new empty file
-#: thunar/thunar-action-manager.c:2839
+#: thunar/thunar-action-manager.c:2832
 msgid "New Empty File"
 msgstr "Jauna tukša datne"
 
-#: thunar/thunar-action-manager.c:2844
+#: thunar/thunar-action-manager.c:2837
 msgid "New Empty File..."
 msgstr "Jauna tukša datne..."
 
-#: thunar/thunar-action-manager.c:3066
+#: thunar/thunar-action-manager.c:3059
 #, c-format
 msgid ""
 "No templates installed in\n"
 "\"%s\""
 msgstr "Mapē\n„%s” nav instalētu veidņu"
 
-#: thunar/thunar-action-manager.c:3079
+#: thunar/thunar-action-manager.c:3072
 msgid "_Empty File"
 msgstr "_Tukša datne"
 
-#: thunar/thunar-action-manager.c:3244
+#: thunar/thunar-action-manager.c:3237
 #, c-format
 msgid "Failed to eject \"%s\""
 msgstr "Neizdevās izgrūst „%s”"
 
-#: thunar/thunar-action-manager.c:3306
+#: thunar/thunar-action-manager.c:3299
 #, c-format
 msgid "Failed to unmount \"%s\""
 msgstr "Neizdevās atmontēt „%s”"
 
-#: thunar/thunar-action-manager.c:3369 thunar/thunar-action-manager.c:3451
+#: thunar/thunar-action-manager.c:3362 thunar/thunar-action-manager.c:3444
 #, c-format
 msgid "Use \"%s\" to open the selected file"
 msgid_plural "Use \"%s\" to open the selected files"
@@ -539,21 +539,21 @@ msgstr[0] "Izmantot „%s”, lai atvērtu atlasīto datni"
 msgstr[1] "Izmantot „%s”, lai atvērtu atlasītās datnes"
 msgstr[2] "Izmantot „%s”, lai atvērtu atlasītās datnes"
 
-#: thunar/thunar-action-manager.c:3450
+#: thunar/thunar-action-manager.c:3443
 #, c-format
 msgid "_Open With \"%s\""
 msgstr "_Atvērt ar „%s”"
 
 #. we can only show a generic "Open" action
-#: thunar/thunar-action-manager.c:3474
+#: thunar/thunar-action-manager.c:3467
 msgid "_Open With Default Applications"
 msgstr "_Atvērt ar noklusējuma lietotnēm"
 
-#: thunar/thunar-action-manager.c:3475
+#: thunar/thunar-action-manager.c:3468
 msgid "Open the selected files with the default applications"
 msgstr "Atvērt atlasītās datnes ar noklusējuma lietotnēm"
 
-#: thunar/thunar-action-manager.c:3495
+#: thunar/thunar-action-manager.c:3488
 msgid "Ope_n With"
 msgstr "Atvērt _ar"
 
@@ -615,106 +615,106 @@ msgid "Please report bugs to <%s>."
 msgstr "Lūdzu, ziņojiet par kļūdām <%s>."
 
 #. display an error message to the user
-#: thunar/thunar-application.c:1027
+#: thunar/thunar-application.c:1023
 msgid "Failed to launch operation"
 msgstr "Neizdevās sākt darbību"
 
-#: thunar/thunar-application.c:1915
+#: thunar/thunar-application.c:1910
 #, c-format
 msgid "Failed to open \"%s\" (%s)"
 msgstr "Neizdevās atvērt „%s” (%s)"
 
-#: thunar/thunar-application.c:2086
+#: thunar/thunar-application.c:2080
 #, c-format
 msgid "Failed to open \"%s\": %s"
 msgstr "Neizdevās atvērt „%s”: %s"
 
-#: thunar/thunar-application.c:2145 thunar/thunar-properties-dialog.c:1144
+#: thunar/thunar-application.c:2139 thunar/thunar-properties-dialog.c:1143
 #, c-format
 msgid "Failed to rename \"%s\" (%s)"
 msgstr "Neizdevās pārdēvēt „%s” (%s)"
 
-#: thunar/thunar-application.c:2149 thunar/thunar-properties-dialog.c:1148
+#: thunar/thunar-application.c:2143 thunar/thunar-properties-dialog.c:1147
 #, c-format
 msgid "Failed to rename \"%s\""
 msgstr "Neizdevās pārdēvēt „%s”"
 
-#: thunar/thunar-application.c:2195
+#: thunar/thunar-application.c:2189
 msgid "Rename Launcher Options"
 msgstr "Palaidēja pārdēvēšanas opcijas"
 
-#: thunar/thunar-application.c:2198
+#: thunar/thunar-application.c:2192
 msgid "Do you want to rename the launcher, or the file itself?"
 msgstr "Vai vēlaties pārdēvēt palaidēju vai pašu datni?"
 
-#: thunar/thunar-application.c:2199
+#: thunar/thunar-application.c:2193
 msgid "Rename _Launcher"
 msgstr "Pārdēvēt _palaidēju"
 
-#: thunar/thunar-application.c:2200
+#: thunar/thunar-application.c:2194
 msgid "Rename _File"
 msgstr "Pārdēvēt _datni"
 
-#: thunar/thunar-application.c:2275
+#: thunar/thunar-application.c:2269
 msgid "New File"
 msgstr "Jauna datne"
 
-#: thunar/thunar-application.c:2276
+#: thunar/thunar-application.c:2270
 msgid "Create New File"
 msgstr "Izveidot jaunu datni"
 
-#: thunar/thunar-application.c:2398
+#: thunar/thunar-application.c:2392
 msgid "Copying files..."
 msgstr "Kopē datnes..."
 
-#: thunar/thunar-application.c:2458
+#: thunar/thunar-application.c:2452
 #, c-format
 msgid "Copying files to \"%s\"..."
 msgstr "Kopē datnes uz „%s”..."
 
-#: thunar/thunar-application.c:2517
+#: thunar/thunar-application.c:2511
 #, c-format
 msgid "Creating symbolic links in \"%s\"..."
 msgstr "Veido simboliskās saites „%s”..."
 
-#: thunar/thunar-application.c:2607
+#: thunar/thunar-application.c:2601
 #, c-format
 msgid "Moving files into \"%s\"..."
 msgstr "Pārvieto datnes uz „%s”..."
 
-#: thunar/thunar-application.c:2654
+#: thunar/thunar-application.c:2648
 msgid "Moving files ..."
 msgstr "Pārvieto datnes..."
 
-#: thunar/thunar-application.c:2716
+#: thunar/thunar-application.c:2710
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "permanently delete \"%s\"?"
 msgstr "Vai tiešām vēlaties\nneatgriezeniski dzēst „%s”?"
 
-#: thunar/thunar-application.c:2719
+#: thunar/thunar-application.c:2713
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "permanently delete \"%s\" (%s)?"
 msgstr "Vai tiešām vēlaties\nneatgriezeniski dzēst „%s” (%s)?"
 
-#: thunar/thunar-application.c:2723
+#: thunar/thunar-application.c:2717
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "move \"%s\" to trash ?"
 msgstr "Vai tiešām vēlaties\npārvietot „%s” uz atkritni?"
 
-#: thunar/thunar-application.c:2726
+#: thunar/thunar-application.c:2720
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "move \"%s\" (%s) to trash ?"
 msgstr "Vai tiešām vēlaties\npārvietot „%s” (%s) uz atkritni?"
 
-#: thunar/thunar-application.c:2735
+#: thunar/thunar-application.c:2729
 #, c-format
 msgid ""
 "Are you sure that you want to permanently\n"
@@ -726,7 +726,7 @@ msgstr[0] "Vai tiešām vēlaties neatgriezeniski\ndzēst %u atlasīto datni?"
 msgstr[1] "Vai tiešām vēlaties neatgriezeniski\ndzēst %u atlasītās datnes?"
 msgstr[2] "Vai tiešām vēlaties neatgriezeniski\ndzēst %u atlasīto datņu?"
 
-#: thunar/thunar-application.c:2742
+#: thunar/thunar-application.c:2736
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
@@ -738,70 +738,70 @@ msgstr[0] "Vai tiešām vēlaties\npārvietot %u atlasīto datni uz atkritni?"
 msgstr[1] "Vai tiešām vēlaties\npārvietot %u atlasītās datnes uz atkritni?"
 msgstr[2] "Vai tiešām vēlaties\npārvietot %u atlasīto datņu uz atkritni?"
 
-#: thunar/thunar-application.c:2760 thunar/thunar-dialogs.c:621
+#: thunar/thunar-application.c:2754 thunar/thunar-dialogs.c:621
 #: thunar/thunar-dialogs.c:1108
 msgid "Attention"
 msgstr "Uzmanību"
 
-#: thunar/thunar-application.c:2768
+#: thunar/thunar-application.c:2762
 msgid "If you delete a file, it is permanently lost."
 msgstr "Ja datni izdzēsīsiet, tā tiks neatgriezeniski zaudēta."
 
-#: thunar/thunar-application.c:2821
+#: thunar/thunar-application.c:2815
 msgid "Deleting files..."
 msgstr "Dzēš datnes..."
 
-#: thunar/thunar-application.c:2879
+#: thunar/thunar-application.c:2873
 msgid "Moving files into the trash..."
 msgstr "Pārvieto datnes uz atkritni..."
 
-#: thunar/thunar-application.c:2929
+#: thunar/thunar-application.c:2923
 msgid "Creating files..."
 msgstr "Veido datnes..."
 
-#: thunar/thunar-application.c:2970
+#: thunar/thunar-application.c:2964
 msgid "Creating directories..."
 msgstr "Veido mapes..."
 
-#: thunar/thunar-application.c:3008
+#: thunar/thunar-application.c:3002
 msgid "Remove all files and folders from the Trash?"
 msgstr "Izņemt visas datnes un mapes no atkritnes?"
 
-#: thunar/thunar-application.c:3015 thunar/thunar-window.c:1287
+#: thunar/thunar-application.c:3009 thunar/thunar-window.c:1292
 msgid "Empty Trash"
 msgstr "Iztukšot atkritni"
 
-#: thunar/thunar-application.c:3022
+#: thunar/thunar-application.c:3016
 msgid ""
 "If you choose to empty the Trash, all items in it will be permanently lost. "
 "Please note that you can also delete them separately."
 msgstr "Ja iztukšosiet atkritni, visi tajā esošie vienumi tiks neatgriezeniski zaudēti. Ņemiet vērā, ka tos var dzēst arī pa vienam."
 
-#: thunar/thunar-application.c:3039
+#: thunar/thunar-application.c:3033
 msgid "Emptying the Trash..."
 msgstr "Iztukšo atkritni..."
 
-#: thunar/thunar-application.c:3087
+#: thunar/thunar-application.c:3081
 #, c-format
 msgid "Failed to determine the original path for \"%s\" (%s)"
 msgstr "Neizdevās noteikt „%s” sākotnējo ceļu (%s)"
 
-#: thunar/thunar-application.c:3092
+#: thunar/thunar-application.c:3086
 #, c-format
 msgid "Failed to determine the original path for \"%s\""
 msgstr "Neizdevās noteikt „%s” sākotnējo ceļu"
 
-#: thunar/thunar-application.c:3110
+#: thunar/thunar-application.c:3104
 #, c-format
 msgid "Could not restore \"%s\" (%s)"
 msgstr "Neizdevās atjaunot „%s” (%s)"
 
-#: thunar/thunar-application.c:3114
+#: thunar/thunar-application.c:3108
 #, c-format
 msgid "Could not restore \"%s\""
 msgstr "Neizdevās atjaunot „%s”"
 
-#: thunar/thunar-application.c:3122
+#: thunar/thunar-application.c:3116
 msgid "Restoring files..."
 msgstr "Atjauno datnes..."
 
@@ -857,8 +857,8 @@ msgstr "Izmantot kā _noklusējumu šī veida datnēm"
 
 #. add the "Ok"/"Open" button
 #: thunar/thunar-chooser-dialog.c:314 thunar/thunar-chooser-dialog.c:1314
-#: thunar/thunar-properties-dialog.c:1245 thunar/thunar-uca-editor.c:155
-#: thunar/thunar-uca-editor.c:453 thunar/thunar-window.c:5000
+#: thunar/thunar-properties-dialog.c:1243 thunar/thunar-uca-editor.c:158
+#: thunar/thunar-uca-editor.c:459 thunar/thunar-window.c:5019
 msgid "_OK"
 msgstr "_Labi"
 
@@ -958,32 +958,32 @@ msgstr "Lietotnes palaidēja saistība ar šo datņu tipu tiks atcelta, taču pa
 msgid "Failed to forget \"%s\""
 msgstr "Neizdevās aizmirst „%s”"
 
-#: thunar/thunar-chooser-dialog.c:899 thunar/thunar-uca-editor.c:196
+#: thunar/thunar-chooser-dialog.c:899 thunar/thunar-uca-editor.c:202
 msgid "Select an Application"
 msgstr "Izvēlieties lietotni"
 
-#: thunar/thunar-chooser-dialog.c:909 thunar/thunar-renamer-dialog.c:1116
-#: thunar/thunar-uca-editor.c:207
+#: thunar/thunar-chooser-dialog.c:909 thunar/thunar-renamer-dialog.c:1115
+#: thunar/thunar-uca-editor.c:213
 msgid "All Files"
 msgstr "Visas datnes"
 
-#: thunar/thunar-chooser-dialog.c:914 thunar/thunar-uca-editor.c:212
+#: thunar/thunar-chooser-dialog.c:914 thunar/thunar-uca-editor.c:218
 msgid "Executable Files"
 msgstr "Izpildāmās datnes"
 
-#: thunar/thunar-chooser-dialog.c:929 thunar/thunar-uca-editor.c:227
+#: thunar/thunar-chooser-dialog.c:929 thunar/thunar-uca-editor.c:233
 msgid "Perl Scripts"
 msgstr "Perl skripti"
 
-#: thunar/thunar-chooser-dialog.c:935 thunar/thunar-uca-editor.c:233
+#: thunar/thunar-chooser-dialog.c:935 thunar/thunar-uca-editor.c:239
 msgid "Python Scripts"
 msgstr "Python skripti"
 
-#: thunar/thunar-chooser-dialog.c:941 thunar/thunar-uca-editor.c:239
+#: thunar/thunar-chooser-dialog.c:941 thunar/thunar-uca-editor.c:245
 msgid "Ruby Scripts"
 msgstr "Ruby skripti"
 
-#: thunar/thunar-chooser-dialog.c:947 thunar/thunar-uca-editor.c:245
+#: thunar/thunar-chooser-dialog.c:947 thunar/thunar-uca-editor.c:251
 msgid "Shell Scripts"
 msgstr "Čaulas skripti"
 
@@ -991,23 +991,23 @@ msgstr "Čaulas skripti"
 msgid "Set Default Application"
 msgstr "Iestatīt noklusējuma lietotni"
 
-#: thunar/thunar-chooser-model.c:251
+#: thunar/thunar-chooser-model.c:253
 msgid "None available"
 msgstr "Nav pieejamu"
 
-#: thunar/thunar-chooser-model.c:300
+#: thunar/thunar-chooser-model.c:302
 msgid "Default Application"
 msgstr "Noklusējuma lietotne"
 
-#: thunar/thunar-chooser-model.c:311
+#: thunar/thunar-chooser-model.c:313
 msgid "Recommended Applications"
 msgstr "Ieteicamās lietotnes"
 
-#: thunar/thunar-chooser-model.c:330
+#: thunar/thunar-chooser-model.c:332
 msgid "Other Applications"
 msgstr "Citas lietotnes"
 
-#: thunar/thunar-chooser-model.c:425
+#: thunar/thunar-chooser-model.c:427
 #, c-format
 msgid "Failed to remove \"%s\"."
 msgstr "Neizdevās noņemt „%s”."
@@ -1023,9 +1023,9 @@ msgstr "Atlase."
 
 #. reset page title
 #. tell the user that we're unable to determine the file info
-#: thunar/thunar-column-model.c:573 thunar/thunar-permissions-chooser.c:241
-#: thunar/thunar-properties-dialog.c:1572 thunar/thunar-uca-editor.c:447
-#: thunar/thunar-util.c:430 thunar/thunar-util.c:433
+#: thunar/thunar-column-model.c:571 thunar/thunar-permissions-chooser.c:241
+#: thunar/thunar-properties-dialog.c:1571 thunar/thunar-uca-editor.c:453
+#: thunar/thunar-util.c:431 thunar/thunar-util.c:434
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:725
 #: plugins/thunar-apr/thunar-apr-image-page.c:287
 #: plugins/thunar-apr/thunar-apr-image-page.c:288
@@ -1068,7 +1068,7 @@ msgstr "Rādīt ietverto vienumu skaitu:"
 
 #: thunar/thunar-column-order-editor.c:210
 msgid "Configure Columns in the Detailed List View"
-msgstr "Iestatīt kolonnas detalizētā saraksta skatā"
+msgstr "Konfigurēt kolonnas detalizētā saraksta skatā"
 
 #: thunar/thunar-column-order-editor.c:284
 msgid "This column is reserved for special locations"
@@ -1091,9 +1091,9 @@ msgid ""
 "other criteria."
 msgstr "Konteksta izvēlnes elementu secības un redzamības iestatīšana. Izvēlnes vienumi ir sagrupēti sadaļās. Ņemiet vērā, ka lielākā daļa konteksta izvēlnes vienumu tiek rādīti tikai noteiktos apstākļos atkarībā no datnes tipa, atlasīto vienumu skaita un citiem kritērijiem."
 
-#: thunar/thunar-context-menu-order-editor.c:127 thunar/thunar-window.c:700
+#: thunar/thunar-context-menu-order-editor.c:127 thunar/thunar-window.c:704
 msgid "Configure the context menu"
-msgstr "Iestatīt konteksta izvēlni"
+msgstr "Konfigurēt konteksta izvēlni"
 
 #: thunar/thunar-context-menu-order-editor.c:155
 #: thunar/thunar-context-menu-order-editor.c:156
@@ -1144,29 +1144,29 @@ msgstr "Avota un mērķa datņu nosaukumu skaitam jābūt vienādam"
 
 #: thunar/thunar-dbus-service.c:1202
 msgid "A destination directory must be specified"
-msgstr "Jānorāda mērķa mape"
+msgstr "Jānorāda galamērķa mape"
 
-#: thunar/thunar-details-view.c:216
+#: thunar/thunar-details-view.c:229
 msgid "Configure _Columns..."
-msgstr "Iestatīt _kolonnas..."
+msgstr "Konfigurēt _kolonnas..."
 
-#: thunar/thunar-details-view.c:216
+#: thunar/thunar-details-view.c:229
 msgid "Configure the columns in the detailed list view"
-msgstr "Iestatīt kolonnas detalizētā saraksta skatā"
+msgstr "Konfigurēt kolonnas detalizētā saraksta skatā"
 
-#: thunar/thunar-details-view.c:217
+#: thunar/thunar-details-view.c:230
 msgid "E_xpandable Folders"
 msgstr "I_zvēršamas mapes"
 
-#: thunar/thunar-details-view.c:217
+#: thunar/thunar-details-view.c:230
 msgid "Allow tree like expansion of folders"
 msgstr "Ļaut mapes izvērst kā koku"
 
-#: thunar/thunar-details-view.c:592
+#: thunar/thunar-details-view.c:623
 msgid "Detailed directory listing"
 msgstr "Detalizēts mapju saraksts"
 
-#: thunar/thunar-details-view.c:593
+#: thunar/thunar-details-view.c:624
 msgid "Details view"
 msgstr "Detalizēts skats"
 
@@ -1220,13 +1220,13 @@ msgid "translator-credits"
 msgstr "Rihards Priedītis <rprieditis@gmail.com>"
 
 #: thunar/thunar-dialogs.c:513 thunar/thunar-renamer-progress.c:173
-#: thunar/thunar-uca-editor.c:817 thunar-uca/thunar-uca-base-provider.c:545
+#: thunar/thunar-uca-editor.c:839 thunar-uca/thunar-uca-base-provider.c:554
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:840
 #: plugins/thunar-sendto-email/main.c:137
 msgid "Error"
 msgstr "Kļūda"
 
-#: thunar/thunar-dialogs.c:639 thunar/thunar-permissions-chooser.c:570
+#: thunar/thunar-dialogs.c:639 thunar/thunar-permissions-chooser.c:569
 msgid "_Yes"
 msgstr "_Jā"
 
@@ -1268,7 +1268,7 @@ msgstr "Apvien_ot"
 msgid "_Merge All"
 msgstr "Apvieno_t visu"
 
-#: thunar/thunar-dialogs.c:679 thunar/thunar-permissions-chooser.c:569
+#: thunar/thunar-dialogs.c:679 thunar/thunar-permissions-chooser.c:568
 msgid "_No"
 msgstr "_Nē"
 
@@ -1409,7 +1409,7 @@ msgstr "Brīdinājums"
 msgid "Close Pane"
 msgstr "Aizvērt rūti"
 
-#: thunar/thunar-dialogs.c:1264 thunar/thunar-permissions-chooser.c:600
+#: thunar/thunar-dialogs.c:1264 thunar/thunar-permissions-chooser.c:599
 msgid "Do _not ask me again"
 msgstr "Vairs man _nejautāt"
 
@@ -1448,12 +1448,12 @@ msgstr "_Pārvietot šeit"
 msgid "_Link Here"
 msgstr "_Izveidot saiti šeit"
 
-#: thunar/thunar-emblem-chooser.c:372
+#: thunar/thunar-emblem-chooser.c:370
 #, c-format
 msgid "A maximum of %u emblems is supported per file."
 msgstr "Vienai datnei atbalstīto emblēmu skaits: ne vairāk kā %u."
 
-#: thunar/thunar-emblem-chooser.c:373
+#: thunar/thunar-emblem-chooser.c:371
 msgid "Too many emblems selected"
 msgstr "Atlasīts pārāk daudz emblēmu"
 
@@ -1538,10 +1538,10 @@ msgid "File Name"
 msgstr "Datnes nosaukums"
 
 #: thunar/thunar-enum-types.c:773 thunar/thunar-enum-types.c:798
-#: thunar/thunar-enum-types.c:933 thunar/thunar-preferences-dialog.c:459
-#: thunar/thunar-preferences-dialog.c:1258
-#: thunar/thunar-preferences-dialog.c:1366
-#: thunar/thunar-preferences-dialog.c:1454
+#: thunar/thunar-enum-types.c:933 thunar/thunar-preferences-dialog.c:492
+#: thunar/thunar-preferences-dialog.c:1291
+#: thunar/thunar-preferences-dialog.c:1399
+#: thunar/thunar-preferences-dialog.c:1487
 msgid "Never"
 msgstr "Nekad"
 
@@ -1550,10 +1550,11 @@ msgid "Only For Remote Location"
 msgstr "Tikai attālām vietām"
 
 #: thunar/thunar-enum-types.c:775 thunar/thunar-enum-types.c:800
-#: thunar/thunar-enum-types.c:935 thunar/thunar-preferences-dialog.c:461
-#: thunar/thunar-preferences-dialog.c:1254
-#: thunar/thunar-preferences-dialog.c:1364
-#: thunar/thunar-preferences-dialog.c:1455
+#: thunar/thunar-enum-types.c:935 thunar/thunar-enum-types.c:1084
+#: thunar/thunar-preferences-dialog.c:494
+#: thunar/thunar-preferences-dialog.c:1287
+#: thunar/thunar-preferences-dialog.c:1397
+#: thunar/thunar-preferences-dialog.c:1488
 msgid "Always"
 msgstr "Vienmēr"
 
@@ -1581,7 +1582,7 @@ msgstr "Mapes izveide"
 msgid "Delete (opposite of create)"
 msgstr "Dzēšana"
 
-#: thunar/thunar-enum-types.c:864 thunar/thunar-file.c:1109
+#: thunar/thunar-enum-types.c:864 thunar/thunar-file.c:1097
 #: thunar/thunar-gio-extensions.c:574 thunar/thunar-shortcuts-model.c:1187
 #: thunar.desktop.in:25
 msgid "Trash"
@@ -1624,8 +1625,9 @@ msgstr "Iegults"
 msgid "Only for local files"
 msgstr "Tikai lokālām datnēm"
 
-#: thunar/thunar-enum-types.c:1056 thunar/thunar-preferences-dialog.c:1036
-#: thunar/thunar-preferences-dialog.c:1076
+#: thunar/thunar-enum-types.c:1056 thunar/thunar-enum-types.c:1082
+#: thunar/thunar-preferences-dialog.c:1069
+#: thunar/thunar-preferences-dialog.c:1109
 msgid "Disabled"
 msgstr "Atspējots"
 
@@ -1641,57 +1643,61 @@ msgstr "Terminālis → datņu pārvaldnieks"
 msgid "Both Ways"
 msgstr "Abos virzienos"
 
-#: thunar/thunar-file.c:1116 thunar/thunar-gio-extensions.c:572
+#: thunar/thunar-enum-types.c:1083
+msgid "On Hover"
+msgstr "Uzbraucot ar peli"
+
+#: thunar/thunar-file.c:1104 thunar/thunar-gio-extensions.c:572
 #: thunar/thunar-shortcuts-model.c:1069
 msgid "File System"
 msgstr "Datņu sistēma"
 
-#: thunar/thunar-file.c:1590
+#: thunar/thunar-file.c:1578
 msgid "The root folder has no parent"
 msgstr "Saknes mapei nav vecākmapes"
 
-#: thunar/thunar-file.c:1688
+#: thunar/thunar-file.c:1676
 #, c-format
 msgid "Failed to parse the desktop file: %s"
 msgstr "Neizdevās parsēt .desktop datni: %s"
 
 #. if the .desktop file is not secure, ask user what to do
-#: thunar/thunar-file.c:1701
+#: thunar/thunar-file.c:1689
 msgid "Untrusted application launcher"
 msgstr "Neuzticams lietotnes palaidējs"
 
-#: thunar/thunar-file.c:1732
+#: thunar/thunar-file.c:1720
 msgid "No Exec field specified"
 msgstr "Nav norādīts lauks Exec"
 
 #. if the .desktop file is not secure, ask user what to do
-#: thunar/thunar-file.c:1741
+#: thunar/thunar-file.c:1729
 msgid "Untrusted link launcher"
 msgstr "Neuzticams saites palaidējs"
 
-#: thunar/thunar-file.c:1757
+#: thunar/thunar-file.c:1745
 msgid "No URL field specified"
 msgstr "Nav norādīts lauks URL"
 
-#: thunar/thunar-file.c:1762
+#: thunar/thunar-file.c:1750
 msgid "Invalid desktop file"
 msgstr "Nederīga .desktop datne"
 
-#: thunar/thunar-file.c:2619 thunar/thunar-util.c:1473
+#: thunar/thunar-file.c:2607 thunar/thunar-util.c:1541
 msgid "broken link"
 msgstr "bojāta saite"
 
-#: thunar/thunar-file.c:2626
+#: thunar/thunar-file.c:2614
 #, c-format
 msgid "%s (link to %s)"
 msgstr "%s (saite uz %s)"
 
-#: thunar/thunar-file.c:2628
+#: thunar/thunar-file.c:2616
 #, c-format
 msgid "%s (link)"
 msgstr "%s (saite)"
 
-#: thunar/thunar-file.c:2637
+#: thunar/thunar-file.c:2625
 #, c-format
 msgid "%s (mount point)"
 msgstr "%s (montēšanas punkts)"
@@ -1772,25 +1778,25 @@ msgstr "Tālrunis"
 msgid "%s on %s"
 msgstr "%s datorā %s"
 
-#: thunar/thunar-gio-extensions.c:854
+#: thunar/thunar-gio-extensions.c:853
 #, c-format
 msgid "%s used (%.0f%%)  |  %s free (%.0f%%)"
 msgstr "Izmantots %s (%.0f%%)  |  brīvs %s (%.0f%%)"
 
-#: thunar/thunar-history.c:307
+#: thunar/thunar-history.c:306
 msgid "The item will be removed from the history"
 msgstr "Vienums tiks noņemts no vēstures"
 
-#: thunar/thunar-history.c:318
+#: thunar/thunar-history.c:317
 #, c-format
 msgid "Could not find \"%s\""
 msgstr "Neizdevās atrast „%s”"
 
-#: thunar/thunar-icon-view.c:178
+#: thunar/thunar-icon-view.c:182
 msgid "Icon based directory listing"
 msgstr "Mapju saraksts ar ikonām"
 
-#: thunar/thunar-icon-view.c:179
+#: thunar/thunar-icon-view.c:183
 msgid "Icon view"
 msgstr "Ikonu skats"
 
@@ -1799,7 +1805,7 @@ msgstr "Ikonu skats"
 msgid "Error removing file: %s"
 msgstr "Kļūda, dzēšot datni: %s"
 
-#: thunar/thunar-io-jobs.c:269 thunar/thunar-io-jobs.c:452
+#: thunar/thunar-io-jobs.c:269 thunar/thunar-io-jobs.c:451
 #, c-format
 msgid "The file \"%s\" already exists"
 msgstr "Datne „%s” jau eksistē"
@@ -1809,48 +1815,48 @@ msgstr "Datne „%s” jau eksistē"
 msgid "Failed to create empty file \"%s\": %s"
 msgstr "Neizdevās izveidot tukšu datni „%s”: %s"
 
-#: thunar/thunar-io-jobs.c:475
+#: thunar/thunar-io-jobs.c:474
 #, c-format
 msgid "Failed to create directory \"%s\": %s"
 msgstr "Neizdevās izveidot mapi „%s”: %s"
 
 #. tell the user that we're preparing to unlink the files
-#: thunar/thunar-io-jobs.c:562
+#: thunar/thunar-io-jobs.c:560
 msgid "Preparing..."
 msgstr "Sagatavo..."
 
-#: thunar/thunar-io-jobs.c:608
+#: thunar/thunar-io-jobs.c:606
 #, c-format
 msgid "You do not have permission to delete the file \"%s\""
 msgstr "Jums nav atļaujas dzēst datni „%s”"
 
-#: thunar/thunar-io-jobs.c:696
+#: thunar/thunar-io-jobs.c:694
 #, c-format
 msgid "Could not delete file \"%s\": %s"
 msgstr "Neizdevās dzēst datni „%s”: %s"
 
 #. generate a useful error message
-#: thunar/thunar-io-jobs.c:1190
+#: thunar/thunar-io-jobs.c:1188
 #, c-format
 msgid "Failed to change the owner of \"%s\": %s"
 msgstr "Neizdevās mainīt „%s” īpašnieku: %s"
 
-#: thunar/thunar-io-jobs.c:1191
+#: thunar/thunar-io-jobs.c:1189
 #, c-format
 msgid "Failed to change the group of \"%s\": %s"
 msgstr "Neizdevās mainīt „%s” grupu: %s"
 
-#: thunar/thunar-io-jobs.c:1344
+#: thunar/thunar-io-jobs.c:1342
 #, c-format
 msgid "Failed to change the permissions of \"%s\": %s"
 msgstr "Neizdevās mainīt „%s” atļaujas: %s"
 
-#: thunar/thunar-io-jobs.c:2234
+#: thunar/thunar-io-jobs.c:2280
 #, c-format
 msgid "Selection: %s"
 msgstr "Atlase: %s"
 
-#: thunar/thunar-io-jobs.c:2250
+#: thunar/thunar-io-jobs.c:2296
 #, c-format
 msgid "Free space: %s"
 msgstr "Brīvā vieta: %s"
@@ -1867,7 +1873,7 @@ msgstr "%s (kopija %u)%s"
 msgid "%s (copy %u)"
 msgstr "%s (kopija %u)"
 
-#: thunar/thunar-job.c:847
+#: thunar/thunar-job.c:845
 #, c-format
 msgid ""
 "The file \"%s\" (%s) already exists. Would you like to replace it?\n"
@@ -1875,7 +1881,7 @@ msgid ""
 "If you replace an existing file, its contents will be overwritten."
 msgstr "Datne „%s” (%s) jau eksistē. Vai vēlaties to aizstāt?\n\nAizstājot esošu datni, tā saturs tiks pārrakstīts."
 
-#: thunar/thunar-job.c:852
+#: thunar/thunar-job.c:850
 #, c-format
 msgid ""
 "The file \"%s\" already exists. Would you like to replace it?\n"
@@ -1883,30 +1889,30 @@ msgid ""
 "If you replace an existing file, its contents will be overwritten."
 msgstr "Datne „%s” jau eksistē. Vai vēlaties to aizstāt?\n\nAizstājot esošu datni, tā saturs tiks pārrakstīts."
 
-#: thunar/thunar-job.c:938
+#: thunar/thunar-job.c:936
 msgid "Do you want to overwrite it?"
 msgstr "Vai vēlaties to pārrakstīt?"
 
-#: thunar/thunar-job.c:995
+#: thunar/thunar-job.c:993
 msgid "Do you want to permanently delete it?"
 msgstr "Vai vēlaties to neatgriezeniski dzēst?"
 
-#: thunar/thunar-job.c:1049
+#: thunar/thunar-job.c:1047
 msgid "Do you want to create it?"
 msgstr "Vai vēlaties to izveidot?"
 
-#: thunar/thunar-job.c:1168
+#: thunar/thunar-job.c:1166
 msgid "Do you want to skip it?"
 msgstr "Vai vēlaties to izlaist?"
 
-#: thunar/thunar-job.c:1217
+#: thunar/thunar-job.c:1215
 msgid ""
 "There is not enough space on the destination. Try to remove files to make "
 "space."
-msgstr "Mērķī nepietiek vietas. Mēģiniet izdzēst datnes, lai atbrīvotu vietu."
+msgstr "Galamērķī nepietiek vietas. Mēģiniet izdzēst datnes, lai atbrīvotu vietu."
 
-#: thunar/thunar-job-operation.c:791 thunar/thunar-size-label.c:484
-#: thunar/thunar-util.c:1348
+#: thunar/thunar-job-operation.c:791 thunar/thunar-size-label.c:480
+#: thunar/thunar-util.c:1416
 #, c-format
 msgid "%d file"
 msgid_plural "%d files"
@@ -1994,7 +2000,7 @@ msgstr "Neizdevās atkārtot darbību „%s”"
 msgid "Undo the latest '%s' operation (%s)"
 msgstr "Atsaukt pēdējo darbību „%s” (%s)"
 
-#: thunar/thunar-job-operation-history.c:570 thunar/thunar-window.c:676
+#: thunar/thunar-job-operation-history.c:570 thunar/thunar-window.c:680
 msgid "Undo the latest operation"
 msgstr "Atsaukt pēdējo darbību"
 
@@ -2004,7 +2010,7 @@ msgstr "Atsaukt pēdējo darbību"
 msgid "Redo the latest '%s' operation (%s)"
 msgstr "Atkārtot pēdējo darbību „%s” (%s)"
 
-#: thunar/thunar-job-operation-history.c:595 thunar/thunar-window.c:677
+#: thunar/thunar-job-operation-history.c:595 thunar/thunar-window.c:681
 msgid "Redo the latest operation"
 msgstr "Atkārtot pēdējo darbību"
 
@@ -2071,7 +2077,7 @@ msgstr "_Aizvērt"
 
 #. add the "Help" button
 #: thunar/thunar-order-editor.c:139 thunar/thunar-preferences-dialog.c:279
-#: thunar/thunar-properties-dialog.c:344 thunar/thunar-window.c:730
+#: thunar/thunar-properties-dialog.c:344 thunar/thunar-window.c:734
 msgid "_Help"
 msgstr "_Palīdzība"
 
@@ -2083,12 +2089,12 @@ msgstr "Ikonas izmērs"
 msgid "The icon size for the path entry"
 msgstr "Ceļa ievades lauka ikonas izmērs"
 
-#: thunar/thunar-path-entry.c:1494
+#: thunar/thunar-path-entry.c:1489
 msgid "Stop Search"
 msgstr "Apturēt meklēšanu"
 
 #. add a tooltip
-#: thunar/thunar-path-entry.c:1497
+#: thunar/thunar-path-entry.c:1492
 msgid ""
 "Search is in progress...\n"
 "Press the cancel button or the Escape key to stop."
@@ -2127,7 +2133,7 @@ msgid "Allow this file to _run as a program"
 msgstr "Atļaut palaist šo datni kā p_rogrammu"
 
 #: thunar/thunar-permissions-chooser.c:397
-#: thunar/thunar-preferences-dialog.c:1469
+#: thunar/thunar-preferences-dialog.c:1502
 msgid ""
 "Allowing untrusted programs to run presents a security risk to your system."
 msgstr "Neuzticamu programmu palaišanas atļaušana apdraud sistēmas drošību."
@@ -2155,72 +2161,72 @@ msgid "Stop applying permissions recursively."
 msgstr "Pārtraukt atļauju rekursīvu lietošanu."
 
 #. allocate the question dialog
-#: thunar/thunar-permissions-chooser.c:565
+#: thunar/thunar-permissions-chooser.c:564
 msgid "Question"
 msgstr "Jautājums"
 
-#: thunar/thunar-permissions-chooser.c:589
+#: thunar/thunar-permissions-chooser.c:588
 msgid "Apply recursively?"
 msgstr "Lietot rekursīvi?"
 
-#: thunar/thunar-permissions-chooser.c:595
+#: thunar/thunar-permissions-chooser.c:594
 msgid ""
 "Do you want to apply your changes recursively to\n"
 "all files and subfolders below the selected folder?"
 msgstr "Vai vēlaties izmaiņas rekursīvi lietot visām\natlasītās mapes datnēm un apakšmapēm?"
 
-#: thunar/thunar-permissions-chooser.c:601
+#: thunar/thunar-permissions-chooser.c:600
 msgid ""
 "If you select this option your choice will be remembered and you won't be "
 "asked again. You can use the preferences dialog to alter your choice "
 "afterwards."
 msgstr "Ja atzīmēsiet šo opciju, izvēle tiks atcerēta un vairs netiks jautāta. Vēlāk izvēli var mainīt iestatījumu dialoglodziņā."
 
-#: thunar/thunar-permissions-chooser.c:969
+#: thunar/thunar-permissions-chooser.c:968
 msgid "Mixed file owners"
 msgstr "Dažādi datņu īpašnieki"
 
-#: thunar/thunar-permissions-chooser.c:969
+#: thunar/thunar-permissions-chooser.c:968
 msgid "Unknown file owner"
 msgstr "Nezināms datnes īpašnieks"
 
-#: thunar/thunar-permissions-chooser.c:1049 thunar/thunar-uca-editor.c:429
-#: thunar/thunar-uca-editor.c:641
+#: thunar/thunar-permissions-chooser.c:1048 thunar/thunar-uca-editor.c:435
+#: thunar/thunar-uca-editor.c:663
 msgid "None"
 msgstr "Nav"
 
 #. 0000
-#: thunar/thunar-permissions-chooser.c:1050
+#: thunar/thunar-permissions-chooser.c:1049
 msgid "Write only"
 msgstr "Tikai rakstīt"
 
 #. 0002
-#: thunar/thunar-permissions-chooser.c:1051
+#: thunar/thunar-permissions-chooser.c:1050
 msgid "Read only"
 msgstr "Tikai lasīt"
 
 #. 0004
-#: thunar/thunar-permissions-chooser.c:1052
+#: thunar/thunar-permissions-chooser.c:1051
 msgid "Read & Write"
 msgstr "Lasīt un rakstīt"
 
-#: thunar/thunar-permissions-chooser.c:1054
+#: thunar/thunar-permissions-chooser.c:1053
 msgid "Varying (no change)"
 msgstr "Atšķiras (bez izmaiņām)"
 
-#: thunar/thunar-permissions-chooser.c:1181
+#: thunar/thunar-permissions-chooser.c:1180
 msgid "Correct folder permissions automatically?"
 msgstr "Labot mapes atļaujas automātiski?"
 
-#: thunar/thunar-permissions-chooser.c:1182
+#: thunar/thunar-permissions-chooser.c:1181
 msgid "Folder permissions"
 msgstr "Mapes atļaujas"
 
-#: thunar/thunar-permissions-chooser.c:1184
+#: thunar/thunar-permissions-chooser.c:1183
 msgid "Correct _folder permissions"
 msgstr "Labot _mapes atļaujas"
 
-#: thunar/thunar-permissions-chooser.c:1186
+#: thunar/thunar-permissions-chooser.c:1185
 msgid ""
 "The folder permissions will be reset to a consistent state. Only users "
 "allowed to read the contents of this folder will be allowed to enter the "
@@ -2228,7 +2234,7 @@ msgid ""
 msgstr "Mapes atļaujas tiks atiestatītas konsekventā stāvoklī. Pēc tam mapē varēs ieiet tikai lietotāji, kuriem atļauts lasīt šīs mapes saturu."
 
 #. popup the error message dialog
-#: thunar/thunar-permissions-chooser.c:1301
+#: thunar/thunar-permissions-chooser.c:1299
 msgid "Error while changing file permissions"
 msgstr "Kļūda, mainot datņu atļaujas"
 
@@ -2272,12 +2278,12 @@ msgid "View _new folders using:"
 msgstr "Jaunu mapju _skats:"
 
 #: thunar/thunar-preferences-dialog.c:368
-#: thunar/thunar-preferences-dialog.c:524
+#: thunar/thunar-preferences-dialog.c:557
 msgid "Icon View"
 msgstr "Ikonu skats"
 
 #: thunar/thunar-preferences-dialog.c:369
-#: thunar/thunar-preferences-dialog.c:1569
+#: thunar/thunar-preferences-dialog.c:1602
 msgid "List View"
 msgstr "Saraksta skats"
 
@@ -2322,91 +2328,102 @@ msgid ""
 "when zooming in."
 msgstr "Atzīmējiet šo opciju, lai, tuvinot ikonas, palielinātos arī datņu nosaukumu fonta izmērs."
 
-#: thunar/thunar-preferences-dialog.c:437
+#: thunar/thunar-preferences-dialog.c:436
+msgid "Item selection via Checkbox:"
+msgstr "Vienumu atlase ar izvēles rūtiņām:"
+
+#: thunar/thunar-preferences-dialog.c:438
+msgid ""
+"- Disabled: Do not show item selection checkboxes at all\n"
+"- On Hover: Only show item selection boxes on mouse hover\n"
+"- Always: Always show icon selection checkboxes"
+msgstr "- Atspējots: vienumu atlases izvēles rūtiņas nerādīt vispār\n- Uzbraucot ar peli: vienumu atlases rūtiņas rādīt tikai tad, kad virs tām atrodas peles kursors\n- Vienmēr: ikonu atlases izvēles rūtiņas rādīt vienmēr"
+
+#: thunar/thunar-preferences-dialog.c:470
 msgid "Thumbnails"
 msgstr "Sīktēli"
 
-#: thunar/thunar-preferences-dialog.c:453
+#: thunar/thunar-preferences-dialog.c:486
 msgid "Show thumbnails:"
 msgstr "Rādīt sīktēlus:"
 
-#: thunar/thunar-preferences-dialog.c:460
-#: thunar/thunar-preferences-dialog.c:1255
-#: thunar/thunar-preferences-dialog.c:1365
+#: thunar/thunar-preferences-dialog.c:493
+#: thunar/thunar-preferences-dialog.c:1288
+#: thunar/thunar-preferences-dialog.c:1398
 msgid "Local Files Only"
 msgstr "Tikai lokālām datnēm"
 
-#: thunar/thunar-preferences-dialog.c:479
+#: thunar/thunar-preferences-dialog.c:512
 msgid "Only show thumbnails for files smaller than:"
 msgstr "Rādīt sīktēlus tikai datnēm, kas mazākas par:"
 
-#: thunar/thunar-preferences-dialog.c:485
+#: thunar/thunar-preferences-dialog.c:518
 msgid "512KiB"
 msgstr "512 KiB"
 
-#: thunar/thunar-preferences-dialog.c:486
+#: thunar/thunar-preferences-dialog.c:519
 msgid "1MiB"
 msgstr "1 MiB"
 
-#: thunar/thunar-preferences-dialog.c:487
+#: thunar/thunar-preferences-dialog.c:520
 msgid "10MiB"
 msgstr "10 MiB"
 
-#: thunar/thunar-preferences-dialog.c:488
+#: thunar/thunar-preferences-dialog.c:521
 msgid "100MiB"
 msgstr "100 MiB"
 
-#: thunar/thunar-preferences-dialog.c:489
+#: thunar/thunar-preferences-dialog.c:522
 msgid "1GiB"
 msgstr "1 GiB"
 
-#: thunar/thunar-preferences-dialog.c:490
+#: thunar/thunar-preferences-dialog.c:523
 msgid "10GiB"
 msgstr "10 GiB"
 
-#: thunar/thunar-preferences-dialog.c:491
+#: thunar/thunar-preferences-dialog.c:524
 msgid "Unlimited"
 msgstr "Bez ierobežojuma"
 
-#: thunar/thunar-preferences-dialog.c:509
+#: thunar/thunar-preferences-dialog.c:542
 msgid "Draw frames around thumbnails"
 msgstr "Zīmēt rāmjus ap sīktēliem"
 
-#: thunar/thunar-preferences-dialog.c:515
+#: thunar/thunar-preferences-dialog.c:548
 msgid "Select this option to draw black frames around thumbnails."
 msgstr "Atzīmējiet šo opciju, lai ap sīktēliem zīmētu melnus rāmjus."
 
-#: thunar/thunar-preferences-dialog.c:540
+#: thunar/thunar-preferences-dialog.c:573
 msgid "_Text beside icons"
 msgstr "_Teksts blakus ikonai"
 
-#: thunar/thunar-preferences-dialog.c:546
+#: thunar/thunar-preferences-dialog.c:579
 msgid ""
 "Select this option to place the icon captions for items beside the icon "
 "rather than below the icon."
 msgstr "Atzīmējiet šo opciju, lai vienumu ikonu paraksti tiktu novietoti blakus ikonai, nevis zem tās."
 
-#: thunar/thunar-preferences-dialog.c:556
+#: thunar/thunar-preferences-dialog.c:589
 msgid "Date"
 msgstr "Datums"
 
-#: thunar/thunar-preferences-dialog.c:569
+#: thunar/thunar-preferences-dialog.c:602
 #: plugins/thunar-sbr/thunar-sbr-date-renamer.c:219
 msgid "_Format:"
 msgstr "_Formāts:"
 
 #. TRANSLATORS: custom date format
-#: thunar/thunar-preferences-dialog.c:582
+#: thunar/thunar-preferences-dialog.c:615
 msgid "Custom"
 msgstr "Pielāgots"
 
-#: thunar/thunar-preferences-dialog.c:583
+#: thunar/thunar-preferences-dialog.c:616
 msgid "Today / Custom"
 msgstr "Šodien / pielāgots"
 
 #. TRANSLATORS: Please do not translate the first column (specifiers),
 #. 'strftime' and of course '\n'
-#: thunar/thunar-preferences-dialog.c:600
+#: thunar/thunar-preferences-dialog.c:633
 msgid ""
 "Custom date format to apply.\n"
 "\n"
@@ -2422,171 +2439,171 @@ msgid ""
 msgstr "Lietojamais pielāgotais datuma formāts.\n\nBiežāk lietotie specifikatori:\n%d mēneša diena\n%m mēnesis\n%Y gads ar gadsimtu\n%H stunda\n%M minūte\n%S sekunde\n\nPilnu sarakstu meklējiet „Glib.DateTime.format”."
 
 #. Side Pane
-#: thunar/thunar-preferences-dialog.c:622
+#: thunar/thunar-preferences-dialog.c:655
 msgid "Side Pane"
 msgstr "Sānu rūts"
 
-#: thunar/thunar-preferences-dialog.c:632
+#: thunar/thunar-preferences-dialog.c:665
 msgid "Shortcuts Pane"
 msgstr "Saīsņu rūts"
 
-#: thunar/thunar-preferences-dialog.c:648
+#: thunar/thunar-preferences-dialog.c:681
 msgid "_Icon Size:"
 msgstr "_Ikonu izmērs:"
 
-#: thunar/thunar-preferences-dialog.c:654
-#: thunar/thunar-preferences-dialog.c:826
+#: thunar/thunar-preferences-dialog.c:687
+#: thunar/thunar-preferences-dialog.c:859
 msgid "16px"
 msgstr "16 px"
 
-#: thunar/thunar-preferences-dialog.c:655
-#: thunar/thunar-preferences-dialog.c:827
+#: thunar/thunar-preferences-dialog.c:688
+#: thunar/thunar-preferences-dialog.c:860
 msgid "24px"
 msgstr "24 px"
 
-#: thunar/thunar-preferences-dialog.c:656
-#: thunar/thunar-preferences-dialog.c:828
+#: thunar/thunar-preferences-dialog.c:689
+#: thunar/thunar-preferences-dialog.c:861
 msgid "32px"
 msgstr "32 px"
 
-#: thunar/thunar-preferences-dialog.c:657
-#: thunar/thunar-preferences-dialog.c:829
+#: thunar/thunar-preferences-dialog.c:690
+#: thunar/thunar-preferences-dialog.c:862
 msgid "48px"
 msgstr "48 px"
 
-#: thunar/thunar-preferences-dialog.c:658
-#: thunar/thunar-preferences-dialog.c:830
+#: thunar/thunar-preferences-dialog.c:691
+#: thunar/thunar-preferences-dialog.c:863
 msgid "64px"
 msgstr "64 px"
 
-#: thunar/thunar-preferences-dialog.c:659
-#: thunar/thunar-preferences-dialog.c:831
+#: thunar/thunar-preferences-dialog.c:692
+#: thunar/thunar-preferences-dialog.c:864
 msgid "96px"
 msgstr "96 px"
 
-#: thunar/thunar-preferences-dialog.c:660
-#: thunar/thunar-preferences-dialog.c:832
+#: thunar/thunar-preferences-dialog.c:693
+#: thunar/thunar-preferences-dialog.c:865
 msgid "128px"
 msgstr "128 px"
 
-#: thunar/thunar-preferences-dialog.c:661
-#: thunar/thunar-preferences-dialog.c:833
+#: thunar/thunar-preferences-dialog.c:694
+#: thunar/thunar-preferences-dialog.c:866
 msgid "160px"
 msgstr "160 px"
 
-#: thunar/thunar-preferences-dialog.c:662
-#: thunar/thunar-preferences-dialog.c:834
+#: thunar/thunar-preferences-dialog.c:695
+#: thunar/thunar-preferences-dialog.c:867
 msgid "192px"
 msgstr "192 px"
 
-#: thunar/thunar-preferences-dialog.c:663
-#: thunar/thunar-preferences-dialog.c:835
+#: thunar/thunar-preferences-dialog.c:696
+#: thunar/thunar-preferences-dialog.c:868
 msgid "256px"
 msgstr "256 px"
 
-#: thunar/thunar-preferences-dialog.c:664
-#: thunar/thunar-preferences-dialog.c:836
+#: thunar/thunar-preferences-dialog.c:697
+#: thunar/thunar-preferences-dialog.c:869
 msgid "512px"
 msgstr "512 px"
 
-#: thunar/thunar-preferences-dialog.c:665
-#: thunar/thunar-preferences-dialog.c:837
+#: thunar/thunar-preferences-dialog.c:698
+#: thunar/thunar-preferences-dialog.c:870
 msgid "1024px"
 msgstr "1024 px"
 
-#: thunar/thunar-preferences-dialog.c:683
+#: thunar/thunar-preferences-dialog.c:716
 msgid "Show icon _emblems"
 msgstr "Rādīt ikonu _emblēmas"
 
-#: thunar/thunar-preferences-dialog.c:689
+#: thunar/thunar-preferences-dialog.c:722
 msgid ""
 "Select this option to display icon emblems in the shortcuts pane for all "
 "folders for which emblems have been defined in the folders properties "
 "dialog."
 msgstr "Atzīmējiet šo opciju, lai saīsņu rūtī rādītu ikonu emblēmas visām mapēm, kurām mapes īpašību dialoglodziņā ir definētas emblēmas."
 
-#: thunar/thunar-preferences-dialog.c:698
+#: thunar/thunar-preferences-dialog.c:731
 msgid "Show disk space _usage bar"
 msgstr "Rādīt diska vietas _lietojuma joslu"
 
-#: thunar/thunar-preferences-dialog.c:711
+#: thunar/thunar-preferences-dialog.c:744
 msgid "Use warning color when used disk space exceeds:"
 msgstr "Izmantot brīdinājuma krāsu, ja izmantotā diska vieta pārsniedz:"
 
-#: thunar/thunar-preferences-dialog.c:737
-#: thunar/thunar-preferences-dialog.c:783
+#: thunar/thunar-preferences-dialog.c:770
+#: thunar/thunar-preferences-dialog.c:816
 msgid "Set the value to 0 to disable progress bar color changing"
 msgstr "Iestatiet vērtību 0, lai atspējotu progresa joslas krāsas maiņu"
 
-#: thunar/thunar-preferences-dialog.c:757
+#: thunar/thunar-preferences-dialog.c:790
 msgid "Use error color when used disk space exceeds:"
 msgstr "Izmantot kļūdas krāsu, ja izmantotā diska vieta pārsniedz:"
 
-#: thunar/thunar-preferences-dialog.c:805
+#: thunar/thunar-preferences-dialog.c:838
 msgid "Tree Pane"
 msgstr "Koka rūts"
 
-#: thunar/thunar-preferences-dialog.c:821
+#: thunar/thunar-preferences-dialog.c:854
 msgid "Icon _Size:"
 msgstr "Ikonu _izmērs:"
 
-#: thunar/thunar-preferences-dialog.c:855
+#: thunar/thunar-preferences-dialog.c:888
 msgid "Show icon e_mblems"
 msgstr "Rādīt ikonu e_mblēmas"
 
-#: thunar/thunar-preferences-dialog.c:861
+#: thunar/thunar-preferences-dialog.c:894
 msgid ""
 "Select this option to display icon emblems in the tree pane for all folders "
 "for which emblems have been defined in the folders properties dialog."
 msgstr "Atzīmējiet šo opciju, lai koka rūtī rādītu ikonu emblēmas visām mapēm, kurām mapes īpašību dialoglodziņā ir definētas emblēmas."
 
-#: thunar/thunar-preferences-dialog.c:871
+#: thunar/thunar-preferences-dialog.c:904
 msgid "Icon Style"
 msgstr "Ikonu stils"
 
-#: thunar/thunar-preferences-dialog.c:887
+#: thunar/thunar-preferences-dialog.c:920
 msgid "Use symbolic folder icons"
 msgstr "Izmantot simboliskas mapju ikonas"
 
-#: thunar/thunar-preferences-dialog.c:893
+#: thunar/thunar-preferences-dialog.c:926
 msgid ""
 "Select this option to use symbolic folder icons instead of regular ones."
 msgstr "Atzīmējiet šo opciju, lai parasto mapju ikonu vietā izmantotu simboliskas ikonas."
 
-#: thunar/thunar-preferences-dialog.c:902
+#: thunar/thunar-preferences-dialog.c:935
 msgid "Image Preview"
 msgstr "Attēlu priekšskatījums"
 
-#: thunar/thunar-preferences-dialog.c:918
+#: thunar/thunar-preferences-dialog.c:951
 msgid "Image Preview Mode:"
 msgstr "Attēlu priekšskatījuma režīms:"
 
-#: thunar/thunar-preferences-dialog.c:920
+#: thunar/thunar-preferences-dialog.c:953
 msgid ""
 "- Standalone: Image Preview uses a separate pane\n"
 "- Embedded: Image Preview is embedded in the left sidepane\n"
 msgstr "- Atsevišķs: attēlu priekšskatījumam ir atsevišķa rūts\n- Iegults: attēlu priekšskatījums iegults kreisajā sānu rūtī\n"
 
 #. Behavior
-#: thunar/thunar-preferences-dialog.c:949
+#: thunar/thunar-preferences-dialog.c:982
 msgid "Behavior"
 msgstr "Uzvedība"
 
-#: thunar/thunar-preferences-dialog.c:959
+#: thunar/thunar-preferences-dialog.c:992
 msgid "Mouse Interactions"
 msgstr "Peles darbības"
 
-#: thunar/thunar-preferences-dialog.c:975
+#: thunar/thunar-preferences-dialog.c:1008
 msgid "_Single click to activate items"
 msgstr "_Viens klikšķis, lai aktivizētu vienumus"
 
-#: thunar/thunar-preferences-dialog.c:1000
+#: thunar/thunar-preferences-dialog.c:1033
 msgid ""
 "Specify the d_elay before an item gets selected\n"
 "when the mouse pointer is paused over it:"
 msgstr "Norādiet _aizturi, pēc kuras vienums tiek atlasīts,\nja peles rādītājs virs tā apstājas:"
 
-#: thunar/thunar-preferences-dialog.c:1013
+#: thunar/thunar-preferences-dialog.c:1046
 msgid ""
 "When single-click activation is enabled, pausing the mouse pointer over an "
 "item will automatically select that item after the chosen delay. You can "
@@ -2595,31 +2612,31 @@ msgid ""
 "to select the item without activating it."
 msgstr "Ja iespējota aktivizēšana ar vienu klikšķi, peles rādītāja apstādināšana virs vienuma pēc izvēlētās aiztures to automātiski atlasa. Šo uzvedību var atspējot, pārvietojot slīdni līdz galam pa kreisi. Tā noder, ja vienumus aktivizē ar vienu klikšķi, bet vēlaties vienumu tikai atlasīt, to neaktivizējot."
 
-#: thunar/thunar-preferences-dialog.c:1042
+#: thunar/thunar-preferences-dialog.c:1075
 msgid "Medium"
 msgstr "Vidējs"
 
-#: thunar/thunar-preferences-dialog.c:1047
+#: thunar/thunar-preferences-dialog.c:1080
 msgid "Long"
 msgstr "Garš"
 
-#: thunar/thunar-preferences-dialog.c:1056
+#: thunar/thunar-preferences-dialog.c:1089
 msgid "_Double click to activate items"
 msgstr "_Dubultklikšķis, lai aktivizētu vienumus"
 
-#: thunar/thunar-preferences-dialog.c:1070
+#: thunar/thunar-preferences-dialog.c:1103
 msgid "_File Drag and Drop behavior:"
 msgstr "_Datņu vilkšanas un nomešanas uzvedība:"
 
-#: thunar/thunar-preferences-dialog.c:1077
+#: thunar/thunar-preferences-dialog.c:1110
 msgid "Show menu only on Right Click"
 msgstr "Rādīt izvēlni tikai ar labo klikšķi"
 
-#: thunar/thunar-preferences-dialog.c:1078
+#: thunar/thunar-preferences-dialog.c:1111
 msgid "Always show menu"
 msgstr "Vienmēr rādīt izvēlni"
 
-#: thunar/thunar-preferences-dialog.c:1087
+#: thunar/thunar-preferences-dialog.c:1120
 msgid ""
 "Disabled:\n"
 "\t- Ignore file dragging.\n"
@@ -2638,77 +2655,77 @@ msgid ""
 "\t- [Ctrl]+[Shift]: Create a Link"
 msgstr "Atspējots:\n\t- Ignorēt datņu vilkšanu.\nRādīt izvēlni tikai ar labo klikšķi:\n\t- Kreisais klikšķis + vilkšana:\n\t\tUz to pašu disku: pārvietot\n\t\tUz citu disku: kopēt\n\t- Labais klikšķis + vilkšana:\n\t\tRādīt izvēlni darbības izvēlei.\nVienmēr rādīt izvēlni:\n\t- Rādīt izvēlni darbības izvēlei.\n\nSaīsnes darbības izvēlei pirms nomešanas:\n\t- [Ctrl]: kopēt\n\t- [Shift]: pārvietot\n\t- [Ctrl]+[Shift]: izveidot saiti"
 
-#: thunar/thunar-preferences-dialog.c:1112
+#: thunar/thunar-preferences-dialog.c:1145
 msgid "Tabs and Windows"
 msgstr "Cilnes un logi"
 
-#: thunar/thunar-preferences-dialog.c:1128
+#: thunar/thunar-preferences-dialog.c:1161
 msgid "Open folders in new tabs on middle click"
 msgstr "Atvērt mapes jaunās cilnēs ar vidējo klikšķi"
 
-#: thunar/thunar-preferences-dialog.c:1134
+#: thunar/thunar-preferences-dialog.c:1167
 msgid ""
 "Select this option to open a new tab on middle click instead of a new window"
 msgstr "Atzīmējiet šo opciju, lai ar vidējo klikšķi atvērtu jaunu cilni, nevis jaunu logu"
 
-#: thunar/thunar-preferences-dialog.c:1141
+#: thunar/thunar-preferences-dialog.c:1174
 msgid "Open new thunar instances as tabs"
 msgstr "Atvērt jaunas Thunar instances kā cilnes"
 
-#: thunar/thunar-preferences-dialog.c:1147
+#: thunar/thunar-preferences-dialog.c:1180
 msgid ""
 "Select this option to open new thunar instances as tabs in an existing "
 "thunar window"
 msgstr "Atzīmējiet šo opciju, lai jaunas Thunar instances atvērtu kā cilnes esošā Thunar logā"
 
-#: thunar/thunar-preferences-dialog.c:1155
+#: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
 msgstr "Rādīt cilņu virsrakstos pilnu mapes ceļu"
 
-#: thunar/thunar-preferences-dialog.c:1161
+#: thunar/thunar-preferences-dialog.c:1194
 msgid ""
 "Select this option to show the full directory path in the tab title instead "
 "of only the directory name"
 msgstr "Atzīmējiet šo opciju, lai cilnes virsrakstā rādītu pilnu mapes ceļu, nevis tikai mapes nosaukumu"
 
-#: thunar/thunar-preferences-dialog.c:1168
+#: thunar/thunar-preferences-dialog.c:1201
 msgid "Restore tabs on startup"
 msgstr "Atjaunot cilnes startējot"
 
-#: thunar/thunar-preferences-dialog.c:1174
+#: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
 "Thunar"
 msgstr "Atzīmējiet šo opciju, lai atjaunotu cilnes tādas, kādas tās bija, kad pēdējo reizi lietojāt Thunar"
 
-#: thunar/thunar-preferences-dialog.c:1183
+#: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
 msgstr "Mapes ceļš"
 
-#: thunar/thunar-preferences-dialog.c:1199
+#: thunar/thunar-preferences-dialog.c:1232
 msgid "Resolve symbolic links"
 msgstr "Atrisināt simboliskās saites"
 
-#: thunar/thunar-preferences-dialog.c:1205
+#: thunar/thunar-preferences-dialog.c:1238
 msgid ""
 "Resolve all symbolic links in the current directory and use their canonical "
 "filesystem paths when opening or navigating to them"
 msgstr "Atrisināt visas pašreizējās mapes simboliskās saites un, tās atverot vai pārejot uz tām, izmantot to kanoniskos datņu sistēmas ceļus"
 
 #. Advanced
-#: thunar/thunar-preferences-dialog.c:1213
+#: thunar/thunar-preferences-dialog.c:1246
 msgid "Advanced"
 msgstr "Papildu"
 
-#: thunar/thunar-preferences-dialog.c:1223
+#: thunar/thunar-preferences-dialog.c:1256
 msgid "File Transfer"
 msgstr "Datņu pārsūtīšana"
 
-#: thunar/thunar-preferences-dialog.c:1240
+#: thunar/thunar-preferences-dialog.c:1273
 msgid "Transfer files in parallel:"
 msgstr "Pārsūtīt datnes paralēli:"
 
-#: thunar/thunar-preferences-dialog.c:1242
+#: thunar/thunar-preferences-dialog.c:1275
 msgid ""
 "Indicates the behavior during multiple copies:\n"
 "- Always: all copies are done simultaneously\n"
@@ -2718,99 +2735,99 @@ msgid ""
 "- Never: all copies are done sequentially"
 msgstr "Norāda uzvedību, kopējot vairākas datnes:\n- Vienmēr: visas datnes tiek kopētas vienlaikus\n- Tikai lokālām datnēm: vienlaicīga kopēšana lokālām (ne attālām, ne pievienotām) datnēm\n- Tikai lokālām datnēm (vienas ierīces): ja visas datnes ir lokālas, bet dažādās ierīcēs (diskos, montēšanas punktos), kopēšana notiek secīgi\n- Tikai lokālām datnēm (dīkstāvē esošas ierīces): ja visas datnes ir lokālas, bet aizņemtās ierīcēs (diskos, montēšanas punktos), kopēšana notiek secīgi\n- Nekad: visas datnes tiek kopētas secīgi"
 
-#: thunar/thunar-preferences-dialog.c:1256
+#: thunar/thunar-preferences-dialog.c:1289
 msgid "Local Files Only (Same Devices)"
 msgstr "Tikai lokālām datnēm (vienas ierīces)"
 
-#: thunar/thunar-preferences-dialog.c:1257
+#: thunar/thunar-preferences-dialog.c:1290
 msgid "Local Files Only (Idle Devices)"
 msgstr "Tikai lokālām datnēm (dīkstāvē esošas ierīces)"
 
-#: thunar/thunar-preferences-dialog.c:1276
+#: thunar/thunar-preferences-dialog.c:1309
 msgid "Use intermediate file on copy:"
 msgstr "Kopējot izmantot starpdatni:"
 
-#: thunar/thunar-preferences-dialog.c:1280
+#: thunar/thunar-preferences-dialog.c:1313
 msgid ""
 "Use intermediate file '*.partial~' to copy files. This will prevent "
 "fragmented files. The new file will only be shown after the copy was "
 "successfully finished."
 msgstr "Datņu kopēšanai izmantot starpdatni „*.partial~”. Tas novērš fragmentētas datnes. Jaunā datne tiks parādīta tikai pēc sekmīgas kopēšanas."
 
-#: thunar/thunar-preferences-dialog.c:1307
+#: thunar/thunar-preferences-dialog.c:1340
 msgid "Verify file contents on copy:"
 msgstr "Kopējot pārbaudīt datņu saturu:"
 
-#: thunar/thunar-preferences-dialog.c:1311
+#: thunar/thunar-preferences-dialog.c:1344
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
 "destination media, Thunar may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Salīdzināt oriģinālās datnes un kopijas saturu, lai atklātu bojājumus. Lai gan tiek mēģināts salīdzināt mērķa datu nesējā faktiski esošo saturu, Thunar var neizdoties apiet datņu sistēmas kešatmiņas, tāpēc ne visi bojājumi var tikt atklāti. Šī opcija palielina kopēšanas laiku."
+msgstr "Salīdzināt oriģinālās datnes un kopijas saturu, lai atklātu bojājumus. Lai gan tiek mēģināts salīdzināt galamērķa datu nesējā faktiski esošo saturu, Thunar var neizdoties apiet datņu sistēmas kešatmiņas, tāpēc ne visi bojājumi var tikt atklāti. Šī opcija palielina kopēšanas laiku."
 
-#: thunar/thunar-preferences-dialog.c:1341
+#: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
 msgstr "Meklēšana"
 
-#: thunar/thunar-preferences-dialog.c:1358
+#: thunar/thunar-preferences-dialog.c:1391
 msgid "Include subfolders:"
 msgstr "Iekļaut apakšmapes:"
 
-#: thunar/thunar-preferences-dialog.c:1382
+#: thunar/thunar-preferences-dialog.c:1415
 msgid "Folder Permissions"
 msgstr "Mapes atļaujas"
 
-#: thunar/thunar-preferences-dialog.c:1398
+#: thunar/thunar-preferences-dialog.c:1431
 msgid ""
 "When changing the permissions of a folder, you\n"
 "can also apply the changes to the contents of the\n"
 "folder. Select the default behavior below:"
 msgstr "Mainot mapes atļaujas, izmaiņas var lietot\narī mapes saturam. Tālāk izvēlieties\nnoklusējuma uzvedību:"
 
-#: thunar/thunar-preferences-dialog.c:1410
-#: thunar/thunar-preferences-dialog.c:1456
+#: thunar/thunar-preferences-dialog.c:1443
+#: thunar/thunar-preferences-dialog.c:1489
 msgid "Ask every time"
 msgstr "Jautāt katru reizi"
 
-#: thunar/thunar-preferences-dialog.c:1411
+#: thunar/thunar-preferences-dialog.c:1444
 msgid "Apply to Folder and Contents"
 msgstr "Lietot mapei un saturam"
 
-#: thunar/thunar-preferences-dialog.c:1412
+#: thunar/thunar-preferences-dialog.c:1445
 msgid "Apply to Folder Only"
 msgstr "Lietot tikai mapei"
 
-#: thunar/thunar-preferences-dialog.c:1427
+#: thunar/thunar-preferences-dialog.c:1460
 msgid "Security"
 msgstr "Drošība"
 
-#: thunar/thunar-preferences-dialog.c:1444
+#: thunar/thunar-preferences-dialog.c:1477
 msgid "Execute shell scripts:"
 msgstr "Izpildīt čaulas skriptus:"
 
-#: thunar/thunar-preferences-dialog.c:1479
+#: thunar/thunar-preferences-dialog.c:1512
 msgid "Volume Management"
 msgstr "Sējumu pārvaldība"
 
 #. add check button to enable/disable auto mounting
-#: thunar/thunar-preferences-dialog.c:1496
+#: thunar/thunar-preferences-dialog.c:1529
 msgid "Enable _volume management"
 msgstr "Iespējot _sējumu pārvaldību"
 
-#: thunar/thunar-preferences-dialog.c:1515
+#: thunar/thunar-preferences-dialog.c:1548
 msgid ""
 "<a href=\"volman-config:\">Configure</a> the management of removable drives,\n"
 "devices and media."
 msgstr "<a href=\"volman-config:\">Iestatīt</a> noņemamo disku,\nierīču un datu nesēju pārvaldību."
 
-#: thunar/thunar-preferences-dialog.c:1529
+#: thunar/thunar-preferences-dialog.c:1562
 #: thunar/thunar-properties-dialog.c:855
 msgid "Missing dependencies"
 msgstr "Trūkst atkarību"
 
-#: thunar/thunar-preferences-dialog.c:1537
+#: thunar/thunar-preferences-dialog.c:1570
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
@@ -2819,34 +2836,34 @@ msgid ""
 msgstr "Šķiet, ka <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nav pieejams.\nSvarīgas iespējas, tostarp atkritne,\nnoņemami datu nesēji un attālu vietu pārlūkošana,\nnedarbosies. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lasīt vairāk]</a>"
 
 #. Shortcuts
-#: thunar/thunar-preferences-dialog.c:1552
+#: thunar/thunar-preferences-dialog.c:1585
 msgid "Shortcuts"
 msgstr "Saīsnes"
 
-#: thunar/thunar-preferences-dialog.c:1567
+#: thunar/thunar-preferences-dialog.c:1600
 msgid "Window"
 msgstr "Logs"
 
-#: thunar/thunar-preferences-dialog.c:1568
+#: thunar/thunar-preferences-dialog.c:1601
 msgid "View"
 msgstr "Skats"
 
-#: thunar/thunar-preferences-dialog.c:1570
+#: thunar/thunar-preferences-dialog.c:1603
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:546
 msgid "Launcher"
 msgstr "Palaidējs"
 
-#: thunar/thunar-preferences-dialog.c:1571
+#: thunar/thunar-preferences-dialog.c:1604
 msgid "Status Bar"
 msgstr "Statusa josla"
 
-#: thunar/thunar-preferences-dialog.c:1579
+#: thunar/thunar-preferences-dialog.c:1612
 msgid "The Shortcuts Editor requires a Thunar window to be present."
 msgstr "Saīsņu redaktoram vajadzīgs Thunar logs."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
-#: thunar/thunar-preferences-dialog.c:1643
+#: thunar/thunar-preferences-dialog.c:1676
 msgid "Failed to display the volume management settings"
 msgstr "Neizdevās parādīt sējumu pārvaldības iestatījumus"
 
@@ -2854,33 +2871,33 @@ msgstr "Neizdevās parādīt sējumu pārvaldības iestatījumus"
 msgid "File Operation Progress"
 msgstr "Datņu darbību progress"
 
-#: thunar/thunar-progress-view.c:399
+#: thunar/thunar-progress-view.c:400
 msgid "Paused"
 msgstr "Pauzēts"
 
-#: thunar/thunar-progress-view.c:421
+#: thunar/thunar-progress-view.c:422
 msgid "Starting... (User request)"
 msgstr "Sāk... (lietotāja pieprasījums)"
 
-#: thunar/thunar-progress-view.c:424
+#: thunar/thunar-progress-view.c:425
 msgid "Resuming..."
 msgstr "Atsāk..."
 
 #. update the status text
-#: thunar/thunar-progress-view.c:459
+#: thunar/thunar-progress-view.c:460
 msgid "Cancelling..."
 msgstr "Atceļ..."
 
 #. display the error message
-#: thunar/thunar-progress-view.c:541
+#: thunar/thunar-progress-view.c:542
 msgid "Error while processing file operation"
 msgstr "Kļūda, apstrādājot datņu darbību"
 
-#: thunar/thunar-progress-view.c:615
+#: thunar/thunar-progress-view.c:616
 msgid "Job queued"
 msgstr "Uzdevums ievietots rindā"
 
-#: thunar/thunar-progress-view.c:634
+#: thunar/thunar-progress-view.c:635
 msgid "Resuming job..."
 msgstr "Atsāk uzdevumu..."
 
@@ -2914,7 +2931,7 @@ msgstr "Saites mērķis:"
 #. * where the trashed file/folder was located before it was moved to the
 #. trash), otherwise the
 #. * properties dialog width will be messed up.
-#: thunar/thunar-properties-dialog.c:496 thunar/thunar-util.c:1497
+#: thunar/thunar-properties-dialog.c:496 thunar/thunar-util.c:1565
 msgid "Original Path:"
 msgstr "Sākotnējais ceļš:"
 
@@ -3007,57 +3024,57 @@ msgstr "Iestatīt _priekšplānu"
 msgid "Set _Background"
 msgstr "Iestatīt _fonu"
 
-#: thunar/thunar-properties-dialog.c:1240
+#: thunar/thunar-properties-dialog.c:1238
 #, c-format
 msgid "Select an Icon for \"%s\" (%s)"
 msgstr "Izvēlieties ikonu „%s” (%s)"
 
 #. allocate the chooser dialog
-#: thunar/thunar-properties-dialog.c:1242 thunar/thunar-uca-editor.c:450
+#: thunar/thunar-properties-dialog.c:1240 thunar/thunar-uca-editor.c:456
 #, c-format
 msgid "Select an Icon for \"%s\""
 msgstr "Izvēlieties ikonu „%s”"
 
-#: thunar/thunar-properties-dialog.c:1268
+#: thunar/thunar-properties-dialog.c:1266
 #, c-format
 msgid "Failed to change icon of \"%s\" (%s)"
 msgstr "Neizdevās mainīt „%s” ikonu (%s)"
 
-#: thunar/thunar-properties-dialog.c:1272
+#: thunar/thunar-properties-dialog.c:1270
 #, c-format
 msgid "Failed to change icon of \"%s\""
 msgstr "Neizdevās mainīt „%s” ikonu"
 
-#: thunar/thunar-properties-dialog.c:1378
+#: thunar/thunar-properties-dialog.c:1376
 #, c-format
 msgid "%s (%s) - Properties"
 msgstr "%s (%s) — īpašības"
 
-#: thunar/thunar-properties-dialog.c:1380
+#: thunar/thunar-properties-dialog.c:1378
 #, c-format
 msgid "%s - Properties"
 msgstr "%s — īpašības"
 
-#: thunar/thunar-properties-dialog.c:1423 thunar/thunar-size-label.c:390
-#: thunar/thunar-size-label.c:475 thunar/thunar-tree-view-model.c:1472
+#: thunar/thunar-properties-dialog.c:1422 thunar/thunar-size-label.c:387
+#: thunar/thunar-size-label.c:471 thunar/thunar-tree-view-model.c:1472
 #: thunar/thunar-tree-view-model.c:1485
 msgid "unknown"
 msgstr "nezināms"
 
-#: thunar/thunar-properties-dialog.c:1583
+#: thunar/thunar-properties-dialog.c:1582
 msgid "usable"
 msgstr "izmantojams"
 
 #. update the properties dialog title
-#: thunar/thunar-properties-dialog.c:1659
+#: thunar/thunar-properties-dialog.c:1658
 msgid "Properties"
 msgstr "Īpašības"
 
-#: thunar/thunar-properties-dialog.c:1686
+#: thunar/thunar-properties-dialog.c:1685
 msgid "Link Targets:"
 msgstr "Saišu mērķi:"
 
-#: thunar/thunar-properties-dialog.c:1780
+#: thunar/thunar-properties-dialog.c:1778
 msgid "mixed"
 msgstr "jaukts"
 
@@ -3077,7 +3094,7 @@ msgstr "Notīrīt"
 msgid "Clear the file list below"
 msgstr "Notīrīt tālāk redzamo datņu sarakstu"
 
-#: thunar/thunar-renamer-dialog.c:232 thunar/thunar-window.c:732
+#: thunar/thunar-renamer-dialog.c:232 thunar/thunar-window.c:736
 msgid "_About"
 msgstr "_Par"
 
@@ -3085,7 +3102,7 @@ msgstr "_Par"
 msgid "Display information about Thunar Bulk Rename"
 msgstr "Parādīt informāciju par Thunar grupveida pārdēvēšanu"
 
-#: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
+#: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
 msgid "Rename Multiple Files"
 msgstr "Pārdēvēt vairākas datnes"
@@ -3118,14 +3135,14 @@ msgid ""
 "from source, be sure to enable the \"Simple Builtin Renamers\" plugin."
 msgstr "Sistēmā netika atrasts neviens pārdēvēšanas modulis. Lūdzu, pārbaudiet\ninstalāciju vai sazinieties ar sistēmas administratoru. Ja Thunar instalējat\nno pirmkoda, iespējojiet spraudni „Simple Builtin Renamers”."
 
-#: thunar/thunar-renamer-dialog.c:907
+#: thunar/thunar-renamer-dialog.c:906
 msgid "Remove File"
 msgid_plural "Remove Files"
 msgstr[0] "Noņemt datni"
 msgstr[1] "Noņemt datnes"
 msgstr[2] "Noņemt datnes"
 
-#: thunar/thunar-renamer-dialog.c:908
+#: thunar/thunar-renamer-dialog.c:907
 msgid "Remove the selected file from the list of files to be renamed"
 msgid_plural "Remove the selected files from the list of files to be renamed"
 msgstr[0] "Noņemt atlasīto datni no pārdēvējamo datņu saraksta"
@@ -3133,41 +3150,41 @@ msgstr[1] "Noņemt atlasītās datnes no pārdēvējamo datņu saraksta"
 msgstr[2] "Noņemt atlasītās datnes no pārdēvējamo datņu saraksta"
 
 #. tell the user that we failed
-#: thunar/thunar-renamer-dialog.c:1004
+#: thunar/thunar-renamer-dialog.c:1003
 msgid "Failed to open the documentation browser"
 msgstr "Neizdevās atvērt dokumentācijas pārlūku"
 
 #. allocate the file chooser
-#: thunar/thunar-renamer-dialog.c:1105
+#: thunar/thunar-renamer-dialog.c:1104
 msgid "Select files to rename"
 msgstr "Izvēlieties pārdēvējamās datnes"
 
-#: thunar/thunar-renamer-dialog.c:1121
+#: thunar/thunar-renamer-dialog.c:1120
 msgid "Audio Files"
 msgstr "Audio datnes"
 
-#: thunar/thunar-renamer-dialog.c:1126
+#: thunar/thunar-renamer-dialog.c:1125
 msgid "Image Files"
 msgstr "Attēlu datnes"
 
-#: thunar/thunar-renamer-dialog.c:1131
+#: thunar/thunar-renamer-dialog.c:1130
 msgid "Video Files"
 msgstr "Video datnes"
 
 #. just popup the about dialog
-#: thunar/thunar-renamer-dialog.c:1267 thunar-bulk-rename.desktop.in:3
+#: thunar/thunar-renamer-dialog.c:1266 thunar-bulk-rename.desktop.in:3
 #: thunar-bulk-rename.desktop.in:5
 msgid "Bulk Rename"
 msgstr "Grupveida pārdēvēšana"
 
-#: thunar/thunar-renamer-dialog.c:1267
+#: thunar/thunar-renamer-dialog.c:1266
 msgid ""
 "Thunar Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Thunar grupveida pārdēvēšana ir jaudīgs un paplašināms\nrīks vairāku datņu vienlaicīgai pārdēvēšanai."
 
 #. change title to reflect the standalone status
-#: thunar/thunar-renamer-dialog.c:1841
+#: thunar/thunar-renamer-dialog.c:1838
 msgid "Bulk Rename - Rename Multiple Files"
 msgstr "Grupveida pārdēvēšana — pārdēvēt vairākas datnes"
 
@@ -3197,7 +3214,7 @@ msgid ""
 msgstr "Vai vēlaties izlaist šo datni un turpināt pārdēvēt pārējās datnes?"
 
 #: thunar/thunar-shortcuts-model.c:678 thunar/thunar-shortcuts-model.c:1070
-#: thunar/thunar-window.c:716
+#: thunar/thunar-window.c:720
 msgid "Browse the file system"
 msgstr "Pārlūkot datņu sistēmu"
 
@@ -3206,7 +3223,7 @@ msgstr "Pārlūkot datņu sistēmu"
 msgid "Mount and open %s (%s)"
 msgstr "Piemontēt un atvērt %s (%s)"
 
-#: thunar/thunar-shortcuts-model.c:726 plugins/thunar-tpa/thunar-tpa.c:304
+#: thunar/thunar-shortcuts-model.c:726 plugins/thunar-tpa/thunar-tpa.c:307
 msgid "Trash is empty"
 msgstr "Atkritne ir tukša"
 
@@ -3230,7 +3247,7 @@ msgstr "Tīkls"
 msgid "Browse Network"
 msgstr "Pārlūkot tīklu"
 
-#: thunar/thunar-shortcuts-model.c:1115 thunar/thunar-window.c:726
+#: thunar/thunar-shortcuts-model.c:1115 thunar/thunar-window.c:730
 msgid "Browse local network connections"
 msgstr "Pārlūkot lokālā tīkla savienojumus"
 
@@ -3262,46 +3279,46 @@ msgstr "Nesenie"
 msgid "Browse recently used files"
 msgstr "Pārlūkot nesen izmantotās datnes"
 
-#: thunar/thunar-shortcuts-view.c:265
+#: thunar/thunar-shortcuts-view.c:266
 msgid "Re_name Shortcut"
 msgstr "Pār_dēvēt saīsni"
 
-#: thunar/thunar-shortcuts-view.c:266
+#: thunar/thunar-shortcuts-view.c:267
 msgid "_Remove Shortcut"
 msgstr "_Noņemt saīsni"
 
-#: thunar/thunar-shortcuts-view.c:1722
+#: thunar/thunar-shortcuts-view.c:1735
 #, c-format
 msgid "The path \"%s\" does not refer to a directory"
 msgstr "Ceļš „%s” nenorāda uz mapi"
 
 #. display an error message to the user
-#: thunar/thunar-shortcuts-view.c:1742
+#: thunar/thunar-shortcuts-view.c:1755
 msgid "Failed to add new shortcut"
 msgstr "Neizdevās pievienot jaunu saīsni"
 
-#: thunar/thunar-size-label.c:195
+#: thunar/thunar-size-label.c:194
 msgid "Click here to stop calculating the total size of the folder."
 msgstr "Noklikšķiniet šeit, lai pārtrauktu mapes kopējā izmēra aprēķināšanu."
 
 #. add the label widget
 #. tell the user that we started calculation
-#: thunar/thunar-size-label.c:205 thunar/thunar-size-label.c:362
+#: thunar/thunar-size-label.c:204 thunar/thunar-size-label.c:359
 msgid "Calculating..."
 msgstr "Aprēķina..."
 
 #. tell the user that the operation was canceled
-#: thunar/thunar-size-label.c:321
+#: thunar/thunar-size-label.c:319
 msgid "Calculation aborted"
 msgstr "Aprēķināšana pārtraukta"
 
 #. setup the error text and tooltip
 #. nothing was readable
-#: thunar/thunar-size-label.c:411 thunar/thunar-size-label.c:506
+#: thunar/thunar-size-label.c:408 thunar/thunar-size-label.c:502
 msgid "unreadable"
 msgstr "nav nolasāms"
 
-#: thunar/thunar-size-label.c:483 thunar/thunar-util.c:1379
+#: thunar/thunar-size-label.c:479 thunar/thunar-util.c:1447
 #, c-format
 msgid "%d folder"
 msgid_plural "%d folders"
@@ -3309,7 +3326,7 @@ msgstr[0] "%d mape"
 msgstr[1] "%d mapes"
 msgstr[2] "%d mapju"
 
-#: thunar/thunar-size-label.c:485
+#: thunar/thunar-size-label.c:481
 #, c-format
 msgid "%u item (%s, %s)"
 msgid_plural "%u items (%s, %s)"
@@ -3319,146 +3336,147 @@ msgstr[2] "%u vienumu (%s, %s)"
 
 #. TRANSLATORS: this is shows if during the deep count size
 #. * directories were not accessible
-#: thunar/thunar-size-label.c:495
+#: thunar/thunar-size-label.c:491
 msgid "(some contents unreadable)"
 msgstr "(daļa satura nav nolasāma)"
 
-#: thunar/thunar-standard-view.c:502
+#: thunar/thunar-standard-view.c:506
 msgid "Select _all Files"
 msgstr "Atlasīt _visas datnes"
 
-#: thunar/thunar-standard-view.c:502
+#: thunar/thunar-standard-view.c:506
 msgid "Select all files in this window"
 msgstr "Atlasīt visas datnes šajā logā"
 
-#: thunar/thunar-standard-view.c:503
+#: thunar/thunar-standard-view.c:507
 msgid "Select _by Pattern..."
 msgstr "Atlasīt _pēc šablona..."
 
-#: thunar/thunar-standard-view.c:503
+#: thunar/thunar-standard-view.c:507
 msgid "Select all files that match a certain pattern"
 msgstr "Atlasīt visas datnes, kas atbilst noteiktam šablonam"
 
-#: thunar/thunar-standard-view.c:504
+#: thunar/thunar-standard-view.c:508
 msgid "_Invert Selection"
 msgstr "_Apgriezt atlasi"
 
-#: thunar/thunar-standard-view.c:504
+#: thunar/thunar-standard-view.c:508
 msgid "Select all files but not those currently selected"
 msgstr "Atlasīt visas datnes, izņemot pašlaik atlasītās"
 
-#: thunar/thunar-standard-view.c:505
+#: thunar/thunar-standard-view.c:509
 msgid "U_nselect all Files"
 msgstr "_Noņemt visu datņu atlasi"
 
-#: thunar/thunar-standard-view.c:505
+#: thunar/thunar-standard-view.c:509
 msgid "Unselect all files in this window"
 msgstr "Noņemt atlasi visām datnēm šajā logā"
 
-#: thunar/thunar-standard-view.c:506
+#: thunar/thunar-standard-view.c:510
 msgid "Arran_ge Items"
 msgstr "Kārt_ot vienumus"
 
-#: thunar/thunar-standard-view.c:507
+#: thunar/thunar-standard-view.c:511
 msgid "_Reversed Order"
 msgstr "A_pgriezta secība"
 
-#: thunar/thunar-standard-view.c:507
+#: thunar/thunar-standard-view.c:511
 msgid "Reverse the sort order"
 msgstr "Apgriezt kārtošanas secību"
 
-#: thunar/thunar-standard-view.c:508
+#: thunar/thunar-standard-view.c:512
 msgid "By _Name"
 msgstr "Pēc _nosaukuma"
 
-#: thunar/thunar-standard-view.c:508
+#: thunar/thunar-standard-view.c:512
 msgid "Keep items sorted by their name"
 msgstr "Kārtot vienumus pēc to nosaukuma"
 
-#: thunar/thunar-standard-view.c:509
+#: thunar/thunar-standard-view.c:513
 msgid "By _Size"
 msgstr "Pēc _izmēra"
 
-#: thunar/thunar-standard-view.c:509
+#: thunar/thunar-standard-view.c:513
 msgid "Keep items sorted by their size"
 msgstr "Kārtot vienumus pēc to izmēra"
 
-#: thunar/thunar-standard-view.c:510
+#: thunar/thunar-standard-view.c:514
 msgid "By _Type"
 msgstr "Pēc _tipa"
 
-#: thunar/thunar-standard-view.c:510
+#: thunar/thunar-standard-view.c:514
 msgid "Keep items sorted by their type"
 msgstr "Kārtot vienumus pēc to tipa"
 
-#: thunar/thunar-standard-view.c:511
+#: thunar/thunar-standard-view.c:515
 msgid "By _Modification Date"
 msgstr "Pēc iz_maiņu datuma"
 
-#: thunar/thunar-standard-view.c:511
+#: thunar/thunar-standard-view.c:515
 msgid "Keep items sorted by their modification date"
 msgstr "Kārtot vienumus pēc to izmaiņu datuma"
 
-#: thunar/thunar-standard-view.c:512
+#: thunar/thunar-standard-view.c:516
 msgid "By D_eletion Date"
 msgstr "Pēc dzē_šanas datuma"
 
-#: thunar/thunar-standard-view.c:512
+#: thunar/thunar-standard-view.c:516
 msgid "Keep items sorted by their deletion date"
 msgstr "Kārtot vienumus pēc to dzēšanas datuma"
 
-#: thunar/thunar-standard-view.c:513
+#: thunar/thunar-standard-view.c:517
 msgid "_Ascending"
 msgstr "_Augoši"
 
-#: thunar/thunar-standard-view.c:513
+#: thunar/thunar-standard-view.c:517
 msgid "Sort items in ascending order"
 msgstr "Kārtot vienumus augošā secībā"
 
-#: thunar/thunar-standard-view.c:514
+#: thunar/thunar-standard-view.c:518
 msgid "_Descending"
 msgstr "_Dilstoši"
 
-#: thunar/thunar-standard-view.c:514
+#: thunar/thunar-standard-view.c:518
 msgid "Sort items in descending order"
 msgstr "Kārtot vienumus dilstošā secībā"
 
-#: thunar/thunar-standard-view.c:515
+#: thunar/thunar-standard-view.c:519
 msgid "_Folders First"
 msgstr "Mapes _vispirms"
 
-#: thunar/thunar-standard-view.c:515
+#: thunar/thunar-standard-view.c:519
 msgid "Sort folders before files"
 msgstr "Kārtot mapes pirms datnēm"
 
-#: thunar/thunar-standard-view.c:516
+#: thunar/thunar-standard-view.c:520
 msgid "_Hidden Files Last"
 msgstr "_Slēptās datnes beigās"
 
-#: thunar/thunar-standard-view.c:516
+#: thunar/thunar-standard-view.c:520
 msgid "Sort hidden files after other files"
 msgstr "Kārtot slēptās datnes pēc citām datnēm"
 
 #. TRANSLATORS: You can swap the order of the arguments if required.
-#: thunar/thunar-standard-view.c:1426
+#: thunar/thunar-standard-view.c:1415
 #, c-format
 msgid "Search for '%1$s' in %2$s"
 msgstr "Meklēt „%1$s” vietā %2$s"
 
-#: thunar/thunar-standard-view.c:1428
+#: thunar/thunar-standard-view.c:1417
 #, c-format
 msgid "Search in %s"
 msgstr "Meklēt vietā %s"
 
-#: thunar/thunar-standard-view.c:2067
+#: thunar/thunar-standard-view.c:2069
 msgid "Loading folder content..."
 msgstr "Ielādē mapes saturu..."
 
-#: thunar/thunar-standard-view.c:2073
+#. If loading already is done,
+#: thunar/thunar-standard-view.c:2074
 msgid "Loading statusbar information..."
 msgstr "Ielādē statusa joslas informāciju..."
 
-#: thunar/thunar-standard-view.c:2772
+#: thunar/thunar-standard-view.c:2760
 #, c-format
 msgid "%d file found"
 msgid_plural "%d files found"
@@ -3467,36 +3485,36 @@ msgstr[1] "Atrastas %d datnes"
 msgstr[2] "Atrasts %d datņu"
 
 #. clear information from the statusbar
-#: thunar/thunar-standard-view.c:2818
+#: thunar/thunar-standard-view.c:2806
 msgid "Loading selection information..."
 msgstr "Ielādē atlases informāciju..."
 
 #. display an error to the user
-#: thunar/thunar-standard-view.c:2959 thunar/thunar-window.c:4813
+#: thunar/thunar-standard-view.c:2943 thunar/thunar-window.c:4836
 msgid "Failed to open the home folder"
 msgstr "Neizdevās atvērt mājas mapi"
 
-#: thunar/thunar-standard-view.c:3037
+#: thunar/thunar-standard-view.c:3021
 msgctxt "Select by Pattern dialog: title"
 msgid "Select by Pattern"
 msgstr "Atlasīt pēc šablona"
 
-#: thunar/thunar-standard-view.c:3042
+#: thunar/thunar-standard-view.c:3026
 msgctxt "Select by Pattern dialog: buttons"
 msgid "_Cancel"
 msgstr "A_tcelt"
 
-#: thunar/thunar-standard-view.c:3045
+#: thunar/thunar-standard-view.c:3029
 msgctxt "Select by Pattern dialog: buttons"
 msgid "_Select"
 msgstr "_Atlasīt"
 
-#: thunar/thunar-standard-view.c:3059
+#: thunar/thunar-standard-view.c:3043
 msgctxt "Select by Pattern dialog: labels: pattern entry textbox"
 msgid "_Pattern:"
 msgstr "Ša_blons:"
 
-#: thunar/thunar-standard-view.c:3060
+#: thunar/thunar-standard-view.c:3044
 msgctxt ""
 "Select by Pattern dialog: tooltips on label for pattern entry textbox"
 msgid ""
@@ -3506,7 +3524,7 @@ msgstr "Galvenajā logā tiks atlasītas datnes, kuru nosaukums atbilst ievadīt
 
 #. TRANSLATORS: the * and ? characters are the ASCII wildcard special symbols,
 #. and they must not be localized.
-#: thunar/thunar-standard-view.c:3074
+#: thunar/thunar-standard-view.c:3058
 msgctxt "Select by Pattern dialog: tooltips: pattern entry text box"
 msgid ""
 "? matches exactly one character,\n"
@@ -3517,24 +3535,24 @@ msgid ""
 "Without any * or ? wildcards, the pattern will match anywhere in a name. With wildcards, the pattern must match at both the start and the end of a name."
 msgstr "? atbilst tieši vienai rakstzīmei,\n* atbilst jebkuram rakstzīmju skaitam, arī nullei.\n\nPiemēram: *.txt, file??.png, pict\n\nBez aizstājējzīmēm * vai ? šablons var atbilst jebkurai nosaukuma daļai. Ar aizstājējzīmēm šablonam jāatbilst gan nosaukuma sākumam, gan beigām."
 
-#: thunar/thunar-standard-view.c:3078
+#: thunar/thunar-standard-view.c:3062
 msgctxt "Select by Pattern dialog: labels: case sensitive checkbox"
 msgid "C_ase sensitive"
 msgstr "Reģistr_jutīgs"
 
-#: thunar/thunar-standard-view.c:3079
+#: thunar/thunar-standard-view.c:3063
 msgctxt "Select by Pattern dialog: tooltips: case sensitive checkbox"
 msgid ""
 "If enabled, letter case must match the pattern.\n"
 "Examp* would match Example.txt and not example.txt"
 msgstr "Ja iespējots, burtu reģistram jāatbilst šablonam.\nExamp* atbilstu Example.txt, bet ne example.txt"
 
-#: thunar/thunar-standard-view.c:3084
+#: thunar/thunar-standard-view.c:3068
 msgctxt "Select by Pattern dialog: labels: match diacritics checkbox"
 msgid "_Match diacritics"
 msgstr "_Ņemt vērā diakritiskās zīmes"
 
-#: thunar/thunar-standard-view.c:3085
+#: thunar/thunar-standard-view.c:3069
 msgctxt "Select by Pattern dialog: tooltips: match diacritics checkbox"
 msgid ""
 "If enabled, require accents to match the pattern.\n"
@@ -3543,21 +3561,21 @@ msgstr "Ja iespējots, diakritiskajām zīmēm jāatbilst šablonam.\nRés* atbi
 
 #. tell the user that the file name provided by the X Direct Save source is
 #. invalid
-#: thunar/thunar-standard-view.c:3533
+#: thunar/thunar-standard-view.c:3522
 msgid "Invalid filename provided by XDS drag site"
 msgstr "XDS vilkšanas avots norādīja nederīgu datnes nosaukumu"
 
 #. display an error dialog to the user
-#: thunar/thunar-standard-view.c:3729
+#: thunar/thunar-standard-view.c:3718
 #, c-format
 msgid "Failed to create a link for the URL \"%s\""
 msgstr "Neizdevās izveidot saiti uz URL „%s”"
 
-#: thunar/thunar-standard-view.c:3776
+#: thunar/thunar-standard-view.c:3767
 msgid "Untitled document"
 msgstr "Nenosaukts dokuments"
 
-#: thunar/thunar-standard-view.c:4276 thunar/thunar-window.c:4910
+#: thunar/thunar-standard-view.c:4276 thunar/thunar-window.c:4929
 #, c-format
 msgid "Failed to open directory \"%s\""
 msgstr "Neizdevās atvērt mapi „%s”"
@@ -3622,7 +3640,7 @@ msgstr "Izmantot simboliskas ikonas parasto vietā (ja pieejamas)."
 
 #: thunar/thunar-toolbar-order-editor.c:172
 msgid "Configure the Toolbar"
-msgstr "Iestatīt rīkjoslu"
+msgstr "Konfigurēt rīkjoslu"
 
 #: thunar/thunar-toolbar-order-editor.c:286
 msgid "Only visible when the menubar is hidden"
@@ -3644,53 +3662,53 @@ msgstr "Neizdevās pārvietot datni „%s”: %s"
 msgid "Failed to copy file \"%s\": %s"
 msgstr "Neizdevās kopēt datni „%s”: %s"
 
-#: thunar/thunar-transfer-job.c:1163
+#: thunar/thunar-transfer-job.c:1162
 #, c-format
 msgid ""
 "Error while copying to \"%s\": %s more space is required to copy to the "
 "destination"
-msgstr "Kļūda, kopējot uz „%s”: kopēšanai uz mērķi vajadzīgs vēl %s vietas"
+msgstr "Kļūda, kopējot uz „%s”: kopēšanai uz galamērķi vajadzīgs vēl %s vietas"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1196
+#: thunar/thunar-transfer-job.c:1195
 #, c-format
 msgid "Restoring \"%s\""
 msgstr "Atjauno „%s”"
 
-#: thunar/thunar-transfer-job.c:1224
+#: thunar/thunar-transfer-job.c:1223
 #, c-format
 msgid ""
 "The folder \"%s\" does not exist anymore but is required to restore the file"
 " \"%s\" from the trash"
 msgstr "Mape „%s” vairs neeksistē, bet tā vajadzīga, lai no atkritnes atjaunotu datni „%s”"
 
-#: thunar/thunar-transfer-job.c:1250
+#: thunar/thunar-transfer-job.c:1249
 #, c-format
 msgid "Failed to restore the folder \"%s\""
 msgstr "Neizdevās atjaunot mapi „%s”"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1327
+#: thunar/thunar-transfer-job.c:1326
 #, c-format
 msgid "Moving \"%s\""
 msgstr "Pārvieto „%s”"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1412
+#: thunar/thunar-transfer-job.c:1410
 #, c-format
 msgid "Could not move \"%s\" directly. Collecting files for copying..."
 msgstr "Neizdevās tieši pārvietot „%s”. Apkopo datnes kopēšanai..."
 
-#: thunar/thunar-transfer-job.c:1678
+#: thunar/thunar-transfer-job.c:1674
 msgid "Collecting files..."
 msgstr "Apkopo datnes..."
 
-#: thunar/thunar-transfer-job.c:1853
+#: thunar/thunar-transfer-job.c:1849
 #, c-format
 msgid "%s of %s"
 msgstr "%s no %s"
 
-#: thunar/thunar-transfer-job.c:1873
+#: thunar/thunar-transfer-job.c:1869
 #, c-format
 msgid "%lu hour remaining (%s/sec)"
 msgid_plural "%lu hours remaining (%s/sec)"
@@ -3698,7 +3716,7 @@ msgstr[0] "Atlikusi %lu stunda (%s/s)"
 msgstr[1] "Atlikušas %lu stundas (%s/s)"
 msgstr[2] "Atlikušas %lu stundu (%s/s)"
 
-#: thunar/thunar-transfer-job.c:1879
+#: thunar/thunar-transfer-job.c:1875
 #, c-format
 msgid "%lu minute remaining (%s/sec)"
 msgid_plural "%lu minutes remaining (%s/sec)"
@@ -3706,7 +3724,7 @@ msgstr[0] "Atlikusi %lu minūte (%s/s)"
 msgstr[1] "Atlikušas %lu minūtes (%s/s)"
 msgstr[2] "Atlikušas %lu minūšu (%s/s)"
 
-#: thunar/thunar-transfer-job.c:1884
+#: thunar/thunar-transfer-job.c:1880
 #, c-format
 msgid "%lu second remaining (%s/sec)"
 msgid_plural "%lu seconds remaining (%s/sec)"
@@ -3714,7 +3732,7 @@ msgstr[0] "Atlikusi %lu sekunde (%s/s)"
 msgstr[1] "Atlikušas %lu sekundes (%s/s)"
 msgstr[2] "Atlikušas %lu sekunžu (%s/s)"
 
-#: thunar/thunar-tree-model.c:643 thunar/thunar-tree-view-model.c:1401
+#: thunar/thunar-tree-model.c:755 thunar/thunar-tree-view-model.c:1401
 #: thunar/thunar-tree-view-model.c:1536
 msgid "Loading..."
 msgstr "Ielādē..."
@@ -3740,55 +3758,55 @@ msgid "Custom Actions"
 msgstr "Pielāgotās darbības"
 
 #. skip leading slash
-#: thunar/thunar-uca-editor.c:371
+#: thunar/thunar-uca-editor.c:377
 #, c-format
 msgid "This keyboard shortcut is currently used by: '%s'"
 msgstr "Šo saīsni pašlaik izmanto: „%s”"
 
-#: thunar/thunar-uca-editor.c:374
+#: thunar/thunar-uca-editor.c:380
 msgid "Keyboard shortcut already in use"
 msgstr "Saīsne jau tiek izmantota"
 
 #. setup a label to tell that no icon was selected
-#: thunar/thunar-uca-editor.c:525 thunar/thunar-uca-editor.ui:279
+#: thunar/thunar-uca-editor.c:547 thunar/thunar-uca-editor.ui:280
 msgid "No icon"
 msgstr "Bez ikonas"
 
-#: thunar/thunar-uca-editor.c:751 thunar/thunar-uca-editor.ui:11
+#: thunar/thunar-uca-editor.c:773 thunar/thunar-uca-editor.ui:11
 msgid "Edit Action"
 msgstr "Rediģēt darbību"
 
-#: thunar/thunar-uca-editor.c:751
+#: thunar/thunar-uca-editor.c:773
 msgid "Create Action"
 msgstr "Izveidot darbību"
 
-#: thunar/thunar-uca-editor.c:816
+#: thunar/thunar-uca-editor.c:838
 msgid "Failed to save actions to disk."
 msgstr "Neizdevās saglabāt darbības diskā."
 
-#: thunar/thunar-uca-editor.c:848
+#: thunar/thunar-uca-editor.c:870
 msgid "Editing is not possible"
 msgstr "Rediģēšana nav iespējama"
 
-#: thunar/thunar-uca-editor.c:848
+#: thunar/thunar-uca-editor.c:870
 msgid "Unable to apply changes, close other settings dialogs before editing."
 msgstr "Neizdevās lietot izmaiņas; pirms rediģēšanas aizveriet citus iestatījumu dialoglodziņus."
 
-#: thunar/thunar-uca-editor.c:878
+#: thunar/thunar-uca-editor.c:900
 msgid "Are you sure you want to delete the selected items?"
 msgstr "Vai tiešām vēlaties dzēst atlasītos vienumus?"
 
-#: thunar/thunar-uca-editor.c:880
+#: thunar/thunar-uca-editor.c:902
 msgid "Delete selected items"
 msgstr "Dzēst atlasītos vienumus"
 
-#: thunar/thunar-uca-editor.c:881
+#: thunar/thunar-uca-editor.c:903
 msgid "Deleted items will be permanently lost."
 msgstr "Dzēstie vienumi tiks neatgriezeniski zaudēti."
 
 #: thunar/thunar-uca-provider.c:101
 msgid "Confi_gure custom actions..."
-msgstr "Iestatīt _pielāgotas darbības..."
+msgstr "Konfigurēt _pielāgotas darbības..."
 
 #: thunar/thunar-uca-provider.c:101
 msgid ""
@@ -3799,31 +3817,31 @@ msgstr "Iestatīt pielāgotas darbības, kas būs pieejamas datņu pārvaldnieka
 msgid "The name of the action that will be displayed in the context menu."
 msgstr "Darbības nosaukums, kas tiks rādīts konteksta izvēlnē."
 
-#: thunar/thunar-uca-editor.ui:76
+#: thunar/thunar-uca-editor.ui:77
 msgid "_Description:"
 msgstr "_Apraksts:"
 
-#: thunar/thunar-uca-editor.ui:93
+#: thunar/thunar-uca-editor.ui:94
 msgid ""
 "The description of the action that will be displayed as tooltip in the "
 "statusbar when selecting the item from the context menu."
 msgstr "Darbības apraksts, kas tiks rādīts kā paskaidre statusa joslā, izvēloties vienumu konteksta izvēlnē."
 
-#: thunar/thunar-uca-editor.ui:106
+#: thunar/thunar-uca-editor.ui:107
 msgid "_Submenu:"
 msgstr "_Apakšizvēlne:"
 
-#: thunar/thunar-uca-editor.ui:123
+#: thunar/thunar-uca-editor.ui:124
 msgid ""
 "The submenu in which the action will be displayed. Leave empty for no menu. "
 "Use '/' for nested menus."
 msgstr "Apakšizvēlne, kurā tiks rādīta darbība. Ja apakšizvēlne nav vajadzīga, atstājiet tukšu. Ligzdotām izvēlnēm izmantojiet „/”."
 
-#: thunar/thunar-uca-editor.ui:136
+#: thunar/thunar-uca-editor.ui:137
 msgid "_Command:"
 msgstr "_Komanda:"
 
-#: thunar/thunar-uca-editor.ui:157
+#: thunar/thunar-uca-editor.ui:158
 msgid ""
 "The command (including the necessary parameters) to perform the action. See "
 "the command parameter legend below for a list of supported parameter "
@@ -3833,89 +3851,89 @@ msgid ""
 "if exactly one item is selected."
 msgstr "Komanda (ar vajadzīgajiem parametriem) darbības izpildei. Atbalstīto parametru mainīgos, kas komandas palaišanas brīdī tiek aizstāti, skatiet tālāk komandas parametru skaidrojumā. Ja tiek izmantoti lielie burti (piemēram, %F, %D, %N), darbība būs pieejama arī tad, ja atlasīts vairāk nekā viens vienums. Citādi darbība būs pieejama tikai tad, ja atlasīts tieši viens vienums."
 
-#: thunar/thunar-uca-editor.ui:172
+#: thunar/thunar-uca-editor.ui:173
 msgid ""
 "Browse the file system to select an application to use for this action."
 msgstr "Pārlūkot datņu sistēmu, lai izvēlētos šai darbībai izmantojamo lietotni."
 
-#: thunar/thunar-uca-editor.ui:201
+#: thunar/thunar-uca-editor.ui:202
 msgid "Keyboard _Shortcut:"
 msgstr "_Saīsne:"
 
-#: thunar/thunar-uca-editor.ui:219
+#: thunar/thunar-uca-editor.ui:220
 msgid "The keyboard shortcut for the action."
 msgstr "Darbības saīsne."
 
-#: thunar/thunar-uca-editor.ui:234
+#: thunar/thunar-uca-editor.ui:235
 msgid "Clear the keyboard shortcut for this action."
 msgstr "Notīrīt šīs darbības saīsni."
 
-#: thunar/thunar-uca-editor.ui:263
+#: thunar/thunar-uca-editor.ui:264
 msgid "_Icon:"
 msgstr "_Ikona:"
 
-#: thunar/thunar-uca-editor.ui:283
+#: thunar/thunar-uca-editor.ui:284
 msgid ""
 "Click this button to select an icon file that will be displayed in the "
 "context menu in addition to the action name chosen above."
 msgstr "Noklikšķiniet uz šīs pogas, lai izvēlētos ikonas datni, kas konteksta izvēlnē tiks rādīta blakus iepriekš izvēlētajam darbības nosaukumam."
 
-#: thunar/thunar-uca-editor.ui:294
+#: thunar/thunar-uca-editor.ui:295
 msgid "Use Startup Notification"
 msgstr "Izmantot startēšanas paziņojumu"
 
-#: thunar/thunar-uca-editor.ui:298
+#: thunar/thunar-uca-editor.ui:299
 msgid ""
 "Enable this option if you want a waiting cursor to be shown while the action"
 " is launched. This is also highly recommended if you have focus stealing "
 "prevention enabled in your window manager."
 msgstr "Iespējojiet šo opciju, ja vēlaties, lai darbības palaišanas laikā tiktu rādīts gaidīšanas kursors. Tas ir ļoti ieteicams arī tad, ja logu pārvaldniekā iespējota fokusa nozagšanas novēršana."
 
-#: thunar/thunar-uca-editor.ui:351
+#: thunar/thunar-uca-editor.ui:352
 msgid ""
 "The following command parameters will be substituted when launching the "
 "action:"
 msgstr "Palaižot darbību, tiks aizstāti šādi komandas parametri:"
 
-#: thunar/thunar-uca-editor.ui:461
+#: thunar/thunar-uca-editor.ui:462
 msgid ""
 "If no file is selected, the current directory will be treated as selected "
 "file."
 msgstr "Ja neviena datne nav atlasīta, pašreizējā mape tiks uzskatīta par atlasīto datni."
 
-#: thunar/thunar-uca-editor.ui:478
+#: thunar/thunar-uca-editor.ui:479
 msgid "file name of the selected file"
 msgstr "atlasītās datnes nosaukums"
 
-#: thunar/thunar-uca-editor.ui:494
+#: thunar/thunar-uca-editor.ui:495
 msgid "file names of all selected files"
 msgstr "visu atlasīto datņu nosaukumi"
 
-#: thunar/thunar-uca-editor.ui:509
+#: thunar/thunar-uca-editor.ui:510
 msgid "path of the selected file's directory"
 msgstr "atlasītās datnes mapes ceļš"
 
-#: thunar/thunar-uca-editor.ui:524
+#: thunar/thunar-uca-editor.ui:525
 msgid "paths of all selected files' directories"
 msgstr "visu atlasīto datņu mapju ceļi"
 
-#: thunar/thunar-uca-editor.ui:539
+#: thunar/thunar-uca-editor.ui:540
 msgid "path of the selected file including the file name"
 msgstr "atlasītās datnes ceļš kopā ar datnes nosaukumu"
 
-#: thunar/thunar-uca-editor.ui:554
+#: thunar/thunar-uca-editor.ui:555
 msgid "paths of all selected files including the file names"
 msgstr "visu atlasīto datņu ceļi kopā ar datņu nosaukumiem"
 
-#: thunar/thunar-uca-editor.ui:626
+#: thunar/thunar-uca-editor.ui:627
 msgid "Basic"
 msgstr "Pamata"
 
-#: thunar/thunar-uca-editor.ui:644
+#: thunar/thunar-uca-editor.ui:645
 msgid "_File Pattern:"
 msgstr "_Datņu šablons:"
 
-#: thunar/thunar-uca-editor.ui:661
+#: thunar/thunar-uca-editor.ui:662
 msgid ""
 "Enter a list of patterns that will be used to determine whether this action "
 "should be displayed for a selected file. If you specify more than one "
@@ -3923,98 +3941,98 @@ msgid ""
 "*.txt;*.doc)."
 msgstr "Ievadiet šablonu sarakstu, pēc kura noteikt, vai šī darbība jārāda atlasītajai datnei. Ja norādāt vairākus šablonus, saraksta vienumi jāatdala ar semikolu (piemēram, *.txt;*.doc)."
 
-#: thunar/thunar-uca-editor.ui:664 thunar/thunar-uca-editor.ui:695
+#: thunar/thunar-uca-editor.ui:665 thunar/thunar-uca-editor.ui:696
 msgid "*"
 msgstr "*"
 
-#: thunar/thunar-uca-editor.ui:675
+#: thunar/thunar-uca-editor.ui:676
 msgid "_Range (min-max):"
 msgstr "_Diapazons (min.–maks.):"
 
-#: thunar/thunar-uca-editor.ui:692
+#: thunar/thunar-uca-editor.ui:693
 msgid ""
 "If the command should operate on say two or three files, enter the numerical"
 " range 2-3. If there are no limits, this string should be empty."
 msgstr "Ja komandai jāapstrādā, piemēram, divas vai trīs datnes, ievadiet skaitlisku diapazonu 2-3. Ja ierobežojumu nav, šai virknei jābūt tukšai."
 
-#: thunar/thunar-uca-editor.ui:706
+#: thunar/thunar-uca-editor.ui:707
 msgid "Appears if selection contains:"
 msgstr "Parādās, ja atlasē ir:"
 
-#: thunar/thunar-uca-editor.ui:726
+#: thunar/thunar-uca-editor.ui:727
 msgid "_Directories **"
 msgstr "_Mapes **"
 
-#: thunar/thunar-uca-editor.ui:741
+#: thunar/thunar-uca-editor.ui:742
 msgid "_Audio Files"
 msgstr "_Audio datnes"
 
-#: thunar/thunar-uca-editor.ui:755
+#: thunar/thunar-uca-editor.ui:756
 msgid "_Image Files"
 msgstr "_Attēlu datnes"
 
-#: thunar/thunar-uca-editor.ui:770
+#: thunar/thunar-uca-editor.ui:771
 msgid "_Text Files"
 msgstr "_Teksta datnes"
 
-#: thunar/thunar-uca-editor.ui:784
+#: thunar/thunar-uca-editor.ui:785
 msgid "_Video Files"
 msgstr "_Video datnes"
 
-#: thunar/thunar-uca-editor.ui:798
+#: thunar/thunar-uca-editor.ui:799
 msgid "_Other Files"
 msgstr "_Citas datnes"
 
-#: thunar/thunar-uca-editor.ui:851
+#: thunar/thunar-uca-editor.ui:852
 msgid ""
 "This page lists the conditions under which the action will appear in the file managers context menus. The file patterns are specified as a list of simple file patterns separated by semicolons (e.g. *.txt;*.doc). For an action to appear in the context menu of a file or folder, at least one of these patterns must match the name of the file or folder. Additionally, you can specify that the action should only appear for certain kinds of files.\n"
 "\n"
 "** The custom action will be eligible to appear in the toolbar."
 msgstr "Šajā lapā uzskaitīti nosacījumi, kuros darbība tiks rādīta datņu pārvaldnieka konteksta izvēlnēs. Datņu šabloni tiek norādīti kā vienkāršu datņu šablonu saraksts, atdalīts ar semikolu (piemēram, *.txt;*.doc). Lai darbība tiktu rādīta datnes vai mapes konteksta izvēlnē, vismaz vienam no šiem šabloniem jāatbilst datnes vai mapes nosaukumam. Turklāt var norādīt, lai darbība tiktu rādīta tikai noteiktu veidu datnēm.\n\n** Pielāgotā darbība var tikt rādīta rīkjoslā."
 
-#: thunar/thunar-uca-editor.ui:916
+#: thunar/thunar-uca-editor.ui:917
 msgid "Appearance Conditions"
 msgstr "Rādīšanas nosacījumi"
 
-#: thunar/thunar-util.c:304
+#: thunar/thunar-util.c:305
 msgid "Invalid path"
 msgstr "Nederīgs ceļš"
 
-#: thunar/thunar-util.c:339
+#: thunar/thunar-util.c:340
 #, c-format
 msgid "Unknown user \"%s\""
 msgstr "Nezināms lietotājs „%s”"
 
 #. TRANSLATORS: file was modified less than one day ago
-#: thunar/thunar-util.c:451
+#: thunar/thunar-util.c:452
 msgid "Today"
 msgstr "Šodien"
 
 #. TRANSLATORS: file was modified less than one day ago
-#: thunar/thunar-util.c:456
+#: thunar/thunar-util.c:457
 #, c-format
 msgid "Today at %X"
 msgstr "Šodien %X"
 
 #. TRANSLATORS: file was modified less than two days ago
-#: thunar/thunar-util.c:464
+#: thunar/thunar-util.c:465
 msgid "Yesterday"
 msgstr "Vakar"
 
 #. TRANSLATORS: file was modified less than two days ago
-#: thunar/thunar-util.c:469
+#: thunar/thunar-util.c:470
 #, c-format
 msgid "Yesterday at %X"
 msgstr "Vakar %X"
 
 #. Days from last week
-#: thunar/thunar-util.c:487
+#: thunar/thunar-util.c:488
 #, c-format
 msgid "%A at %X"
 msgstr "%A %X"
 
 #. Any other date
-#: thunar/thunar-util.c:492
+#: thunar/thunar-util.c:493
 #, c-format
 msgid "%x at %X"
 msgstr "%x %X"
@@ -4045,7 +4063,7 @@ msgstr "Meklēt:"
 
 #. TRANSLATORS: Using ngettext here, since some languages do require a
 #. different plural form here
-#: thunar/thunar-util.c:1353 thunar/thunar-util.c:1387
+#: thunar/thunar-util.c:1421 thunar/thunar-util.c:1455
 #, c-format
 msgid "%s (%d hidden)"
 msgid_plural "%s (%d hidden)"
@@ -4053,585 +4071,585 @@ msgstr[0] "%s (%d slēpts)"
 msgstr[1] "%s (%d slēpti)"
 msgstr[2] "%s (%d slēptu)"
 
-#: thunar/thunar-util.c:1370
+#: thunar/thunar-util.c:1438
 #, c-format
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: thunar/thunar-util.c:1394
+#: thunar/thunar-util.c:1462
 msgid "0 items"
 msgstr "0 vienumu"
 
-#: thunar/thunar-util.c:1403 thunar/thunar-util.c:1525
+#: thunar/thunar-util.c:1471 thunar/thunar-util.c:1593
 #, c-format
 msgid "Last Modified: %s"
 msgstr "Pēdējās izmaiņas: %s"
 
-#: thunar/thunar-util.c:1452
+#: thunar/thunar-util.c:1520
 #, c-format
 msgid "\"%s\" (%s)"
 msgstr "„%s” (%s)"
 
-#: thunar/thunar-util.c:1454
+#: thunar/thunar-util.c:1522
 #, c-format
 msgid "\"%s\""
 msgstr "„%s”"
 
-#: thunar/thunar-util.c:1475
+#: thunar/thunar-util.c:1543
 #, c-format
 msgid "link to %s"
 msgstr "saite uz %s"
 
-#: thunar/thunar-util.c:1477
+#: thunar/thunar-util.c:1545
 msgid "shortcut"
 msgstr "saīsne"
 
-#: thunar/thunar-util.c:1479
+#: thunar/thunar-util.c:1547
 msgid "mountable"
 msgstr "piemontējams"
 
-#: thunar/thunar-util.c:1481
+#: thunar/thunar-util.c:1549
 msgid "mount point"
 msgstr "montēšanas punkts"
 
 #. append the image dimensions to the statusbar text
-#: thunar/thunar-util.c:1515 plugins/thunar-apr/thunar-apr-image-page.c:154
+#: thunar/thunar-util.c:1583 plugins/thunar-apr/thunar-apr-image-page.c:154
 msgid "Image Size:"
 msgstr "Attēla izmērs:"
 
-#: thunar/thunar-window.c:667
+#: thunar/thunar-window.c:671
 msgid "_File"
 msgstr "_Datne"
 
-#: thunar/thunar-window.c:668
+#: thunar/thunar-window.c:672
 msgid "New _Tab"
 msgstr "Jauna _cilne"
 
-#: thunar/thunar-window.c:668
+#: thunar/thunar-window.c:672
 msgid "Open a new tab for the displayed location"
 msgstr "Atvērt jaunu cilni ar redzamo vietu"
 
-#: thunar/thunar-window.c:669
+#: thunar/thunar-window.c:673
 msgid "New _Window"
 msgstr "Jauns _logs"
 
-#: thunar/thunar-window.c:669
+#: thunar/thunar-window.c:673
 msgid "Open a new Thunar window for the displayed location"
 msgstr "Atvērt jaunu Thunar logu ar redzamo vietu"
 
-#: thunar/thunar-window.c:670
+#: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
 msgstr "_Atdalīt cilni"
 
-#: thunar/thunar-window.c:670
+#: thunar/thunar-window.c:674
 msgid "Open current folder in a new window"
 msgstr "Atvērt pašreizējo mapi jaunā logā"
 
-#: thunar/thunar-window.c:671
+#: thunar/thunar-window.c:675
 msgid "Close Ta_b"
 msgstr "Aizvērt cil_ni"
 
-#: thunar/thunar-window.c:671
+#: thunar/thunar-window.c:675
 msgid "Close this folder"
 msgstr "Aizvērt šo mapi"
 
-#: thunar/thunar-window.c:672
+#: thunar/thunar-window.c:676
 msgid "_Close Window"
 msgstr "Ai_zvērt logu"
 
-#: thunar/thunar-window.c:672
+#: thunar/thunar-window.c:676
 msgid "Close this window"
 msgstr "Aizvērt šo logu"
 
-#: thunar/thunar-window.c:673
+#: thunar/thunar-window.c:677
 msgid "Close _All Windows"
 msgstr "Aizvērt _visus logus"
 
-#: thunar/thunar-window.c:673
+#: thunar/thunar-window.c:677
 msgid "Close all Thunar windows"
 msgstr "Aizvērt visus Thunar logus"
 
-#: thunar/thunar-window.c:675
+#: thunar/thunar-window.c:679
 msgid "_Edit"
 msgstr "_Rediģēt"
 
-#: thunar/thunar-window.c:676
+#: thunar/thunar-window.c:680
 msgid "_Undo"
 msgstr "_Atsaukt"
 
-#: thunar/thunar-window.c:677
+#: thunar/thunar-window.c:681
 msgid "Red_o"
 msgstr "A_tkārtot"
 
-#: thunar/thunar-window.c:678
+#: thunar/thunar-window.c:682
 msgid "Pr_eferences..."
 msgstr "Ie_statījumi..."
 
-#: thunar/thunar-window.c:678
+#: thunar/thunar-window.c:682
 msgid "Edit Thunar's Preferences"
 msgstr "Rediģēt Thunar iestatījumus"
 
-#: thunar/thunar-window.c:680
+#: thunar/thunar-window.c:684
 msgid "_View"
 msgstr "_Skats"
 
-#: thunar/thunar-window.c:681
+#: thunar/thunar-window.c:685
 msgid "_Reload"
 msgstr "Pā_rlādēt"
 
-#: thunar/thunar-window.c:681
+#: thunar/thunar-window.c:685
 msgid "Reload the current folder"
 msgstr "Pārlādēt pašreizējo mapi"
 
-#: thunar/thunar-window.c:684
+#: thunar/thunar-window.c:688
 msgid "S_plit View"
 msgstr "Sa_dalīts skats"
 
-#: thunar/thunar-window.c:684
+#: thunar/thunar-window.c:688
 msgid "Open/Close Split View"
 msgstr "Atvērt/aizvērt sadalīto skatu"
 
-#: thunar/thunar-window.c:685
+#: thunar/thunar-window.c:689
 msgid "Switch Focused Split View Pane"
 msgstr "Pārslēgt fokusēto sadalītā skata rūti"
 
-#: thunar/thunar-window.c:686
+#: thunar/thunar-window.c:690
 msgid "Locatio_n Selector"
 msgstr "Atrašanās _vietas izvēle"
 
-#: thunar/thunar-window.c:687
+#: thunar/thunar-window.c:691
 msgid "_Text Style"
 msgstr "_Teksta stils"
 
-#: thunar/thunar-window.c:687
+#: thunar/thunar-window.c:691
 msgid "Traditional text box showing the current path"
 msgstr "Tradicionāls teksta lodziņš ar pašreizējo ceļu"
 
-#: thunar/thunar-window.c:688
+#: thunar/thunar-window.c:692
 msgid "_Buttons Style"
 msgstr "_Pogu stils"
 
-#: thunar/thunar-window.c:688
+#: thunar/thunar-window.c:692
 msgid "Modern approach with buttons that correspond to folders"
 msgstr "Moderna pieeja ar mapēm atbilstošām pogām"
 
-#: thunar/thunar-window.c:689
+#: thunar/thunar-window.c:693
 msgid "_Side Pane"
 msgstr "Sā_nu rūts"
 
-#: thunar/thunar-window.c:690
+#: thunar/thunar-window.c:694
 msgid "_Shortcuts"
 msgstr "Saī_snes"
 
-#: thunar/thunar-window.c:690
+#: thunar/thunar-window.c:694
 msgid "Toggles the visibility of the shortcuts pane"
 msgstr "Pārslēdz saīsņu rūts redzamību"
 
-#: thunar/thunar-window.c:691
+#: thunar/thunar-window.c:695
 msgid "_Tree"
 msgstr "_Koks"
 
-#: thunar/thunar-window.c:691
+#: thunar/thunar-window.c:695
 msgid "Toggles the visibility of the tree pane"
 msgstr "Pārslēdz koka rūts redzamību"
 
-#: thunar/thunar-window.c:693
+#: thunar/thunar-window.c:697
 msgid "_Image Preview"
 msgstr "Attēlu _priekšskatījums"
 
-#: thunar/thunar-window.c:693
+#: thunar/thunar-window.c:697
 msgid "Change the visibility of this window's image preview"
 msgstr "Mainīt šī loga attēlu priekšskatījuma redzamību"
 
-#: thunar/thunar-window.c:694
+#: thunar/thunar-window.c:698
 msgid "St_atusbar"
 msgstr "St_atusa josla"
 
-#: thunar/thunar-window.c:694
+#: thunar/thunar-window.c:698
 msgid "Change the visibility of this window's statusbar"
 msgstr "Mainīt šī loga statusa joslas redzamību"
 
-#: thunar/thunar-window.c:695
+#: thunar/thunar-window.c:699
 msgid "_Menubar"
 msgstr "_Izvēļņu josla"
 
-#: thunar/thunar-window.c:695
+#: thunar/thunar-window.c:699
 msgid "Change the visibility of this window's menubar"
 msgstr "Mainīt šī loga izvēļņu joslas redzamību"
 
-#: thunar/thunar-window.c:697
+#: thunar/thunar-window.c:701
 msgid "_Terminal"
 msgstr "_Terminālis"
 
-#: thunar/thunar-window.c:697
+#: thunar/thunar-window.c:701
 msgid "Toggle the visibility of the terminal emulator"
 msgstr "Pārslēgt termināļa emulatora redzamību"
 
-#: thunar/thunar-window.c:699
+#: thunar/thunar-window.c:703
 msgid "Configure _Toolbar..."
-msgstr "Iestatīt rīk_joslu..."
+msgstr "Konfigurēt rīk_joslu..."
 
-#: thunar/thunar-window.c:699
+#: thunar/thunar-window.c:703
 msgid "Configure the toolbar"
-msgstr "Iestatīt rīkjoslu"
+msgstr "Konfigurēt rīkjoslu"
 
-#: thunar/thunar-window.c:700
+#: thunar/thunar-window.c:704
 msgid "Configure context _menu..."
-msgstr "Iestatīt kont_eksta izvēlni..."
+msgstr "Konfigurēt kont_eksta izvēlni..."
 
-#: thunar/thunar-window.c:701
+#: thunar/thunar-window.c:705
 msgid "Cl_ear Saved Folder View Settings"
 msgstr "Notīrīt saglabātos _mapes skata iestatījumus"
 
-#: thunar/thunar-window.c:701
+#: thunar/thunar-window.c:705
 msgid "Delete saved view settings for this folder"
 msgstr "Dzēst šīs mapes saglabātos skata iestatījumus"
 
-#: thunar/thunar-window.c:702
+#: thunar/thunar-window.c:706
 msgid "Show _Hidden Files"
 msgstr "Rādīt slēptās _datnes"
 
-#: thunar/thunar-window.c:702
+#: thunar/thunar-window.c:706
 msgid "Toggles the display of hidden files in the current tab"
 msgstr "Pārslēdz slēpto datņu rādīšanu pašreizējā cilnē"
 
-#: thunar/thunar-window.c:703
+#: thunar/thunar-window.c:707
 msgid "Show _File Highlight"
 msgstr "Rādīt datņu iz_celšanu"
 
-#: thunar/thunar-window.c:703
+#: thunar/thunar-window.c:707
 msgid ""
 "Toggles the display of file highlight which can be configured in the file "
 "specific property dialog"
 msgstr "Pārslēdz datņu izcelšanas rādīšanu; to var iestatīt datnes īpašību dialoglodziņā"
 
-#: thunar/thunar-window.c:704
+#: thunar/thunar-window.c:708
 msgid "Zoom I_n"
 msgstr "Tuvin_āt"
 
-#: thunar/thunar-window.c:704
+#: thunar/thunar-window.c:708
 msgid "Show the contents in more detail"
 msgstr "Rādīt saturu detalizētāk"
 
-#: thunar/thunar-window.c:707
+#: thunar/thunar-window.c:711
 msgid "Zoom _Out"
 msgstr "Tā_lināt"
 
-#: thunar/thunar-window.c:707
+#: thunar/thunar-window.c:711
 msgid "Show the contents in less detail"
 msgstr "Rādīt saturu mazāk detalizēti"
 
-#: thunar/thunar-window.c:709
+#: thunar/thunar-window.c:713
 msgid "Normal Si_ze"
 msgstr "Parasts i_zmērs"
 
-#: thunar/thunar-window.c:709
+#: thunar/thunar-window.c:713
 msgid "Show the contents at the normal size"
 msgstr "Rādīt saturu parastā izmērā"
 
-#: thunar/thunar-window.c:711
+#: thunar/thunar-window.c:715
 msgid "_Icon View"
 msgstr "Ik_onu skats"
 
-#: thunar/thunar-window.c:711
+#: thunar/thunar-window.c:715
 msgid "Display folder content in an icon view"
 msgstr "Rādīt mapes saturu ikonu skatā"
 
-#: thunar/thunar-window.c:712
+#: thunar/thunar-window.c:716
 msgid "_List View"
 msgstr "_Saraksta skats"
 
-#: thunar/thunar-window.c:712
+#: thunar/thunar-window.c:716
 msgid "Display folder content in a detailed list view"
 msgstr "Rādīt mapes saturu detalizētā saraksta skatā"
 
-#: thunar/thunar-window.c:713
+#: thunar/thunar-window.c:717
 msgid "_Compact View"
 msgstr "_Kompakts skats"
 
-#: thunar/thunar-window.c:713
+#: thunar/thunar-window.c:717
 msgid "Display folder content in a compact list view"
 msgstr "Rādīt mapes saturu kompaktā saraksta skatā"
 
-#: thunar/thunar-window.c:715
+#: thunar/thunar-window.c:719
 msgid "_Go"
 msgstr "_Doties"
 
-#: thunar/thunar-window.c:716
+#: thunar/thunar-window.c:720
 msgid "F_ile System"
 msgstr "_Datņu sistēma"
 
-#: thunar/thunar-window.c:717
+#: thunar/thunar-window.c:721
 msgid "_Home"
 msgstr "_Mājas"
 
-#: thunar/thunar-window.c:717
+#: thunar/thunar-window.c:721
 msgid "Go to the home folder"
 msgstr "Doties uz mājas mapi"
 
-#: thunar/thunar-window.c:718
+#: thunar/thunar-window.c:722
 msgid "_Desktop"
 msgstr "_Darbvirsma"
 
-#: thunar/thunar-window.c:718
+#: thunar/thunar-window.c:722
 msgid "Go to the desktop folder"
 msgstr "Doties uz darbvirsmas mapi"
 
-#: thunar/thunar-window.c:719
+#: thunar/thunar-window.c:723
 msgid "_Computer"
 msgstr "Da_tors"
 
-#: thunar/thunar-window.c:719
+#: thunar/thunar-window.c:723
 msgid ""
 "Browse all local and remote disks and folders accessible from this computer"
 msgstr "Pārlūkot visus lokālos un attālos diskus un mapes, kas pieejamas no šī datora"
 
-#: thunar/thunar-window.c:720
+#: thunar/thunar-window.c:724
 msgid "_Recent"
 msgstr "Ne_senie"
 
-#: thunar/thunar-window.c:720
+#: thunar/thunar-window.c:724
 msgid "Display recently used files"
 msgstr "Rādīt nesen izmantotās datnes"
 
-#: thunar/thunar-window.c:721
+#: thunar/thunar-window.c:725
 msgid "_Trash"
 msgstr "At_kritne"
 
-#: thunar/thunar-window.c:721
+#: thunar/thunar-window.c:725
 msgid "Display the contents of the trash can"
 msgstr "Rādīt atkritnes saturu"
 
-#: thunar/thunar-window.c:722
+#: thunar/thunar-window.c:726
 msgid "Open _Parent"
 msgstr "Atvērt _vecākmapi"
 
-#: thunar/thunar-window.c:722
+#: thunar/thunar-window.c:726
 msgid "Open the parent folder"
 msgstr "Atvērt vecākmapi"
 
-#: thunar/thunar-window.c:723
+#: thunar/thunar-window.c:727
 msgid "_Open Location..."
 msgstr "Atvē_rt atrašanās vietu..."
 
-#: thunar/thunar-window.c:723
+#: thunar/thunar-window.c:727
 msgid "Specify a location to open"
 msgstr "Norādīt atveramo vietu"
 
-#: thunar/thunar-window.c:725
+#: thunar/thunar-window.c:729
 msgid "T_emplates"
 msgstr "Veidn_es"
 
-#: thunar/thunar-window.c:725
+#: thunar/thunar-window.c:729
 msgid "Go to the templates folder"
 msgstr "Doties uz veidņu mapi"
 
-#: thunar/thunar-window.c:726
+#: thunar/thunar-window.c:730
 msgid "Browse _Network"
 msgstr "Pārlūkot tīk_lu"
 
-#: thunar/thunar-window.c:728
+#: thunar/thunar-window.c:732
 msgid "_Bookmarks"
 msgstr "_Grāmatzīmes"
 
-#: thunar/thunar-window.c:731
+#: thunar/thunar-window.c:735
 msgid "_Contents"
 msgstr "_Saturs"
 
-#: thunar/thunar-window.c:731
+#: thunar/thunar-window.c:735
 msgid "Display Thunar user manual"
 msgstr "Rādīt Thunar lietotāja rokasgrāmatu"
 
-#: thunar/thunar-window.c:732
+#: thunar/thunar-window.c:736
 msgid "Display information about Thunar"
 msgstr "Rādīt informāciju par Thunar"
 
-#: thunar/thunar-window.c:734
+#: thunar/thunar-window.c:738
 msgid "_Back"
 msgstr "_Atpakaļ"
 
-#: thunar/thunar-window.c:734
+#: thunar/thunar-window.c:738
 msgid "Go to the previous visited folder"
 msgstr "Doties uz iepriekš apmeklēto mapi"
 
-#: thunar/thunar-window.c:737
+#: thunar/thunar-window.c:741
 msgid "_Forward"
 msgstr "_Uz priekšu"
 
-#: thunar/thunar-window.c:737
+#: thunar/thunar-window.c:741
 msgid "Go to the next visited folder"
 msgstr "Doties uz nākamo apmeklēto mapi"
 
-#: thunar/thunar-window.c:739
+#: thunar/thunar-window.c:743
 msgid "_Previous Tab"
 msgstr "_Iepriekšējā cilne"
 
-#: thunar/thunar-window.c:739
+#: thunar/thunar-window.c:743
 msgid "Switch to Previous Tab"
 msgstr "Pārslēgties uz iepriekšējo cilni"
 
-#: thunar/thunar-window.c:741
+#: thunar/thunar-window.c:745
 msgid "_Next Tab"
 msgstr "_Nākamā cilne"
 
-#: thunar/thunar-window.c:741
+#: thunar/thunar-window.c:745
 msgid "Switch to Next Tab"
 msgstr "Pārslēgties uz nākamo cilni"
 
-#: thunar/thunar-window.c:744
+#: thunar/thunar-window.c:748
 msgid "_Search for Files..."
 msgstr "Mekl_ēt datnes..."
 
-#: thunar/thunar-window.c:744
+#: thunar/thunar-window.c:748
 msgid "Search for a specific file in the current folder and Recent"
 msgstr "Meklēt konkrētu datni pašreizējā mapē un nesenajos"
 
-#: thunar/thunar-window.c:746
+#: thunar/thunar-window.c:750
 msgid "Stop search for files"
 msgstr "Apturēt datņu meklēšanu"
 
-#: thunar/thunar-window.c:748
+#: thunar/thunar-window.c:752
 msgid "Menu"
 msgstr "Izvēlne"
 
-#: thunar/thunar-window.c:748
+#: thunar/thunar-window.c:752
 msgid "Show the menu"
 msgstr "Rādīt izvēlni"
 
 #. add the label with the root warning
-#: thunar/thunar-window.c:1097
+#: thunar/thunar-window.c:1102
 msgid "Warning: you are using the root account. You may harm your system."
 msgstr "Brīdinājums: jūs izmantojat root kontu. Varat sabojāt sistēmu."
 
-#: thunar/thunar-window.c:1168
+#: thunar/thunar-window.c:1173
 msgid "Size: "
 msgstr "Izmērs: "
 
 #. TRANSLATORS: `Catfish' is a software package, please don't translate it.
-#: thunar/thunar-window.c:1273
+#: thunar/thunar-window.c:1278
 msgid "Search with Catfish..."
 msgstr "Meklēt ar Catfish..."
 
-#: thunar/thunar-window.c:1285
+#: thunar/thunar-window.c:1290
 msgid "Restore Selected Items"
 msgstr "Atjaunot atlasītos vienumus"
 
-#: thunar/thunar-window.c:3101
+#: thunar/thunar-window.c:3112
 msgid "Close tab"
 msgstr "Aizvērt cilni"
 
-#: thunar/thunar-window.c:3629
+#: thunar/thunar-window.c:3641
 #, c-format
 msgid "Open the location \"%s\""
 msgstr "Atvērt vietu „%s”"
 
-#: thunar/thunar-window.c:4741
+#: thunar/thunar-window.c:4764
 msgid "Failed to open parent folder"
 msgstr "Neizdevās atvērt vecākmapi"
 
-#: thunar/thunar-window.c:4884
+#: thunar/thunar-window.c:4903
 #, c-format
 msgid "The directory \"%s\" does not exist. Do you want to create it?"
 msgstr "Mape „%s” neeksistē. Vai vēlaties to izveidot?"
 
-#: thunar/thunar-window.c:4886
+#: thunar/thunar-window.c:4905
 msgid "Create directory"
 msgstr "Izveidot mapi"
 
 #. display an error to the user
-#: thunar/thunar-window.c:4955
+#: thunar/thunar-window.c:4974
 msgid "Failed to browse the computer"
 msgstr "Neizdevās pārlūkot datoru"
 
 #. display the "About Templates" dialog
-#: thunar/thunar-window.c:4998
+#: thunar/thunar-window.c:5017
 msgid "About Templates"
 msgstr "Par veidnēm"
 
-#: thunar/thunar-window.c:5020
+#: thunar/thunar-window.c:5039
 msgid "All files in this folder will appear in the \"Create Document\" menu."
 msgstr "Visas šīs mapes datnes tiks rādītas izvēlnē „Izveidot dokumentu”."
 
-#: thunar/thunar-window.c:5027
+#: thunar/thunar-window.c:5046
 msgid ""
 "If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "Ja bieži veidojat noteikta veida dokumentus, izveidojiet viena tāda dokumenta kopiju un ievietojiet to šajā mapē. Thunar izvēlnē „Izveidot dokumentu” pievienos šim dokumentam vienumu.\n\nPēc tam šo vienumu var izvēlēties izvēlnē „Izveidot dokumentu”, un pašlaik skatītajā mapē tiks izveidota dokumenta kopija."
 
-#: thunar/thunar-window.c:5039
+#: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"
 msgstr "Vairs _nerādīt šo ziņojumu"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5073
+#: thunar/thunar-window.c:5092
 msgid "Failed to open the file system root folder"
 msgstr "Neizdevās atvērt datņu sistēmas saknes mapi"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5109
+#: thunar/thunar-window.c:5128
 msgid "Failed to display `Recent`"
 msgstr "Neizdevās parādīt „Nesenie”"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5145
+#: thunar/thunar-window.c:5164
 msgid "Failed to display the contents of the trash can"
 msgstr "Neizdevās parādīt atkritnes saturu"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5181
+#: thunar/thunar-window.c:5200
 msgid "Failed to browse the network"
 msgstr "Neizdevās pārlūkot tīklu"
 
-#: thunar/thunar-window.c:5340
+#: thunar/thunar-window.c:5359
 msgid ""
 "Thunar is a fast and easy to use file manager\n"
 "for the Xfce Desktop Environment."
 msgstr "Thunar ir ātrs un ērti lietojams datņu pārvaldnieks\nXfce darbvirsmas videi."
 
-#: thunar/thunar-window.c:6502
+#: thunar/thunar-window.c:6562
 msgid "Select an image to preview"
 msgstr "Izvēlieties priekšskatāmo attēlu"
 
-#: thunar/thunar-window.c:6646
+#: thunar/thunar-window.c:6700
 msgid "Failed to launch search with Catfish"
 msgstr "Neizdevās palaist meklēšanu ar Catfish"
 
-#: thunar/thunar-window.c:6977
+#: thunar/thunar-window.c:7040
 msgid "Change the active view type"
 msgstr "Mainīt aktīvo skata veidu"
 
 #. add a proxy menu item for the view switcher to be represent in the overflow
 #. menu
-#: thunar/thunar-window.c:6980 thunar/thunar-window.c:7005
+#: thunar/thunar-window.c:7043 thunar/thunar-window.c:7068
 msgid "View Switcher"
 msgstr "Skatu pārslēdzējs"
 
 #. add a proxy menu item for the location bar to represent the bar in the
 #. overflow menu
-#: thunar/thunar-window.c:7174 thunar/thunar-window.c:7179
+#: thunar/thunar-window.c:7237 thunar/thunar-window.c:7242
 msgid "Location Bar"
 msgstr "Atrašanās vietas josla"
 
-#: thunar-uca/thunar-uca-base-provider.c:544
+#: thunar-uca/thunar-uca-base-provider.c:553
 #, c-format
 msgid "Failed to launch action \"%s\"."
 msgstr "Neizdevās palaist darbību „%s”."
 
-#: thunar-uca/thunar-uca-model.c:758
+#: thunar-uca/thunar-uca-model.c:777
 msgid "End element handler called while in root context"
 msgstr "Beigu elementa apstrādātājs izsaukts saknes kontekstā"
 
-#: thunar-uca/thunar-uca-model.c:879
+#: thunar-uca/thunar-uca-model.c:906
 #, c-format
 msgid "Unknown closing element <%s>"
 msgstr "Nezināms aizverošais elements <%s>"
 
-#: thunar-uca/thunar-uca-model.c:1310
+#: thunar-uca/thunar-uca-model.c:1337
 msgid "Failed to determine save location for uca.xml"
 msgstr "Neizdevās noteikt uca.xml saglabāšanas vietu"
 
-#: thunar-uca/thunar-uca-model.c:1443
+#: thunar-uca/thunar-uca-model.c:1470
 msgid "Command not configured"
 msgstr "Komanda nav iestatīta"
 
@@ -5112,7 +5130,7 @@ msgstr[1] "Neizdevās saspiest %d datnes"
 msgstr[2] "Neizdevās saspiest %d datņu"
 
 #. tell the user that we failed
-#: plugins/thunar-sendto-email/main.c:675
+#: plugins/thunar-sendto-email/main.c:674
 msgid "Failed to compose new email"
 msgstr "Neizdevās sagatavot jaunu e-pasta vēstuli"
 
@@ -5121,13 +5139,13 @@ msgid "Mail Recipient"
 msgstr "E-pasta saņēmējs"
 
 #. tell the user that we failed to connect to the trash
-#: plugins/thunar-tpa/thunar-tpa.c:289 plugins/thunar-tpa/thunar-tpa.c:329
-#: plugins/thunar-tpa/thunar-tpa.c:356 plugins/thunar-tpa/thunar-tpa.c:383
+#: plugins/thunar-tpa/thunar-tpa.c:292 plugins/thunar-tpa/thunar-tpa.c:332
+#: plugins/thunar-tpa/thunar-tpa.c:359 plugins/thunar-tpa/thunar-tpa.c:386
 msgid "Failed to connect to the Trash"
 msgstr "Neizdevās savienoties ar atkritni"
 
 #. tell the user whether the trash is full or empty
-#: plugins/thunar-tpa/thunar-tpa.c:304
+#: plugins/thunar-tpa/thunar-tpa.c:307
 msgid "Trash contains files"
 msgstr "Atkritnē ir datnes"
 
@@ -5172,7 +5190,7 @@ msgstr "grupveida;pārdēvēšana;pārdēvēt;thunar;datnes;mapes;mape;bulk;rena
 
 #: thunar/thunar-settings.desktop.in:5
 msgid "Configure the Thunar file manager"
-msgstr "Iestatīt Thunar datņu pārvaldnieku"
+msgstr "Konfigurēt Thunar datņu pārvaldnieku"
 
 #: thunar/thunar-settings.desktop.in:6
 msgid ""
