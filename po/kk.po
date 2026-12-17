@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thunar\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-18 00:49+0200\n"
+"POT-Creation-Date: 2026-12-11 12:49+0100\n"
 "PO-Revision-Date: 2013-07-02 20:11+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>, 2009,2013-2015,2017-2024,2026\n"
 "Language-Team: Kazakh (http://app.transifex.com/xfce/thunar/language/kk/)\n"
@@ -26,7 +26,7 @@ msgstr "Thunar"
 #. change the accept button label text
 #: thunar/thunar-action-manager.c:325 thunar/thunar-chooser-dialog.c:903
 #: thunar/thunar-chooser-dialog.c:1314 thunar/thunar-dialogs.c:1355
-#: thunar/thunar-renamer-dialog.c:1109 thunar/thunar-uca-editor.c:200
+#: thunar/thunar-renamer-dialog.c:1108 thunar/thunar-uca-editor.c:206
 msgid "_Open"
 msgstr "_Ашу"
 
@@ -36,11 +36,11 @@ msgstr "Оры_ндау"
 
 #: thunar/thunar-action-manager.c:327
 msgid "Edit _Launcher"
-msgstr "Жөнелткішті тү_зету"
+msgstr "Іске қосқышты түз_ету"
 
 #: thunar/thunar-action-manager.c:327
 msgid "Edit the selected launcher"
-msgstr "Таңдалған жөнелткішті түзету"
+msgstr "Таңдалған іске қосқышты түзету"
 
 #: thunar/thunar-action-manager.c:328
 msgid "Open in new _Tab"
@@ -52,7 +52,7 @@ msgstr "Жаңа _терезеде ашу"
 
 #: thunar/thunar-action-manager.c:330
 msgid "Open Item _Location"
-msgstr "Нәрсенің орна_ласқан бумасын ашу"
+msgstr "Файл орналасқан буманы а_шу"
 
 #: thunar/thunar-action-manager.c:330
 msgid "Navigate to the folder in which the selected file is located"
@@ -62,9 +62,9 @@ msgstr "Таңдалған файл орналасқан буманы ашу"
 msgid "Ope_n With Other Application..."
 msgstr "Басқа қолданбамен а_шу..."
 
-#: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3496
+#: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3489
 msgid "Choose another application with which to open the selected file"
-msgstr "Ерекшеленген файлды ашу үшін басқа қолданбаны таңдау"
+msgstr "Таңдалған файлды ашу үшін басқа қолданбаны таңдау"
 
 #: thunar/thunar-action-manager.c:332
 msgid "Set Defa_ult Application..."
@@ -74,7 +74,7 @@ msgstr "Баста_пқы қолданбаны орнату..."
 msgid ""
 "Choose an application which should be used by default to open the selected "
 "file"
-msgstr "Таңдалған файлды ашу үшін әдепкі бойынша пайдаланылатын қолданбаны таңдау"
+msgstr "Таңдалған файлды ашатын бастапқы қолданбаны таңдау"
 
 #. For backward compatibility the old accel paths are re-used. Currently not
 #. possible to automatically migrate to new accel paths.
@@ -109,19 +109,19 @@ msgstr "Ерекшеленген файлдың қасиеттерін қара�
 #: thunar/thunar-action-manager.c:340 thunar/thunar-action-manager.c:1724
 msgid "Ma_ke Link"
 msgid_plural "Ma_ke Links"
-msgstr[0] "Сілте_ме(лер) жасау"
-msgstr[1] "Сілте_ме(лер) жасау"
+msgstr[0] "Сілте_ме жасау"
+msgstr[1] "Сілте_мелер жасау"
 
 #: thunar/thunar-action-manager.c:341
 msgid "Dup_licate"
-msgstr "Кө_шірмесін жасау"
+msgstr "Кө_шірме жасау"
 
 #: thunar/thunar-action-manager.c:342
 msgid "_Rename..."
-msgstr "Атын ауысты_ру..."
+msgstr "Атын өзге_рту..."
 
 #. prepare the menu item
-#: thunar/thunar-action-manager.c:343 thunar/thunar-application.c:3018
+#: thunar/thunar-action-manager.c:343 thunar/thunar-application.c:3012
 #: plugins/thunar-tpa/thunar-tpa.c:187
 msgid "_Empty Trash"
 msgstr "Қ_оқыс шелегін тазарту"
@@ -132,11 +132,11 @@ msgstr "Қоқыс шелегінен барлық файлдар мен бум�
 
 #: thunar/thunar-action-manager.c:344
 msgid "_Remove from Recent"
-msgstr "Жуырдағы тізімінен өші_ру"
+msgstr "Жуырда ашылғандар тізімінен өші_ру"
 
 #: thunar/thunar-action-manager.c:344
 msgid "Remove the selected files from Recent"
-msgstr "Таңдалған файлдарды жуырдағы тізімінен өшіру"
+msgstr "Таңдалған файлдарды жуырда ашылғандар тізімінен өшіру"
 
 #: thunar/thunar-action-manager.c:345
 msgid "Create _Folder..."
@@ -166,8 +166,8 @@ msgstr "Қалпына келтіру және кө_рсету"
 msgid "Mo_ve to Trash"
 msgstr "Қ_оқыс шелегіне тастау"
 
-#: thunar/thunar-action-manager.c:353 thunar/thunar-application.c:2763
-#: thunar/thunar-uca-editor.c:882
+#: thunar/thunar-action-manager.c:353 thunar/thunar-application.c:2757
+#: thunar/thunar-uca-editor.c:904
 msgid "_Delete"
 msgstr "Ө_шіру"
 
@@ -177,7 +177,7 @@ msgstr "Кірі_стіру"
 
 #: thunar/thunar-action-manager.c:356
 msgid "Move or copy files previously selected by a Cut or Copy command"
-msgstr "Осыған дейін Қиып алынған не Көшірілген файлдарды жылжыту не кірістіру"
+msgstr "Бұрын қиып алынған немесе көшірілген файлдарды жылжыту немесе көшіру"
 
 #: thunar/thunar-action-manager.c:358
 msgid "_Paste Into Folder"
@@ -187,7 +187,7 @@ msgstr "Б_ума ішіне кірістіру"
 msgid ""
 "Move or copy files previously selected by a Cut or Copy command into the "
 "selected folder"
-msgstr "Ағымдағы бумаға осыған дейін Қиып алынған не Көшірілген файлдарды жылжыту не кірістіру"
+msgstr "Бұрын қиып алынған немесе көшірілген файлдарды таңдалған бумаға жылжыту немесе көшіру"
 
 #: thunar/thunar-action-manager.c:359
 msgid "_Paste Link"
@@ -195,7 +195,7 @@ msgstr "Сілтемені кіріс_тіру"
 
 #: thunar/thunar-action-manager.c:359
 msgid "Create link to files previously selected by a Cut or Copy command"
-msgstr "Осыған дейін Қиып алынған немесе Көшірілген файлдарға сілтемені жасау"
+msgstr "Бұрын қиып алынған немесе көшірілген файлдарға сілтемелер жасау"
 
 #: thunar/thunar-action-manager.c:360
 msgid "_Copy"
@@ -215,11 +215,11 @@ msgstr "Таңдалған құрылғыны тіркеу"
 
 #: thunar/thunar-action-manager.c:366
 msgid "_Unmount"
-msgstr "Тіркеуден _босату"
+msgstr "Тіркеуден _шығару"
 
 #: thunar/thunar-action-manager.c:366
 msgid "Unmount the selected device"
-msgstr "Таңдалған құрылғыны тіркеуден босату"
+msgstr "Таңдалған құрылғыны тіркеуден шығару"
 
 #: thunar/thunar-action-manager.c:367 thunar/thunar-device.c:549
 msgid "_Eject"
@@ -232,29 +232,29 @@ msgstr "Таңдалған құрылғыны шығару"
 #: thunar/thunar-action-manager.c:861 thunar/thunar-dnd.c:266
 #, c-format
 msgid "Failed to execute file \"%s\" (%s)"
-msgstr "\"%s\" файлын орындау қатесі (%s)"
+msgstr "«%s» файлын орындау сәтсіз аяқталды (%s)"
 
 #: thunar/thunar-action-manager.c:863 thunar/thunar-dnd.c:268
 #, c-format
 msgid "Failed to execute file \"%s\""
-msgstr "\"%s\" файлын орындау қатесі"
+msgstr "«%s» файлын орындау сәтсіз аяқталды"
 
 #: thunar/thunar-action-manager.c:1005
 #, c-format
 msgid "Failed to open file \"%s\""
-msgstr "\"%s\" файлын ашу сәтсіз"
+msgstr "«%s» файлын ашу сәтсіз аяқталды"
 
 #. we can just tell that n files failed to open
 #: thunar/thunar-action-manager.c:1011
 #, c-format
 msgid "Failed to open %d file"
 msgid_plural "Failed to open %d files"
-msgstr[0] "%d файлды ашу сәтсіз"
-msgstr[1] "%d файлды ашу сәтсіз"
+msgstr[0] "%d файлды ашу сәтсіз аяқталды"
+msgstr[1] "%d файлды ашу сәтсіз аяқталды"
 
 #: thunar/thunar-action-manager.c:1063
 msgid "Are you sure you want to open all folders?"
-msgstr "Барлық бумаларды ашуды шынымен қалайсыз ба?"
+msgstr "Барлық буманы ашу керек пе?"
 
 #: thunar/thunar-action-manager.c:1064
 msgid "Open folders"
@@ -264,31 +264,31 @@ msgstr "Бумаларды ашу"
 #, c-format
 msgid "This will open %d separate file manager window."
 msgid_plural "This will open %d separate file manager windows."
-msgstr[0] "Бұл әрекет нәтижесінде файл басқарушысының %d жаңа терезесі ашылады."
-msgstr[1] "Бұл әрекет нәтижесінде файл басқарушысының %d жаңа терезесі ашылады."
+msgstr[0] "Файл басқарушысының %d бөлек терезесі ашылады."
+msgstr[1] "Файл басқарушысының %d бөлек терезесі ашылады."
 
 #: thunar/thunar-action-manager.c:1070
 #, c-format
 msgid "Open %d New Window"
 msgid_plural "Open %d New Windows"
-msgstr[0] "Жаңа %d терезені ашу"
-msgstr[1] "Жаңа %d терезені ашу"
+msgstr[0] "%d жаңа терезе ашу"
+msgstr[1] "%d жаңа терезе ашу"
 
 #. add the "Cancel" button
 #. configure the dialog properties
-#: thunar/thunar-action-manager.c:1071 thunar/thunar-application.c:2762
-#: thunar/thunar-application.c:3017 thunar/thunar-chooser-dialog.c:311
+#: thunar/thunar-action-manager.c:1071 thunar/thunar-application.c:2756
+#: thunar/thunar-application.c:3011 thunar/thunar-chooser-dialog.c:311
 #: thunar/thunar-chooser-dialog.c:777 thunar/thunar-chooser-dialog.c:852
 #: thunar/thunar-chooser-dialog.c:902 thunar/thunar-dialogs.c:104
 #: thunar/thunar-dialogs.c:256 thunar/thunar-dialogs.c:714
 #: thunar/thunar-dialogs.c:825 thunar/thunar-dialogs.c:836
 #: thunar/thunar-dialogs.c:1112 thunar/thunar-dialogs.c:1260
-#: thunar/thunar-dnd.c:168 thunar/thunar-permissions-chooser.c:568
-#: thunar/thunar-permissions-chooser.c:1183
-#: thunar/thunar-properties-dialog.c:1244 thunar/thunar-renamer-dialog.c:1108
+#: thunar/thunar-dnd.c:168 thunar/thunar-permissions-chooser.c:567
+#: thunar/thunar-permissions-chooser.c:1182
+#: thunar/thunar-properties-dialog.c:1242 thunar/thunar-renamer-dialog.c:1107
 #: thunar/thunar-renamer-progress.c:186 thunar/thunar-renamer-progress.c:196
-#: thunar/thunar-uca-editor.c:154 thunar/thunar-uca-editor.c:199
-#: thunar/thunar-uca-editor.c:452 thunar/thunar-uca-editor.c:882
+#: thunar/thunar-uca-editor.c:157 thunar/thunar-uca-editor.c:205
+#: thunar/thunar-uca-editor.c:458 thunar/thunar-uca-editor.c:904
 #: plugins/thunar-sendto-email/main.c:216
 #: plugins/thunar-sendto-email/main.c:236
 #: plugins/thunar-sendto-email/main.c:300
@@ -298,77 +298,77 @@ msgstr "Ба_с тарту"
 #: thunar/thunar-action-manager.c:1161 thunar/thunar-action-manager.c:2077
 #, c-format
 msgid "Failed to mount \"%s\""
-msgstr "\"%s\" тіркеу қатесі"
+msgstr "«%s» құрылғысын тіркеу сәтсіз аяқталды"
 
 #. tell the user that we were unable to launch the file specified
-#: thunar/thunar-action-manager.c:1212 thunar/thunar-application.c:1919
-#: thunar/thunar-application.c:2082 thunar/thunar-location-entry.c:371
-#: thunar/thunar-location-entry.c:404
+#: thunar/thunar-action-manager.c:1212 thunar/thunar-application.c:1914
+#: thunar/thunar-application.c:2076 thunar/thunar-location-entry.c:371
+#: thunar/thunar-location-entry.c:404 thunar/thunar-window.c:5899
 #, c-format
 msgid "Failed to open \"%s\""
-msgstr "\"%s\" ашу сәтсіз аяқталды "
+msgstr "«%s» нысанын ашу сәтсіз аяқталды"
 
 #: thunar/thunar-action-manager.c:1545
 msgid "File does not exist anymore"
-msgstr "Файл енді жоқ болып тұр"
+msgstr "Файл енді жоқ"
 
 #: thunar/thunar-action-manager.c:1546
 #, c-format
 msgid "Failed to open location for \"%s\""
-msgstr "\"%s\" үшін орналасуды ашу сәтсіз аяқталды"
+msgstr "«%s» орналасқан буманы ашу сәтсіз аяқталды"
 
 #. aka "activate"
 #: thunar/thunar-action-manager.c:1656
 msgid "Open the selected file"
 msgid_plural "Open the selected files"
-msgstr[0] "Ерекшеленген файл(дар)ды ашу"
-msgstr[1] "Ерекшеленген файл(дар)ды ашу"
+msgstr[0] "Таңдалған файлды ашу"
+msgstr[1] "Таңдалған файлдарды ашу"
 
 #: thunar/thunar-action-manager.c:1661
 msgid "Execute the selected file"
 msgid_plural "Execute the selected files"
-msgstr[0] "Ерекшеленген файл(дар)ды орындау"
-msgstr[1] "Ерекшеленген файл(дар)ды орындау"
+msgstr[0] "Таңдалған файлды орындау"
+msgstr[1] "Таңдалған файлдарды орындау"
 
 #: thunar/thunar-action-manager.c:1671
 #, c-format
 msgid "Open in %d new _Tab"
 msgid_plural "Open in %d New _Tabs"
-msgstr[0] "Жаңа %d _бетте ашу"
-msgstr[1] "Жаңа %d _бетте ашу"
+msgstr[0] "%d жаңа _бетте ашу"
+msgstr[1] "%d жаңа _бетте ашу"
 
 #: thunar/thunar-action-manager.c:1672
 #, c-format
 msgid "Open the selected directory in %d new tab"
 msgid_plural "Open the selected directories in %d new tabs"
-msgstr[0] "Таңдалған буманы жаңа %d бетте ашу"
-msgstr[1] "Таңдалған бумаларды жаңа %d бетте ашу"
+msgstr[0] "Таңдалған буманы %d жаңа бетте ашу"
+msgstr[1] "Таңдалған бумаларды %d жаңа бетте ашу"
 
 #: thunar/thunar-action-manager.c:1682
 #, c-format
 msgid "Open in %d new _Window"
 msgid_plural "Open in %d New _Windows"
-msgstr[0] "Жаңа %d _терезеде ашу"
-msgstr[1] "Жаңа %d _терезеде ашу"
+msgstr[0] "%d жаңа _терезеде ашу"
+msgstr[1] "%d жаңа _терезеде ашу"
 
 #: thunar/thunar-action-manager.c:1683
 #, c-format
 msgid "Open the selected directory in %d new window"
 msgid_plural "Open the selected directories in %d new windows"
-msgstr[0] "Ерекшеленген буманы жаңа %d терезеде ашу"
-msgstr[1] "Ерекшеленген бумаларды жаңа %d терезеде ашу"
+msgstr[0] "Таңдалған буманы %d жаңа терезеде ашу"
+msgstr[1] "Таңдалған бумаларды %d жаңа терезеде ашу"
 
 #: thunar/thunar-action-manager.c:1725
 msgid "Create a symbolic link for the selected file"
 msgid_plural "Create a symbolic link for each selected file"
-msgstr[0] "Ерекшеленген файл(дар)ға символдық сілтеме жасау"
-msgstr[1] "Ерекшеленген файл(дар)ға символдық сілтеме жасау"
+msgstr[0] "Таңдалған файлға символдық сілтеме жасау"
+msgstr[1] "Таңдалған әр файлға символдық сілтеме жасау"
 
 #: thunar/thunar-action-manager.c:1751
 msgid "Rename the selected file"
 msgid_plural "Rename the selected files"
-msgstr[0] "Ерекшеленген файл(дар)дың атын ауыстыру"
-msgstr[1] "Ерекшеленген файл(дар)дың атын ауыстыру"
+msgstr[0] "Таңдалған файлдың атын өзгерту"
+msgstr[1] "Таңдалған файлдардың аттарын өзгерту"
 
 #: thunar/thunar-action-manager.c:1756
 msgid "Bulk _Rename..."
@@ -377,8 +377,8 @@ msgstr "Топтап атын ауысты_ру..."
 #: thunar/thunar-action-manager.c:1767
 msgid "Restore the selected file to its original location"
 msgid_plural "Restore the selected files to its original location"
-msgstr[0] "Таңдалған файлды бастапқы орынына қалпына келтіру"
-msgstr[1] "Таңдалған файлдарды бастапқы орындарына қалпына келтіру"
+msgstr[0] "Таңдалған файлды бастапқы орнына қайтару"
+msgstr[1] "Таңдалған файлдарды бастапқы орындарына қайтару"
 
 #: thunar/thunar-action-manager.c:1778
 msgid ""
@@ -387,20 +387,20 @@ msgid ""
 msgid_plural ""
 "Restore the selected files to their original locations and open the "
 "locations in a new window/tab"
-msgstr[0] "Таңдалған файлды бастапқы орындарына қалпына келтіріп, орналасуын жаңа терезеде/бетте ашу"
-msgstr[1] "Таңдалған файлдарды бастапқы орындарына қалпына келтіріп, орналасуларын жаңа терезеде/бетте ашу"
+msgstr[0] "Таңдалған файлды бастапқы орнына қайтарып, ол орналасқан буманы жаңа терезеде немесе бетте ашу"
+msgstr[1] "Таңдалған файлдарды бастапқы орындарына қайтарып, олар орналасқан бумаларды жаңа терезелерде немесе беттерде ашу"
 
 #: thunar/thunar-action-manager.c:1791
 msgid "Move the selected file to the Trash"
 msgid_plural "Move the selected files to the Trash"
-msgstr[0] "Таңдалған файл(дар)ды қоқыс шелегіне тастау"
-msgstr[1] "Таңдалған файл(дар)ды қоқыс шелегіне тастау"
+msgstr[0] "Таңдалған файлды қоқыс шелегіне тастау"
+msgstr[1] "Таңдалған файлдарды қоқыс шелегіне тастау"
 
 #: thunar/thunar-action-manager.c:1805
 msgid "Permanently delete the selected file"
 msgid_plural "Permanently delete the selected files"
-msgstr[0] "Таңдалған файл(дар)ды өшіру"
-msgstr[1] "Таңдалған файл(дар)ды өшіру"
+msgstr[0] "Таңдалған файлды өшіру"
+msgstr[1] "Таңдалған файлдарды өшіру"
 
 #: thunar/thunar-action-manager.c:1865
 msgid "Cut the selection"
@@ -409,8 +409,8 @@ msgstr "Таңдалғанды қиып алу"
 #: thunar/thunar-action-manager.c:1875
 msgid "Prepare the selected file to be moved with a Paste command"
 msgid_plural "Prepare the selected files to be moved with a Paste command"
-msgstr[0] "Ерекшеленген файл(дар)ды Кірістіру командасы көмегімен жылжытуға дайындайды"
-msgstr[1] "Ерекшеленген файл(дар)ды Кірістіру командасы көмегімен жылжытуға дайындайды"
+msgstr[0] "Таңдалған файлды «Кірістіру» командасы арқылы жылжытуға дайындау"
+msgstr[1] "Таңдалған файлдарды «Кірістіру» командасы арқылы жылжытуға дайындау"
 
 #: thunar/thunar-action-manager.c:1889
 msgid "Copy the selection"
@@ -419,12 +419,12 @@ msgstr "Таңдалғанды көшіріп алу"
 #: thunar/thunar-action-manager.c:1899
 msgid "Prepare the selected file to be copied with a Paste command"
 msgid_plural "Prepare the selected files to be copied with a Paste command"
-msgstr[0] "Ерекшеленген файл(дар)ды Кірістіру командасы көмегімен көшіруге дайындайды"
-msgstr[1] "Ерекшеленген файл(дар)ды Кірістіру командасы көмегімен көшіруге дайындайды"
+msgstr[0] "Таңдалған файлды «Кірістіру» командасы арқылы көшіруге дайындау"
+msgstr[1] "Таңдалған файлдарды «Кірістіру» командасы арқылы көшіруге дайындау"
 
 #: thunar/thunar-action-manager.c:1922
 msgid "Paste the clipboard"
-msgstr "Алмасу буферін кірістіру"
+msgstr "Алмасу буферінің мазмұнын кірістіру"
 
 #: thunar/thunar-action-manager.c:2188
 msgid "Side Pane (Add Bookmark)"
@@ -435,95 +435,95 @@ msgstr[1] "Бүйір панелі (Бетбелгілерді қосу)"
 #: thunar/thunar-action-manager.c:2189
 msgid "Add the selected folder to the shortcuts side pane"
 msgid_plural "Add the selected folders to the shortcuts side pane"
-msgstr[0] "Ерекшеленген бума(лар)ды бүйір бетбелгілерге қосу"
-msgstr[1] "Ерекшеленген бума(лар)ды бүйір бетбелгілерге қосу"
+msgstr[0] "Таңдалған буманы бүйірлік панельдегі бетбелгілерге қосу"
+msgstr[1] "Таңдалған бумаларды бүйірлік панельдегі бетбелгілерге қосу"
 
 #: thunar/thunar-action-manager.c:2208
 msgid "Desktop (Create Link)"
 msgid_plural "Desktop (Create Links)"
-msgstr[0] "Жұмыс үстелі (Сілтеме жасау)"
-msgstr[1] "Жұмыс үстелі (Сілтеме жасау)"
+msgstr[0] "Жұмыс үстелі (сілтеме жасау)"
+msgstr[1] "Жұмыс үстелі (сілтемелер жасау)"
 
 #: thunar/thunar-action-manager.c:2209
 msgid "Create a link to the selected file on the desktop"
 msgid_plural "Create links to the selected files on the desktop"
-msgstr[0] "Ерекшеленген файл(дар) үшін жұмыс үстелінде жарлықтарды жасау"
-msgstr[1] "Ерекшеленген файл(дар) үшін жұмыс үстелінде жарлықтарды жасау"
+msgstr[0] "Жұмыс үстелінде таңдалған файлға сілтеме жасау"
+msgstr[1] "Жұмыс үстелінде таңдалған файлдарға сілтемелер жасау"
 
 #: thunar/thunar-action-manager.c:2230 thunar/thunar-action-manager.c:2269
 #, c-format
 msgid "Send the selected file to \"%s\""
 msgid_plural "Send the selected files to \"%s\""
-msgstr[0] "Ерекшелеген файл(дар)ды жіберу: \"%s\""
-msgstr[1] "Ерекшелеген файл(дар)ды жіберу: \"%s\""
+msgstr[0] "Таңдалған файлды «%s» мекенжайына жіберу"
+msgstr[1] "Таңдалған файлдарды «%s» мекенжайына жіберу"
 
 #. ask the user to enter a name for the new folder
-#: thunar/thunar-action-manager.c:2763 thunar/thunar-application.c:2270
+#: thunar/thunar-action-manager.c:2756 thunar/thunar-application.c:2264
 msgid "New Folder"
 msgstr "Жаңа бума"
 
-#: thunar/thunar-action-manager.c:2768 thunar/thunar-application.c:2271
+#: thunar/thunar-action-manager.c:2761 thunar/thunar-application.c:2265
 msgid "Create New Folder"
 msgstr "Жаңа буманы жасау"
 
 #. generate a title for the create dialog
-#: thunar/thunar-action-manager.c:2821 thunar/thunar-application.c:2332
+#: thunar/thunar-action-manager.c:2814 thunar/thunar-application.c:2326
 #, c-format
 msgid "Create Document from template \"%s\""
 msgstr "Жаңа құжатты \"%s\" үлгісінен жасау"
 
 #. ask the user to enter a name for the new empty file
-#: thunar/thunar-action-manager.c:2839
+#: thunar/thunar-action-manager.c:2832
 msgid "New Empty File"
 msgstr "Жаңа бос файл"
 
-#: thunar/thunar-action-manager.c:2844
+#: thunar/thunar-action-manager.c:2837
 msgid "New Empty File..."
 msgstr "Жаңа бос файл..."
 
-#: thunar/thunar-action-manager.c:3066
+#: thunar/thunar-action-manager.c:3059
 #, c-format
 msgid ""
 "No templates installed in\n"
 "\"%s\""
-msgstr "\"%s\" ішінде үлгілер орнатылмаған"
+msgstr "«%s» бумасында\nүлгілер орнатылмаған"
 
-#: thunar/thunar-action-manager.c:3079
+#: thunar/thunar-action-manager.c:3072
 msgid "_Empty File"
 msgstr "_Бос файл"
 
-#: thunar/thunar-action-manager.c:3244
+#: thunar/thunar-action-manager.c:3237
 #, c-format
 msgid "Failed to eject \"%s\""
-msgstr "\"%s\" шығару сәтсіз аяқталды"
+msgstr "«%s» құрылғысын шығару сәтсіз аяқталды"
 
-#: thunar/thunar-action-manager.c:3306
+#: thunar/thunar-action-manager.c:3299
 #, c-format
 msgid "Failed to unmount \"%s\""
-msgstr "\"%s\" тіркеуден босату сәтсіз аяқталды"
+msgstr "«%s» құрылғысын тіркеуден шығару сәтсіз аяқталды"
 
-#: thunar/thunar-action-manager.c:3369 thunar/thunar-action-manager.c:3451
+#: thunar/thunar-action-manager.c:3362 thunar/thunar-action-manager.c:3444
 #, c-format
 msgid "Use \"%s\" to open the selected file"
 msgid_plural "Use \"%s\" to open the selected files"
-msgstr[0] "Ерекшеленген файл(дар)ды ашу үшін \"%s\" қолдану"
-msgstr[1] "Ерекшеленген файл(дар)ды ашу үшін \"%s\" қолдану"
+msgstr[0] "Таңдалған файлды «%s» көмегімен ашу"
+msgstr[1] "Таңдалған файлдарды «%s» көмегімен ашу"
 
-#: thunar/thunar-action-manager.c:3450
+#: thunar/thunar-action-manager.c:3443
 #, c-format
 msgid "_Open With \"%s\""
-msgstr "\"%s\" _көмегімен ашу "
+msgstr "«%s» _көмегімен ашу"
 
 #. we can only show a generic "Open" action
-#: thunar/thunar-action-manager.c:3474
+#: thunar/thunar-action-manager.c:3467
 msgid "_Open With Default Applications"
-msgstr "Бас_тапқы қолданбамен ашу"
+msgstr "Баста_пқы қолданбамен ашу"
 
-#: thunar/thunar-action-manager.c:3475
+#: thunar/thunar-action-manager.c:3468
 msgid "Open the selected files with the default applications"
-msgstr "Ерекшеленген файл(дар)ды бастапқы қолданбамен ашу"
+msgstr "Таңдалған файлдарды бастапқы қолданбалармен ашу"
 
-#: thunar/thunar-action-manager.c:3495
+#: thunar/thunar-action-manager.c:3488
 msgid "Ope_n With"
 msgstr "Көмегімен а_шу"
 
@@ -533,19 +533,19 @@ msgstr "Топтап атын ауыстыру сұхбат терезесін �
 
 #: thunar/thunar-application.c:93
 msgid "Force open in a new window"
-msgstr "Жаңа терезеде ашуды мәжбүрлету"
+msgstr "Міндетті түрде жаңа терезеде ашу"
 
 #: thunar/thunar-application.c:94
 msgid "Run in daemon mode"
-msgstr "Қызмет түрінде орындау"
+msgstr "Фондық қызмет ретінде іске қосу"
 
 #: thunar/thunar-application.c:96
 msgid "Quit a running Thunar instance"
-msgstr "Қосулы тұрған Thunar нұсқасынан шығу"
+msgstr "Іске қосылған Thunar данасынан шығу"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
-msgstr "Нұсқа ақпаратын шығару мен шығу"
+msgstr "Нұсқа туралы ақпаратты көрсетіп, шығу"
 
 #. Dont have a better idea for indendation formatting the 'Arguments:' section
 #: thunar/thunar-application.c:361
@@ -559,21 +559,21 @@ msgstr "URL"
 #: thunar/thunar-application.c:375
 #, c-format
 msgid "Acquired the session message bus '%s'\n"
-msgstr "'%s' сессия хабарламалар шинасы алынды\n"
+msgstr "«%s» сеанс хабарларының шинасына қосылдық\n"
 
 #: thunar/thunar-application.c:385
 #, c-format
 msgid "Acquired the name '%s' on the session message bus\n"
-msgstr "Сессия хабарламалар шинасында '%s' аты алынды\n"
+msgstr "Сеанс хабарларының шинасында «%s» атауы алынды\n"
 
 #: thunar/thunar-application.c:395
 #, c-format
 msgid "Name '%s' lost on the message dbus."
-msgstr "'%s' аты хабарламалар dbus ішінде жоғалды."
+msgstr "D-Bus хабарлар шинасында «%s» атауы жоғалды."
 
 #: thunar/thunar-application.c:566
 msgid "The Thunar development team. All rights reserved."
-msgstr "Thunar өндіру тобы. Барлық құқықтары қорғалған."
+msgstr "Thunar әзірлеушілер тобы. Барлық құқықтар қорғалған."
 
 #: thunar/thunar-application.c:567
 msgid "Written by Benedikt Meurer <benny@xfce.org>."
@@ -585,106 +585,106 @@ msgid "Please report bugs to <%s>."
 msgstr "Ақаулықтар жөнінде хабарласыңыз: <%s>."
 
 #. display an error message to the user
-#: thunar/thunar-application.c:1027
+#: thunar/thunar-application.c:1023
 msgid "Failed to launch operation"
-msgstr "Әрекетті жөнелту сәтсіз аяқталды"
+msgstr "Операцияны іске қосу сәтсіз аяқталды"
 
-#: thunar/thunar-application.c:1915
+#: thunar/thunar-application.c:1910
 #, c-format
 msgid "Failed to open \"%s\" (%s)"
 msgstr "\"%s\" ашу сәтсіз аяқталды (%s)"
 
-#: thunar/thunar-application.c:2086
+#: thunar/thunar-application.c:2080
 #, c-format
 msgid "Failed to open \"%s\": %s"
 msgstr "\"%s\" ашу сәтсіз аяқталды: %s"
 
-#: thunar/thunar-application.c:2145 thunar/thunar-properties-dialog.c:1144
+#: thunar/thunar-application.c:2139 thunar/thunar-properties-dialog.c:1143
 #, c-format
 msgid "Failed to rename \"%s\" (%s)"
-msgstr "\"%s\" атын қзгерту сәтсіз аяқталды (%s)"
+msgstr "«%s» атауын өзгерту сәтсіз аяқталды (%s)"
 
-#: thunar/thunar-application.c:2149 thunar/thunar-properties-dialog.c:1148
+#: thunar/thunar-application.c:2143 thunar/thunar-properties-dialog.c:1147
 #, c-format
 msgid "Failed to rename \"%s\""
-msgstr "\"%s\" атын ауыстыру қатесі"
+msgstr "«%s» атауын өзгерту сәтсіз аяқталды"
 
-#: thunar/thunar-application.c:2195
+#: thunar/thunar-application.c:2189
 msgid "Rename Launcher Options"
-msgstr "Атын өзгерту жөнелткішінің баптаулары"
+msgstr "Іске қосқыштың атын өзгерту параметрлері"
 
-#: thunar/thunar-application.c:2198
+#: thunar/thunar-application.c:2192
 msgid "Do you want to rename the launcher, or the file itself?"
-msgstr "Жөнелткіш атын немесе файл атын өзгерту керек пе?"
+msgstr "Іске қосқыштың атын өзгерту керек пе, әлде файлдың атын ба?"
 
-#: thunar/thunar-application.c:2199
+#: thunar/thunar-application.c:2193
 msgid "Rename _Launcher"
-msgstr "Жөне_лткіш атын өзгерту"
+msgstr "Іске қ_осқыштың атын өзгерту"
 
-#: thunar/thunar-application.c:2200
+#: thunar/thunar-application.c:2194
 msgid "Rename _File"
 msgstr "_Файл атын өзгерту"
 
-#: thunar/thunar-application.c:2275
+#: thunar/thunar-application.c:2269
 msgid "New File"
 msgstr "Жаңа файл"
 
-#: thunar/thunar-application.c:2276
+#: thunar/thunar-application.c:2270
 msgid "Create New File"
 msgstr "Жаңа файлды жасау"
 
-#: thunar/thunar-application.c:2398
+#: thunar/thunar-application.c:2392
 msgid "Copying files..."
 msgstr "Файлдарды көшіру..."
 
-#: thunar/thunar-application.c:2458
+#: thunar/thunar-application.c:2452
 #, c-format
 msgid "Copying files to \"%s\"..."
 msgstr "Файлдарды \"%s\" ішіне көшіру..."
 
-#: thunar/thunar-application.c:2517
+#: thunar/thunar-application.c:2511
 #, c-format
 msgid "Creating symbolic links in \"%s\"..."
 msgstr "\"%s\" ішінде символдық сілтемелерді жасау..."
 
-#: thunar/thunar-application.c:2607
+#: thunar/thunar-application.c:2601
 #, c-format
 msgid "Moving files into \"%s\"..."
 msgstr "Файлдарды \"%s\" ішіне жылжыту..."
 
-#: thunar/thunar-application.c:2654
+#: thunar/thunar-application.c:2648
 msgid "Moving files ..."
 msgstr "Файлдарды жылжыту..."
 
-#: thunar/thunar-application.c:2716
+#: thunar/thunar-application.c:2710
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "permanently delete \"%s\"?"
-msgstr "\"%s\" толығымен өшіруді\nшынымен қалайсыз ба?"
+msgstr "«%s» нысанын\nтолығымен өшіру керек пе?"
 
-#: thunar/thunar-application.c:2719
+#: thunar/thunar-application.c:2713
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "permanently delete \"%s\" (%s)?"
-msgstr "\"%s\" (%s) толығымен өшіруді\nшынымен қалайсыз ба?"
+msgstr "«%s» нысанын (%s)\nтолығымен өшіру керек пе?"
 
-#: thunar/thunar-application.c:2723
+#: thunar/thunar-application.c:2717
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "move \"%s\" to trash ?"
-msgstr "\"%s\" қоқыс шелегіне тастауды\nшынымен қалайсыз ба?"
+msgstr "«%s» нысанын қоқыс шелегіне\nтастау керек пе?"
 
-#: thunar/thunar-application.c:2726
+#: thunar/thunar-application.c:2720
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "move \"%s\" (%s) to trash ?"
-msgstr "\"%s\" (%s) қоқыс шелегіне тастауды\nшынымен қалайсыз ба?"
+msgstr "«%s» нысанын (%s) қоқыс шелегіне\nтастау керек пе?"
 
-#: thunar/thunar-application.c:2735
+#: thunar/thunar-application.c:2729
 #, c-format
 msgid ""
 "Are you sure that you want to permanently\n"
@@ -692,10 +692,10 @@ msgid ""
 msgid_plural ""
 "Are you sure that you want to permanently\n"
 "delete the %u selected files?"
-msgstr[0] "Ерекшеленген %u файлды толығымен\nөшіруді шынымен қалайсыз ба?"
-msgstr[1] "Ерекшеленген %u файлды толығымен\nөшіруді шынымен қалайсыз ба?"
+msgstr[0] "Таңдалған файлды толығымен\nөшіру керек пе?"
+msgstr[1] "Таңдалған %u файлды толығымен\nөшіру керек пе?"
 
-#: thunar/thunar-application.c:2742
+#: thunar/thunar-application.c:2736
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
@@ -703,92 +703,92 @@ msgid ""
 msgid_plural ""
 "Are you sure that you want to\n"
 "move the %u selected files to trash?"
-msgstr[0] "Таңдалған файлды қоқыс шелегіне\nтастауды шынымен қалайсыз ба?"
-msgstr[1] "Таңдалған %u файлды қоқыс шелегіне\nтастауды шынымен қалайсыз ба?"
+msgstr[0] "Таңдалған файлды қоқыс шелегіне\nтастау керек пе?"
+msgstr[1] "Таңдалған %u файлды қоқыс шелегіне\nтастау керек пе?"
 
-#: thunar/thunar-application.c:2760 thunar/thunar-dialogs.c:621
+#: thunar/thunar-application.c:2754 thunar/thunar-dialogs.c:621
 #: thunar/thunar-dialogs.c:1108
 msgid "Attention"
 msgstr "Назар аударыңыз"
 
-#: thunar/thunar-application.c:2768
+#: thunar/thunar-application.c:2762
 msgid "If you delete a file, it is permanently lost."
 msgstr "Файлды өшірсеңіз, ол толығымен жойылады."
 
-#: thunar/thunar-application.c:2821
+#: thunar/thunar-application.c:2815
 msgid "Deleting files..."
 msgstr "Файлдарды өшіру..."
 
-#: thunar/thunar-application.c:2879
+#: thunar/thunar-application.c:2873
 msgid "Moving files into the trash..."
 msgstr "Файлдарды қоқыс шелегіне жылжыту..."
 
-#: thunar/thunar-application.c:2929
+#: thunar/thunar-application.c:2923
 msgid "Creating files..."
 msgstr "Файлдарды жасау..."
 
-#: thunar/thunar-application.c:2970
+#: thunar/thunar-application.c:2964
 msgid "Creating directories..."
 msgstr "Бумаларды жасау..."
 
-#: thunar/thunar-application.c:3008
+#: thunar/thunar-application.c:3002
 msgid "Remove all files and folders from the Trash?"
 msgstr "Қоқыс шелегінен барлық файлдар мен бумаларды өшіру керек пе?"
 
-#: thunar/thunar-application.c:3015 thunar/thunar-window.c:1287
+#: thunar/thunar-application.c:3009 thunar/thunar-window.c:1292
 msgid "Empty Trash"
 msgstr "Қоқыс шелегін тазарту"
 
-#: thunar/thunar-application.c:3022
+#: thunar/thunar-application.c:3016
 msgid ""
 "If you choose to empty the Trash, all items in it will be permanently lost. "
 "Please note that you can also delete them separately."
-msgstr "Қоқыс шелегін тазартуды таңдасаңыз, құрамасы жойылады. Оларды жеке-жеке өшіруге болатынын есте сақтаңыз."
+msgstr "Қоқыс шелегін тазартсаңыз, ішіндегі барлық элемент толығымен жойылады. Оларды жеке-жеке де өшіруге болады."
 
-#: thunar/thunar-application.c:3039
+#: thunar/thunar-application.c:3033
 msgid "Emptying the Trash..."
 msgstr "Қоқыс шелегін тазарту..."
 
-#: thunar/thunar-application.c:3087
+#: thunar/thunar-application.c:3081
 #, c-format
 msgid "Failed to determine the original path for \"%s\" (%s)"
 msgstr "\"%s\" (%s) үшін бастапқы орналасуды анықтау мүмкін емес"
 
-#: thunar/thunar-application.c:3092
+#: thunar/thunar-application.c:3086
 #, c-format
 msgid "Failed to determine the original path for \"%s\""
 msgstr "\"%s\" үшін бастапқы орналасуды анықтау мүмкін емес"
 
-#: thunar/thunar-application.c:3110
+#: thunar/thunar-application.c:3104
 #, c-format
 msgid "Could not restore \"%s\" (%s)"
 msgstr "\"%s\" (%s) қалпына келтіру мүмкін емес"
 
-#: thunar/thunar-application.c:3114
+#: thunar/thunar-application.c:3108
 #, c-format
 msgid "Could not restore \"%s\""
 msgstr "\"%s\" қалпына келтіру мүмкін емес"
 
-#: thunar/thunar-application.c:3122
+#: thunar/thunar-application.c:3116
 msgid "Restoring files..."
 msgstr "Файлдарды қалпына келтіру..."
 
 #: thunar/thunar-chooser-button.c:318 thunar/thunar-chooser-dialog.c:499
 #, c-format
 msgid "Failed to set default application for \"%s\" (%s)"
-msgstr "\"%s\" (%s) үшін негізгі қолданбаны орнату сәтсіз аяқталды"
+msgstr "«%s» (%s) үшін бастапқы қолданбаны орнату сәтсіз аяқталды"
 
 #: thunar/thunar-chooser-button.c:323 thunar/thunar-chooser-dialog.c:505
 #, c-format
 msgid "Failed to set default application for \"%s\""
-msgstr "\"%s\" үшін негізгі қолданбаны орнату сәтсіз аяқталды"
+msgstr "«%s» үшін бастапқы қолданбаны орнату сәтсіз аяқталды"
 
 #: thunar/thunar-chooser-button.c:456
 #, c-format
 msgid ""
 "The selected application is used to open this and other files of type "
 "\"%s\"."
-msgstr "Ерекшеленген қолданба бұл файл мен \"%s\" түрдегі барлық файлдарды ашу үшін қолданылады."
+msgstr "Таңдалған қолданба осы файлды және «%s» түріндегі барлық файлды ашу үшін пайдаланылады."
 
 #: thunar/thunar-chooser-button.c:511
 msgid "No application selected"
@@ -821,12 +821,12 @@ msgstr "Қара_п шығу..."
 #. create the "Use as default for this kind of file" button
 #: thunar/thunar-chooser-dialog.c:302
 msgid "Use as _default for this kind of file"
-msgstr "Файлд_ардың осы түрі үшін негізгі ретінде қылу"
+msgstr "Осы түрдегі ф_айлдар үшін бастапқы қолданба ретінде орнату"
 
 #. add the "Ok"/"Open" button
 #: thunar/thunar-chooser-dialog.c:314 thunar/thunar-chooser-dialog.c:1314
-#: thunar/thunar-properties-dialog.c:1245 thunar/thunar-uca-editor.c:155
-#: thunar/thunar-uca-editor.c:453 thunar/thunar-window.c:5000
+#: thunar/thunar-properties-dialog.c:1243 thunar/thunar-uca-editor.c:158
+#: thunar/thunar-uca-editor.c:459 thunar/thunar-window.c:5019
 msgid "_OK"
 msgstr "_ОК"
 
@@ -844,22 +844,22 @@ msgstr "\"%s\" қолданбасын орындау сәтсіз аяқталд
 #. append the "Remove Launcher" item
 #: thunar/thunar-chooser-dialog.c:621
 msgid "_Remove Launcher"
-msgstr "Жөнелткішті өші_ру"
+msgstr "Іске қосқышты өші_ру"
 
 #. append the "Forget Association" item
 #: thunar/thunar-chooser-dialog.c:628
 msgid "_Forget Association"
-msgstr "Сәйкестікті ұ_мыту"
+msgstr "Сәйкестікті алып та_стау"
 
 #: thunar/thunar-chooser-dialog.c:709
 #, c-format
 msgid "Open <i>%s (%s)</i> and other files of type \"%s\" with:"
-msgstr "<i>%s(%s)</i> және \"%s\" түріндегі файлдарды көмегімен ашу:"
+msgstr "<i>%s (%s)</i> файлын және «%s» түріндегі басқа файлдарды ашатын қолданба:"
 
 #: thunar/thunar-chooser-dialog.c:714
 #, c-format
 msgid "Open <i>%s</i> and other files of type \"%s\" with:"
-msgstr "<i>%s</i> және \"%s\" түрдегі барлық файлдарды көмегімен ашу:"
+msgstr "<i>%s</i> файлын және «%s» түріндегі басқа файлдарды ашатын қолданба:"
 
 #: thunar/thunar-chooser-dialog.c:722
 #, c-format
@@ -873,16 +873,16 @@ msgstr "\"%s\" түріндегі файлдарды ашатын қолданб
 msgid ""
 "Change the default application for files of type \"%s\" to the selected "
 "application."
-msgstr "\"%s\" түрдегі файлдар үшін негізгі ретінде ерекшеленген қолданбаны орнату."
+msgstr "Таңдалған қолданбаны «%s» түріндегі файлдар үшін бастапқы қолданба ретінде орнату."
 
 #: thunar/thunar-chooser-dialog.c:774
 #, c-format
 msgid "Are you sure that you want to remove \"%s\"?"
-msgstr "\"%s\" өшіруді шынымен қалайсыз ба?"
+msgstr "«%s» іске қосқышын өшіру керек пе?"
 
 #: thunar/thunar-chooser-dialog.c:775
 msgid "Remove application launcher"
-msgstr "Қолданба жөнелткішін өшіру"
+msgstr "Қолданбаның іске қосқышын өшіру"
 
 #: thunar/thunar-chooser-dialog.c:778
 msgid "_Remove"
@@ -893,7 +893,7 @@ msgid ""
 "This will remove the application launcher that appears in the file context menu, but will not uninstall the application itself.\n"
 "\n"
 "You can only remove application launchers that were created using the custom command box in the \"Open With\" dialog of the file manager."
-msgstr "Бұл әрекет файлдың контекст мәзірінде пайда болатын қолданба жөнелткішін ғана өшіреді, қолданбаның өзіне әсері жоқ.\n\nСіз файлдар басқарушысының \"Көмегімен ашу\" сұхбат терезесінде қолмен көрсетілген қолданба жөнелткіштерін ғана өшіре аласыз."
+msgstr "Бұл әрекет файлдың контекстік мәзіріндегі қолданба іске қосқышын ғана өшіреді. Қолданбаның өзіне әсер етпейді.\n\nФайл басқарушысының «Көмегімен ашу» сұхбат терезесінде өзіңіз қосқан іске қосқыштарды ғана өшіре аласыз."
 
 #. display an error to the user
 #: thunar/thunar-chooser-dialog.c:796
@@ -904,54 +904,54 @@ msgstr "\"%s\" өшіру сәтсіз аяқталды"
 #: thunar/thunar-chooser-dialog.c:849
 #, c-format
 msgid "Are you sure that you want to forget \"%s\"?"
-msgstr "\"%s\" ұмытуды шынымен қалайсыз ба?"
+msgstr "«%s» іске қосқышымен байланысты алып тастау керек пе?"
 
 #: thunar/thunar-chooser-dialog.c:850
 msgid "Forget application launcher"
-msgstr "Қолданба жөнелткішін ұмыту"
+msgstr "Іске қосқышпен байланысты алып тастау"
 
 #: thunar/thunar-chooser-dialog.c:853
 msgid "_Forget"
-msgstr "Ұ_мыту"
+msgstr "Алып та_стау"
 
 #: thunar/thunar-chooser-dialog.c:856
 msgid ""
 "This will dissociate the application launcher for this file type, but will "
 "not uninstall or remove the application launcher itself."
-msgstr "Бұл осы файл түріне арналған қолданба жөнелткіші сәйкестігін өшіреді, бірақ қолданба жөнелткішінің өзін өшірмейді."
+msgstr "Осы файл түрі мен қолданбаның іске қосқышы арасындағы байланыс жойылады. Іске қосқыштың өзі сақталады."
 
 #. display an error to the user
 #: thunar/thunar-chooser-dialog.c:872
 #, c-format
 msgid "Failed to forget \"%s\""
-msgstr "\"%s\" ұмыту сәтсіз аяқталды"
+msgstr "«%s» іске қосқышымен байланысты алып тастау сәтсіз аяқталды"
 
-#: thunar/thunar-chooser-dialog.c:899 thunar/thunar-uca-editor.c:196
+#: thunar/thunar-chooser-dialog.c:899 thunar/thunar-uca-editor.c:202
 msgid "Select an Application"
 msgstr "Қолданбаны таңдау"
 
-#: thunar/thunar-chooser-dialog.c:909 thunar/thunar-renamer-dialog.c:1116
-#: thunar/thunar-uca-editor.c:207
+#: thunar/thunar-chooser-dialog.c:909 thunar/thunar-renamer-dialog.c:1115
+#: thunar/thunar-uca-editor.c:213
 msgid "All Files"
 msgstr "Барлық файлдар"
 
-#: thunar/thunar-chooser-dialog.c:914 thunar/thunar-uca-editor.c:212
+#: thunar/thunar-chooser-dialog.c:914 thunar/thunar-uca-editor.c:218
 msgid "Executable Files"
 msgstr "Орындалатын файлдар"
 
-#: thunar/thunar-chooser-dialog.c:929 thunar/thunar-uca-editor.c:227
+#: thunar/thunar-chooser-dialog.c:929 thunar/thunar-uca-editor.c:233
 msgid "Perl Scripts"
 msgstr "Perl скриптері"
 
-#: thunar/thunar-chooser-dialog.c:935 thunar/thunar-uca-editor.c:233
+#: thunar/thunar-chooser-dialog.c:935 thunar/thunar-uca-editor.c:239
 msgid "Python Scripts"
 msgstr "Python скриптері"
 
-#: thunar/thunar-chooser-dialog.c:941 thunar/thunar-uca-editor.c:239
+#: thunar/thunar-chooser-dialog.c:941 thunar/thunar-uca-editor.c:245
 msgid "Ruby Scripts"
 msgstr "Ruby скриптері"
 
-#: thunar/thunar-chooser-dialog.c:947 thunar/thunar-uca-editor.c:245
+#: thunar/thunar-chooser-dialog.c:947 thunar/thunar-uca-editor.c:251
 msgid "Shell Scripts"
 msgstr "Shell скриптері"
 
@@ -959,23 +959,23 @@ msgstr "Shell скриптері"
 msgid "Set Default Application"
 msgstr "Бастапқы қолданбаны орнату"
 
-#: thunar/thunar-chooser-model.c:251
+#: thunar/thunar-chooser-model.c:253
 msgid "None available"
-msgstr "Қолжетерсіз"
+msgstr "Қолжетімді нұсқалар жоқ"
 
-#: thunar/thunar-chooser-model.c:300
+#: thunar/thunar-chooser-model.c:302
 msgid "Default Application"
 msgstr "Бастапқы қолданба"
 
-#: thunar/thunar-chooser-model.c:311
+#: thunar/thunar-chooser-model.c:313
 msgid "Recommended Applications"
 msgstr "Ұсынылатын қолданбалар"
 
-#: thunar/thunar-chooser-model.c:330
+#: thunar/thunar-chooser-model.c:332
 msgid "Other Applications"
 msgstr "Басқа қолданбалар"
 
-#: thunar/thunar-chooser-model.c:425
+#: thunar/thunar-chooser-model.c:427
 #, c-format
 msgid "Failed to remove \"%s\"."
 msgstr "\"%s\" өшіру сәтсіз аяқталды."
@@ -983,7 +983,7 @@ msgstr "\"%s\" өшіру сәтсіз аяқталды."
 #. tell the user that we cannot paste
 #: thunar/thunar-clipboard-manager.c:375
 msgid "There is nothing on the clipboard to paste"
-msgstr "Кірістіру үшін алмасу буферінде ешнәрсе жоқ"
+msgstr "Алмасу буферінде кірістіретін ештеңе жоқ"
 
 #: thunar/thunar-clipboard-manager.c:417
 msgid "Selection."
@@ -991,9 +991,9 @@ msgstr "Таңдалған."
 
 #. reset page title
 #. tell the user that we're unable to determine the file info
-#: thunar/thunar-column-model.c:573 thunar/thunar-permissions-chooser.c:241
-#: thunar/thunar-properties-dialog.c:1572 thunar/thunar-uca-editor.c:447
-#: thunar/thunar-util.c:430 thunar/thunar-util.c:433
+#: thunar/thunar-column-model.c:571 thunar/thunar-permissions-chooser.c:241
+#: thunar/thunar-properties-dialog.c:1571 thunar/thunar-uca-editor.c:453
+#: thunar/thunar-util.c:431 thunar/thunar-util.c:434
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:725
 #: plugins/thunar-apr/thunar-apr-image-page.c:287
 #: plugins/thunar-apr/thunar-apr-image-page.c:288
@@ -1018,12 +1018,12 @@ msgid ""
 "needed to ensure the text is fully visible. If you dis-\n"
 "able this behavior below the file manager will always\n"
 "use the user defined column widths."
-msgstr "Бастапқыда, бағандар ішіндегі мәтінге бейімделіп,\nөз ендерін соза алады. Егер сіз осы мүмкіндікті\nсөндірсеңіз, файлдар басқарушысы әрқашан сіз\nкөрсеткен бағандар енін қолданатын болады."
+msgstr "Бастапқыда бағандардың ені олардың ішіндегі\nмәтінге қарай автоматты түрде өзгереді.\nБұл мүмкіндікті сөндірсеңіз, файл басқарушысы\nәрдайым өзіңіз көрсеткен енді пайдаланады."
 
 #. create the "Automatically expand columns as needed" button
 #: thunar/thunar-column-order-editor.c:154
 msgid "Automatically _expand columns as needed"
-msgstr "Кер_ек болса, бағандар өлшемін автоөзгерту"
+msgstr "Қаж_ет болса, бағандардың енін автоматты түрде өзгерту"
 
 #: thunar/thunar-column-order-editor.c:168
 msgid "Size Column of Folders"
@@ -1032,7 +1032,7 @@ msgstr "Бумалардың өлшем бағаны"
 #. explain what it does
 #: thunar/thunar-column-order-editor.c:181
 msgid "Show number of contained items:"
-msgstr "Ішіндегі нәрселер санын көрсету"
+msgstr "Элементтер санын көрсету"
 
 #: thunar/thunar-column-order-editor.c:210
 msgid "Configure Columns in the Detailed List View"
@@ -1059,7 +1059,7 @@ msgid ""
 "other criteria."
 msgstr "Контекстік мәзір элементтерінің реті мен көрінуін баптау. Мәзір элементтері бөлімдерге топтастырылған. Контекстік мәзір элементтерінің көбісі файл түріне, таңдалған элементтер санына және басқа да критерийлерге байланысты тек белгілі бір жағдайларда ғана көрсетілетінін ескеріңіз."
 
-#: thunar/thunar-context-menu-order-editor.c:127 thunar/thunar-window.c:700
+#: thunar/thunar-context-menu-order-editor.c:127 thunar/thunar-window.c:704
 msgid "Configure the context menu"
 msgstr "Контекстік мәзірді баптау"
 
@@ -1076,12 +1076,12 @@ msgstr "Реттелетін әрекетті қосу"
 #: thunar/thunar-context-menu-order-editor.c:164
 #: thunar/thunar-toolbar-order-editor.c:201 thunar/thunar-uca-chooser.c:204
 msgid "Add user custom action"
-msgstr "Пайдаланушылық реттелетін әрекетті қосу"
+msgstr "Пайдаланушы анықтаған әрекетті қосу"
 
 #: thunar/thunar-context-menu-order-editor.c:221
 #: thunar/thunar-toolbar-order-editor.c:294
 msgid "Custom user action"
-msgstr "Пайдаланушылық реттелетін әрекет"
+msgstr "Пайдаланушылық әрекет"
 
 #: thunar/thunar-context-menu-order-model.c:150
 msgid "--- Separator ---"
@@ -1090,7 +1090,7 @@ msgstr "--- Ажыратқыш ---"
 #: thunar/thunar-dbus-service.c:555
 #, c-format
 msgid "Invalid filename \"%s\""
-msgstr "Қате файл аты \"%s\""
+msgstr "Файл атауы жарамсыз: «%s»"
 
 #. LaunchFiles() invoked without a valid working directory
 #: thunar/thunar-dbus-service.c:999
@@ -1104,37 +1104,37 @@ msgstr "Кем дегенде бір файл аты көрсетілуі тиі
 
 #: thunar/thunar-dbus-service.c:1183
 msgid "At least one source filename must be specified"
-msgstr "Кем дегенде бір қайнар көз файл аты көрсетілуі керек"
+msgstr "Кемінде бір бастапқы файлдың аты көрсетілуі керек"
 
 #: thunar/thunar-dbus-service.c:1193
 msgid "The number of source and target filenames must be the same"
-msgstr "Қайнар көз бен мақсат файлдарының аттары бірдей болуы тиіс"
+msgstr "Бастапқы және мақсатты файл атауларының саны бірдей болуы керек"
 
 #: thunar/thunar-dbus-service.c:1202
 msgid "A destination directory must be specified"
 msgstr "Мақсат бумасы көрсетілуі тиіс"
 
-#: thunar/thunar-details-view.c:216
+#: thunar/thunar-details-view.c:229
 msgid "Configure _Columns..."
 msgstr "Баға_ндарды баптау..."
 
-#: thunar/thunar-details-view.c:216
+#: thunar/thunar-details-view.c:229
 msgid "Configure the columns in the detailed list view"
 msgstr "Толық тізім көрінісі үшін бағандарды таңдау"
 
-#: thunar/thunar-details-view.c:217
+#: thunar/thunar-details-view.c:230
 msgid "E_xpandable Folders"
 msgstr "_Ағаш тектес ашылатын бумалар"
 
-#: thunar/thunar-details-view.c:217
+#: thunar/thunar-details-view.c:230
 msgid "Allow tree like expansion of folders"
-msgstr "Бумалардың ағаш тектес ашылуын рұқсат ету"
+msgstr "Бумаларды ағаш түрінде жаюға рұқсат ету"
 
-#: thunar/thunar-details-view.c:592
+#: thunar/thunar-details-view.c:623
 msgid "Detailed directory listing"
 msgstr "Буманың толық көрінісі"
 
-#: thunar/thunar-details-view.c:593
+#: thunar/thunar-details-view.c:624
 msgid "Details view"
 msgstr "Толық көрінісі"
 
@@ -1148,7 +1148,7 @@ msgstr "Байланысын а_жырату"
 
 #: thunar/thunar-device.c:544
 msgid "Stop the _Multi-Disk Drive"
-msgstr "Кө_пдискті жетекті тоқтату"
+msgstr "_Көп дискілі құрылғыны тоқтату"
 
 #: thunar/thunar-device.c:546
 msgid "_Lock"
@@ -1177,7 +1177,7 @@ msgstr "\"%s\" атын ауыстыру"
 #. add the "Rename" button
 #: thunar/thunar-dialogs.c:257 thunar/thunar-renamer-dialog.c:415
 msgid "_Rename"
-msgstr "Атын ауысты_ру"
+msgstr "Атын өзге_рту"
 
 #: thunar/thunar-dialogs.c:299
 msgid "Enter the new name:"
@@ -1188,13 +1188,13 @@ msgid "translator-credits"
 msgstr "Baurzhan Muftakhidinov <baurthefirst@gmail.com>"
 
 #: thunar/thunar-dialogs.c:513 thunar/thunar-renamer-progress.c:173
-#: thunar/thunar-uca-editor.c:817 thunar-uca/thunar-uca-base-provider.c:545
+#: thunar/thunar-uca-editor.c:839 thunar-uca/thunar-uca-base-provider.c:554
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:840
 #: plugins/thunar-sendto-email/main.c:137
 msgid "Error"
 msgstr "Қате"
 
-#: thunar/thunar-dialogs.c:639 thunar/thunar-permissions-chooser.c:570
+#: thunar/thunar-dialogs.c:639 thunar/thunar-permissions-chooser.c:569
 msgid "_Yes"
 msgstr "_Иә"
 
@@ -1222,7 +1222,7 @@ msgstr "Бар_лығын аттап кету"
 #: thunar/thunar-dialogs.c:663 thunar/thunar-dialogs.c:827
 #: thunar/thunar-dialogs.c:838
 msgid "Re_name"
-msgstr "Аты_н ауыстыру"
+msgstr "А_тын өзгерту"
 
 #: thunar/thunar-dialogs.c:667
 msgid "Rena_me All"
@@ -1234,9 +1234,9 @@ msgstr "_Біріктіру"
 
 #: thunar/thunar-dialogs.c:675
 msgid "_Merge All"
-msgstr "_Барлығы біріктіру"
+msgstr "_Барлығын біріктіру"
 
-#: thunar/thunar-dialogs.c:679 thunar/thunar-permissions-chooser.c:569
+#: thunar/thunar-dialogs.c:679 thunar/thunar-permissions-chooser.c:568
 msgid "_No"
 msgstr "_Жоқ"
 
@@ -1259,22 +1259,22 @@ msgstr "Файлдарды алмастыруды растау"
 #: thunar/thunar-dialogs.c:882
 #, c-format
 msgid "This folder already contains a symbolic link \"%s\"."
-msgstr "Осы бумада \"%s\" символдық сілтемесі бар болып тұр."
+msgstr "Бұл бумада «%s» символдық сілтемесі бар."
 
 #: thunar/thunar-dialogs.c:887
 #, c-format
 msgid "This folder already contains a folder \"%s\"."
-msgstr "Осы бумада \"%s\" бумасы бар болып тұр."
+msgstr "Бұл бумада «%s» бумасы бар."
 
 #: thunar/thunar-dialogs.c:893
 #, c-format
 msgid "This folder already contains a file \"%s\" (%s)."
-msgstr "Осы бумада \"%s\" (%s) файлы бар болып тұр."
+msgstr "Бұл бумада «%s» (%s) файлы бар."
 
 #: thunar/thunar-dialogs.c:897
 #, c-format
 msgid "This folder already contains a file \"%s\"."
-msgstr "Осы бумада \"%s\" файлы бар болып тұр."
+msgstr "Бұл бумада «%s» файлы бар."
 
 #. TRANSLATORS: First part of replace dialog sentence
 #: thunar/thunar-dialogs.c:919
@@ -1286,13 +1286,13 @@ msgstr "\"%s\" ішіндегі сілтемені алмастыру"
 #: thunar/thunar-dialogs.c:922
 #, c-format
 msgid "Merge the existing folder in \"%s\""
-msgstr "\"%s\" ішіндегі бар болып тұрған буманы біріктіру"
+msgstr "«%s» ішіндегі буманы біріктіру"
 
 #. TRANSLATORS: First part of replace dialog sentence
 #: thunar/thunar-dialogs.c:925
 #, c-format
 msgid "Replace the existing file in \"%s\""
-msgstr "\"%s\" ішіндегі бар болып тұрған файлды алмастыру"
+msgstr "«%s» ішіндегі файлды алмастыру"
 
 #. Fourth box (size)
 #: thunar/thunar-dialogs.c:961 thunar/thunar-dialogs.c:1011
@@ -1303,7 +1303,7 @@ msgstr "Өлшемі:"
 #: thunar/thunar-dialogs.c:961 thunar/thunar-dialogs.c:1011
 #: thunar/thunar-properties-dialog.c:590
 msgid "Modified:"
-msgstr "Түзетілген:"
+msgstr "Өзгертілген:"
 
 #. TRANSLATORS: Second part of replace dialog sentence
 #: thunar/thunar-dialogs.c:973
@@ -1322,19 +1322,19 @@ msgstr "келесі файлмен?"
 
 #: thunar/thunar-dialogs.c:1028
 msgid "_Apply the action to all folders"
-msgstr "Бұл әрекетті барлық бумаларға іске _асыру"
+msgstr "Бұл әрекетті барлық бумаларға қолд_ану"
 
 #: thunar/thunar-dialogs.c:1030
 msgid "_Apply the action to all files"
-msgstr "Бұл әрекетті барлық файлдарға іске _асыру"
+msgstr "Бұл әрекетті барлық файлдарға қолд_ану"
 
 #: thunar/thunar-dialogs.c:1109
 msgid "_Launch Anyway"
-msgstr "Сон_да да жөнелту"
+msgstr "Сон_да да іске қосу"
 
 #: thunar/thunar-dialogs.c:1111
 msgid "Mark As _Secure And Launch"
-msgstr "Қауіп_сіз ретінде белгілеу және жөнелту"
+msgstr "Қауіп_сіз деп белгілеп, іске қосу"
 
 #. TRANSLATORS: This string will be inserted in the following sentence in the
 #. second appearance of %s:
@@ -1348,12 +1348,12 @@ msgstr "/орындалатын"
 #, c-format
 msgid ""
 "The desktop file %s is in an insecure location and not marked as secure %s"
-msgstr "%s desktop файлы орналасқан жері сенімсіз, және қауіпсіз %s етіп белгіленбеген"
+msgstr "%s desktop файлы сенімсіз жерде орналасқан және қауіпсіз %s деп белгіленбеген"
 
 #. EXEC Command or URL
 #: thunar/thunar-dialogs.c:1144
 msgid "launch command for the untrusted launcher"
-msgstr "сенімсіз жөнелткіш үшін іске қосу командасы"
+msgstr "сенімсіз іске қосқыштың іске қосу командасы"
 
 #: thunar/thunar-dialogs.c:1165
 msgid "If you do not trust this program, click Cancel"
@@ -1377,19 +1377,19 @@ msgstr "Ескерту"
 msgid "Close Pane"
 msgstr "Панельді жабу"
 
-#: thunar/thunar-dialogs.c:1264 thunar/thunar-permissions-chooser.c:600
+#: thunar/thunar-dialogs.c:1264 thunar/thunar-permissions-chooser.c:599
 msgid "Do _not ask me again"
-msgstr "М_ені қайта сұрамау"
+msgstr "Қ_айта сұрамау"
 
 #: thunar/thunar-dialogs.c:1323
 #, c-format
 msgid "The file \"%s\" seems to be executable. What do you want to do with it?"
-msgstr "\"%s\" файлы орындалатын файл сияқты. Қандай әрекетті жасауды қалайсыз?"
+msgstr "«%s» файлын орындауға болатын сияқты. Онымен не істеу керек?"
 
 #: thunar/thunar-dialogs.c:1328
 msgid ""
 "The selected files seem to be executable. What do you want to do with them?"
-msgstr "Таңдалған файлдар орындалатын файлдар сияқты. Қандай әрекетті жасауды қалайсыз?"
+msgstr "Таңдалған файлдарды орындауға болатын сияқты. Олармен не істеу керек?"
 
 #: thunar/thunar-dialogs.c:1341
 msgid "Open Shell Script"
@@ -1402,7 +1402,7 @@ msgstr "_Терминалда орындау"
 #: thunar/thunar-dialogs.c:1403
 #, c-format
 msgid "Failed to edit launcher via command \"%s\""
-msgstr "\"%s\" командасы арқылы жөнелткішті түзету сәтсіз аяқталды"
+msgstr "«%s» командасы арқылы іске қосқышты түзету сәтсіз аяқталды"
 
 #: thunar/thunar-dnd.c:67
 msgid "Copy _Here"
@@ -1416,14 +1416,14 @@ msgstr "Осында жы_лжыту"
 msgid "_Link Here"
 msgstr "Осында _сілтеме жасау"
 
-#: thunar/thunar-emblem-chooser.c:372
+#: thunar/thunar-emblem-chooser.c:370
 #, c-format
 msgid "A maximum of %u emblems is supported per file."
-msgstr "Бір файлға көп болғанда %u эмблеманы қосуға болады."
+msgstr "Бір файлға ең көбі %u эмблема қосуға болады."
 
-#: thunar/thunar-emblem-chooser.c:373
+#: thunar/thunar-emblem-chooser.c:371
 msgid "Too many emblems selected"
-msgstr "Тым көп эмблемалар таңдалған"
+msgstr "Тым көп эмблема таңдалған"
 
 #: thunar/thunar-enum-types.c:92
 msgid "Name only"
@@ -1431,11 +1431,11 @@ msgstr "Тек аты"
 
 #: thunar/thunar-enum-types.c:93
 msgid "Extension only"
-msgstr "Тек кеңейту"
+msgstr "Тек кеңейтімі"
 
 #: thunar/thunar-enum-types.c:94
 msgid "Name and Extension"
-msgstr "Аты және кеңейтуі"
+msgstr "Аты мен кеңейтімі"
 
 #: thunar/thunar-enum-types.c:149
 msgid "Date Created"
@@ -1444,7 +1444,7 @@ msgstr "Жасалған уақыты"
 #: thunar/thunar-enum-types.c:150
 #: plugins/thunar-sbr/thunar-sbr-enum-types.c:134
 msgid "Date Accessed"
-msgstr "Қатынаған уақыты"
+msgstr "Соңғы қатынау уақыты"
 
 #: thunar/thunar-enum-types.c:151
 #: plugins/thunar-sbr/thunar-sbr-enum-types.c:135
@@ -1457,7 +1457,7 @@ msgstr "Өшірілген уақыты"
 
 #: thunar/thunar-enum-types.c:153
 msgid "Recency"
-msgstr "Жуырдағылық"
+msgstr "Соңғы пайдалану уақыты"
 
 #: thunar/thunar-enum-types.c:154
 msgid "Location"
@@ -1506,28 +1506,29 @@ msgid "File Name"
 msgstr "Файл аты"
 
 #: thunar/thunar-enum-types.c:773 thunar/thunar-enum-types.c:798
-#: thunar/thunar-enum-types.c:933 thunar/thunar-preferences-dialog.c:459
-#: thunar/thunar-preferences-dialog.c:1258
-#: thunar/thunar-preferences-dialog.c:1366
-#: thunar/thunar-preferences-dialog.c:1454
+#: thunar/thunar-enum-types.c:933 thunar/thunar-preferences-dialog.c:492
+#: thunar/thunar-preferences-dialog.c:1291
+#: thunar/thunar-preferences-dialog.c:1399
+#: thunar/thunar-preferences-dialog.c:1487
 msgid "Never"
 msgstr "Ешқашан"
 
 #: thunar/thunar-enum-types.c:774 thunar/thunar-enum-types.c:799
 msgid "Only For Remote Location"
-msgstr "Тек қашықтағы орналасу үшін"
+msgstr "Тек қашықтағы орындар үшін"
 
 #: thunar/thunar-enum-types.c:775 thunar/thunar-enum-types.c:800
-#: thunar/thunar-enum-types.c:935 thunar/thunar-preferences-dialog.c:461
-#: thunar/thunar-preferences-dialog.c:1254
-#: thunar/thunar-preferences-dialog.c:1364
-#: thunar/thunar-preferences-dialog.c:1455
+#: thunar/thunar-enum-types.c:935 thunar/thunar-enum-types.c:1084
+#: thunar/thunar-preferences-dialog.c:494
+#: thunar/thunar-preferences-dialog.c:1287
+#: thunar/thunar-preferences-dialog.c:1397
+#: thunar/thunar-preferences-dialog.c:1488
 msgid "Always"
 msgstr "Әрқашан"
 
 #: thunar/thunar-enum-types.c:858
 msgid "Copy"
-msgstr "Көшіріп алу"
+msgstr "Көшіру"
 
 #: thunar/thunar-enum-types.c:859
 msgid "Move"
@@ -1535,7 +1536,7 @@ msgstr "Жылжыту"
 
 #: thunar/thunar-enum-types.c:860
 msgid "Rename"
-msgstr "Атын ауыстыру"
+msgstr "Атын өзгерту"
 
 #: thunar/thunar-enum-types.c:861
 msgid "Create File"
@@ -1549,7 +1550,7 @@ msgstr "Буманы жасау"
 msgid "Delete (opposite of create)"
 msgstr "Өшіру (жасаудың кері әрекеті)"
 
-#: thunar/thunar-enum-types.c:864 thunar/thunar-file.c:1109
+#: thunar/thunar-enum-types.c:864 thunar/thunar-file.c:1097
 #: thunar/thunar-gio-extensions.c:574 thunar/thunar-shortcuts-model.c:1187
 #: thunar.desktop.in:25
 msgid "Trash"
@@ -1566,7 +1567,7 @@ msgstr "Сілтеме"
 
 #: thunar/thunar-enum-types.c:867
 msgid "Unlink"
-msgstr "Ажырату"
+msgstr "Сілтемені жою"
 
 #: thunar/thunar-enum-types.c:888
 msgid "Log operations"
@@ -1582,7 +1583,7 @@ msgstr "Тек уақыт белгілерін журналдау"
 
 #: thunar/thunar-enum-types.c:911
 msgid "Standalone"
-msgstr "Дара"
+msgstr "Дербес"
 
 #: thunar/thunar-enum-types.c:912
 msgid "Embedded"
@@ -1592,74 +1593,79 @@ msgstr "Ендірілген"
 msgid "Only for local files"
 msgstr "Тек жергілікті файлдар үшін"
 
-#: thunar/thunar-enum-types.c:1056 thunar/thunar-preferences-dialog.c:1036
-#: thunar/thunar-preferences-dialog.c:1076
+#: thunar/thunar-enum-types.c:1056 thunar/thunar-enum-types.c:1082
+#: thunar/thunar-preferences-dialog.c:1069
+#: thunar/thunar-preferences-dialog.c:1109
 msgid "Disabled"
 msgstr "Сөндірулі"
 
 #: thunar/thunar-enum-types.c:1057
 msgid "File Manager → Terminal"
-msgstr "Файлдар басқарушысы → Терминал"
+msgstr "Файл басқарушысы → Терминал"
 
 #: thunar/thunar-enum-types.c:1058
 msgid "Terminal → File Manager"
-msgstr "Терминал → Файлдар басқарушысы"
+msgstr "Терминал → Файл басқарушысы"
 
 #: thunar/thunar-enum-types.c:1059
 msgid "Both Ways"
 msgstr "Екі жақты"
 
-#: thunar/thunar-file.c:1116 thunar/thunar-gio-extensions.c:572
+#: thunar/thunar-enum-types.c:1083
+msgid "On Hover"
+msgstr "Курсорды апарғанда"
+
+#: thunar/thunar-file.c:1104 thunar/thunar-gio-extensions.c:572
 #: thunar/thunar-shortcuts-model.c:1069
 msgid "File System"
 msgstr "Файлдық жүйе"
 
-#: thunar/thunar-file.c:1590
+#: thunar/thunar-file.c:1578
 msgid "The root folder has no parent"
 msgstr "Түбірлік буманың аталық бумасы жоқ"
 
-#: thunar/thunar-file.c:1688
+#: thunar/thunar-file.c:1676
 #, c-format
 msgid "Failed to parse the desktop file: %s"
-msgstr "desktop файлын өңдеу қатемен аяқталды: %s"
+msgstr ".desktop файлын талдау сәтсіз аяқталды: %s"
 
 #. if the .desktop file is not secure, ask user what to do
-#: thunar/thunar-file.c:1701
+#: thunar/thunar-file.c:1689
 msgid "Untrusted application launcher"
-msgstr "Сенімсіз қолданба жөнелткіші"
+msgstr "Сенімсіз қолданба іске қосқышы"
 
-#: thunar/thunar-file.c:1732
+#: thunar/thunar-file.c:1720
 msgid "No Exec field specified"
 msgstr "Exec өрісі көрсетілмеген"
 
 #. if the .desktop file is not secure, ask user what to do
-#: thunar/thunar-file.c:1741
+#: thunar/thunar-file.c:1729
 msgid "Untrusted link launcher"
-msgstr "Сенімсіз сілтеме жөнелткіші"
+msgstr "Сенімсіз сілтеме іске қосқышы"
 
-#: thunar/thunar-file.c:1757
+#: thunar/thunar-file.c:1745
 msgid "No URL field specified"
 msgstr "URL өрісі көрсетілмеген"
 
-#: thunar/thunar-file.c:1762
+#: thunar/thunar-file.c:1750
 msgid "Invalid desktop file"
 msgstr "Қате desktop файлы"
 
-#: thunar/thunar-file.c:2619 thunar/thunar-util.c:1473
+#: thunar/thunar-file.c:2607 thunar/thunar-util.c:1541
 msgid "broken link"
-msgstr "қате сілтеме"
+msgstr "Үзілген сілтеме"
 
-#: thunar/thunar-file.c:2626
+#: thunar/thunar-file.c:2614
 #, c-format
 msgid "%s (link to %s)"
 msgstr "%s (%s адресіне сілтеме)"
 
-#: thunar/thunar-file.c:2628
+#: thunar/thunar-file.c:2616
 #, c-format
 msgid "%s (link)"
 msgstr "%s (сілтеме)"
 
-#: thunar/thunar-file.c:2637
+#: thunar/thunar-file.c:2625
 #, c-format
 msgid "%s (mount point)"
 msgstr "%s (тіркеу нүктесі)"
@@ -1708,7 +1714,7 @@ msgstr "Ауыстырмалы жетек"
 
 #: thunar/thunar-gio-extensions.c:98
 msgid "Flash Drive"
-msgstr "Флеш дискі"
+msgstr "Флеш-жинақтауыш"
 
 #: thunar/thunar-gio-extensions.c:99
 msgid "Floppy"
@@ -1740,25 +1746,25 @@ msgstr "Телефон"
 msgid "%s on %s"
 msgstr "%s, орналасқан жері %s"
 
-#: thunar/thunar-gio-extensions.c:854
+#: thunar/thunar-gio-extensions.c:853
 #, c-format
 msgid "%s used (%.0f%%)  |  %s free (%.0f%%)"
 msgstr "%s қолданылуда (%.0f%%)  |  %s бос (%.0f%%)"
 
-#: thunar/thunar-history.c:307
+#: thunar/thunar-history.c:306
 msgid "The item will be removed from the history"
-msgstr "Бұл нәрсе тарихтан өшіріледі"
+msgstr "Бұл элемент тарихтан өшіріледі"
 
-#: thunar/thunar-history.c:318
+#: thunar/thunar-history.c:317
 #, c-format
 msgid "Could not find \"%s\""
 msgstr "\"%s\" табу мүмкін емес"
 
-#: thunar/thunar-icon-view.c:178
+#: thunar/thunar-icon-view.c:182
 msgid "Icon based directory listing"
 msgstr "Таңбашалар түріндегі бумалар көрінісі"
 
-#: thunar/thunar-icon-view.c:179
+#: thunar/thunar-icon-view.c:183
 msgid "Icon view"
 msgstr "Таңбашалар көрінісі"
 
@@ -1767,58 +1773,58 @@ msgstr "Таңбашалар көрінісі"
 msgid "Error removing file: %s"
 msgstr "Файлды өшіру қатесі: %s"
 
-#: thunar/thunar-io-jobs.c:269 thunar/thunar-io-jobs.c:452
+#: thunar/thunar-io-jobs.c:269 thunar/thunar-io-jobs.c:451
 #, c-format
 msgid "The file \"%s\" already exists"
-msgstr "\"%s\"  файлы бар болып тұр"
+msgstr "«%s» файлы бар"
 
 #: thunar/thunar-io-jobs.c:292
 #, c-format
 msgid "Failed to create empty file \"%s\": %s"
 msgstr "\"%s\" бос файлын құру сәтсіз аяқталды: %s"
 
-#: thunar/thunar-io-jobs.c:475
+#: thunar/thunar-io-jobs.c:474
 #, c-format
 msgid "Failed to create directory \"%s\": %s"
 msgstr "\"%s\" бумасын жасау сәтсіз аяқталды: %s"
 
 #. tell the user that we're preparing to unlink the files
-#: thunar/thunar-io-jobs.c:562
+#: thunar/thunar-io-jobs.c:560
 msgid "Preparing..."
-msgstr "Дайындау..."
+msgstr "Дайындалуда..."
 
-#: thunar/thunar-io-jobs.c:608
+#: thunar/thunar-io-jobs.c:606
 #, c-format
 msgid "You do not have permission to delete the file \"%s\""
-msgstr "Сізде \"%s\" файлын өшіру рұқсатыңыз жоқ"
+msgstr "«%s» файлын өшіруге рұқсатыңыз жоқ"
 
-#: thunar/thunar-io-jobs.c:696
+#: thunar/thunar-io-jobs.c:694
 #, c-format
 msgid "Could not delete file \"%s\": %s"
-msgstr "\"%s\" файлын өшіру қатесі: %s"
+msgstr "«%s» файлын өшіру мүмкін болмады: %s"
 
 #. generate a useful error message
-#: thunar/thunar-io-jobs.c:1190
+#: thunar/thunar-io-jobs.c:1188
 #, c-format
 msgid "Failed to change the owner of \"%s\": %s"
-msgstr "\"%s\" файл иесін өзгерту сәтсіз аяқталды: %s"
+msgstr "«%s» файлының иесін өзгерту сәтсіз аяқталды: %s"
 
-#: thunar/thunar-io-jobs.c:1191
+#: thunar/thunar-io-jobs.c:1189
 #, c-format
 msgid "Failed to change the group of \"%s\": %s"
-msgstr "\"%s\" файл тобын өзгерту сәтсіз аяқталды: %s"
+msgstr "«%s» файлының тобын өзгерту сәтсіз аяқталды: %s"
 
-#: thunar/thunar-io-jobs.c:1344
+#: thunar/thunar-io-jobs.c:1342
 #, c-format
 msgid "Failed to change the permissions of \"%s\": %s"
-msgstr "\"%s\" рұқсат рұқсаттарын өзгерту сәтсіз аяқталды: %s"
+msgstr "«%s» рұқсаттарын өзгерту сәтсіз аяқталды: %s"
 
-#: thunar/thunar-io-jobs.c:2234
+#: thunar/thunar-io-jobs.c:2280
 #, c-format
 msgid "Selection: %s"
 msgstr "Таңдалған: %s"
 
-#: thunar/thunar-io-jobs.c:2250
+#: thunar/thunar-io-jobs.c:2296
 #, c-format
 msgid "Free space: %s"
 msgstr "Бос орын: %s"
@@ -1835,46 +1841,46 @@ msgstr "%s (көшірме %u)%s"
 msgid "%s (copy %u)"
 msgstr "%s (көшірме %u)"
 
-#: thunar/thunar-job.c:847
+#: thunar/thunar-job.c:845
 #, c-format
 msgid ""
 "The file \"%s\" (%s) already exists. Would you like to replace it?\n"
 "\n"
 "If you replace an existing file, its contents will be overwritten."
-msgstr "\"%s\" (%s) файлы бар болып тұр. Оны алмастыруды қалайсыз ба?\n\nАлмастыруды қаласаңыз, ескі файл жоғалады."
+msgstr "«%s» (%s) файлы бар. Оны алмастыру керек пе?\n\nФайлды алмастырсаңыз, оның бұрынғы мазмұнының үстінен жазылады."
 
-#: thunar/thunar-job.c:852
+#: thunar/thunar-job.c:850
 #, c-format
 msgid ""
 "The file \"%s\" already exists. Would you like to replace it?\n"
 "\n"
 "If you replace an existing file, its contents will be overwritten."
-msgstr "\"%s\" файлы бар болып тұр. Оны алмастыруды қалайсыз ба?\n\nАлмастыруды қаласаңыз, ескі файл жоғалады."
+msgstr "«%s» файлы бар. Оны алмастыру керек пе?\n\nФайлды алмастырсаңыз, оның бұрынғы мазмұнының үстінен жазылады."
 
-#: thunar/thunar-job.c:938
+#: thunar/thunar-job.c:936
 msgid "Do you want to overwrite it?"
-msgstr "Оны үстінен жазуды қалайсыз ба?"
+msgstr "Үстінен жазу керек пе?"
 
-#: thunar/thunar-job.c:995
+#: thunar/thunar-job.c:993
 msgid "Do you want to permanently delete it?"
-msgstr "Оны толығымен өшіруді шынымен қалайсыз ба?"
+msgstr "Оны толығымен өшіру керек пе?"
 
-#: thunar/thunar-job.c:1049
+#: thunar/thunar-job.c:1047
 msgid "Do you want to create it?"
-msgstr "Оны жасауды қалайсыз ба?"
+msgstr "Оны жасау керек пе?"
 
-#: thunar/thunar-job.c:1168
+#: thunar/thunar-job.c:1166
 msgid "Do you want to skip it?"
-msgstr "Оны аттап кетуді қалайсыз ба?"
+msgstr "Оны аттап кету керек пе?"
 
-#: thunar/thunar-job.c:1217
+#: thunar/thunar-job.c:1215
 msgid ""
 "There is not enough space on the destination. Try to remove files to make "
 "space."
 msgstr "Мақсат бумасында бос орын жеткіліксіз. Орынды босату үшін файлдарды өшіріп көріңіз."
 
-#: thunar/thunar-job-operation.c:791 thunar/thunar-size-label.c:484
-#: thunar/thunar-util.c:1348
+#: thunar/thunar-job-operation.c:791 thunar/thunar-size-label.c:480
+#: thunar/thunar-util.c:1416
 #, c-format
 msgid "%d file"
 msgid_plural "%d files"
@@ -1889,25 +1895,25 @@ msgstr "Болдырмауға болатын әрекет әлі орындал
 
 #: thunar/thunar-job-operation-history.c:325
 msgid "There is no operation to undo"
-msgstr "Болдырмау үшін әрекеттер жоқ"
+msgstr "Болдырмауға болатын операциялар жоқ"
 
 #: thunar/thunar-job-operation-history.c:341
 msgid ""
 "The operation you are trying to undo does not have any files associated with"
 " it, and thus cannot be undone."
-msgstr "Болдырмау үшін таңдалған әрекетте онымен байланыстырылған файлдар жоқ, сондықтан оны болдырмау мүмкін емес."
+msgstr "Таңдалған операцияға ешбір файл қатысты емес, сондықтан оны болдырмау мүмкін емес."
 
 #: thunar/thunar-job-operation-history.c:343
 #, c-format
 msgid "%s operation cannot be undone"
-msgstr "%s әрекетті болдырмау мүмкін емес"
+msgstr "«%s» операциясын болдырмау мүмкін емес"
 
 #. one indexed for the dialog
 #: thunar/thunar-job-operation-history.c:355
 msgid ""
 "The following files were overwritten in the operation you are trying to undo"
 " and cannot be restored:\n"
-msgstr "Сіз болдырмауды таңдаған әрекетте келесі файлдар үстінен жазылды және оларды қалпына келтіру мүмкін емес:\n"
+msgstr "Болдырмағыңыз келген операция кезінде келесі файлдардың үстінен жазылғандықтан, оларды қалпына келтіру мүмкін емес:\n"
 
 #: thunar/thunar-job-operation-history.c:367
 #, c-format
@@ -1931,19 +1937,19 @@ msgstr "Қайталау үшін әрекеттер жоқ"
 msgid ""
 "The operation you are trying to redo does not have any files associated with"
 " it, and thus cannot be redone."
-msgstr "Қайталау үшін таңдалған әрекетте онымен байланыстырылған файлдар жоқ, сондықтан оны қайталау мүмкін емес."
+msgstr "Таңдалған операцияға ешбір файл қатысты емес, сондықтан оны қайталау мүмкін емес."
 
 #: thunar/thunar-job-operation-history.c:439
 #, c-format
 msgid "%s operation cannot be redone"
-msgstr "%s әрекетті қайталау мүмкін емес"
+msgstr "«%s» операциясын қайталау мүмкін емес"
 
 #. one indexed for the dialog
 #: thunar/thunar-job-operation-history.c:451
 msgid ""
 "The following files were overwritten in the operation you are trying to redo"
 " and cannot be restored:\n"
-msgstr "Сіз қайталауды таңдаған әрекетте келесі файлдар үстінен жазылды және оларды қалпына келтіру мүмкін емес:\n"
+msgstr "Қайталағыңыз келген операция кезінде келесі файлдардың үстінен жазылғандықтан, оларды қалпына келтіру мүмкін емес:\n"
 
 #: thunar/thunar-job-operation-history.c:463
 #, c-format
@@ -1959,9 +1965,9 @@ msgstr "'%s' әрекетін қайталау сәтсіз аяқталды"
 #: thunar/thunar-job-operation-history.c:565
 #, c-format
 msgid "Undo the latest '%s' operation (%s)"
-msgstr "Соңғы '%s' әрекетті болдырмау (%s)"
+msgstr "Соңғы «%s» операциясын болдырмау (%s)"
 
-#: thunar/thunar-job-operation-history.c:570 thunar/thunar-window.c:676
+#: thunar/thunar-job-operation-history.c:570 thunar/thunar-window.c:680
 msgid "Undo the latest operation"
 msgstr "Соңғы әрекетті болдырмау"
 
@@ -1969,15 +1975,15 @@ msgstr "Соңғы әрекетті болдырмау"
 #: thunar/thunar-job-operation-history.c:590
 #, c-format
 msgid "Redo the latest '%s' operation (%s)"
-msgstr "Соңғы '%s' әрекетті қайталау (%s)"
+msgstr "Соңғы «%s» операциясын қайталау (%s)"
 
-#: thunar/thunar-job-operation-history.c:595 thunar/thunar-window.c:677
+#: thunar/thunar-job-operation-history.c:595 thunar/thunar-window.c:681
 msgid "Redo the latest operation"
 msgstr "Соңғы әрекетті қайталау"
 
 #: thunar/thunar-location-entry.c:364
 msgid "File does not exist"
-msgstr "Файл жоқ болып тұр"
+msgstr "Файл жоқ"
 
 #: thunar/thunar-notify.c:181
 msgid "Undo performed"
@@ -1986,7 +1992,7 @@ msgstr "Болдырмау орындалды"
 #: thunar/thunar-notify.c:182
 #, c-format
 msgid "%s operation was undone"
-msgstr "%s әрекетті болдырмадық"
+msgstr "«%s» операциясы кері қайтарылды"
 
 #: thunar/thunar-notify.c:187
 msgid "Redo performed"
@@ -1995,18 +2001,18 @@ msgstr "Қайталау орындалды"
 #: thunar/thunar-notify.c:188
 #, c-format
 msgid "%s operation was redone"
-msgstr "%s әрекетті қайталадық"
+msgstr "«%s» операциясы қайталанды"
 
 #: thunar/thunar-notify.c:264
 msgid "Unmounting device"
-msgstr "Құрылғыны тіркеуден босату"
+msgstr "Құрылғы тіркеуден шығарылуда"
 
 #: thunar/thunar-notify.c:265
 #, c-format
 msgid ""
 "The device \"%s\" is being unmounted by the system. Please do not remove the"
 " media or disconnect the drive"
-msgstr "\"%s\" құрылғысы жүйеңіздегі тіркеуден босатылуда. Дискті не тасушыны қазір алмаңыз"
+msgstr "Жүйе «%s» құрылғысын тіркеуден шығарып жатыр. Тасымалдағышты шығармаңыз және жетекті ажыратпаңыз"
 
 #: thunar/thunar-notify.c:272 thunar/thunar-notify.c:312
 msgid "Writing data to device"
@@ -2017,7 +2023,7 @@ msgstr "Құрылғыға ақпаратты жазу"
 msgid ""
 "There is data that needs to be written to the device \"%s\" before it can be"
 " removed. Please do not remove the media or disconnect the drive"
-msgstr "\"%s\" құрылғысын шығармас бұрын оған жазылу керек ақпарат бар. Дискті не тасушыны қазір алмаңыз"
+msgstr "«%s» құрылғысын шығармас бұрын оған деректер жазылуы керек. Тасымалдағышты шығармаңыз және жетекті ажыратпаңыз"
 
 #: thunar/thunar-notify.c:305
 msgid "Ejecting device"
@@ -2038,7 +2044,7 @@ msgstr "_Жабу"
 
 #. add the "Help" button
 #: thunar/thunar-order-editor.c:139 thunar/thunar-preferences-dialog.c:279
-#: thunar/thunar-properties-dialog.c:344 thunar/thunar-window.c:730
+#: thunar/thunar-properties-dialog.c:344 thunar/thunar-window.c:734
 msgid "_Help"
 msgstr "Кө_мек"
 
@@ -2048,14 +2054,14 @@ msgstr "Таңбаша өлшемі"
 
 #: thunar/thunar-path-entry.c:243
 msgid "The icon size for the path entry"
-msgstr "Жол үшін таңбашалар өлшемі"
+msgstr "Жолды енгізу өрісіндегі таңбашаның өлшемі"
 
-#: thunar/thunar-path-entry.c:1494
+#: thunar/thunar-path-entry.c:1489
 msgid "Stop Search"
 msgstr "Іздеуді тоқтату"
 
 #. add a tooltip
-#: thunar/thunar-path-entry.c:1497
+#: thunar/thunar-path-entry.c:1492
 msgid ""
 "Search is in progress...\n"
 "Press the cancel button or the Escape key to stop."
@@ -2067,7 +2073,7 @@ msgstr "Иесі:"
 
 #: thunar/thunar-permissions-chooser.c:249
 msgid "_Access:"
-msgstr "Қа_тынау:"
+msgstr "Рұ_қсат:"
 
 #: thunar/thunar-permissions-chooser.c:277
 msgid "Gro_up:"
@@ -2075,7 +2081,7 @@ msgstr "То_бы:"
 
 #: thunar/thunar-permissions-chooser.c:299
 msgid "Acc_ess:"
-msgstr "Қат_ынау:"
+msgstr "Рұқ_сат:"
 
 #: thunar/thunar-permissions-chooser.c:327
 msgid "Others"
@@ -2083,7 +2089,7 @@ msgstr "Басқалар"
 
 #: thunar/thunar-permissions-chooser.c:335
 msgid "Acce_ss:"
-msgstr "Қа_тынау:"
+msgstr "Рұ_қсат:"
 
 #: thunar/thunar-permissions-chooser.c:363
 msgid "Program:"
@@ -2094,16 +2100,16 @@ msgid "Allow this file to _run as a program"
 msgstr "Бұл файлға бағда_рлама ретінде орындалуға рұқсат ету"
 
 #: thunar/thunar-permissions-chooser.c:397
-#: thunar/thunar-preferences-dialog.c:1469
+#: thunar/thunar-preferences-dialog.c:1502
 msgid ""
 "Allowing untrusted programs to run presents a security risk to your system."
-msgstr "Сенімсіз бағдарламаларға орындалуды рұқсат ету жүйеңізге қауіпсіздік тәуекелін туғызады."
+msgstr "Сенімсіз бағдарламаларды іске қосуға рұқсат беру жүйеңізге қауіп төндіреді."
 
 #: thunar/thunar-permissions-chooser.c:415
 msgid ""
 "The folder permissions are inconsistent, you may not be able to work with "
 "files in this folder."
-msgstr "Бума рұқсаттары Тұрақсыз, бұл бумадағы файлдармен жұмыс істей алмауыңыз мүмкін."
+msgstr "Бума рұқсаттары бір-біріне қайшы келеді. Осы бумадағы файлдармен жұмыс істей алмауыңыз мүмкін."
 
 #: thunar/thunar-permissions-chooser.c:431
 msgid "Correct _folder permissions..."
@@ -2111,7 +2117,7 @@ msgstr "Бума рұқ_саттарын түзету..."
 
 #: thunar/thunar-permissions-chooser.c:432
 msgid "Click here to automatically fix the folder permissions."
-msgstr "Бума рұқсаттарын автотүзету үшін осында шертіңіз."
+msgstr "Бума рұқсаттарын автоматты түрде түзету үшін осында шертіңіз."
 
 #: thunar/thunar-permissions-chooser.c:445
 msgid "Please wait..."
@@ -2119,83 +2125,83 @@ msgstr "Күте тұрыңыз..."
 
 #: thunar/thunar-permissions-chooser.c:452
 msgid "Stop applying permissions recursively."
-msgstr "Рұқсаттарды рекурсивті іске асыруды тоқтату."
+msgstr "Рұқсаттарды рекурсивті түрде қолдануды тоқтату."
 
 #. allocate the question dialog
-#: thunar/thunar-permissions-chooser.c:565
+#: thunar/thunar-permissions-chooser.c:564
 msgid "Question"
 msgstr "Сұрақ"
 
-#: thunar/thunar-permissions-chooser.c:589
+#: thunar/thunar-permissions-chooser.c:588
 msgid "Apply recursively?"
 msgstr "Рекурсивті қолдану керек пе?"
 
-#: thunar/thunar-permissions-chooser.c:595
+#: thunar/thunar-permissions-chooser.c:594
 msgid ""
 "Do you want to apply your changes recursively to\n"
 "all files and subfolders below the selected folder?"
-msgstr "Өзгертулерді ерекшеленген бума ішіндегі барлық бумалар\nмен файлдарға рекурсивті қолдануды шынымен қалайсыз ба?"
+msgstr "Өзгерістерді таңдалған бумадағы барлық файл мен\nішкі бумаға рекурсивті түрде қолдану керек пе?"
 
-#: thunar/thunar-permissions-chooser.c:601
+#: thunar/thunar-permissions-chooser.c:600
 msgid ""
 "If you select this option your choice will be remembered and you won't be "
 "asked again. You can use the preferences dialog to alter your choice "
 "afterwards."
 msgstr "Осы опцияны белгілесеңіз, сіздің таңдауыңыз сақталады және келесіде сұралмайды. Кейін оны баптаулар сұхбат терезесінде өзгерте аласыз."
 
-#: thunar/thunar-permissions-chooser.c:969
+#: thunar/thunar-permissions-chooser.c:968
 msgid "Mixed file owners"
-msgstr "Файлдар иелері аралас"
+msgstr "Файлдардың иелері әртүрлі"
 
-#: thunar/thunar-permissions-chooser.c:969
+#: thunar/thunar-permissions-chooser.c:968
 msgid "Unknown file owner"
 msgstr "Файлдың иесі белгісіз"
 
-#: thunar/thunar-permissions-chooser.c:1049 thunar/thunar-uca-editor.c:429
-#: thunar/thunar-uca-editor.c:641
+#: thunar/thunar-permissions-chooser.c:1048 thunar/thunar-uca-editor.c:435
+#: thunar/thunar-uca-editor.c:663
 msgid "None"
 msgstr "Жоқ"
 
 #. 0000
-#: thunar/thunar-permissions-chooser.c:1050
+#: thunar/thunar-permissions-chooser.c:1049
 msgid "Write only"
 msgstr "Тек жазу"
 
 #. 0002
-#: thunar/thunar-permissions-chooser.c:1051
+#: thunar/thunar-permissions-chooser.c:1050
 msgid "Read only"
 msgstr "Тек оқу"
 
 #. 0004
-#: thunar/thunar-permissions-chooser.c:1052
+#: thunar/thunar-permissions-chooser.c:1051
 msgid "Read & Write"
 msgstr "Оқу мен жазу"
 
-#: thunar/thunar-permissions-chooser.c:1054
+#: thunar/thunar-permissions-chooser.c:1053
 msgid "Varying (no change)"
 msgstr "Түрлі (өзгеріссіз)"
 
-#: thunar/thunar-permissions-chooser.c:1181
+#: thunar/thunar-permissions-chooser.c:1180
 msgid "Correct folder permissions automatically?"
-msgstr "Бума рұқсаттарын автодұрыстау керек пе?"
+msgstr "Бума рұқсаттарын автоматты түрде түзету керек пе?"
 
-#: thunar/thunar-permissions-chooser.c:1182
+#: thunar/thunar-permissions-chooser.c:1181
 msgid "Folder permissions"
 msgstr "Бума рұқсаттары"
 
-#: thunar/thunar-permissions-chooser.c:1184
+#: thunar/thunar-permissions-chooser.c:1183
 msgid "Correct _folder permissions"
-msgstr "Бума рұқсат_тарын автодұрыстау"
+msgstr "Бума рұқсат_тарын автоматты түрде түзету"
 
-#: thunar/thunar-permissions-chooser.c:1186
+#: thunar/thunar-permissions-chooser.c:1185
 msgid ""
 "The folder permissions will be reset to a consistent state. Only users "
 "allowed to read the contents of this folder will be allowed to enter the "
 "folder afterwards."
-msgstr "Бума рұқсаттары автотүзетіледі. Оны кем дегенде оқу рұқсаты бар пайдаланушылар ғана аша алады."
+msgstr "Бума рұқсаттары бір-біріне қайшы келмейтін бастапқы күйге келтіріледі. Бұдан кейін бумаға оның мазмұнын оқуға рұқсаты бар пайдаланушылар ғана кіре алады."
 
 #. popup the error message dialog
-#: thunar/thunar-permissions-chooser.c:1301
+#: thunar/thunar-permissions-chooser.c:1299
 msgid "Error while changing file permissions"
 msgstr "Файл рұқсаттарын өзгерту кезінде қате орын алды"
 
@@ -2214,13 +2220,13 @@ msgstr "Терезе баптаулары"
 
 #: thunar/thunar-preferences-dialog.c:323
 msgid "Use custom window decorations (only applied to new windows)"
-msgstr "Таңдауыңызша терезелер безендіруін қолдану (тек жаңа терезелер үшін іске асады)"
+msgstr "Терезелердің пайдаланушылық безендіруін қолдану (тек жаңа терезелерге қолданылады)"
 
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
 "ones. - Only applied to new Thunar windows"
-msgstr "Глобалды, сервер жақтағы безендірудің орнына таңдауыңызша, клиент жақтағы терезелер безендіруін қолдану. Тек жаңа Thunar терезелері үшін іске асырылады"
+msgstr "Сервердің барлық терезеге ортақ безендіруінің орнына клиенттің пайдаланушылық безендіруін қолдану. Тек Thunar-дың жаңа терезелеріне қолданылады."
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2236,15 +2242,15 @@ msgstr "Көрініс баптаулары"
 
 #: thunar/thunar-preferences-dialog.c:362
 msgid "View _new folders using:"
-msgstr "Жаңа б_умаларды қалайша көрсету:"
+msgstr "Жаңа б_умаларды көрсету тәсілі:"
 
 #: thunar/thunar-preferences-dialog.c:368
-#: thunar/thunar-preferences-dialog.c:524
+#: thunar/thunar-preferences-dialog.c:557
 msgid "Icon View"
 msgstr "Таңбашалар көрінісі"
 
 #: thunar/thunar-preferences-dialog.c:369
-#: thunar/thunar-preferences-dialog.c:1569
+#: thunar/thunar-preferences-dialog.c:1602
 msgid "List View"
 msgstr "Тізім көрінісі"
 
@@ -2254,7 +2260,7 @@ msgstr "Ықшам көрінісі"
 
 #: thunar/thunar-preferences-dialog.c:371
 msgid "Last Active View"
-msgstr "Соңғы белсенді көрінісі"
+msgstr "Соңғы белсенді көрініс"
 
 #: thunar/thunar-preferences-dialog.c:387
 msgid "_Remember view settings for each folder"
@@ -2264,11 +2270,11 @@ msgstr "Әр бума үшін көрініс баптауларын есте с
 msgid ""
 "Select this option to remember view type, zoom level and sort settings "
 "individually for each folder"
-msgstr "Әр бума үшін жеке-жеке көрініс түрі, масштабы және сұрыптау баптауларын есте сақтау үшін бұл опцияны таңдаңыз"
+msgstr "Әр бума үшін көрініс түрін, масштаб деңгейін және сұрыптау баптауларын бөлек есте сақтау үшін осы опцияны таңдаңыз"
 
 #: thunar/thunar-preferences-dialog.c:402
 msgid "gvfs metadata support is required"
-msgstr "gvfs метадеректер қолдауы керек"
+msgstr "gvfs метадеректерді қолдауы қажет"
 
 #: thunar/thunar-preferences-dialog.c:408
 msgid "Show file size in binary format"
@@ -2289,91 +2295,102 @@ msgid ""
 "when zooming in."
 msgstr "Масштабтау кезінде таңбашалармен бірге файл атауларының қаріп өлшемін де үлкейту үшін осы опцияны таңдаңыз."
 
-#: thunar/thunar-preferences-dialog.c:437
+#: thunar/thunar-preferences-dialog.c:436
+msgid "Item selection via Checkbox:"
+msgstr "Элементтерді құсбелгі арқылы таңдау:"
+
+#: thunar/thunar-preferences-dialog.c:438
+msgid ""
+"- Disabled: Do not show item selection checkboxes at all\n"
+"- On Hover: Only show item selection boxes on mouse hover\n"
+"- Always: Always show icon selection checkboxes"
+msgstr "- Сөндірулі: элементтерді таңдау құсбелгілерін мүлдем көрсетпеу\n- Курсорды апарғанда: таңдау құсбелгілерін элементке курсорды апарғанда ғана көрсету\n- Әрқашан: таңбашаларды таңдау құсбелгілерін әрқашан көрсету"
+
+#: thunar/thunar-preferences-dialog.c:470
 msgid "Thumbnails"
-msgstr "Кіші көріністер"
+msgstr "Нобайлар"
 
-#: thunar/thunar-preferences-dialog.c:453
+#: thunar/thunar-preferences-dialog.c:486
 msgid "Show thumbnails:"
-msgstr "Үлгілерін көрсету:"
+msgstr "Нобайларды көрсету:"
 
-#: thunar/thunar-preferences-dialog.c:460
-#: thunar/thunar-preferences-dialog.c:1255
-#: thunar/thunar-preferences-dialog.c:1365
+#: thunar/thunar-preferences-dialog.c:493
+#: thunar/thunar-preferences-dialog.c:1288
+#: thunar/thunar-preferences-dialog.c:1398
 msgid "Local Files Only"
 msgstr "Тек жергілікті файлдар"
 
-#: thunar/thunar-preferences-dialog.c:479
+#: thunar/thunar-preferences-dialog.c:512
 msgid "Only show thumbnails for files smaller than:"
-msgstr "Тек келесі өлшемнен кіші ғана файлдар үшін кіші көріністерді көрсету:"
+msgstr "Нобайларды өлшемі мына мәннен кіші файлдар үшін ғана көрсету:"
 
-#: thunar/thunar-preferences-dialog.c:485
+#: thunar/thunar-preferences-dialog.c:518
 msgid "512KiB"
-msgstr "512КиБ"
+msgstr "512 КиБ"
 
-#: thunar/thunar-preferences-dialog.c:486
+#: thunar/thunar-preferences-dialog.c:519
 msgid "1MiB"
-msgstr "1МиБ"
+msgstr "1 МиБ"
 
-#: thunar/thunar-preferences-dialog.c:487
+#: thunar/thunar-preferences-dialog.c:520
 msgid "10MiB"
-msgstr "10МиБ"
+msgstr "10 МиБ"
 
-#: thunar/thunar-preferences-dialog.c:488
+#: thunar/thunar-preferences-dialog.c:521
 msgid "100MiB"
-msgstr "100МиБ"
+msgstr "100 МиБ"
 
-#: thunar/thunar-preferences-dialog.c:489
+#: thunar/thunar-preferences-dialog.c:522
 msgid "1GiB"
-msgstr "1ГиБ"
+msgstr "1 ГиБ"
 
-#: thunar/thunar-preferences-dialog.c:490
+#: thunar/thunar-preferences-dialog.c:523
 msgid "10GiB"
-msgstr "10ГиБ"
+msgstr "10 ГиБ"
 
-#: thunar/thunar-preferences-dialog.c:491
+#: thunar/thunar-preferences-dialog.c:524
 msgid "Unlimited"
 msgstr "Шектелмеген"
 
-#: thunar/thunar-preferences-dialog.c:509
+#: thunar/thunar-preferences-dialog.c:542
 msgid "Draw frames around thumbnails"
-msgstr "Кіші көріністерде шекараны салу"
+msgstr "Нобайларға жиек салу"
 
-#: thunar/thunar-preferences-dialog.c:515
+#: thunar/thunar-preferences-dialog.c:548
 msgid "Select this option to draw black frames around thumbnails."
-msgstr "Кіші көріністерде шекараны салу үшін бұл опцияны таңдаңыз."
+msgstr "Нобайларға жиек салу үшін осы опцияны таңдаңыз."
 
-#: thunar/thunar-preferences-dialog.c:540
+#: thunar/thunar-preferences-dialog.c:573
 msgid "_Text beside icons"
 msgstr "Мә_тін таңбашалардың қасында"
 
-#: thunar/thunar-preferences-dialog.c:546
+#: thunar/thunar-preferences-dialog.c:579
 msgid ""
 "Select this option to place the icon captions for items beside the icon "
 "rather than below the icon."
 msgstr "Бұл опцияны таңдасаңыз, мәтін таңбашалардың астында емес, қасында тұрады."
 
-#: thunar/thunar-preferences-dialog.c:556
+#: thunar/thunar-preferences-dialog.c:589
 msgid "Date"
-msgstr "Уақыты"
+msgstr "Күн"
 
-#: thunar/thunar-preferences-dialog.c:569
+#: thunar/thunar-preferences-dialog.c:602
 #: plugins/thunar-sbr/thunar-sbr-date-renamer.c:219
 msgid "_Format:"
 msgstr "Пі_шімі:"
 
 #. TRANSLATORS: custom date format
-#: thunar/thunar-preferences-dialog.c:582
+#: thunar/thunar-preferences-dialog.c:615
 msgid "Custom"
-msgstr "Таңдауыңызша"
+msgstr "Пайдаланушылық"
 
-#: thunar/thunar-preferences-dialog.c:583
+#: thunar/thunar-preferences-dialog.c:616
 msgid "Today / Custom"
-msgstr "Бүгін / Таңдауыңызша"
+msgstr "Бүгін / Пайдаланушылық"
 
 #. TRANSLATORS: Please do not translate the first column (specifiers),
 #. 'strftime' and of course '\n'
-#: thunar/thunar-preferences-dialog.c:600
+#: thunar/thunar-preferences-dialog.c:633
 msgid ""
 "Custom date format to apply.\n"
 "\n"
@@ -2386,207 +2403,207 @@ msgid ""
 "%S second\n"
 "\n"
 "For a complete list, search 'Glib.DateTime.format'."
-msgstr "Қолдану үшін таңдауыңызша күн пішімі.\n\nЖиі қолданылатын пішімдер:\n%d ай күні\n%m ай\n%Y жыл, ғасырмен қоса\n%H сағат\n%M минут\n%S секунд\n\nТолық тізімі үшін 'Glib.DateTime.format' іздеңіз."
+msgstr "Пайдаланушылық күн пішімін көрсетіңіз.\n\nЖиі қолданылатын белгілеулер:\n%d айдың күні\n%m ай\n%Y жыл (ғасырды қоса)\n%H сағат\n%M минут\n%S секунд\n\nТолық тізімді көру үшін «Glib.DateTime.format» деп іздеңіз."
 
 #. Side Pane
-#: thunar/thunar-preferences-dialog.c:622
+#: thunar/thunar-preferences-dialog.c:655
 msgid "Side Pane"
 msgstr "Бүйір панелі"
 
-#: thunar/thunar-preferences-dialog.c:632
+#: thunar/thunar-preferences-dialog.c:665
 msgid "Shortcuts Pane"
 msgstr "Жарлықтар панелі"
 
-#: thunar/thunar-preferences-dialog.c:648
+#: thunar/thunar-preferences-dialog.c:681
 msgid "_Icon Size:"
-msgstr "Б_елгішелер өлшемі:"
+msgstr "Таң_баша өлшемі:"
 
-#: thunar/thunar-preferences-dialog.c:654
-#: thunar/thunar-preferences-dialog.c:826
+#: thunar/thunar-preferences-dialog.c:687
+#: thunar/thunar-preferences-dialog.c:859
 msgid "16px"
 msgstr "16 пикс"
 
-#: thunar/thunar-preferences-dialog.c:655
-#: thunar/thunar-preferences-dialog.c:827
+#: thunar/thunar-preferences-dialog.c:688
+#: thunar/thunar-preferences-dialog.c:860
 msgid "24px"
 msgstr "24 пикс"
 
-#: thunar/thunar-preferences-dialog.c:656
-#: thunar/thunar-preferences-dialog.c:828
+#: thunar/thunar-preferences-dialog.c:689
+#: thunar/thunar-preferences-dialog.c:861
 msgid "32px"
 msgstr "32 пикс"
 
-#: thunar/thunar-preferences-dialog.c:657
-#: thunar/thunar-preferences-dialog.c:829
+#: thunar/thunar-preferences-dialog.c:690
+#: thunar/thunar-preferences-dialog.c:862
 msgid "48px"
 msgstr "48 пикс"
 
-#: thunar/thunar-preferences-dialog.c:658
-#: thunar/thunar-preferences-dialog.c:830
+#: thunar/thunar-preferences-dialog.c:691
+#: thunar/thunar-preferences-dialog.c:863
 msgid "64px"
 msgstr "64 пикс"
 
-#: thunar/thunar-preferences-dialog.c:659
-#: thunar/thunar-preferences-dialog.c:831
+#: thunar/thunar-preferences-dialog.c:692
+#: thunar/thunar-preferences-dialog.c:864
 msgid "96px"
 msgstr "96 пикс"
 
-#: thunar/thunar-preferences-dialog.c:660
-#: thunar/thunar-preferences-dialog.c:832
+#: thunar/thunar-preferences-dialog.c:693
+#: thunar/thunar-preferences-dialog.c:865
 msgid "128px"
 msgstr "128 пикс"
 
-#: thunar/thunar-preferences-dialog.c:661
-#: thunar/thunar-preferences-dialog.c:833
+#: thunar/thunar-preferences-dialog.c:694
+#: thunar/thunar-preferences-dialog.c:866
 msgid "160px"
 msgstr "160 пикс"
 
-#: thunar/thunar-preferences-dialog.c:662
-#: thunar/thunar-preferences-dialog.c:834
+#: thunar/thunar-preferences-dialog.c:695
+#: thunar/thunar-preferences-dialog.c:867
 msgid "192px"
 msgstr "192 пикс"
 
-#: thunar/thunar-preferences-dialog.c:663
-#: thunar/thunar-preferences-dialog.c:835
+#: thunar/thunar-preferences-dialog.c:696
+#: thunar/thunar-preferences-dialog.c:868
 msgid "256px"
 msgstr "256 пикс"
 
-#: thunar/thunar-preferences-dialog.c:664
-#: thunar/thunar-preferences-dialog.c:836
+#: thunar/thunar-preferences-dialog.c:697
+#: thunar/thunar-preferences-dialog.c:869
 msgid "512px"
-msgstr "512пикс"
+msgstr "512 пикс"
 
-#: thunar/thunar-preferences-dialog.c:665
-#: thunar/thunar-preferences-dialog.c:837
+#: thunar/thunar-preferences-dialog.c:698
+#: thunar/thunar-preferences-dialog.c:870
 msgid "1024px"
-msgstr "1024пикс"
+msgstr "1024 пикс"
 
-#: thunar/thunar-preferences-dialog.c:683
+#: thunar/thunar-preferences-dialog.c:716
 msgid "Show icon _emblems"
 msgstr "Таңбашалар _эмблемаларын көрсету"
 
-#: thunar/thunar-preferences-dialog.c:689
+#: thunar/thunar-preferences-dialog.c:722
 msgid ""
 "Select this option to display icon emblems in the shortcuts pane for all "
 "folders for which emblems have been defined in the folders properties "
 "dialog."
 msgstr "Бұл опцияны таңдасаңыз, бетбелгілер панеліндегі таңбашалар үшін эмблемалар көрсетіледі."
 
-#: thunar/thunar-preferences-dialog.c:698
+#: thunar/thunar-preferences-dialog.c:731
 msgid "Show disk space _usage bar"
-msgstr "Диск орн_ын қолдану жолағын көрсету"
+msgstr "Диск ор_нының пайдаланылу жолағын көрсету"
 
-#: thunar/thunar-preferences-dialog.c:711
+#: thunar/thunar-preferences-dialog.c:744
 msgid "Use warning color when used disk space exceeds:"
 msgstr "Пайдаланылған диск кеңістігі келесі мәннен асқанда ескерту түсін қолдану:"
 
-#: thunar/thunar-preferences-dialog.c:737
-#: thunar/thunar-preferences-dialog.c:783
+#: thunar/thunar-preferences-dialog.c:770
+#: thunar/thunar-preferences-dialog.c:816
 msgid "Set the value to 0 to disable progress bar color changing"
 msgstr "Үрдіс жолағының түсін өзгертуді сөндіру үшін мәнін 0 етіп орнатыңыз"
 
-#: thunar/thunar-preferences-dialog.c:757
+#: thunar/thunar-preferences-dialog.c:790
 msgid "Use error color when used disk space exceeds:"
 msgstr "Пайдаланылған диск кеңістігі келесі мәннен асқанда қате түсін қолдану:"
 
-#: thunar/thunar-preferences-dialog.c:805
+#: thunar/thunar-preferences-dialog.c:838
 msgid "Tree Pane"
 msgstr "Ағаш"
 
-#: thunar/thunar-preferences-dialog.c:821
+#: thunar/thunar-preferences-dialog.c:854
 msgid "Icon _Size:"
 msgstr "Таң_баша өлшемі:"
 
-#: thunar/thunar-preferences-dialog.c:855
+#: thunar/thunar-preferences-dialog.c:888
 msgid "Show icon e_mblems"
 msgstr "Таңбашалар э_мблемаларын көрсету"
 
-#: thunar/thunar-preferences-dialog.c:861
+#: thunar/thunar-preferences-dialog.c:894
 msgid ""
 "Select this option to display icon emblems in the tree pane for all folders "
 "for which emblems have been defined in the folders properties dialog."
 msgstr "Бұл опцияны таңдасаңыз, ағаш көрінісіндегі таңбашалар үшін эмблемалар көрсетіледі."
 
-#: thunar/thunar-preferences-dialog.c:871
+#: thunar/thunar-preferences-dialog.c:904
 msgid "Icon Style"
 msgstr "Таңбаша стилі"
 
-#: thunar/thunar-preferences-dialog.c:887
+#: thunar/thunar-preferences-dialog.c:920
 msgid "Use symbolic folder icons"
 msgstr "Символдық бума таңбашаларын қолдану"
 
-#: thunar/thunar-preferences-dialog.c:893
+#: thunar/thunar-preferences-dialog.c:926
 msgid ""
 "Select this option to use symbolic folder icons instead of regular ones."
 msgstr "Қалыпты таңбашалардың орнына символдық бума таңбашаларын қолдану үшін бұл опцияны таңдаңыз."
 
-#: thunar/thunar-preferences-dialog.c:902
+#: thunar/thunar-preferences-dialog.c:935
 msgid "Image Preview"
 msgstr "Суретті алдын ала қарау"
 
-#: thunar/thunar-preferences-dialog.c:918
+#: thunar/thunar-preferences-dialog.c:951
 msgid "Image Preview Mode:"
 msgstr "Суретті алдын ала қарау режимі:"
 
-#: thunar/thunar-preferences-dialog.c:920
+#: thunar/thunar-preferences-dialog.c:953
 msgid ""
 "- Standalone: Image Preview uses a separate pane\n"
 "- Embedded: Image Preview is embedded in the left sidepane\n"
-msgstr "- Дара: Суретті алдын ала қарау бөлек панельді қолданады\n- Ендірілген: Суреттің алдын ала қарауы сол жақ бүйір панеліне ендірілген\n"
+msgstr "- Дербес: суретті алдын ала қарау үшін бөлек панель қолданылады\n- Ендірілген: суретті алдын ала қарау аймағы сол жақ бүйірлік панельге ендіріледі\n"
 
 #. Behavior
-#: thunar/thunar-preferences-dialog.c:949
+#: thunar/thunar-preferences-dialog.c:982
 msgid "Behavior"
-msgstr "Мінез-құлығы"
+msgstr "Мінез-құлқы"
 
-#: thunar/thunar-preferences-dialog.c:959
+#: thunar/thunar-preferences-dialog.c:992
 msgid "Mouse Interactions"
-msgstr "Тышқан әрекеттесулері"
+msgstr "Тышқанмен әрекеттесу"
 
-#: thunar/thunar-preferences-dialog.c:975
+#: thunar/thunar-preferences-dialog.c:1008
 msgid "_Single click to activate items"
-msgstr "Э_лементерді белсенді қылу үшін бір шертуді қолдану"
+msgstr "Э_лементтерді бір рет шертіп белсендіру"
 
-#: thunar/thunar-preferences-dialog.c:1000
+#: thunar/thunar-preferences-dialog.c:1033
 msgid ""
 "Specify the d_elay before an item gets selected\n"
 "when the mouse pointer is paused over it:"
-msgstr "Тышқан курсоры үстінде тоқтаған кезде элемент б_елсенді\nболуға дейінгі өтетін уақыт аралығын көрсетіңіз:"
+msgstr "Тышқан курсоры элемент үстінде тоқтағанда,\nэлемент таңдалғанға дейінгі кі_дірісті көрсетіңіз:"
 
-#: thunar/thunar-preferences-dialog.c:1013
+#: thunar/thunar-preferences-dialog.c:1046
 msgid ""
 "When single-click activation is enabled, pausing the mouse pointer over an "
 "item will automatically select that item after the chosen delay. You can "
 "disable this behavior by moving the slider to the left-most position. This "
 "behavior may be useful when single clicks activate items, and you want only "
 "to select the item without activating it."
-msgstr "Бір шерту арқылы белсендіру қосулы болса, тышқан курсоры элемент үстінде тоқтаған кезде, көрсетілген уақыт аралығынан кейін ол элемент белсенді болады. Осы мүмкіндікті төмендегі тұтқаны сол жақ шетіне апару арқылы сөндіре аласыз. Бүл мүмкіндік элементтерді бір шертумен белсендіру кезінде, немесе элементтерді белсенді қылмай-ақ ерекшелегіңіз келетін кезінде пайдалы болуы мүмкін."
+msgstr "Бір рет шертіп белсендіру қосулы болса, тышқан курсорын элементтің үстінде ұстап тұрғанда, көрсетілген кідірістен кейін элемент автоматты түрде таңдалады. Бұл мүмкіндікті сөндіру үшін жүгірткіні сол жақ шетке жылжытыңыз. Осылайша бір рет шерткенде ашылатын элементті ашпай-ақ таңдауға болады."
 
-#: thunar/thunar-preferences-dialog.c:1042
+#: thunar/thunar-preferences-dialog.c:1075
 msgid "Medium"
 msgstr "Орташа"
 
-#: thunar/thunar-preferences-dialog.c:1047
+#: thunar/thunar-preferences-dialog.c:1080
 msgid "Long"
 msgstr "Ұзақ"
 
-#: thunar/thunar-preferences-dialog.c:1056
+#: thunar/thunar-preferences-dialog.c:1089
 msgid "_Double click to activate items"
-msgstr "Эл_ементтерді белсенді қылу үшін қос шертуді қолдану"
+msgstr "Эл_ементтерді екі рет шертіп белсендіру"
 
-#: thunar/thunar-preferences-dialog.c:1070
+#: thunar/thunar-preferences-dialog.c:1103
 msgid "_File Drag and Drop behavior:"
-msgstr "_Файлды ұстап апарып тастау әрекеті:"
+msgstr "_Файлды сүйреп апарып тастағандағы әрекет:"
 
-#: thunar/thunar-preferences-dialog.c:1077
+#: thunar/thunar-preferences-dialog.c:1110
 msgid "Show menu only on Right Click"
 msgstr "Мәзірді тек оң жақпен шерткенде көрсету"
 
-#: thunar/thunar-preferences-dialog.c:1078
+#: thunar/thunar-preferences-dialog.c:1111
 msgid "Always show menu"
 msgstr "Мәзірді әрқашан көрсету"
 
-#: thunar/thunar-preferences-dialog.c:1087
+#: thunar/thunar-preferences-dialog.c:1120
 msgid ""
 "Disabled:\n"
 "\t- Ignore file dragging.\n"
@@ -2603,79 +2620,79 @@ msgid ""
 "\t- [Ctrl]: Copy\n"
 "\t- [Shift]: Move\n"
 "\t- [Ctrl]+[Shift]: Create a Link"
-msgstr "Сөндірілген:\n\t- Файлды ұстап апарып тастау.\nМәзірді тек оң жақпен шерткенде көрсету:\n\t- Сол жақпен шерту + сүйреу:\n\t\tДәл сол дискіде: Жылжыту\n\t\tБасқа дискіге: Көшіру\n\t- Оң жақпен шерту + сүйреу:\n\t\tӘрекетті таңдау үшін мәзірді көрсету.\nМәзірді әрқашан көрсету:\n\t- Әрекетті таңдау үшін мәзірді көрсету.\n\nТастау алдында әрекетті таңдау үшін пернетақта жарлықтары:\n\t- [Ctrl]: Көшіру\n\t- [Shift]: Жылжыту\n\t- [Ctrl]+[Shift]: Сілтемені жасау"
+msgstr "Сөндірілген:\n\t- Файлды сүйреуді елемеу.\nМәзірді тек оң жақпен шерткенде көрсету:\n\t- Сол жақпен шерту + сүйреу:\n\t\tДәл сол дискіде: Жылжыту\n\t\tБасқа дискіге: Көшіру\n\t- Оң жақпен шерту + сүйреу:\n\t\tӘрекетті таңдау үшін мәзірді көрсету.\nМәзірді әрқашан көрсету:\n\t- Әрекетті таңдау үшін мәзірді көрсету.\n\nТастау алдында әрекетті таңдау үшін пернелер тіркесімдері:\n\t- [Ctrl]: Көшіру\n\t- [Shift]: Жылжыту\n\t- [Ctrl]+[Shift]: Сілтемені жасау"
 
-#: thunar/thunar-preferences-dialog.c:1112
+#: thunar/thunar-preferences-dialog.c:1145
 msgid "Tabs and Windows"
 msgstr "Беттер және терезелер"
 
-#: thunar/thunar-preferences-dialog.c:1128
+#: thunar/thunar-preferences-dialog.c:1161
 msgid "Open folders in new tabs on middle click"
-msgstr "Бумаларды орта шертумен жаңа беттерде ашу"
+msgstr "Ортаңғы батырмамен шерткенде бумаларды жаңа беттерде ашу"
 
-#: thunar/thunar-preferences-dialog.c:1134
+#: thunar/thunar-preferences-dialog.c:1167
 msgid ""
 "Select this option to open a new tab on middle click instead of a new window"
-msgstr "Орта шертумен жаңа терезеде емес, жаңа бетте ашу үшін, бұл опцияны таңдаңыз"
+msgstr "Тышқанның ортаңғы батырмасымен шерткенде жаңа терезенің орнына жаңа бет ашу үшін осы опцияны таңдаңыз"
 
-#: thunar/thunar-preferences-dialog.c:1141
+#: thunar/thunar-preferences-dialog.c:1174
 msgid "Open new thunar instances as tabs"
-msgstr "Жаңа thunar даналарын беттер ретінде ашу"
+msgstr "Thunar-дың жаңа даналарын беттер ретінде ашу"
 
-#: thunar/thunar-preferences-dialog.c:1147
+#: thunar/thunar-preferences-dialog.c:1180
 msgid ""
 "Select this option to open new thunar instances as tabs in an existing "
 "thunar window"
-msgstr "Жаңа thunar даналарын бар болып тұрған thunar терезелерінде беттер ретінде ашу үшін, бұл опцияны таңдаңыз"
+msgstr "Thunar-дың жаңа даналарын ашық тұрған Thunar терезесінде жаңа беттер ретінде ашу үшін осы опцияны таңдаңыз"
 
-#: thunar/thunar-preferences-dialog.c:1155
+#: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
-msgstr "Беттер атауларында бума жолдарын толығымен көрсету"
+msgstr "Бет атауларында бумалардың толық жолын көрсету"
 
-#: thunar/thunar-preferences-dialog.c:1161
+#: thunar/thunar-preferences-dialog.c:1194
 msgid ""
 "Select this option to show the full directory path in the tab title instead "
 "of only the directory name"
 msgstr "Беттер атауларында тек бума аты орнына бума жолдарын толығымен көрсету үшін бұл опцияны таңдаңыз"
 
-#: thunar/thunar-preferences-dialog.c:1168
+#: thunar/thunar-preferences-dialog.c:1201
 msgid "Restore tabs on startup"
 msgstr "Іске қосылғанда беттерді қалпына келтіру"
 
-#: thunar/thunar-preferences-dialog.c:1174
+#: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
 "Thunar"
 msgstr "Thunar қолданбасын соңғы рет пайдаланған кездегі беттерді қалпына келтіру үшін осы опцияны таңдаңыз"
 
-#: thunar/thunar-preferences-dialog.c:1183
+#: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
 msgstr "Бума жолы"
 
-#: thunar/thunar-preferences-dialog.c:1199
+#: thunar/thunar-preferences-dialog.c:1232
 msgid "Resolve symbolic links"
 msgstr "Символдық сілтемелерді шешу"
 
-#: thunar/thunar-preferences-dialog.c:1205
+#: thunar/thunar-preferences-dialog.c:1238
 msgid ""
 "Resolve all symbolic links in the current directory and use their canonical "
 "filesystem paths when opening or navigating to them"
 msgstr "Ағымдағы бумадағы барлық символдық сілтемелерді шешу және оларды ашқанда немесе оларға өткенде олардың канондық файлдық жүйе жолдарын пайдалану"
 
 #. Advanced
-#: thunar/thunar-preferences-dialog.c:1213
+#: thunar/thunar-preferences-dialog.c:1246
 msgid "Advanced"
 msgstr "Кеңейтілген"
 
-#: thunar/thunar-preferences-dialog.c:1223
+#: thunar/thunar-preferences-dialog.c:1256
 msgid "File Transfer"
-msgstr "Файлдармен алмасу"
+msgstr "Файлдарды тасымалдау"
 
-#: thunar/thunar-preferences-dialog.c:1240
+#: thunar/thunar-preferences-dialog.c:1273
 msgid "Transfer files in parallel:"
-msgstr "Файлдармен параллельді алмасу:"
+msgstr "Файлдарды қатар тасымалдау:"
 
-#: thunar/thunar-preferences-dialog.c:1242
+#: thunar/thunar-preferences-dialog.c:1275
 msgid ""
 "Indicates the behavior during multiple copies:\n"
 "- Always: all copies are done simultaneously\n"
@@ -2683,32 +2700,32 @@ msgid ""
 "- Local Files Only (Same Devices): if all files are local but on different devices (disks, mount points), copies will be sequential\n"
 "- Local Files Only (Idle Devices): if all files are local but on busy devices (disks, mount points), copies will be sequential\n"
 "- Never: all copies are done sequentially"
-msgstr "Бірнеше көшірме кезінде мінез-құлықты көрсетеді:\n- Әрқашан: барлық көшірмелер бір уақытта жасалады\n- Тек жергілікті файлдар: жергілікті (қашықтағы емес, жалғанған емес) файлдарға бір уақытта көшірме\n- Тек жергілікті файлдар (дәл сол құрылғыларда): егер барлық файлдар жергілікті, бірақ әр түрлі құрылғыларда (дискілер, тіркеу нүктелері) болса, көшірмелер кезекпен болады\n- Тек жергілікті файлдар (іссіз құрылғыларда): егер барлық файлдар жергілікті, бірақ бос емес құрылғыларда (дискілер, тіркеу нүктелері) болса, көшірмелер кезекпен болады\n- Ешқашан: барлық көшірмелер кезекпен жасалады"
+msgstr "Бірнеше көшіру әрекетінің орындалу тәртібін анықтайды:\n- Әрқашан: барлық көшіру әрекеті қатар орындалады\n- Тек жергілікті файлдар: жергілікті файлдар ғана қатар көшіріледі (қашықтағы және сырттан қосылған құрылғылардағы файлдардан басқа)\n- Тек жергілікті файлдар (бір құрылғыда): барлық файл жергілікті, бірақ әртүрлі құрылғыларда (дискілерде, тіркеу нүктелерінде) болса, олар кезекпен көшіріледі\n- Тек жергілікті файлдар (бос құрылғыларда): барлық файл жергілікті, бірақ қолданыстағы құрылғыларда (дискілерде, тіркеу нүктелерінде) болса, олар кезекпен көшіріледі\n- Ешқашан: барлық көшіру әрекеті кезекпен орындалады"
 
-#: thunar/thunar-preferences-dialog.c:1256
+#: thunar/thunar-preferences-dialog.c:1289
 msgid "Local Files Only (Same Devices)"
-msgstr "Тек жергілікті файлдар (дәл сол құрылғыларда)"
+msgstr "Тек жергілікті файлдар (бір құрылғыда)"
 
-#: thunar/thunar-preferences-dialog.c:1257
+#: thunar/thunar-preferences-dialog.c:1290
 msgid "Local Files Only (Idle Devices)"
-msgstr "Тек жергілікті файлдар (іссіз құрылғыларда)"
+msgstr "Тек жергілікті файлдар (бос құрылғыларда)"
 
-#: thunar/thunar-preferences-dialog.c:1276
+#: thunar/thunar-preferences-dialog.c:1309
 msgid "Use intermediate file on copy:"
-msgstr "Көшіргенде, аралық файлды қолдану:"
+msgstr "Көшіру кезінде аралық файлды қолдану:"
 
-#: thunar/thunar-preferences-dialog.c:1280
+#: thunar/thunar-preferences-dialog.c:1313
 msgid ""
 "Use intermediate file '*.partial~' to copy files. This will prevent "
 "fragmented files. The new file will only be shown after the copy was "
 "successfully finished."
 msgstr "Файлдарды көшіру үшін '*.partial~' аралық файлын пайдаланыу. Бұл фрагменттелген файлдарды болдырмайды. Жаңа файл көшіру сәтті аяқталғаннан кейін ғана көрсетіледі."
 
-#: thunar/thunar-preferences-dialog.c:1307
+#: thunar/thunar-preferences-dialog.c:1340
 msgid "Verify file contents on copy:"
-msgstr "Көшіру кезінде файл мазмұнын растау:"
+msgstr "Көшіру кезінде файл мазмұнын тексеру:"
 
-#: thunar/thunar-preferences-dialog.c:1311
+#: thunar/thunar-preferences-dialog.c:1344
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
@@ -2717,137 +2734,137 @@ msgid ""
 " will increase copy time."
 msgstr "Зақымдалуды анықтау үшін түпнұсқа файлы мен көшірмесінің мазмұнын салыстыру. Бұл мақсатты тасушыдағы нақты мазмұнды салыстыруға әрекет жасағанымен, Thunar файлдық жүйе кэштерін айналып өте алмауы мүмкін, сондықтан бұл салыстыру зақымдалудың барлық жағдайларын анықтамауы мүмкін. Бұл опцияны іске қосу көшіру уақытын арттырады."
 
-#: thunar/thunar-preferences-dialog.c:1341
+#: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
 msgstr "Іздеу"
 
-#: thunar/thunar-preferences-dialog.c:1358
+#: thunar/thunar-preferences-dialog.c:1391
 msgid "Include subfolders:"
 msgstr "Ішкі бумаларды қоса:"
 
-#: thunar/thunar-preferences-dialog.c:1382
+#: thunar/thunar-preferences-dialog.c:1415
 msgid "Folder Permissions"
 msgstr "Бума рұқсаттары"
 
-#: thunar/thunar-preferences-dialog.c:1398
+#: thunar/thunar-preferences-dialog.c:1431
 msgid ""
 "When changing the permissions of a folder, you\n"
 "can also apply the changes to the contents of the\n"
 "folder. Select the default behavior below:"
-msgstr "Бума рұқсаттарын ауыстырған кезде, өзгерістерді\nсол буманың құрамасына да іске асыра аласыз.\nНегізгі ретінде біреуін таңдаңыз:"
+msgstr "Бума рұқсаттарын өзгерткенде, өзгерістерді\nоның ішіндегі элементтерге де қолдануға болады.\nТөменде бастапқы әрекетті таңдаңыз:"
 
-#: thunar/thunar-preferences-dialog.c:1410
-#: thunar/thunar-preferences-dialog.c:1456
+#: thunar/thunar-preferences-dialog.c:1443
+#: thunar/thunar-preferences-dialog.c:1489
 msgid "Ask every time"
 msgstr "Әрқашан сұрау"
 
-#: thunar/thunar-preferences-dialog.c:1411
+#: thunar/thunar-preferences-dialog.c:1444
 msgid "Apply to Folder and Contents"
-msgstr "Бумалар мен құрамасы үшін іске асыру"
+msgstr "Бумаға және оның мазмұнына қолдану"
 
-#: thunar/thunar-preferences-dialog.c:1412
+#: thunar/thunar-preferences-dialog.c:1445
 msgid "Apply to Folder Only"
-msgstr "Тек бумалар үшін іске асыру"
+msgstr "Тек бумаға қолдану"
 
-#: thunar/thunar-preferences-dialog.c:1427
+#: thunar/thunar-preferences-dialog.c:1460
 msgid "Security"
 msgstr "Қауіпсіздік"
 
-#: thunar/thunar-preferences-dialog.c:1444
+#: thunar/thunar-preferences-dialog.c:1477
 msgid "Execute shell scripts:"
-msgstr "Қоршам скрипттерін орындау:"
+msgstr "Қоршам скриптерін орындау:"
 
-#: thunar/thunar-preferences-dialog.c:1479
+#: thunar/thunar-preferences-dialog.c:1512
 msgid "Volume Management"
-msgstr "Бөлімдерді басқару"
+msgstr "Томдарды басқару"
 
 #. add check button to enable/disable auto mounting
-#: thunar/thunar-preferences-dialog.c:1496
+#: thunar/thunar-preferences-dialog.c:1529
 msgid "Enable _volume management"
 msgstr "Диск то_мдарын басқаруды іске қосу"
 
-#: thunar/thunar-preferences-dialog.c:1515
+#: thunar/thunar-preferences-dialog.c:1548
 msgid ""
 "<a href=\"volman-config:\">Configure</a> the management of removable drives,\n"
 "devices and media."
-msgstr "<a href=\"volman-config:\">Осында</a> сіз ауыстырмалы тасушылар,\nқұрылғылар және медианы баптай аласыз."
+msgstr "Алынбалы дискілерді, құрылғыларды және\nтасымалдағыштарды басқаруды <a href=\"volman-config:\">баптау</a>."
 
-#: thunar/thunar-preferences-dialog.c:1529
+#: thunar/thunar-preferences-dialog.c:1562
 #: thunar/thunar-properties-dialog.c:855
 msgid "Missing dependencies"
-msgstr "Жоқ болып тұрған тәуелділіктер"
+msgstr "Жетіспейтін тәуелділіктер"
 
-#: thunar/thunar-preferences-dialog.c:1537
+#: thunar/thunar-preferences-dialog.c:1570
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
 "will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> қолжетерсіз сияқты.\nҚоқыс шелегі, ауыстырмалы тасушылар\nжәне қашықтағы орналасуларды шолу\nсияқты мүмкіндіктер жасамайды.\n<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Көбірек білу]</a>"
+msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> қолжетімсіз сияқты.\nҚоқыс шелегін пайдалану, алынбалы тасымалдағыштар мен\nқашықтағы орындарды шолу сияқты маңызды\nмүмкіндіктер жұмыс істемейді. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Толығырақ]</a>"
 
 #. Shortcuts
-#: thunar/thunar-preferences-dialog.c:1552
+#: thunar/thunar-preferences-dialog.c:1585
 msgid "Shortcuts"
 msgstr "Жарлықтар"
 
-#: thunar/thunar-preferences-dialog.c:1567
+#: thunar/thunar-preferences-dialog.c:1600
 msgid "Window"
 msgstr "Терезе"
 
-#: thunar/thunar-preferences-dialog.c:1568
+#: thunar/thunar-preferences-dialog.c:1601
 msgid "View"
-msgstr "Түрі"
+msgstr "Көрініс"
 
-#: thunar/thunar-preferences-dialog.c:1570
+#: thunar/thunar-preferences-dialog.c:1603
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:546
 msgid "Launcher"
-msgstr "Жөнелткіш"
+msgstr "Іске қосқыш"
 
-#: thunar/thunar-preferences-dialog.c:1571
+#: thunar/thunar-preferences-dialog.c:1604
 msgid "Status Bar"
 msgstr "Қалып-күй жолағы"
 
-#: thunar/thunar-preferences-dialog.c:1579
+#: thunar/thunar-preferences-dialog.c:1612
 msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Жарлықтар түзеткіші Thunar терезесі болуын талап етеді."
+msgstr "Пернелер тіркесімдерінің өңдегішін қолдану үшін Thunar терезесі ашық болуы керек."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
-#: thunar/thunar-preferences-dialog.c:1643
+#: thunar/thunar-preferences-dialog.c:1676
 msgid "Failed to display the volume management settings"
-msgstr "Бөлімдерді басқару баптауларын көрсету сәтсіз аяқталды"
+msgstr "Томдарды басқару баптауларын көрсету сәтсіз аяқталды"
 
 #: thunar/thunar-progress-dialog.c:101
 msgid "File Operation Progress"
-msgstr "Файлдармен әрекет үрдісі"
+msgstr "Файл операциясының орындалу барысы"
 
-#: thunar/thunar-progress-view.c:399
+#: thunar/thunar-progress-view.c:400
 msgid "Paused"
-msgstr "Аялдатылған"
+msgstr "Кідіртілді"
 
-#: thunar/thunar-progress-view.c:421
+#: thunar/thunar-progress-view.c:422
 msgid "Starting... (User request)"
-msgstr "Жөнелту... (Пайдаланушы сұранымы)"
+msgstr "Іске қосылуда... (пайдаланушы сұрауы бойынша)"
 
-#: thunar/thunar-progress-view.c:424
+#: thunar/thunar-progress-view.c:425
 msgid "Resuming..."
 msgstr "Жалғастыруда..."
 
 #. update the status text
-#: thunar/thunar-progress-view.c:459
+#: thunar/thunar-progress-view.c:460
 msgid "Cancelling..."
 msgstr "Бас тарту..."
 
 #. display the error message
-#: thunar/thunar-progress-view.c:541
+#: thunar/thunar-progress-view.c:542
 msgid "Error while processing file operation"
 msgstr "Файл әрекетін орындау кезінде қате орын алды"
 
-#: thunar/thunar-progress-view.c:615
+#: thunar/thunar-progress-view.c:616
 msgid "Job queued"
 msgstr "Тапсырма кезекке қойылды"
 
-#: thunar/thunar-progress-view.c:634
+#: thunar/thunar-progress-view.c:635
 msgid "Resuming job..."
 msgstr "Тапсырманы жалғастыру..."
 
@@ -2881,7 +2898,7 @@ msgstr "Сілтеме мақсаты:"
 #. * where the trashed file/folder was located before it was moved to the
 #. trash), otherwise the
 #. * properties dialog width will be messed up.
-#: thunar/thunar-properties-dialog.c:496 thunar/thunar-util.c:1497
+#: thunar/thunar-properties-dialog.c:496 thunar/thunar-util.c:1565
 msgid "Original Path:"
 msgstr "Бастапқы орналасуы:"
 
@@ -2891,7 +2908,7 @@ msgstr "Орналасуы:"
 
 #: thunar/thunar-properties-dialog.c:531
 msgid "Volume:"
-msgstr "Бөлім:"
+msgstr "Том:"
 
 #. Third box (created, modified, accessed, deleted)
 #: thunar/thunar-properties-dialog.c:573
@@ -2900,7 +2917,7 @@ msgstr "Жасалған:"
 
 #: thunar/thunar-properties-dialog.c:607
 msgid "Accessed:"
-msgstr "Қатынаған:"
+msgstr "Қол жеткізілген:"
 
 #: thunar/thunar-properties-dialog.c:624
 msgid "Deleted:"
@@ -2908,12 +2925,12 @@ msgstr "Өшірілген:"
 
 #: thunar/thunar-properties-dialog.c:670
 msgid "Size on Disk:"
-msgstr "Дискдегі өлшемі:"
+msgstr "Дискідегі өлшемі:"
 
 #. Fifth box (content, capacity, free space)
 #: thunar/thunar-properties-dialog.c:697
 msgid "Content:"
-msgstr "Құрамасы:"
+msgstr "Мазмұны:"
 
 #: thunar/thunar-properties-dialog.c:725
 msgid "Filesystem:"
@@ -2960,71 +2977,71 @@ msgstr "Мысалы.txt"
 
 #: thunar/thunar-properties-dialog.c:908
 msgid "_Apply"
-msgstr "Іске _асыру"
+msgstr "Қ_олдану"
 
 #: thunar/thunar-properties-dialog.c:920
 msgid "_Reset"
-msgstr "_Тастау"
+msgstr "_Бастапқы күйге келтіру"
 
 #: thunar/thunar-properties-dialog.c:931
 msgid "Set _Foreground"
-msgstr "А_лдыңғы көріністі орнату"
+msgstr "_Алдыңғы түсін орнату"
 
 #: thunar/thunar-properties-dialog.c:939
 msgid "Set _Background"
-msgstr "_Фонды орнату"
+msgstr "_Фон түсін орнату"
 
-#: thunar/thunar-properties-dialog.c:1240
+#: thunar/thunar-properties-dialog.c:1238
 #, c-format
 msgid "Select an Icon for \"%s\" (%s)"
 msgstr "\"%s\" үшін таңбашаны таңдаңыз (%s)"
 
 #. allocate the chooser dialog
-#: thunar/thunar-properties-dialog.c:1242 thunar/thunar-uca-editor.c:450
+#: thunar/thunar-properties-dialog.c:1240 thunar/thunar-uca-editor.c:456
 #, c-format
 msgid "Select an Icon for \"%s\""
 msgstr "\"%s\" үшін таңбашаны таңдаңыз"
 
-#: thunar/thunar-properties-dialog.c:1268
+#: thunar/thunar-properties-dialog.c:1266
 #, c-format
 msgid "Failed to change icon of \"%s\" (%s)"
 msgstr "\"%s\" (%s) таңбашасын ауыстыру сәтсіз аяқталды"
 
-#: thunar/thunar-properties-dialog.c:1272
+#: thunar/thunar-properties-dialog.c:1270
 #, c-format
 msgid "Failed to change icon of \"%s\""
 msgstr "\"%s\" үшін таңбашаны ауыстыру сәтсіз"
 
-#: thunar/thunar-properties-dialog.c:1378
+#: thunar/thunar-properties-dialog.c:1376
 #, c-format
 msgid "%s (%s) - Properties"
 msgstr "%s (%s) - Қасиеттері"
 
-#: thunar/thunar-properties-dialog.c:1380
+#: thunar/thunar-properties-dialog.c:1378
 #, c-format
 msgid "%s - Properties"
 msgstr "%s - қасиеттері"
 
-#: thunar/thunar-properties-dialog.c:1423 thunar/thunar-size-label.c:390
-#: thunar/thunar-size-label.c:475 thunar/thunar-tree-view-model.c:1472
+#: thunar/thunar-properties-dialog.c:1422 thunar/thunar-size-label.c:387
+#: thunar/thunar-size-label.c:471 thunar/thunar-tree-view-model.c:1472
 #: thunar/thunar-tree-view-model.c:1485
 msgid "unknown"
 msgstr "белгісіз"
 
-#: thunar/thunar-properties-dialog.c:1583
+#: thunar/thunar-properties-dialog.c:1582
 msgid "usable"
 msgstr "қолдануға болады"
 
 #. update the properties dialog title
-#: thunar/thunar-properties-dialog.c:1659
+#: thunar/thunar-properties-dialog.c:1658
 msgid "Properties"
 msgstr "Қасиеттері"
 
-#: thunar/thunar-properties-dialog.c:1686
+#: thunar/thunar-properties-dialog.c:1685
 msgid "Link Targets:"
 msgstr "Сілтеме мақсаттары:"
 
-#: thunar/thunar-properties-dialog.c:1780
+#: thunar/thunar-properties-dialog.c:1778
 msgid "mixed"
 msgstr "аралас"
 
@@ -3044,7 +3061,7 @@ msgstr "Тазарту"
 msgid "Clear the file list below"
 msgstr "Төмендегі файлдар тізімін тазарту"
 
-#: thunar/thunar-renamer-dialog.c:232 thunar/thunar-window.c:732
+#: thunar/thunar-renamer-dialog.c:232 thunar/thunar-window.c:736
 msgid "_About"
 msgstr "Осы т_уралы"
 
@@ -3052,18 +3069,18 @@ msgstr "Осы т_уралы"
 msgid "Display information about Thunar Bulk Rename"
 msgstr "Thunar Bulk Rename туралы ақпаратты көрсету"
 
-#: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
+#: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
 msgid "Rename Multiple Files"
-msgstr "Бірнеше файлдардың атын ауыстыру"
+msgstr "Бірнеше файлдың атын өзгерту"
 
 #: thunar/thunar-renamer-dialog.c:412
 msgid "Close this window, cancel further changes."
-msgstr "Бұл терезені жабу, барлық кезектегі әрекеттерден бас тарту."
+msgstr "Осы терезені жауып, әрі қарайғы өзгерістерден бас тарту."
 
 #: thunar/thunar-renamer-dialog.c:420
 msgid "Rename items listed above, keep this window open."
-msgstr "Жоғарыда тізімделген нәрселер аттарын өзгерту, бұл терезені ашық қалдыру."
+msgstr "Жоғарыда көрсетілген элементтердің атын өзгертіп, осы терезені ашық қалдыру."
 
 #: thunar/thunar-renamer-dialog.c:494
 msgid "New Name"
@@ -3072,7 +3089,7 @@ msgstr "Жаңа аты"
 #: thunar/thunar-renamer-dialog.c:559
 msgid ""
 "Click here to view the documentation for the selected rename operation."
-msgstr "Ерекшеленген атын ауыстыру әрекетіне құжаттаманы қарап шығу үшін осында шертіңіз."
+msgstr "Таңдалған ат өзгерту операциясының құжаттамасын көру үшін осында шертіңіз"
 
 #. TRANSLATORS: You can test this string by temporarily removing thunar-sbr.*
 #. from $libdir/thunarx-2/,
@@ -3083,58 +3100,58 @@ msgid ""
 "No renamer modules were found on your system. Please check your\n"
 "installation or contact your system administrator. If you install Thunar\n"
 "from source, be sure to enable the \"Simple Builtin Renamers\" plugin."
-msgstr "Атын ауыстыру модулі жүйеңізден табылмады. Орнатуыңызды тексеріңіз,\nнемесе жүйелік әкімшіңізге хабарласыңыз. Егер сіз Thunar-ды\nбастапқы кодтардан жинасаңыз, \"Simple Builtin Renamers\" плагинін қосуды\nұмытпағаныңызға көз жеткізіңіз."
+msgstr "Жүйеңізден файл атын өзгерту модульдері табылмады. Бағдарламаның дұрыс орнатылғанын\nтексеріңіз немесе жүйе әкімшісіне хабарласыңыз. Thunar-ды бастапқы кодтан орнатсаңыз,\n«Simple Builtin Renamers» плагинін міндетті түрде іске қосыңыз."
 
-#: thunar/thunar-renamer-dialog.c:907
+#: thunar/thunar-renamer-dialog.c:906
 msgid "Remove File"
 msgid_plural "Remove Files"
-msgstr[0] "Файл(дар)ды өшіру"
-msgstr[1] "Файл(дар)ды өшіру"
+msgstr[0] "Файлды тізімнен алып тастау"
+msgstr[1] "Файлдарды тізімнен алып тастау"
 
-#: thunar/thunar-renamer-dialog.c:908
+#: thunar/thunar-renamer-dialog.c:907
 msgid "Remove the selected file from the list of files to be renamed"
 msgid_plural "Remove the selected files from the list of files to be renamed"
-msgstr[0] "Ерекшеленген файл(дар)ды аттары ауыстырылатын файлдар тізімінен өшіру"
-msgstr[1] "Ерекшеленген файл(дар)ды аттары ауыстырылатын файлдар тізімінен өшіру"
+msgstr[0] "Таңдалған файлды аты өзгертілетін файлдар тізімінен алып тастау"
+msgstr[1] "Таңдалған файлдарды аты өзгертілетін файлдар тізімінен алып тастау"
 
 #. tell the user that we failed
-#: thunar/thunar-renamer-dialog.c:1004
+#: thunar/thunar-renamer-dialog.c:1003
 msgid "Failed to open the documentation browser"
-msgstr "Құжаттама шолушыны ашу сәтсіз аяқталды"
+msgstr "Құжаттаманы қарау құралын ашу сәтсіз аяқталды"
 
 #. allocate the file chooser
-#: thunar/thunar-renamer-dialog.c:1105
+#: thunar/thunar-renamer-dialog.c:1104
 msgid "Select files to rename"
 msgstr "Аттары ауыстырылатын файлдарды таңдаңыз"
 
-#: thunar/thunar-renamer-dialog.c:1121
+#: thunar/thunar-renamer-dialog.c:1120
 msgid "Audio Files"
 msgstr "Аудио файлдары"
 
-#: thunar/thunar-renamer-dialog.c:1126
+#: thunar/thunar-renamer-dialog.c:1125
 msgid "Image Files"
 msgstr "Сурет файлдары"
 
-#: thunar/thunar-renamer-dialog.c:1131
+#: thunar/thunar-renamer-dialog.c:1130
 msgid "Video Files"
 msgstr "Видео файлдары"
 
 #. just popup the about dialog
-#: thunar/thunar-renamer-dialog.c:1267 thunar-bulk-rename.desktop.in:3
+#: thunar/thunar-renamer-dialog.c:1266 thunar-bulk-rename.desktop.in:3
 #: thunar-bulk-rename.desktop.in:5
 msgid "Bulk Rename"
-msgstr "Thunar топтап атын ауыстыру"
+msgstr "Thunar арқылы файлдардың атын топтап өзгерту"
 
-#: thunar/thunar-renamer-dialog.c:1267
+#: thunar/thunar-renamer-dialog.c:1266
 msgid ""
 "Thunar Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar Bulk Rename мүмкіндіктері көп бір\nуақытта көп файлдардың аттарын ауыстыру құралы."
+msgstr "Thunar Bulk Rename — бірнеше файлдың атын бірден өзгертуге\nарналған қуатты әрі кеңейтілетін сайман."
 
 #. change title to reflect the standalone status
-#: thunar/thunar-renamer-dialog.c:1841
+#: thunar/thunar-renamer-dialog.c:1838
 msgid "Bulk Rename - Rename Multiple Files"
-msgstr "Топтап атын ауыстыру - Бірнеше файлдар"
+msgstr "Аттарын топтап өзгерту — бірнеше файл"
 
 #: thunar/thunar-renamer-progress.c:170
 #, c-format
@@ -3159,10 +3176,10 @@ msgstr "_Бұл файлды аттап өту"
 #: thunar/thunar-renamer-progress.c:194
 msgid ""
 "Do you want to skip this file and continue to rename the remaining files?"
-msgstr "Осы файлды аттап өтіп, қалған файлдардың аттарын ауыстыруды қалайсыз ба?"
+msgstr "Осы файлды аттап өтіп, қалған файлдардың атын өзгертуді жалғастыру керек пе?"
 
 #: thunar/thunar-shortcuts-model.c:678 thunar/thunar-shortcuts-model.c:1070
-#: thunar/thunar-window.c:716
+#: thunar/thunar-window.c:720
 msgid "Browse the file system"
 msgstr "Файлдық жүйені шолу"
 
@@ -3171,7 +3188,7 @@ msgstr "Файлдық жүйені шолу"
 msgid "Mount and open %s (%s)"
 msgstr "Тіркеу және ашу: %s (%s)"
 
-#: thunar/thunar-shortcuts-model.c:726 plugins/thunar-tpa/thunar-tpa.c:304
+#: thunar/thunar-shortcuts-model.c:726 plugins/thunar-tpa/thunar-tpa.c:307
 msgid "Trash is empty"
 msgstr "Қоқыс шелегі бос"
 
@@ -3179,8 +3196,8 @@ msgstr "Қоқыс шелегі бос"
 #, c-format
 msgid "Trash contains %d file"
 msgid_plural "Trash contains %d files"
-msgstr[0] "Қоқыс шелегінде %d  файл бар"
-msgstr[1] "Қоқыс шелегінде %d  файл бар"
+msgstr[0] "Қоқыс шелегінде %d файл бар"
+msgstr[1] "Қоқыс шелегінде %d файл бар"
 
 #: thunar/thunar-shortcuts-model.c:1063
 msgid "Devices"
@@ -3194,9 +3211,9 @@ msgstr "Желі"
 msgid "Browse Network"
 msgstr "Желіні шолу"
 
-#: thunar/thunar-shortcuts-model.c:1115 thunar/thunar-window.c:726
+#: thunar/thunar-shortcuts-model.c:1115 thunar/thunar-window.c:730
 msgid "Browse local network connections"
-msgstr "Жергілікті желілік байланыстарын шолу"
+msgstr "Жергілікті желі қосылымдарын шолу"
 
 #: thunar/thunar-shortcuts-model.c:1137
 msgid "Places"
@@ -3208,7 +3225,7 @@ msgstr "Үй бумасын ашу"
 
 #: thunar/thunar-shortcuts-model.c:1166
 msgid "Open the desktop folder"
-msgstr "Жұмыс үстел бумасын ашу"
+msgstr "Жұмыс үстелі бумасын ашу"
 
 #: thunar/thunar-shortcuts-model.c:1214 thunar.desktop.in:21
 msgid "Computer"
@@ -3226,201 +3243,202 @@ msgstr "Жуырдағы"
 msgid "Browse recently used files"
 msgstr "Жуырда қолданылған файлдарды шолу"
 
-#: thunar/thunar-shortcuts-view.c:265
+#: thunar/thunar-shortcuts-view.c:266
 msgid "Re_name Shortcut"
 msgstr "Жар_лық атын ауыстыру"
 
-#: thunar/thunar-shortcuts-view.c:266
+#: thunar/thunar-shortcuts-view.c:267
 msgid "_Remove Shortcut"
 msgstr "Жарлықты ө_шіру"
 
-#: thunar/thunar-shortcuts-view.c:1722
+#: thunar/thunar-shortcuts-view.c:1735
 #, c-format
 msgid "The path \"%s\" does not refer to a directory"
 msgstr "\"%s\" жолы бумаға сілтеп тұрған жоқ"
 
 #. display an error message to the user
-#: thunar/thunar-shortcuts-view.c:1742
+#: thunar/thunar-shortcuts-view.c:1755
 msgid "Failed to add new shortcut"
 msgstr "Жаңа жарлықты қосу сәтсіз аяқталды"
 
-#: thunar/thunar-size-label.c:195
+#: thunar/thunar-size-label.c:194
 msgid "Click here to stop calculating the total size of the folder."
 msgstr "Буманың толық өлшемін есептеуді тоқтату үшін осында шертіңіз."
 
 #. add the label widget
 #. tell the user that we started calculation
-#: thunar/thunar-size-label.c:205 thunar/thunar-size-label.c:362
+#: thunar/thunar-size-label.c:204 thunar/thunar-size-label.c:359
 msgid "Calculating..."
 msgstr "Есептеу..."
 
 #. tell the user that the operation was canceled
-#: thunar/thunar-size-label.c:321
+#: thunar/thunar-size-label.c:319
 msgid "Calculation aborted"
 msgstr "Есептеу тоқтатылды"
 
 #. setup the error text and tooltip
 #. nothing was readable
-#: thunar/thunar-size-label.c:411 thunar/thunar-size-label.c:506
+#: thunar/thunar-size-label.c:408 thunar/thunar-size-label.c:502
 msgid "unreadable"
 msgstr "оқылмайды"
 
-#: thunar/thunar-size-label.c:483 thunar/thunar-util.c:1379
+#: thunar/thunar-size-label.c:479 thunar/thunar-util.c:1447
 #, c-format
 msgid "%d folder"
 msgid_plural "%d folders"
 msgstr[0] "%d бума"
 msgstr[1] "%d бума"
 
-#: thunar/thunar-size-label.c:485
+#: thunar/thunar-size-label.c:481
 #, c-format
 msgid "%u item (%s, %s)"
 msgid_plural "%u items (%s, %s)"
-msgstr[0] "%u нәрсе (%s, %s)"
-msgstr[1] "%u нәрсе (%s, %s)"
+msgstr[0] "%u элемент (%s, %s)"
+msgstr[1] "%u элемент (%s, %s)"
 
 #. TRANSLATORS: this is shows if during the deep count size
 #. * directories were not accessible
-#: thunar/thunar-size-label.c:495
+#: thunar/thunar-size-label.c:491
 msgid "(some contents unreadable)"
-msgstr "(кейбір құраманы оқу мүмкін емес)"
+msgstr "(мазмұнның бір бөлігін оқу мүмкін емес)"
 
-#: thunar/thunar-standard-view.c:502
+#: thunar/thunar-standard-view.c:506
 msgid "Select _all Files"
 msgstr "Б_арлық файлдарды таңдау"
 
-#: thunar/thunar-standard-view.c:502
+#: thunar/thunar-standard-view.c:506
 msgid "Select all files in this window"
 msgstr "Терезедегі барлық файлдарды таңдау"
 
-#: thunar/thunar-standard-view.c:503
+#: thunar/thunar-standard-view.c:507
 msgid "Select _by Pattern..."
 msgstr "Үл_гі бойынша таңдау..."
 
-#: thunar/thunar-standard-view.c:503
+#: thunar/thunar-standard-view.c:507
 msgid "Select all files that match a certain pattern"
 msgstr "Көрсетілген үлгіге сай барлық файлдарды таңдау"
 
-#: thunar/thunar-standard-view.c:504
+#: thunar/thunar-standard-view.c:508
 msgid "_Invert Selection"
 msgstr "Таңдауды тері_стеу"
 
-#: thunar/thunar-standard-view.c:504
+#: thunar/thunar-standard-view.c:508
 msgid "Select all files but not those currently selected"
 msgstr "Ағымдағы таңдалған файлдардан басқа барлық файлдарды таңдау"
 
-#: thunar/thunar-standard-view.c:505
+#: thunar/thunar-standard-view.c:509
 msgid "U_nselect all Files"
 msgstr "Барлық файлдан таңдауды а_лып тастау"
 
-#: thunar/thunar-standard-view.c:505
+#: thunar/thunar-standard-view.c:509
 msgid "Unselect all files in this window"
 msgstr "Бұл терезедегі барлық файлдан таңдауды алып тастау"
 
-#: thunar/thunar-standard-view.c:506
+#: thunar/thunar-standard-view.c:510
 msgid "Arran_ge Items"
 msgstr "Элементтерді ре_ттеу"
 
-#: thunar/thunar-standard-view.c:507
+#: thunar/thunar-standard-view.c:511
 msgid "_Reversed Order"
 msgstr "Ке_рі ретпен"
 
-#: thunar/thunar-standard-view.c:507
+#: thunar/thunar-standard-view.c:511
 msgid "Reverse the sort order"
 msgstr "Кері ретпен сұрыптау"
 
-#: thunar/thunar-standard-view.c:508
+#: thunar/thunar-standard-view.c:512
 msgid "By _Name"
 msgstr "Аты бойы_нша"
 
-#: thunar/thunar-standard-view.c:508
+#: thunar/thunar-standard-view.c:512
 msgid "Keep items sorted by their name"
 msgstr "Элементтерді аттары бойынша сұрыптау"
 
-#: thunar/thunar-standard-view.c:509
+#: thunar/thunar-standard-view.c:513
 msgid "By _Size"
 msgstr "Ө_лшемі бойынша"
 
-#: thunar/thunar-standard-view.c:509
+#: thunar/thunar-standard-view.c:513
 msgid "Keep items sorted by their size"
 msgstr "Элементтерді өлшемдері бойынша сұрыптау"
 
-#: thunar/thunar-standard-view.c:510
+#: thunar/thunar-standard-view.c:514
 msgid "By _Type"
 msgstr "_Түрі бойынша"
 
-#: thunar/thunar-standard-view.c:510
+#: thunar/thunar-standard-view.c:514
 msgid "Keep items sorted by their type"
 msgstr "Элементтерді түрлері бойынша сұрыптау"
 
-#: thunar/thunar-standard-view.c:511
+#: thunar/thunar-standard-view.c:515
 msgid "By _Modification Date"
 msgstr "Түз_ету уақыты бойынша"
 
-#: thunar/thunar-standard-view.c:511
+#: thunar/thunar-standard-view.c:515
 msgid "Keep items sorted by their modification date"
 msgstr "Элементтерді түзетілген уақыты бойынша сұрыптау"
 
-#: thunar/thunar-standard-view.c:512
+#: thunar/thunar-standard-view.c:516
 msgid "By D_eletion Date"
 msgstr "Ө_шіру уақыты бойынша"
 
-#: thunar/thunar-standard-view.c:512
+#: thunar/thunar-standard-view.c:516
 msgid "Keep items sorted by their deletion date"
-msgstr "Нәрселерді өшірілген уақыты бойынша сұрыптау"
+msgstr "Элементтерді өшірілген уақыты бойынша сұрыптау"
 
-#: thunar/thunar-standard-view.c:513
+#: thunar/thunar-standard-view.c:517
 msgid "_Ascending"
 msgstr "Өс_у ретімен"
 
-#: thunar/thunar-standard-view.c:513
+#: thunar/thunar-standard-view.c:517
 msgid "Sort items in ascending order"
-msgstr "Элементтерді өсу ретімен реттеу"
+msgstr "Элементтерді өсу ретімен сұрыптау"
 
-#: thunar/thunar-standard-view.c:514
+#: thunar/thunar-standard-view.c:518
 msgid "_Descending"
 msgstr "Ке_му ретімен"
 
-#: thunar/thunar-standard-view.c:514
+#: thunar/thunar-standard-view.c:518
 msgid "Sort items in descending order"
-msgstr "Элементтерді кему ретімен реттеу"
+msgstr "Элементтерді кему ретімен сұрыптау"
 
-#: thunar/thunar-standard-view.c:515
+#: thunar/thunar-standard-view.c:519
 msgid "_Folders First"
 msgstr "Алдымен бу_малар"
 
-#: thunar/thunar-standard-view.c:515
+#: thunar/thunar-standard-view.c:519
 msgid "Sort folders before files"
 msgstr "Бумаларды файлдардың алдына қою"
 
-#: thunar/thunar-standard-view.c:516
+#: thunar/thunar-standard-view.c:520
 msgid "_Hidden Files Last"
 msgstr "Жас_ырын файлдар соңында"
 
-#: thunar/thunar-standard-view.c:516
+#: thunar/thunar-standard-view.c:520
 msgid "Sort hidden files after other files"
-msgstr "Жасырын файлдарды басқа файлдардың соңында қою"
+msgstr "Жасырын файлдарды басқа файлдардан кейін көрсету"
 
 #. TRANSLATORS: You can swap the order of the arguments if required.
-#: thunar/thunar-standard-view.c:1426
+#: thunar/thunar-standard-view.c:1415
 #, c-format
 msgid "Search for '%1$s' in %2$s"
 msgstr "%2$s ішінде '%1$s' іздеу"
 
-#: thunar/thunar-standard-view.c:1428
+#: thunar/thunar-standard-view.c:1417
 #, c-format
 msgid "Search in %s"
 msgstr "%s ішінен іздеу"
 
-#: thunar/thunar-standard-view.c:2067
+#: thunar/thunar-standard-view.c:2069
 msgid "Loading folder content..."
 msgstr "Бума мазмұнын жүктеу..."
 
-#: thunar/thunar-standard-view.c:2073
+#. If loading already is done,
+#: thunar/thunar-standard-view.c:2074
 msgid "Loading statusbar information..."
 msgstr "Қалып-күй ақпаратын жүктеу..."
 
-#: thunar/thunar-standard-view.c:2772
+#: thunar/thunar-standard-view.c:2760
 #, c-format
 msgid "%d file found"
 msgid_plural "%d files found"
@@ -3428,36 +3446,36 @@ msgstr[0] "%d файл табылды"
 msgstr[1] "%d файл табылды"
 
 #. clear information from the statusbar
-#: thunar/thunar-standard-view.c:2818
+#: thunar/thunar-standard-view.c:2806
 msgid "Loading selection information..."
-msgstr "Таңдалғанның ақпаратын жүктеу..."
+msgstr "Таңдалған элементтер туралы ақпарат жүктелуде..."
 
 #. display an error to the user
-#: thunar/thunar-standard-view.c:2959 thunar/thunar-window.c:4813
+#: thunar/thunar-standard-view.c:2943 thunar/thunar-window.c:4836
 msgid "Failed to open the home folder"
 msgstr "Үй бумасын ашу сәтсіз аяқталды"
 
-#: thunar/thunar-standard-view.c:3037
+#: thunar/thunar-standard-view.c:3021
 msgctxt "Select by Pattern dialog: title"
 msgid "Select by Pattern"
 msgstr "Үлгі бойынша таңдау"
 
-#: thunar/thunar-standard-view.c:3042
+#: thunar/thunar-standard-view.c:3026
 msgctxt "Select by Pattern dialog: buttons"
 msgid "_Cancel"
 msgstr "Ба_с тарту"
 
-#: thunar/thunar-standard-view.c:3045
+#: thunar/thunar-standard-view.c:3029
 msgctxt "Select by Pattern dialog: buttons"
 msgid "_Select"
 msgstr "Таң_дау"
 
-#: thunar/thunar-standard-view.c:3059
+#: thunar/thunar-standard-view.c:3043
 msgctxt "Select by Pattern dialog: labels: pattern entry textbox"
 msgid "_Pattern:"
-msgstr "Ү_лгі:"
+msgstr "Ө_рнек:"
 
-#: thunar/thunar-standard-view.c:3060
+#: thunar/thunar-standard-view.c:3044
 msgctxt ""
 "Select by Pattern dialog: tooltips on label for pattern entry textbox"
 msgid ""
@@ -3467,7 +3485,7 @@ msgstr "Басты терезеде атаулары сіз енгізген ү�
 
 #. TRANSLATORS: the * and ? characters are the ASCII wildcard special symbols,
 #. and they must not be localized.
-#: thunar/thunar-standard-view.c:3074
+#: thunar/thunar-standard-view.c:3058
 msgctxt "Select by Pattern dialog: tooltips: pattern entry text box"
 msgid ""
 "? matches exactly one character,\n"
@@ -3478,24 +3496,24 @@ msgid ""
 "Without any * or ? wildcards, the pattern will match anywhere in a name. With wildcards, the pattern must match at both the start and the end of a name."
 msgstr "? дәл бір таңбаға сәйкес келеді,\n* кез келген таңбалар санына, соның ішінде нөлге сәйкес келеді.\n\nМысалы: *.txt, file??.png, pict\n\nЕшбір * немесе ? маскасы жоқ болса, бұл үлгі атаудың кез келген жеріне сәйкес келеді. Маскасы бар болса, бұл үлгі атаудың басында да, соңында да сәйкес болуы тиіс."
 
-#: thunar/thunar-standard-view.c:3078
+#: thunar/thunar-standard-view.c:3062
 msgctxt "Select by Pattern dialog: labels: case sensitive checkbox"
 msgid "C_ase sensitive"
 msgstr "Р_егистрге тәуелді"
 
-#: thunar/thunar-standard-view.c:3079
+#: thunar/thunar-standard-view.c:3063
 msgctxt "Select by Pattern dialog: tooltips: case sensitive checkbox"
 msgid ""
 "If enabled, letter case must match the pattern.\n"
 "Examp* would match Example.txt and not example.txt"
 msgstr "Іске қосылған болса, әріп регистрі үлгіге сәйкес келуі керек.\nМысал* үлгісі мысал.txt емес, Мысал.txt атауына сәйкес келеді"
 
-#: thunar/thunar-standard-view.c:3084
+#: thunar/thunar-standard-view.c:3068
 msgctxt "Select by Pattern dialog: labels: match diacritics checkbox"
 msgid "_Match diacritics"
 msgstr "Диакритиканы сә_йкестеу"
 
-#: thunar/thunar-standard-view.c:3085
+#: thunar/thunar-standard-view.c:3069
 msgctxt "Select by Pattern dialog: tooltips: match diacritics checkbox"
 msgid ""
 "If enabled, require accents to match the pattern.\n"
@@ -3504,24 +3522,24 @@ msgstr "Іске қосылған болса, екпіндер де үлгіге
 
 #. tell the user that the file name provided by the X Direct Save source is
 #. invalid
-#: thunar/thunar-standard-view.c:3533
+#: thunar/thunar-standard-view.c:3522
 msgid "Invalid filename provided by XDS drag site"
-msgstr "XDS drag site ұсынған файл аты қате"
+msgstr "XDS сүйреу көзі ұсынған файл атауы жарамсыз"
 
 #. display an error dialog to the user
-#: thunar/thunar-standard-view.c:3729
+#: thunar/thunar-standard-view.c:3718
 #, c-format
 msgid "Failed to create a link for the URL \"%s\""
-msgstr "URL \"%s\" үшін сілтемені жасау сәтсіз"
+msgstr "«%s» URL мекенжайына сілтеме жасау сәтсіз аяқталды"
 
-#: thunar/thunar-standard-view.c:3776
+#: thunar/thunar-standard-view.c:3767
 msgid "Untitled document"
 msgstr "Атаусыз құжат"
 
-#: thunar/thunar-standard-view.c:4276 thunar/thunar-window.c:4910
+#: thunar/thunar-standard-view.c:4276 thunar/thunar-window.c:4929
 #, c-format
 msgid "Failed to open directory \"%s\""
-msgstr "\"%s\" бумасын ашу сәтсіз"
+msgstr "«%s» бумасын ашу сәтсіз аяқталды"
 
 #: thunar/thunar-statusbar.c:90
 msgid "Show size"
@@ -3571,7 +3589,7 @@ msgstr "Жасырын файлдар санын көрсету"
 msgid ""
 "Configure the order and visibility of toolbar items.\n"
 "Note that toolbar items are always executed for the current directory."
-msgstr "Құралдар панелі элементтерінің ретін және көрінуін баптау.\nҚұралдар панелінің элементтері әрқашан ағымдағы бумада орындалатынын ескеріңіз."
+msgstr "Саймандар панеліндегі элементтердің ретін және көрінуін баптау.\nСаймандар панеліндегі әрекеттер әрдайым ағымдағы бумаға қатысты орындалады."
 
 #: thunar/thunar-toolbar-order-editor.c:160
 msgid "_Symbolic Icons"
@@ -3583,7 +3601,7 @@ msgstr "Қалыпты таңбашалар орнына символдық та
 
 #: thunar/thunar-toolbar-order-editor.c:172
 msgid "Configure the Toolbar"
-msgstr "Құралдар панелін баптау"
+msgstr "Саймандар панелін баптау"
 
 #: thunar/thunar-toolbar-order-editor.c:286
 msgid "Only visible when the menubar is hidden"
@@ -3597,82 +3615,82 @@ msgstr "Файл мазмұнын тексеру..."
 #: thunar/thunar-transfer-job.c:974
 #, c-format
 msgid "Failed to move file \"%s\": %s"
-msgstr "\"%s\" файлын жылжыту қатесі: %s"
+msgstr "«%s» файлын жылжыту сәтсіз аяқталды: %s"
 
 #. ask the user to skip this node and all subnodes
 #: thunar/thunar-transfer-job.c:1072
 #, c-format
 msgid "Failed to copy file \"%s\": %s"
-msgstr "\"%s\" файлын көшіру қатесі: %s"
+msgstr "«%s» файлын көшіру сәтсіз аяқталды: %s"
 
-#: thunar/thunar-transfer-job.c:1163
+#: thunar/thunar-transfer-job.c:1162
 #, c-format
 msgid ""
 "Error while copying to \"%s\": %s more space is required to copy to the "
 "destination"
-msgstr "\"%s\" ішіне көшіру қатесі: Мақсат орналасуында тағы %s орын керек болып тұр"
+msgstr "«%s» ішіне көшіру қатесі: мақсатты орынға көшіру үшін тағы %s бос орын қажет"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1196
+#: thunar/thunar-transfer-job.c:1195
 #, c-format
 msgid "Restoring \"%s\""
 msgstr "\"%s\" қалпына келтіру"
 
-#: thunar/thunar-transfer-job.c:1224
+#: thunar/thunar-transfer-job.c:1223
 #, c-format
 msgid ""
 "The folder \"%s\" does not exist anymore but is required to restore the file"
 " \"%s\" from the trash"
-msgstr "\"%s\" бумасы жоқ болып тұр, бірақ ол қоқыс шелегінен \"%s\" файлын қалпына келтіру үшін керек"
+msgstr "«%s» бумасы енді жоқ, бірақ «%s» файлын қоқыс шелегінен қалпына келтіру үшін осы бума қажет"
 
-#: thunar/thunar-transfer-job.c:1250
+#: thunar/thunar-transfer-job.c:1249
 #, c-format
 msgid "Failed to restore the folder \"%s\""
 msgstr "\"%s\" бумасын қалпына келтіру сәтсіз аяқталды"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1327
+#: thunar/thunar-transfer-job.c:1326
 #, c-format
 msgid "Moving \"%s\""
 msgstr "\"%s\" жылжыту"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1412
+#: thunar/thunar-transfer-job.c:1410
 #, c-format
 msgid "Could not move \"%s\" directly. Collecting files for copying..."
-msgstr "\"%s\" тура жылжыту мүмкін емес. Көшіру үшін файлдарды жинау..."
+msgstr "«%s» нысанын тікелей жылжыту мүмкін болмады. Көшірілетін файлдар жиналуда..."
 
-#: thunar/thunar-transfer-job.c:1678
+#: thunar/thunar-transfer-job.c:1674
 msgid "Collecting files..."
 msgstr "Файлдарды жинақтау..."
 
-#: thunar/thunar-transfer-job.c:1853
+#: thunar/thunar-transfer-job.c:1849
 #, c-format
 msgid "%s of %s"
 msgstr "%s, барлығы %s"
 
-#: thunar/thunar-transfer-job.c:1873
+#: thunar/thunar-transfer-job.c:1869
 #, c-format
 msgid "%lu hour remaining (%s/sec)"
 msgid_plural "%lu hours remaining (%s/sec)"
 msgstr[0] "%lu сағат қалды (%s/сек)"
 msgstr[1] "%lu сағат қалды (%s/сек)"
 
-#: thunar/thunar-transfer-job.c:1879
+#: thunar/thunar-transfer-job.c:1875
 #, c-format
 msgid "%lu minute remaining (%s/sec)"
 msgid_plural "%lu minutes remaining (%s/sec)"
 msgstr[0] "%lu минут қалды (%s/сек)"
 msgstr[1] "%lu минут қалды (%s/сек)"
 
-#: thunar/thunar-transfer-job.c:1884
+#: thunar/thunar-transfer-job.c:1880
 #, c-format
 msgid "%lu second remaining (%s/sec)"
 msgid_plural "%lu seconds remaining (%s/sec)"
 msgstr[0] "%lu секунд қалды (%s/сек)"
 msgstr[1] "%lu секунд қалды (%s/сек)"
 
-#: thunar/thunar-tree-model.c:643 thunar/thunar-tree-view-model.c:1401
+#: thunar/thunar-tree-model.c:755 thunar/thunar-tree-view-model.c:1401
 #: thunar/thunar-tree-view-model.c:1536
 msgid "Loading..."
 msgstr "Жүктелуде..."
@@ -3681,8 +3699,8 @@ msgstr "Жүктелуде..."
 #, c-format
 msgid "%u item"
 msgid_plural "%u items"
-msgstr[0] "%u нәрсе"
-msgstr[1] "%u нәрсе"
+msgstr[0] "%u элемент"
+msgstr[1] "%u элемент"
 
 #: thunar/thunar-uca-chooser.c:176
 msgid ""
@@ -3690,58 +3708,58 @@ msgid ""
 "These actions are applicable to folders or certain kinds of files.\n"
 "\n"
 "Use the context menu configuration dialog or the toolbar configuration dialog to change the order of the actions."
-msgstr "Файлдардың белгілі бір түрлері үшін файл басқарушысының контекст мәзірі және/немесе құралдар панелінде пайда болатын реттелетін әрекеттерді баптауға болады.\nБұл әрекеттер бумалар мен файлдардың кейбір түрлері үшін іске асырылады.\n\nӘрекеттер ретін өзгерту үшін, контекст мәзірін баптау сұхбат терезесін немесе құралдар панелін баптау сұхбат терезесін қолданыңыз."
+msgstr "Файл басқарушысының контекстік мәзірлерінде, саймандар панелінде немесе екеуінде де көрсетілетін пайдаланушылық әрекеттерді баптау.\nБұл әрекеттер бумаларға немесе белгілі бір файл түрлеріне қолданылады.\n\nӘрекеттердің ретін өзгерту үшін контекстік мәзірді немесе саймандар панелін баптау сұхбат терезесін пайдаланыңыз."
 
 #: thunar/thunar-uca-chooser.c:191
 msgid "Custom Actions"
 msgstr "Пайдаланушы әрекеттері"
 
 #. skip leading slash
-#: thunar/thunar-uca-editor.c:371
+#: thunar/thunar-uca-editor.c:377
 #, c-format
 msgid "This keyboard shortcut is currently used by: '%s'"
-msgstr "Бұл пернетақта жарлығы келесі үшін қолданылуда: '%s'"
+msgstr "Бұл пернелер тіркесімі «%s» әрекетіне тағайындалған"
 
-#: thunar/thunar-uca-editor.c:374
+#: thunar/thunar-uca-editor.c:380
 msgid "Keyboard shortcut already in use"
-msgstr "Пернетақта қолданылуда болып тұр"
+msgstr "Пернелер тіркесімі қолданыста"
 
 #. setup a label to tell that no icon was selected
-#: thunar/thunar-uca-editor.c:525 thunar/thunar-uca-editor.ui:279
+#: thunar/thunar-uca-editor.c:547 thunar/thunar-uca-editor.ui:280
 msgid "No icon"
 msgstr "Таңбашасыз"
 
-#: thunar/thunar-uca-editor.c:751 thunar/thunar-uca-editor.ui:11
+#: thunar/thunar-uca-editor.c:773 thunar/thunar-uca-editor.ui:11
 msgid "Edit Action"
 msgstr "Әрекетті түзету"
 
-#: thunar/thunar-uca-editor.c:751
+#: thunar/thunar-uca-editor.c:773
 msgid "Create Action"
 msgstr "Әрекетті жасау"
 
-#: thunar/thunar-uca-editor.c:816
+#: thunar/thunar-uca-editor.c:838
 msgid "Failed to save actions to disk."
 msgstr "Әрекеттерді дискіге сақтау сәтсіз."
 
-#: thunar/thunar-uca-editor.c:848
+#: thunar/thunar-uca-editor.c:870
 msgid "Editing is not possible"
 msgstr "Түзету мүмкін емес"
 
-#: thunar/thunar-uca-editor.c:848
+#: thunar/thunar-uca-editor.c:870
 msgid "Unable to apply changes, close other settings dialogs before editing."
-msgstr "Өзгерістерді іске асыру мүмкін емес, түзету алдында басқа баптаулар сұхбат терезелерін жабу керек."
+msgstr "Өзгерістерді қолдану мүмкін емес. Түзетуді бастамас бұрын басқа баптау сұхбат терезелерін жабыңыз."
 
-#: thunar/thunar-uca-editor.c:878
+#: thunar/thunar-uca-editor.c:900
 msgid "Are you sure you want to delete the selected items?"
-msgstr "Таңдалған нәрсені өшіруді шынымен қалайсыз ба?"
+msgstr "Таңдалған элементтерді өшіру керек пе?"
 
-#: thunar/thunar-uca-editor.c:880
+#: thunar/thunar-uca-editor.c:902
 msgid "Delete selected items"
-msgstr "Таңдалған нәрселерді өшіру"
+msgstr "Таңдалған элементтерді өшіру"
 
-#: thunar/thunar-uca-editor.c:881
+#: thunar/thunar-uca-editor.c:903
 msgid "Deleted items will be permanently lost."
-msgstr "Өшірілген нәрселер толығымен жоғалатын болады."
+msgstr "Өшірілген элементтер толығымен жойылады."
 
 #: thunar/thunar-uca-provider.c:101
 msgid "Confi_gure custom actions..."
@@ -3750,37 +3768,37 @@ msgstr "Пайдаланушы әрекеттерін бап_тау..."
 #: thunar/thunar-uca-provider.c:101
 msgid ""
 "Setup custom actions that will appear in the file managers context menus"
-msgstr "Файлдар басқарушысының контекст мәзірі арқылы шақырылатын пайдаланушы әрекеттерін орнату"
+msgstr "Файл басқарушысының контекстік мәзірлерінде көрсетілетін пайдаланушылық әрекеттерді баптау"
 
 #: thunar/thunar-uca-editor.ui:63
 msgid "The name of the action that will be displayed in the context menu."
 msgstr "Контекст мәзірінде көрсетілетін әрекеттің аты."
 
-#: thunar/thunar-uca-editor.ui:76
+#: thunar/thunar-uca-editor.ui:77
 msgid "_Description:"
-msgstr "Ан_ықтамасы:"
+msgstr "Сипатта_масы:"
 
-#: thunar/thunar-uca-editor.ui:93
+#: thunar/thunar-uca-editor.ui:94
 msgid ""
 "The description of the action that will be displayed as tooltip in the "
 "statusbar when selecting the item from the context menu."
-msgstr "Контекст мәзірінен ерекшеленіп тұрған мәні үшін қалып-күй жолағындағы көрсетілетін анықтамасы."
+msgstr "Контекстік мәзірден элементті таңдағанда қалып-күй жолағында қалқымалы кеңес ретінде көрсетілетін әрекет сипаттамасы."
 
-#: thunar/thunar-uca-editor.ui:106
+#: thunar/thunar-uca-editor.ui:107
 msgid "_Submenu:"
 msgstr "І_шкі мәзір"
 
-#: thunar/thunar-uca-editor.ui:123
+#: thunar/thunar-uca-editor.ui:124
 msgid ""
 "The submenu in which the action will be displayed. Leave empty for no menu. "
 "Use '/' for nested menus."
 msgstr "Әрекет көрсетілетін ішкі мәзір. Ешбір мәзірсіз болуы үшін бос қалдырыңыз. Кірістірілген мәзірлер үшін '/' қолданыңыз."
 
-#: thunar/thunar-uca-editor.ui:136
+#: thunar/thunar-uca-editor.ui:137
 msgid "_Command:"
 msgstr "Команд_а:"
 
-#: thunar/thunar-uca-editor.ui:157
+#: thunar/thunar-uca-editor.ui:158
 msgid ""
 "The command (including the necessary parameters) to perform the action. See "
 "the command parameter legend below for a list of supported parameter "
@@ -3790,188 +3808,188 @@ msgid ""
 "if exactly one item is selected."
 msgstr "Әрекетті орындау командасы (керек параметрлерімен қоса). Мүмкін болатын параметрлерді төмендегі тізімнен қараңыз, команда орындалған кезде олардың орнына сәйкес мәндер беріледі. Үлкен әріппен көрсетілген параметрлер (мыс. %F, %D, %N) қолданылса, бірден көп файлдар ерекшеленген кезде әрекетті қолдануға болады. Басқа жағдайда, көрсетілген әрекет тек бір файл ерекшеленген кезде мәзірде көрсетіледі және іске асырылады."
 
-#: thunar/thunar-uca-editor.ui:172
+#: thunar/thunar-uca-editor.ui:173
 msgid ""
 "Browse the file system to select an application to use for this action."
 msgstr "Бұл әрекетте қолданылатын қолданбаны файлдық жүйені шолып, көрсетіңіз."
 
-#: thunar/thunar-uca-editor.ui:201
+#: thunar/thunar-uca-editor.ui:202
 msgid "Keyboard _Shortcut:"
 msgstr "Пернетақта _жарлығы:"
 
-#: thunar/thunar-uca-editor.ui:219
+#: thunar/thunar-uca-editor.ui:220
 msgid "The keyboard shortcut for the action."
-msgstr "Әрекет үшін пернетақта жарлығы."
+msgstr "Әрекеттің пернелер тіркесімі."
 
-#: thunar/thunar-uca-editor.ui:234
+#: thunar/thunar-uca-editor.ui:235
 msgid "Clear the keyboard shortcut for this action."
-msgstr "Бұл әрекет үшін пернетақта жарлығын тазарту."
+msgstr "Осы әрекеттің пернелер тіркесімін тазарту."
 
-#: thunar/thunar-uca-editor.ui:263
+#: thunar/thunar-uca-editor.ui:264
 msgid "_Icon:"
 msgstr "Таңба_ша:"
 
-#: thunar/thunar-uca-editor.ui:283
+#: thunar/thunar-uca-editor.ui:284
 msgid ""
 "Click this button to select an icon file that will be displayed in the "
 "context menu in addition to the action name chosen above."
 msgstr "Көрсетілген әрекет атымен қатар мәзірде көрсетілетін таңбашаны таңдау үшін осында шертіңіз."
 
-#: thunar/thunar-uca-editor.ui:294
+#: thunar/thunar-uca-editor.ui:295
 msgid "Use Startup Notification"
-msgstr "Қосылу ескертуін қолдану"
+msgstr "Іске қосу хабарландыруын пайдалану"
 
-#: thunar/thunar-uca-editor.ui:298
+#: thunar/thunar-uca-editor.ui:299
 msgid ""
 "Enable this option if you want a waiting cursor to be shown while the action"
 " is launched. This is also highly recommended if you have focus stealing "
 "prevention enabled in your window manager."
-msgstr "Бұл опция әрекет жөнелтілген кезде күту курсорын көрсетеді. Әсіресе, терезелер басқарушысында фокусты ұрлауды болдырмау қосулы тұрса, қолдануға ұсынылады."
+msgstr "Бұл опция әрекет іске қосылғанда күту курсорын көрсетеді. Терезелер басқарушысында басқа терезелердің фокусты тартып алуына жол бермейтін опция іске қосылса, мұны қолданған жөн."
 
-#: thunar/thunar-uca-editor.ui:351
+#: thunar/thunar-uca-editor.ui:352
 msgid ""
 "The following command parameters will be substituted when launching the "
 "action:"
 msgstr "Төмендегі параметрлер команда орындалған кезде келесі мәндермен алмастырылады:"
 
-#: thunar/thunar-uca-editor.ui:461
+#: thunar/thunar-uca-editor.ui:462
 msgid ""
 "If no file is selected, the current directory will be treated as selected "
 "file."
 msgstr "Егер ешбір файл таңдалмаса, ағымдағы бума таңдалған файл ретінде алынады."
 
-#: thunar/thunar-uca-editor.ui:478
+#: thunar/thunar-uca-editor.ui:479
 msgid "file name of the selected file"
-msgstr "таңдалған файлдың файл атауы"
+msgstr "таңдалған файлдың аты"
 
-#: thunar/thunar-uca-editor.ui:494
+#: thunar/thunar-uca-editor.ui:495
 msgid "file names of all selected files"
-msgstr "барлық таңдалған файлдардың файл атаулары"
+msgstr "барлық таңдалған файлдардың аттары"
 
-#: thunar/thunar-uca-editor.ui:509
+#: thunar/thunar-uca-editor.ui:510
 msgid "path of the selected file's directory"
-msgstr "таңдалған файл бумасының орналасуы"
+msgstr "таңдалған файл орналасқан буманың жолы"
 
-#: thunar/thunar-uca-editor.ui:524
+#: thunar/thunar-uca-editor.ui:525
 msgid "paths of all selected files' directories"
-msgstr "барлық таңдалған файлдар бумаларының орналасулары"
+msgstr "барлық таңдалған файлдар орналасқан бумалардың жолдары"
 
-#: thunar/thunar-uca-editor.ui:539
+#: thunar/thunar-uca-editor.ui:540
 msgid "path of the selected file including the file name"
 msgstr "таңдалған файлдың орналасқан жолы, файл атымен қоса"
 
-#: thunar/thunar-uca-editor.ui:554
+#: thunar/thunar-uca-editor.ui:555
 msgid "paths of all selected files including the file names"
 msgstr "таңдалған файлдардың орналасқан жолдары, файл аттарымен қоса"
 
-#: thunar/thunar-uca-editor.ui:626
+#: thunar/thunar-uca-editor.ui:627
 msgid "Basic"
-msgstr "Қарапайым"
+msgstr "Негізгі"
 
-#: thunar/thunar-uca-editor.ui:644
+#: thunar/thunar-uca-editor.ui:645
 msgid "_File Pattern:"
 msgstr "_Файл үлгісі:"
 
-#: thunar/thunar-uca-editor.ui:661
+#: thunar/thunar-uca-editor.ui:662
 msgid ""
 "Enter a list of patterns that will be used to determine whether this action "
 "should be displayed for a selected file. If you specify more than one "
 "pattern here, the list items must be separated with semicolons (e.g. "
 "*.txt;*.doc)."
-msgstr "Ерекшеленген файл үшін қай әрекетті орындауды анықтауға керек үлгілер тізімін енгізіңіз. Бірден көп үлгіні көрсетсеңіз, оларды нүктелі үтірмен ажыратыңыз (мыс. *.txt;*.doc)."
+msgstr "Таңдалған файл үшін осы әрекетті көрсету керектігін анықтайтын үлгілер тізімін енгізіңіз. Бірнеше үлгі енгізсеңіз, оларды нүктелі үтірмен бөліңіз (мысалы, *.txt;*.doc)."
 
-#: thunar/thunar-uca-editor.ui:664 thunar/thunar-uca-editor.ui:695
+#: thunar/thunar-uca-editor.ui:665 thunar/thunar-uca-editor.ui:696
 msgid "*"
 msgstr "*"
 
-#: thunar/thunar-uca-editor.ui:675
+#: thunar/thunar-uca-editor.ui:676
 msgid "_Range (min-max):"
 msgstr "_Ауқым (мин-макс):"
 
-#: thunar/thunar-uca-editor.ui:692
+#: thunar/thunar-uca-editor.ui:693
 msgid ""
 "If the command should operate on say two or three files, enter the numerical"
 " range 2-3. If there are no limits, this string should be empty."
-msgstr "Егер команда, мысалы үшін, 2-3 файлға орындалуы тиіс болса, онда 2-3 цифрлық ауқымын енгізіңіз. Егер ондай шектеулер жоқ болса, бұл жолды бос қалдырыңыз."
+msgstr "Команда екі не үш файлға қолданылуы керек болса, 2-3 ауқымын енгізіңіз. Шектеу болмаса, өрісті бос қалдырыңыз."
 
-#: thunar/thunar-uca-editor.ui:706
+#: thunar/thunar-uca-editor.ui:707
 msgid "Appears if selection contains:"
-msgstr "Көрсетіледі, ерекшеленген арасында келесілер болса:"
+msgstr "Таңдалған элементтер арасында мыналар болса, көрсетіледі:"
 
-#: thunar/thunar-uca-editor.ui:726
+#: thunar/thunar-uca-editor.ui:727
 msgid "_Directories **"
 msgstr "_Бумалар **"
 
-#: thunar/thunar-uca-editor.ui:741
+#: thunar/thunar-uca-editor.ui:742
 msgid "_Audio Files"
 msgstr "_Аудио файлдар"
 
-#: thunar/thunar-uca-editor.ui:755
+#: thunar/thunar-uca-editor.ui:756
 msgid "_Image Files"
-msgstr "_Сурет файлдар"
+msgstr "_Сурет файлдары"
 
-#: thunar/thunar-uca-editor.ui:770
+#: thunar/thunar-uca-editor.ui:771
 msgid "_Text Files"
 msgstr "Мә_тіндік файлдар"
 
-#: thunar/thunar-uca-editor.ui:784
+#: thunar/thunar-uca-editor.ui:785
 msgid "_Video Files"
 msgstr "_Видео файлдар"
 
-#: thunar/thunar-uca-editor.ui:798
+#: thunar/thunar-uca-editor.ui:799
 msgid "_Other Files"
-msgstr "Баска _файлдар"
+msgstr "Басқа _файлдар"
 
-#: thunar/thunar-uca-editor.ui:851
+#: thunar/thunar-uca-editor.ui:852
 msgid ""
 "This page lists the conditions under which the action will appear in the file managers context menus. The file patterns are specified as a list of simple file patterns separated by semicolons (e.g. *.txt;*.doc). For an action to appear in the context menu of a file or folder, at least one of these patterns must match the name of the file or folder. Additionally, you can specify that the action should only appear for certain kinds of files.\n"
 "\n"
 "** The custom action will be eligible to appear in the toolbar."
-msgstr "Файлдар басқарушысында көрсетілетін контекст мәзірлердің шарттар тізімі осында бар. Файл үлгілері қарапайым тізім ретінде берілген, (мыс. *.txt;*.doc), нүктелі үтірлермен ажыратылған. Файл не бума контекст мәзірінде әрекет көрсетілуі үшін, ол файл не бума атына кем дегенде бір шарт сәйкес келуі тиіс. Оған қоса, әрекет файлдардың тек кейбір түрлері үшін іске асатынын орната аласыз.\n\n** Таңдауыңызша әрекет құралдар панелінде көрсетіледі."
+msgstr "Бұл бетте файл басқарушысының контекстік мәзірлерінде әрекетті көрсету шарттары берілген. Файл атауларының үлгілерін нүктелі үтірмен бөліп жазыңыз (мысалы, *.txt;*.doc). Әрекет файлдың немесе буманың контекстік мәзірінде көрсетілуі үшін оның атауы кемінде бір үлгіге сәйкес келуі керек. Әрекетті тек белгілі бір файл түрлері үшін көрсетуді де таңдауға болады.\n\n** Пайдаланушылық әрекетті саймандар панелінде көрсетуге болады."
 
-#: thunar/thunar-uca-editor.ui:916
+#: thunar/thunar-uca-editor.ui:917
 msgid "Appearance Conditions"
-msgstr "Көрсетілу шартары"
+msgstr "Көрсетілу шарттары"
 
-#: thunar/thunar-util.c:304
+#: thunar/thunar-util.c:305
 msgid "Invalid path"
 msgstr "Қате жол"
 
-#: thunar/thunar-util.c:339
+#: thunar/thunar-util.c:340
 #, c-format
 msgid "Unknown user \"%s\""
 msgstr "Белгісіз пайдаланушы \"%s\""
 
 #. TRANSLATORS: file was modified less than one day ago
-#: thunar/thunar-util.c:451
+#: thunar/thunar-util.c:452
 msgid "Today"
 msgstr "Бүгін"
 
 #. TRANSLATORS: file was modified less than one day ago
-#: thunar/thunar-util.c:456
+#: thunar/thunar-util.c:457
 #, c-format
 msgid "Today at %X"
 msgstr "Бүгін, уақыты %X"
 
 #. TRANSLATORS: file was modified less than two days ago
-#: thunar/thunar-util.c:464
+#: thunar/thunar-util.c:465
 msgid "Yesterday"
 msgstr "Кеше"
 
 #. TRANSLATORS: file was modified less than two days ago
-#: thunar/thunar-util.c:469
+#: thunar/thunar-util.c:470
 #, c-format
 msgid "Yesterday at %X"
 msgstr "Кеше, уақыты %X"
 
 #. Days from last week
-#: thunar/thunar-util.c:487
+#: thunar/thunar-util.c:488
 #, c-format
 msgid "%A at %X"
 msgstr "%A, уақыты %X"
 
 #. Any other date
-#: thunar/thunar-util.c:492
+#: thunar/thunar-util.c:493
 #, c-format
 msgid "%x at %X"
 msgstr "%x, уақыты %X"
@@ -3984,7 +4002,7 @@ msgstr "%.*s %u%s"
 #: thunar/thunar-util.c:803
 #, c-format
 msgid "%.*s (copy %u)%s"
-msgstr "%.*s (көшірме%u)%s"
+msgstr "%.*s (көшірме %u)%s"
 
 #: thunar/thunar-util.c:808
 #, c-format
@@ -4002,598 +4020,598 @@ msgstr "Іздеу:"
 
 #. TRANSLATORS: Using ngettext here, since some languages do require a
 #. different plural form here
-#: thunar/thunar-util.c:1353 thunar/thunar-util.c:1387
+#: thunar/thunar-util.c:1421 thunar/thunar-util.c:1455
 #, c-format
 msgid "%s (%d hidden)"
 msgid_plural "%s (%d hidden)"
 msgstr[0] "%s (%d жасырын)"
 msgstr[1] "%s (%d жасырын)"
 
-#: thunar/thunar-util.c:1370
+#: thunar/thunar-util.c:1438
 #, c-format
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: thunar/thunar-util.c:1394
+#: thunar/thunar-util.c:1462
 msgid "0 items"
-msgstr "0 нәрсе"
+msgstr "0 элемент"
 
-#: thunar/thunar-util.c:1403 thunar/thunar-util.c:1525
+#: thunar/thunar-util.c:1471 thunar/thunar-util.c:1593
 #, c-format
 msgid "Last Modified: %s"
 msgstr "Соңғы өзгертілген: %s"
 
-#: thunar/thunar-util.c:1452
+#: thunar/thunar-util.c:1520
 #, c-format
 msgid "\"%s\" (%s)"
 msgstr "\"%s\" (%s)"
 
-#: thunar/thunar-util.c:1454
+#: thunar/thunar-util.c:1522
 #, c-format
 msgid "\"%s\""
 msgstr "\"%s\""
 
-#: thunar/thunar-util.c:1475
+#: thunar/thunar-util.c:1543
 #, c-format
 msgid "link to %s"
 msgstr "%s үшін сілтеме"
 
-#: thunar/thunar-util.c:1477
+#: thunar/thunar-util.c:1545
 msgid "shortcut"
 msgstr "жарлық"
 
-#: thunar/thunar-util.c:1479
+#: thunar/thunar-util.c:1547
 msgid "mountable"
 msgstr "тіркелетін"
 
-#: thunar/thunar-util.c:1481
+#: thunar/thunar-util.c:1549
 msgid "mount point"
 msgstr "тіркеу нүктесі"
 
 #. append the image dimensions to the statusbar text
-#: thunar/thunar-util.c:1515 plugins/thunar-apr/thunar-apr-image-page.c:154
+#: thunar/thunar-util.c:1583 plugins/thunar-apr/thunar-apr-image-page.c:154
 msgid "Image Size:"
 msgstr "Сурет өлшемі:"
 
-#: thunar/thunar-window.c:667
+#: thunar/thunar-window.c:671
 msgid "_File"
 msgstr "_Файл"
 
-#: thunar/thunar-window.c:668
+#: thunar/thunar-window.c:672
 msgid "New _Tab"
 msgstr "Жаңа _бет"
 
-#: thunar/thunar-window.c:668
+#: thunar/thunar-window.c:672
 msgid "Open a new tab for the displayed location"
 msgstr "Көрсетілген орналасуды жаңа бетте ашу"
 
-#: thunar/thunar-window.c:669
+#: thunar/thunar-window.c:673
 msgid "New _Window"
 msgstr "Жаңа _терезе"
 
-#: thunar/thunar-window.c:669
+#: thunar/thunar-window.c:673
 msgid "Open a new Thunar window for the displayed location"
 msgstr "Көрсетілген жол үшін жаңа Thunar терезесін ашу"
 
-#: thunar/thunar-window.c:670
+#: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
 msgstr "Бетті бө_ліп жіберу"
 
-#: thunar/thunar-window.c:670
+#: thunar/thunar-window.c:674
 msgid "Open current folder in a new window"
 msgstr "Ағымдағы буманы жаңа терезеде ашу"
 
-#: thunar/thunar-window.c:671
+#: thunar/thunar-window.c:675
 msgid "Close Ta_b"
 msgstr "_Бетті жабу"
 
-#: thunar/thunar-window.c:671
+#: thunar/thunar-window.c:675
 msgid "Close this folder"
 msgstr "Бұл буманы жабу"
 
-#: thunar/thunar-window.c:672
+#: thunar/thunar-window.c:676
 msgid "_Close Window"
 msgstr "_Терезені жабу"
 
-#: thunar/thunar-window.c:672
+#: thunar/thunar-window.c:676
 msgid "Close this window"
 msgstr "Бұл терезені жабу"
 
-#: thunar/thunar-window.c:673
+#: thunar/thunar-window.c:677
 msgid "Close _All Windows"
 msgstr "Б_арлық терезелерді жабу"
 
-#: thunar/thunar-window.c:673
+#: thunar/thunar-window.c:677
 msgid "Close all Thunar windows"
 msgstr "Барлық Thunar терезелерін жабу"
 
-#: thunar/thunar-window.c:675
+#: thunar/thunar-window.c:679
 msgid "_Edit"
 msgstr "Түз_ету"
 
-#: thunar/thunar-window.c:676
+#: thunar/thunar-window.c:680
 msgid "_Undo"
 msgstr "Болд_ырмау"
 
-#: thunar/thunar-window.c:677
+#: thunar/thunar-window.c:681
 msgid "Red_o"
 msgstr "Қа_йталау"
 
-#: thunar/thunar-window.c:678
+#: thunar/thunar-window.c:682
 msgid "Pr_eferences..."
 msgstr "Ба_птаулар..."
 
-#: thunar/thunar-window.c:678
+#: thunar/thunar-window.c:682
 msgid "Edit Thunar's Preferences"
 msgstr "Thunar баптауларын түзету"
 
-#: thunar/thunar-window.c:680
+#: thunar/thunar-window.c:684
 msgid "_View"
-msgstr "Тү_рі"
+msgstr "Кө_рініс"
 
-#: thunar/thunar-window.c:681
+#: thunar/thunar-window.c:685
 msgid "_Reload"
 msgstr "Қа_йта жүктеу"
 
-#: thunar/thunar-window.c:681
+#: thunar/thunar-window.c:685
 msgid "Reload the current folder"
 msgstr "Ағымдағы буманы қайта жүктеу"
 
-#: thunar/thunar-window.c:684
+#: thunar/thunar-window.c:688
 msgid "S_plit View"
 msgstr "Бөлін_ген көрініс"
 
-#: thunar/thunar-window.c:684
+#: thunar/thunar-window.c:688
 msgid "Open/Close Split View"
 msgstr "Бөлінген көріністі ашу/жабу"
 
-#: thunar/thunar-window.c:685
+#: thunar/thunar-window.c:689
 msgid "Switch Focused Split View Pane"
-msgstr "Фокусталған бөлінген көрініс панель күйін ауыстыру"
+msgstr "Бөлінген көріністегі белсенді панельді ауыстыру"
 
-#: thunar/thunar-window.c:686
+#: thunar/thunar-window.c:690
 msgid "Locatio_n Selector"
 msgstr "Ор_наласуды таңдау"
 
-#: thunar/thunar-window.c:687
+#: thunar/thunar-window.c:691
 msgid "_Text Style"
 msgstr "Мә_тін стилі"
 
-#: thunar/thunar-window.c:687
+#: thunar/thunar-window.c:691
 msgid "Traditional text box showing the current path"
 msgstr "Ағымдағы орналасуды көрсететін әдеттегі мәтіндік өріс"
 
-#: thunar/thunar-window.c:688
+#: thunar/thunar-window.c:692
 msgid "_Buttons Style"
 msgstr "_Батырмалар стилі"
 
-#: thunar/thunar-window.c:688
+#: thunar/thunar-window.c:692
 msgid "Modern approach with buttons that correspond to folders"
-msgstr "Бумаларды белгілейтін батырмалары бар жаңа көрінісі"
+msgstr "Бумаларды батырмалар түрінде көрсететін жаңа көрініс"
 
-#: thunar/thunar-window.c:689
+#: thunar/thunar-window.c:693
 msgid "_Side Pane"
 msgstr "_Бүйір панелі"
 
-#: thunar/thunar-window.c:690
+#: thunar/thunar-window.c:694
 msgid "_Shortcuts"
 msgstr "Жар_лықтар"
 
-#: thunar/thunar-window.c:690
+#: thunar/thunar-window.c:694
 msgid "Toggles the visibility of the shortcuts pane"
 msgstr "Жарлықтар панелін көрсету/жасыру"
 
-#: thunar/thunar-window.c:691
+#: thunar/thunar-window.c:695
 msgid "_Tree"
 msgstr "_Ағаш"
 
-#: thunar/thunar-window.c:691
+#: thunar/thunar-window.c:695
 msgid "Toggles the visibility of the tree pane"
 msgstr "Бүйір панеліндегі ағашты қосып/өшіреді"
 
-#: thunar/thunar-window.c:693
+#: thunar/thunar-window.c:697
 msgid "_Image Preview"
 msgstr "С_уретті алдын ала қарау"
 
-#: thunar/thunar-window.c:693
+#: thunar/thunar-window.c:697
 msgid "Change the visibility of this window's image preview"
-msgstr "Бұл терезенің суреттің алдын ала қарауые іске қосып/өшіреді"
+msgstr "Осы терезеде суретті алдын ала қарау аймағын көрсету немесе жасыру"
 
-#: thunar/thunar-window.c:694
+#: thunar/thunar-window.c:698
 msgid "St_atusbar"
 msgstr "Қал_ып-күй жолағы"
 
-#: thunar/thunar-window.c:694
+#: thunar/thunar-window.c:698
 msgid "Change the visibility of this window's statusbar"
 msgstr "Бұл терезенің қалып-күй жолағын қосып/өшіреді"
 
-#: thunar/thunar-window.c:695
+#: thunar/thunar-window.c:699
 msgid "_Menubar"
 msgstr "_Мәзір жолағы"
 
-#: thunar/thunar-window.c:695
+#: thunar/thunar-window.c:699
 msgid "Change the visibility of this window's menubar"
 msgstr "Бұл терезенің мәзір жолағын іске қосып/өшіреді"
 
-#: thunar/thunar-window.c:697
+#: thunar/thunar-window.c:701
 msgid "_Terminal"
 msgstr "_Терминал"
 
-#: thunar/thunar-window.c:697
+#: thunar/thunar-window.c:701
 msgid "Toggle the visibility of the terminal emulator"
 msgstr "Терминал эмуляторының көрінуін іске қосу/сөндіру"
 
-#: thunar/thunar-window.c:699
+#: thunar/thunar-window.c:703
 msgid "Configure _Toolbar..."
-msgstr "Құра_лдар панелін баптау..."
+msgstr "Сайма_ндар панелін баптау..."
 
-#: thunar/thunar-window.c:699
+#: thunar/thunar-window.c:703
 msgid "Configure the toolbar"
-msgstr "Құралдар панелін баптау"
+msgstr "Саймандар панелін баптау"
 
-#: thunar/thunar-window.c:700
+#: thunar/thunar-window.c:704
 msgid "Configure context _menu..."
 msgstr "Контекстік _мәзірді баптау..."
 
-#: thunar/thunar-window.c:701
+#: thunar/thunar-window.c:705
 msgid "Cl_ear Saved Folder View Settings"
-msgstr "Сақталған бума көрініс баптауларын та_зарту"
+msgstr "Буманың сақталған көрініс баптауларын та_зарту"
 
-#: thunar/thunar-window.c:701
+#: thunar/thunar-window.c:705
 msgid "Delete saved view settings for this folder"
 msgstr "Бұл бума үшін сақталған көрініс баптауларын өшіру"
 
-#: thunar/thunar-window.c:702
+#: thunar/thunar-window.c:706
 msgid "Show _Hidden Files"
 msgstr "Жас_ырын файлдарды көрсету"
 
-#: thunar/thunar-window.c:702
+#: thunar/thunar-window.c:706
 msgid "Toggles the display of hidden files in the current tab"
 msgstr "Ағымдағы бетте жасырын файлдарды көрсету/жасыру"
 
-#: thunar/thunar-window.c:703
+#: thunar/thunar-window.c:707
 msgid "Show _File Highlight"
 msgstr "_Файл ерекшелеуін көрсету"
 
-#: thunar/thunar-window.c:703
+#: thunar/thunar-window.c:707
 msgid ""
 "Toggles the display of file highlight which can be configured in the file "
 "specific property dialog"
-msgstr "Файлға тән қасиеттер сұхбатында баптауға болатын файл ерекшелеуін іске қосу/сөндіру"
+msgstr "Файл қасиеттерінің сұхбат терезесінде бапталатын түспен ерекшелеуді көрсету немесе жасыру"
 
-#: thunar/thunar-window.c:704
+#: thunar/thunar-window.c:708
 msgid "Zoom I_n"
 msgstr "Ү_лкейту"
 
-#: thunar/thunar-window.c:704
+#: thunar/thunar-window.c:708
 msgid "Show the contents in more detail"
-msgstr "Құрамасы туралы көбірек ақпарат"
+msgstr "Мазмұнды толығырақ көрсету"
 
-#: thunar/thunar-window.c:707
+#: thunar/thunar-window.c:711
 msgid "Zoom _Out"
 msgstr "Кі_шірейту"
 
-#: thunar/thunar-window.c:707
+#: thunar/thunar-window.c:711
 msgid "Show the contents in less detail"
-msgstr "Құрамасы туралы азырақ ақпарат"
+msgstr "Мазмұнды ықшамдап көрсету"
 
-#: thunar/thunar-window.c:709
+#: thunar/thunar-window.c:713
 msgid "Normal Si_ze"
 msgstr "Қал_ыпты өлшемі"
 
-#: thunar/thunar-window.c:709
+#: thunar/thunar-window.c:713
 msgid "Show the contents at the normal size"
-msgstr "Құрамасын қалыпты өлшемімен көрсету"
+msgstr "Мазмұнды қалыпты өлшемде көрсету"
 
-#: thunar/thunar-window.c:711
+#: thunar/thunar-window.c:715
 msgid "_Icon View"
 msgstr "Таңба_ша көрінісі"
 
-#: thunar/thunar-window.c:711
+#: thunar/thunar-window.c:715
 msgid "Display folder content in an icon view"
-msgstr "Бума құрамасын таңбашалар түрінде көрсету"
+msgstr "Бума мазмұнын таңбашалар түрінде көрсету"
 
-#: thunar/thunar-window.c:712
+#: thunar/thunar-window.c:716
 msgid "_List View"
 msgstr "_Тізім көрінісі"
 
-#: thunar/thunar-window.c:712
+#: thunar/thunar-window.c:716
 msgid "Display folder content in a detailed list view"
-msgstr "Бума құрамасын толық тізім түрінде көрсету"
+msgstr "Бума мазмұнын толық тізім түрінде көрсету"
 
-#: thunar/thunar-window.c:713
+#: thunar/thunar-window.c:717
 msgid "_Compact View"
 msgstr "_Ықшам көрінісі"
 
-#: thunar/thunar-window.c:713
+#: thunar/thunar-window.c:717
 msgid "Display folder content in a compact list view"
-msgstr "Бума құрамасын ықшам тізім түрінде көрсету"
+msgstr "Бума мазмұнын ықшам тізім түрінде көрсету"
 
-#: thunar/thunar-window.c:715
+#: thunar/thunar-window.c:719
 msgid "_Go"
 msgstr "Ө_ту"
 
-#: thunar/thunar-window.c:716
+#: thunar/thunar-window.c:720
 msgid "F_ile System"
 msgstr "Фа_йлдық жүйе"
 
-#: thunar/thunar-window.c:717
+#: thunar/thunar-window.c:721
 msgid "_Home"
 msgstr "Ү_й бумасы"
 
-#: thunar/thunar-window.c:717
+#: thunar/thunar-window.c:721
 msgid "Go to the home folder"
 msgstr "Үй бумасына өту"
 
-#: thunar/thunar-window.c:718
+#: thunar/thunar-window.c:722
 msgid "_Desktop"
 msgstr "_Жұмыс үстелі"
 
-#: thunar/thunar-window.c:718
+#: thunar/thunar-window.c:722
 msgid "Go to the desktop folder"
 msgstr "Жұмыс үстелі бумасына өту"
 
-#: thunar/thunar-window.c:719
+#: thunar/thunar-window.c:723
 msgid "_Computer"
 msgstr "_Компьютер"
 
-#: thunar/thunar-window.c:719
+#: thunar/thunar-window.c:723
 msgid ""
 "Browse all local and remote disks and folders accessible from this computer"
 msgstr "Осы компьютерден қол жетімді барлық жергілікті және қашықтағы дискілер мен бумаларды шолу"
 
-#: thunar/thunar-window.c:720
+#: thunar/thunar-window.c:724
 msgid "_Recent"
 msgstr "Жу_ырдағы"
 
-#: thunar/thunar-window.c:720
+#: thunar/thunar-window.c:724
 msgid "Display recently used files"
 msgstr "Жуырда қолданылған файлдарды көрсету"
 
-#: thunar/thunar-window.c:721
+#: thunar/thunar-window.c:725
 msgid "_Trash"
 msgstr "Қ_оқыс шелегі"
 
-#: thunar/thunar-window.c:721
+#: thunar/thunar-window.c:725
 msgid "Display the contents of the trash can"
-msgstr "Қоқыс шелегінің құрамасын көрсету"
+msgstr "Қоқыс шелегінің мазмұнын көрсету"
 
-#: thunar/thunar-window.c:722
+#: thunar/thunar-window.c:726
 msgid "Open _Parent"
-msgstr "А_талық бумасын ашу"
+msgstr "А_талық буманы ашу"
 
-#: thunar/thunar-window.c:722
+#: thunar/thunar-window.c:726
 msgid "Open the parent folder"
-msgstr "Аталық бумасын ашу"
+msgstr "Аталық буманы ашу"
 
-#: thunar/thunar-window.c:723
+#: thunar/thunar-window.c:727
 msgid "_Open Location..."
 msgstr "Ж_олды ашу..."
 
-#: thunar/thunar-window.c:723
+#: thunar/thunar-window.c:727
 msgid "Specify a location to open"
 msgstr "Ашу үшін жолды көрсетіңіз"
 
-#: thunar/thunar-window.c:725
+#: thunar/thunar-window.c:729
 msgid "T_emplates"
 msgstr "Үлгіл_ер"
 
-#: thunar/thunar-window.c:725
+#: thunar/thunar-window.c:729
 msgid "Go to the templates folder"
 msgstr "Үлгілер бумасына өту"
 
-#: thunar/thunar-window.c:726
+#: thunar/thunar-window.c:730
 msgid "Browse _Network"
 msgstr "Желі_ні шолу"
 
-#: thunar/thunar-window.c:728
+#: thunar/thunar-window.c:732
 msgid "_Bookmarks"
 msgstr "_Бетбелгілер"
 
-#: thunar/thunar-window.c:731
+#: thunar/thunar-window.c:735
 msgid "_Contents"
-msgstr "Құрама_сы"
+msgstr "Мазмұ_ны"
 
-#: thunar/thunar-window.c:731
+#: thunar/thunar-window.c:735
 msgid "Display Thunar user manual"
-msgstr "Thunar пайдаланушы нұсқауын көрсету"
+msgstr "Thunar пайдаланушы нұсқаулығын көрсету"
 
-#: thunar/thunar-window.c:732
+#: thunar/thunar-window.c:736
 msgid "Display information about Thunar"
 msgstr "Thunar туралы ақпаратты көрсету"
 
-#: thunar/thunar-window.c:734
+#: thunar/thunar-window.c:738
 msgid "_Back"
 msgstr "А_ртқа"
 
-#: thunar/thunar-window.c:734
+#: thunar/thunar-window.c:738
 msgid "Go to the previous visited folder"
 msgstr "Алдыңғы бумаға өту"
 
-#: thunar/thunar-window.c:737
+#: thunar/thunar-window.c:741
 msgid "_Forward"
 msgstr "А_лға"
 
-#: thunar/thunar-window.c:737
+#: thunar/thunar-window.c:741
 msgid "Go to the next visited folder"
 msgstr "Келесі бумаға өту"
 
-#: thunar/thunar-window.c:739
+#: thunar/thunar-window.c:743
 msgid "_Previous Tab"
 msgstr "А_лдыңғы бет"
 
-#: thunar/thunar-window.c:739
+#: thunar/thunar-window.c:743
 msgid "Switch to Previous Tab"
 msgstr "Алдыңғы бетке ауысу"
 
-#: thunar/thunar-window.c:741
+#: thunar/thunar-window.c:745
 msgid "_Next Tab"
 msgstr "_Келесі бет"
 
-#: thunar/thunar-window.c:741
+#: thunar/thunar-window.c:745
 msgid "Switch to Next Tab"
 msgstr "Келесі бетке ауысу"
 
-#: thunar/thunar-window.c:744
+#: thunar/thunar-window.c:748
 msgid "_Search for Files..."
 msgstr "Файлдарды і_здеу..."
 
-#: thunar/thunar-window.c:744
+#: thunar/thunar-window.c:748
 msgid "Search for a specific file in the current folder and Recent"
-msgstr "Белгілі бір файлды ағымдағы бумадан және жуырдағы тізімінен іздеу"
+msgstr "Белгілі бір файлды ағымдағы бумадан және жуырда ашылғандар тізімінен іздеу"
 
-#: thunar/thunar-window.c:746
+#: thunar/thunar-window.c:750
 msgid "Stop search for files"
 msgstr "Файлдарды іздеуді тоқтату"
 
-#: thunar/thunar-window.c:748
+#: thunar/thunar-window.c:752
 msgid "Menu"
 msgstr "Мәзір"
 
-#: thunar/thunar-window.c:748
+#: thunar/thunar-window.c:752
 msgid "Show the menu"
 msgstr "Мәзірді көрсету"
 
 #. add the label with the root warning
-#: thunar/thunar-window.c:1097
+#: thunar/thunar-window.c:1102
 msgid "Warning: you are using the root account. You may harm your system."
 msgstr "Ескерту, root тіркелгісін қолданудасыз. Жүйеңізге зиян келтіре аласыз."
 
-#: thunar/thunar-window.c:1168
+#: thunar/thunar-window.c:1173
 msgid "Size: "
 msgstr "Өлшемі:"
 
 #. TRANSLATORS: `Catfish' is a software package, please don't translate it.
-#: thunar/thunar-window.c:1273
+#: thunar/thunar-window.c:1278
 msgid "Search with Catfish..."
 msgstr "Catfish көмегімен іздеу..."
 
-#: thunar/thunar-window.c:1285
+#: thunar/thunar-window.c:1290
 msgid "Restore Selected Items"
 msgstr "Таңдалған файлдарды қалпына келтіру"
 
-#: thunar/thunar-window.c:3101
+#: thunar/thunar-window.c:3112
 msgid "Close tab"
 msgstr "Бетті жабу"
 
-#: thunar/thunar-window.c:3629
+#: thunar/thunar-window.c:3641
 #, c-format
 msgid "Open the location \"%s\""
 msgstr "\"%s\" орналасуын ашу"
 
-#: thunar/thunar-window.c:4741
+#: thunar/thunar-window.c:4764
 msgid "Failed to open parent folder"
-msgstr "Аталық бумасын ашу сәтсіз аяқталды"
+msgstr "Аталық буманы ашу сәтсіз аяқталды"
 
-#: thunar/thunar-window.c:4884
+#: thunar/thunar-window.c:4903
 #, c-format
 msgid "The directory \"%s\" does not exist. Do you want to create it?"
-msgstr "\"%s\" бумасы жоқ болып тұр. Оны жасауды қалайсыз ба?"
+msgstr "«%s» бумасы жоқ. Оны жасау керек пе?"
 
-#: thunar/thunar-window.c:4886
+#: thunar/thunar-window.c:4905
 msgid "Create directory"
 msgstr "Буманы жасау"
 
 #. display an error to the user
-#: thunar/thunar-window.c:4955
+#: thunar/thunar-window.c:4974
 msgid "Failed to browse the computer"
 msgstr "Компьютерді шолу сәтсіз аяқталды"
 
 #. display the "About Templates" dialog
-#: thunar/thunar-window.c:4998
+#: thunar/thunar-window.c:5017
 msgid "About Templates"
 msgstr "Үлгілер туралы"
 
-#: thunar/thunar-window.c:5020
+#: thunar/thunar-window.c:5039
 msgid "All files in this folder will appear in the \"Create Document\" menu."
-msgstr "Осы бумадағы барлық файлдар \"Құжатты жасау\" мәзірінде көрсетіледі. "
+msgstr "Осы бумадағы барлық файл «Құжатты жасау» мәзірінде көрсетіледі."
 
-#: thunar/thunar-window.c:5027
+#: thunar/thunar-window.c:5046
 msgid ""
 "If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "Егер сіз құжаттардың қандай да бір түрлерін жиі жасасаңыз, біреуін осы бумаға көшіріңіз. Thunar осы бумадағы әр құжатты \"Құжатты жасау\" мәзірінде көрсетеді.\n\nОсыдан кейін басқа бір бумада оң жақпен шертіп, \"Құжатты жасау\" мәзірінен файлды таңдасаңыз, көшірмесі сіз қарап тұрған бумаға түседі."
 
-#: thunar/thunar-window.c:5039
+#: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"
-msgstr "Бұл хабаламаны е_нді көрсетпеу"
+msgstr "Бұл хабарламаны е_нді көрсетпеу"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5073
+#: thunar/thunar-window.c:5092
 msgid "Failed to open the file system root folder"
 msgstr "Файлдық жүйенің түбірлік бумасын шолу сәтсіз аяқталды"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5109
+#: thunar/thunar-window.c:5128
 msgid "Failed to display `Recent`"
-msgstr "`Жуырдағы` нәрселерді көрсету сәтсіз аяқталды"
+msgstr "Жуырда ашылған элементтерді көрсету сәтсіз аяқталды"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5145
+#: thunar/thunar-window.c:5164
 msgid "Failed to display the contents of the trash can"
-msgstr "Қоқыс шелегінің құрамасын көрсету сәтсіз аяқталды."
+msgstr "Қоқыс шелегінің мазмұнын көрсету сәтсіз аяқталды."
 
 #. display an error to the user
-#: thunar/thunar-window.c:5181
+#: thunar/thunar-window.c:5200
 msgid "Failed to browse the network"
 msgstr "Желіні шолу сәтсіз аяқталды"
 
-#: thunar/thunar-window.c:5340
+#: thunar/thunar-window.c:5359
 msgid ""
 "Thunar is a fast and easy to use file manager\n"
 "for the Xfce Desktop Environment."
-msgstr "Thunar бұл Xfce жұмыс үстел ортасы үшін жылдам\nжәне ыңғайлы файлдар басқарушысы."
+msgstr "Thunar — Xfce жұмыс үстелі ортасына арналған жылдам әрі\nпайдалануға ыңғайлы файл басқарушысы."
 
-#: thunar/thunar-window.c:6502
+#: thunar/thunar-window.c:6562
 msgid "Select an image to preview"
 msgstr "Алдын ала қарау үшін суретті таңдаңыз"
 
-#: thunar/thunar-window.c:6646
+#: thunar/thunar-window.c:6700
 msgid "Failed to launch search with Catfish"
-msgstr "Catfish көмегімен іздеуді жөнелту сәтсіз аяқталды"
+msgstr "Catfish көмегімен іздеуді іске қосу сәтсіз аяқталды"
 
-#: thunar/thunar-window.c:6977
+#: thunar/thunar-window.c:7040
 msgid "Change the active view type"
 msgstr "Белсенді көрініс түрін ауыстыру"
 
 #. add a proxy menu item for the view switcher to be represent in the overflow
 #. menu
-#: thunar/thunar-window.c:6980 thunar/thunar-window.c:7005
+#: thunar/thunar-window.c:7043 thunar/thunar-window.c:7068
 msgid "View Switcher"
 msgstr "Көрініс ауыстырғышы"
 
 #. add a proxy menu item for the location bar to represent the bar in the
 #. overflow menu
-#: thunar/thunar-window.c:7174 thunar/thunar-window.c:7179
+#: thunar/thunar-window.c:7237 thunar/thunar-window.c:7242
 msgid "Location Bar"
 msgstr "Орналасулар панелі"
 
-#: thunar-uca/thunar-uca-base-provider.c:544
+#: thunar-uca/thunar-uca-base-provider.c:553
 #, c-format
 msgid "Failed to launch action \"%s\"."
-msgstr "\"%s\" әрекетін жөнелту сәтсіз."
+msgstr "«%s» әрекетін іске қосу сәтсіз аяқталды."
 
-#: thunar-uca/thunar-uca-model.c:758
+#: thunar-uca/thunar-uca-model.c:777
 msgid "End element handler called while in root context"
 msgstr "Соңғы элемент өңдеуіші түбірлік бума контекстінде шақырылды"
 
-#: thunar-uca/thunar-uca-model.c:879
+#: thunar-uca/thunar-uca-model.c:906
 #, c-format
 msgid "Unknown closing element <%s>"
 msgstr "Белгісіз жабатын элемент <%s>"
 
-#: thunar-uca/thunar-uca-model.c:1310
+#: thunar-uca/thunar-uca-model.c:1337
 msgid "Failed to determine save location for uca.xml"
 msgstr "uca.xml файлын сақтау орнын анықтау сәтсіз"
 
-#: thunar-uca/thunar-uca-model.c:1443
+#: thunar-uca/thunar-uca-model.c:1470
 msgid "Command not configured"
 msgstr "Команда бапталмаған"
 
 #: thunarx/thunarx-property-page.c:111
 msgid "Label"
-msgstr "Белгі"
+msgstr "Жапсырма"
 
 #: thunarx/thunarx-property-page.c:112
 msgid "Text of the page's label"
@@ -4617,7 +4635,7 @@ msgstr "Плагинді жадыда ұстап тұру"
 
 #: thunarx/thunarx-renamer.c:155
 msgid "Help URL"
-msgstr "Көмек URL"
+msgstr "Анықтаманың URL мекенжайы"
 
 #: thunarx/thunarx-renamer.c:156
 msgid "The URL to the documentation of the renamer"
@@ -4630,7 +4648,7 @@ msgstr "Атын ауыстырушының көрінетін атауы."
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:254
 #: plugins/thunar-apr/thunar-apr-image-page.c:58
 msgid "Description:"
-msgstr "Анықтамасы:"
+msgstr "Сипаттамасы:"
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:261
 msgid ""
@@ -4665,13 +4683,13 @@ msgstr "Қатынау үшін URL."
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:359
 #: plugins/thunar-apr/thunar-apr-image-page.c:59
 msgid "Comment:"
-msgstr "Пікір:"
+msgstr "Түсініктеме:"
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:366
 msgid ""
 "Tooltip for the entry, for example \"View sites on the Internet\" in case of"
 " Firefox. Should not be redundant with the name or the description."
-msgstr "Элемент үшін көмексөз, мысалы, Firefox үшін \"Интернетті шолу\". Элемент аты мен анықтамасынан бөлек болмауы тиіс."
+msgstr "Элементтің қалқымалы кеңесі. Мысалы, Firefox үшін «Интернетті шолу». Қалқымалы кеңес атауды немесе сипаттаманы қайталамауы керек."
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:398
 msgid "Options:"
@@ -4679,14 +4697,14 @@ msgstr "Опциялар:"
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:404
 msgid "Use _startup notification"
-msgstr "Қо_сылу ескертуін қолдану"
+msgstr "І_ске қосу хабарландыруын пайдалану"
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:405
 msgid ""
 "Select this option to enable startup notification when the command is run "
 "from the file manager or the menu. Not every application supports startup "
 "notification."
-msgstr "Бұл опцияны таңдасаңыз, команда файлдар басқарушысынан немесе мәзірден жіберілген кезде ескерту көрсетіледі. Ескертуді әр қолданба қолдай бермейді."
+msgstr "Команданы файл басқарушысынан немесе мәзірден орындағанда іске қосу хабарландыруын көрсету үшін осы опцияны таңдаңыз. Мұндай хабарландыруларды барлық қолданба қолдай бермейді."
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:425
 msgid "Run in _terminal"
@@ -4694,7 +4712,7 @@ msgstr "_Терминалда орындау"
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:426
 msgid "Select this option to run the command in a terminal window."
-msgstr "Бұл опцияны таңдасаңыз, команда терминалда жіберіледі."
+msgstr "Осы опцияны таңдасаңыз, команда терминалда орындалады."
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:444
 msgid "Security:"
@@ -4703,7 +4721,7 @@ msgstr "Қауіпсіздік:"
 #. same function as in thunar-permission-chooser.c
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:451
 msgid "Allow this file to _run as a .desktop file"
-msgstr "Бұл файлға .desktop файлы ретінде о_рындалуға рұқсат ету"
+msgstr "Осы файлды .desktop файлы ретінде о_рындауға рұқсат ету"
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:452
 msgid ""
@@ -4721,7 +4739,7 @@ msgid ""
 "checksum of the file and store it via gvfs. The additional check will "
 "protect from malicious launchers which e.g. pretend to be a picture, having "
 "the executable flag pre-set"
-msgstr "Бұл .desktop файлына сену үшін осы опцияны таңдаңыз. Бұл файлдың бақылау сомасын жасайды және оны gvfs арқылы сақтайды. Қосымша тексеру зиянды жөнелткіштерден қорғайды, мысалы: сурет болып көріну, бірақ орындалатын жалаушасы алдын ала орнатылған болуы"
+msgstr "Осы .desktop файлын сенімді деп белгілеу үшін осы опцияны таңдаңыз. Файлдың бақылау сомасы есептеліп, gvfs арқылы сақталады. Қосымша тексеру зиянды іске қосқыштардан қорғайды. Мысалы, іске қосқыштың орындалу жалаушасы алдын ала орнатылып, өзі сурет сияқты көрінуі мүмкін"
 
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:839
 #, c-format
@@ -4734,7 +4752,7 @@ msgstr "Түсірілген күні:"
 
 #: plugins/thunar-apr/thunar-apr-image-page.c:47
 msgid "Camera Brand:"
-msgstr "Камера жасаушысы:"
+msgstr "Камера өндірушісі:"
 
 #: plugins/thunar-apr/thunar-apr-image-page.c:48
 msgid "Camera Model:"
@@ -4758,7 +4776,7 @@ msgstr "Өлшеулер режимі:"
 
 #: plugins/thunar-apr/thunar-apr-image-page.c:53
 msgid "Flash Fired:"
-msgstr "Жарқылдауы:"
+msgstr "Жарқыл іске қосылды ма:"
 
 #: plugins/thunar-apr/thunar-apr-image-page.c:54
 msgid "Focal Length:"
@@ -4770,11 +4788,11 @@ msgstr "Ұсталымы:"
 
 #: plugins/thunar-apr/thunar-apr-image-page.c:56
 msgid "ISO Speed Ratings:"
-msgstr "ISO жарық сезімділігі:"
+msgstr "ISO сезімталдығы:"
 
 #: plugins/thunar-apr/thunar-apr-image-page.c:57
 msgid "Software:"
-msgstr "Бағд. қамтамасы:"
+msgstr "Бағдарламалық қамтама:"
 
 #: plugins/thunar-apr/thunar-apr-image-page.c:117
 msgid "Image"
@@ -4827,19 +4845,19 @@ msgstr "кіші әріптер"
 
 #: plugins/thunar-sbr/thunar-sbr-enum-types.c:91
 msgid "UPPERCASE"
-msgstr "ҮЛКЕН ӘРІПТЕР"
+msgstr "БАС ӘРІПТЕР"
 
 #: plugins/thunar-sbr/thunar-sbr-enum-types.c:92
 msgid "Title Case"
-msgstr "Атаулы Регистр"
+msgstr "Әр сөзді бас әріппен бастау"
 
 #: plugins/thunar-sbr/thunar-sbr-enum-types.c:93
 msgid "First character uppercase"
-msgstr "Бірінші таңба бас әріптен"
+msgstr "Алғашқы әріпті бас әріпке айналдыру"
 
 #: plugins/thunar-sbr/thunar-sbr-enum-types.c:99
 msgid "Insert"
-msgstr "Енгізу"
+msgstr "Кірістіру"
 
 #: plugins/thunar-sbr/thunar-sbr-enum-types.c:100
 msgid "Overwrite"
@@ -4946,7 +4964,7 @@ msgstr "_Нені іздеу керек:"
 #: plugins/thunar-sbr/thunar-sbr-replace-renamer.c:220
 #: plugins/thunar-sbr/thunar-sbr-replace-renamer.c:577
 msgid "Enter the text to search for in the file names."
-msgstr "Файлдар аттарында іздеу үшін мәтінді енгізіңіз."
+msgstr "Файл атауларынан ізделетін мәтінді енгізіңіз."
 
 #: plugins/thunar-sbr/thunar-sbr-replace-renamer.c:234
 msgid "Regular _Expression"
@@ -4957,7 +4975,7 @@ msgid ""
 "If you enable this option, the pattern will be treated as a regular "
 "expression and matched using the Perl-compatible regular expressions (PCRE)."
 " Check the documentation for details about the regular expression syntax."
-msgstr "Бұл опцияны таңдасаңыз, шаблон тұрақты өрнек түрінде алынып, Perl үйлесімді (PCRE) өрнектер ретінде қолданылады. Тұрақты өрнектер синтаксисі туралы көбірек білу үшін құжаттаманы оқыңыз."
+msgstr "Осы опцияны таңдасаңыз, үлгі тұрақты өрнек ретінде қарастырылып, сәйкестіктерді іздеу үшін Perl тілімен үйлесімді тұрақты өрнектер (PCRE) қолданылады. Тұрақты өрнектердің синтаксисі туралы толығырақ құжаттамадан қараңыз."
 
 #: plugins/thunar-sbr/thunar-sbr-replace-renamer.c:243
 msgid "Replace _With:"
@@ -4976,7 +4994,7 @@ msgstr "Р_егистрге тәуелді іздеу"
 msgid ""
 "If you enable this option, the pattern will be searched in a case-sensitive "
 "manner. The default is to use a case-insensitive search."
-msgstr "Бұл опцияны таңдасаңыз, іздеу регистрге тәуелді болады. Бастапқы түрінде осы опция сөндірілген болып келеді."
+msgstr "Осы опцияны таңдасаңыз, үлгіні іздегенде бас және кіші әріптер ажыратылады. Бастапқыда іздеу кезінде әріп регистрі ескерілмейді."
 
 #. setup a tooltip with the error message
 #: plugins/thunar-sbr/thunar-sbr-replace-renamer.c:554
@@ -4986,7 +5004,7 @@ msgstr "Тұрақты өрнек қате, таңба орны %ld: %s"
 
 #: plugins/thunar-sbr/thunar-sbr-replace-renamer.c:595
 msgid "Search & Replace"
-msgstr "Іздеу мен алмастыру"
+msgstr "Іздеу және алмастыру"
 
 #: plugins/thunar-sendto-email/main.c:213
 #, c-format
@@ -5012,7 +5030,7 @@ msgid ""
 "When sending a file via email, you can either choose to send the file "
 "directly, as is, or compress the file before attaching it to an email. It is"
 " highly recommended to compress large files before sending them."
-msgstr "Файлды электронды поштамен жіберген кезде, ол файлды email-ге бар түрінде қосу, не файлды алдымен архивке сығып, сол архивті қосу әрекеттерін таңдай аласыз. және Үлкен файлдарды архив түрінде жіберу қатаң түрде ұсынылады."
+msgstr "Файлды электрондық пошта арқылы жібергенде, оны хатқа сол күйінде тіркеуге немесе алдымен сығып алуға болады. Үлкен файлдарды жібермес бұрын сығуды ұсынамыз."
 
 #: plugins/thunar-sendto-email/main.c:231
 #, c-format
@@ -5031,7 +5049,7 @@ msgid ""
 "files directly, attaching multiple files to an email, or send all files "
 "compressed into a single archive file and attach the archive. It is highly "
 "recommended to send multiple large files as archive."
-msgstr "Бірнеше файлдарды электронды поштамен жіберген кезде, оларды тура жіберу, яғни бірнеше файлды email-ге бар түрінде қосу, не ол файлдарды архивке сығып, сол архивті email-ге қосу әрекеттерін таңдай аласыз. Бірнеше үлкен файлдарды архив түрінде жіберу қатаң түрде ұсынылады."
+msgstr "Бірнеше файлды электрондық пошта арқылы жібергенде, оларды хатқа жеке-жеке тіркеуге немесе бір архивке сығып, сол архивті тіркеуге болады. Бірнеше үлкен файлды бір архивке біріктіріп жіберуді ұсынамыз."
 
 #. allocate the progress dialog
 #. setup the label
@@ -5048,39 +5066,39 @@ msgstr "ZIP командасы қатемен аяқталды: %d"
 
 #: plugins/thunar-sendto-email/main.c:438
 msgid "Failed to create temporary directory"
-msgstr "Уақытша буманы жасау қатесі"
+msgstr "Уақытша бума жасау сәтсіз аяқталды"
 
 #: plugins/thunar-sendto-email/main.c:500
 #: plugins/thunar-sendto-email/main.c:511
 #, c-format
 msgid "Failed to create symbolic link for \"%s\""
-msgstr "\"%s\" үшін символдық сілтемені жасау қатемен аяқталды"
+msgstr "«%s» нысаны үшін символдық сілтеме жасау сәтсіз аяқталды"
 
 #. tell the user that we failed to compress the file(s)
 #: plugins/thunar-sendto-email/main.c:535
 #, c-format
 msgid "Failed to compress %d file"
 msgid_plural "Failed to compress %d files"
-msgstr[0] "%d файл(дар)ды сығу сәтсіз"
-msgstr[1] "%d файл(дар)ды сығу сәтсіз"
+msgstr[0] "%d файлды сығу сәтсіз аяқталды"
+msgstr[1] "%d файлды сығу сәтсіз аяқталды"
 
 #. tell the user that we failed
-#: plugins/thunar-sendto-email/main.c:675
+#: plugins/thunar-sendto-email/main.c:674
 msgid "Failed to compose new email"
-msgstr "Жаңа email жазу қатемен аяқталды"
+msgstr "Жаңа электрондық хат жасау сәтсіз аяқталды"
 
 #: plugins/thunar-sendto-email/thunar-sendto-email.desktop.in.in:5
 msgid "Mail Recipient"
 msgstr "Хат алушысы"
 
 #. tell the user that we failed to connect to the trash
-#: plugins/thunar-tpa/thunar-tpa.c:289 plugins/thunar-tpa/thunar-tpa.c:329
-#: plugins/thunar-tpa/thunar-tpa.c:356 plugins/thunar-tpa/thunar-tpa.c:383
+#: plugins/thunar-tpa/thunar-tpa.c:292 plugins/thunar-tpa/thunar-tpa.c:332
+#: plugins/thunar-tpa/thunar-tpa.c:359 plugins/thunar-tpa/thunar-tpa.c:386
 msgid "Failed to connect to the Trash"
-msgstr "Қоқыс шелегі қызметіне байланыс орнату сәтсіз"
+msgstr "Қоқыс шелегі қызметіне қосылу сәтсіз аяқталды"
 
 #. tell the user whether the trash is full or empty
-#: plugins/thunar-tpa/thunar-tpa.c:304
+#: plugins/thunar-tpa/thunar-tpa.c:307
 msgid "Trash contains files"
 msgstr "Қоқыс шелегінде файлдар бар"
 
@@ -5095,25 +5113,25 @@ msgstr "Қоқыс шелегін көрсету"
 #: plugins/thunar-wallpaper/twp-provider.c:159
 #: plugins/thunar-wallpaper/twp-provider.c:176
 msgid "Set as wallpaper"
-msgstr "Түсқағаз ретінде орналастыру"
+msgstr "Тұсқағаз ретінде орналастыру"
 
 #: thunar.desktop.in:3
 msgid "Thunar File Manager"
-msgstr "Thunar файлдар басқарушысы"
+msgstr "Thunar файл басқарушысы"
 
 #: thunar.desktop.in:4
 msgid "Browse the filesystem with the file manager"
-msgstr "Файлдық жүйені файлдар басқарушысымен шолу"
+msgstr "Файлдық жүйені файл басқарушысымен шолу"
 
 #: thunar.desktop.in:5
 msgid "File Manager"
-msgstr "Файлдар басқарушысы"
+msgstr "Файл басқарушысы"
 
 #: thunar.desktop.in:6
 msgid ""
 "file "
 "manager;explorer;finder;browser;folders;directory;directories;partitions;drives;network;devices;rename;move;copy;delete;permissions;home;trash;"
-msgstr "файлдар басқарушысы;шолушы;іздеуші;браузер;бумалар;бумалар;бөлімдер;дискілер;желі;құрылғылар;атын ауыстыру;жылжыту;көшіру;өшіру;рұқсаттар;үй;қоқыс шелегі;"
+msgstr "файл басқарушысы;шолушы;іздеуші;браузер;бумалар;бума;каталогтар;бөлімдер;дискілер;желі;құрылғылар;атын өзгерту;жылжыту;көшіру;өшіру;рұқсаттар;үй;қоқыс шелегі;"
 
 #: thunar.desktop.in:17
 msgid "Home"
@@ -5125,13 +5143,13 @@ msgstr "топтап;атын ауыстыру;thunar;файлдар;бума;б
 
 #: thunar/thunar-settings.desktop.in:5
 msgid "Configure the Thunar file manager"
-msgstr "Thunar файлдар басқарушысын баптау"
+msgstr "Thunar файл басқарушысын баптау"
 
 #: thunar/thunar-settings.desktop.in:6
 msgid ""
 "thunar;settings;preferences;configure;thumbnails;file size;date "
 "format;shortcuts pane;tree view;tabs;"
-msgstr "thunar;баптаулар;қалаулар;баптау;кіші көріністер;файл өлшемі;күн пішімі;жарлықтар панелі;ағаш көрінісі;беттер;"
+msgstr "thunar;баптаулар;қалаулар;баптау;нобайлар;файл өлшемі;күн пішімі;жарлықтар панелі;ағаш көрінісі;беттер;"
 
 #: org.xfce.thunar.appdata.xml.in:10
 msgid "File Browser"
@@ -5142,11 +5160,11 @@ msgid ""
 "Thunar is a file browser specifically designed for the Xfce Desktop, but "
 "also can serve as an alternate file browser for other Desktop environments. "
 "It has a simple, clean two-pane design for browsing all your files."
-msgstr "Thunar - бұл Xfce жұмыс үстелі үшін арнайы жасалған файлдық басқарушы қолданбасы, сонымен қатар, оны басқа да жұмыс үстел орталарында қосымша ретінде қолдануға болады. Оның қарапайым әрі жеңіл екі панельді интерфейсі файлдарды шолу үшін арналған."
+msgstr "Thunar — Xfce жұмыс үстеліне арнайы әзірленген файл шолушысы. Оны басқа жұмыс үстелі орталарында да балама файл шолушысы ретінде пайдалануға болады. Екі панельден тұратын қарапайым әрі ықшам интерфейс барлық файлыңызды шолуға мүмкіндік береді."
 
 #: org.xfce.thunar.appdata.xml.in:26
 msgid "Screenshot of the XFCE Thunar File Browser User Interface"
-msgstr "XFCE Thunar файлдар басқарушысының пайдаланушы интерфейсінің скриншоты"
+msgstr "Xfce ортасындағы Thunar файл шолушысының интерфейсі көрсетілген скриншот"
 
 #. SECURITY:
 #. - A normal active user can run thunar without elevated rights. They
