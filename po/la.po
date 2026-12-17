@@ -1846,11 +1846,11 @@ msgstr "vinculum fractēs est"
 
 #: ../thunar/thunar-list-model.c:3348
 msgid "shortcut"
-msgstr ""
+msgstr "Compendium"
 
 #: ../thunar/thunar-list-model.c:3350
 msgid "mountable"
-msgstr ""
+msgstr "Colligātiōtas"
 
 #: ../thunar/thunar-list-model.c:3354
 #, c-format
@@ -3246,6 +3246,8 @@ msgid ""
 "Files whose name matches the wildcard pattern you enter will be selected in "
 "the main window."
 msgstr ""
+"Īnsere formam cum signīs substitūtīvīs. Plicae, quārum nōmina huic formae "
+"congruunt, in fenestrā prīncipālī sēligentur."
 
 #. TRANSLATORS: the * and ? characters are the ASCII wildcard special symbols,
 #. and they must not be localized.
@@ -3259,6 +3261,12 @@ msgid ""
 "\n"
 "Without any * or ? wildcards, the pattern will match anywhere in a name. With wildcards, the pattern must match at both the start and the end of a name."
 msgstr ""
+"? ūnī tantum characterī congruit,\n"
+"* cuiuslibet numerī characteribus congruit, etiam nūllīs.\n"
+"\n"
+"Exempla: *.txt, file??.png, pict\n"
+"\n"
+"Sine signīs substitūtīvīs * aut ?, forma cuilibet partī nōminis congruit. Cum signīs substitūtīvīs, forma et initiō et fīnī nōminis congruere dēbet."
 
 #: ../thunar/thunar-standard-view.c:2484
 msgctxt "Select by Pattern dialog: labels: case sensitive checkbox"
@@ -3271,6 +3279,8 @@ msgid ""
 "If enabled, letter case must match the pattern.\n"
 "Examp* would match Example.txt and not example.txt"
 msgstr ""
+"Sī haec optiō activa est, litterae maiusculae et minusculae formae congruere dēbent.\n"
+"Exemp* congruet cum Exemplar.txt, sed nōn cum exemplar.txt"
 
 #: ../thunar/thunar-standard-view.c:2490
 msgctxt "Select by Pattern dialog: labels: match diacritics checkbox"
@@ -3283,12 +3293,14 @@ msgid ""
 "If enabled, require accents to match the pattern.\n"
 "Rés* would match Résumé.txt and not Resume.txt"
 msgstr ""
+"Sī haec optiō activa est, requīritur ut signa diacritica formae congruant.\n"
+"Rēs* congruet cum Rēs.txt, sed nōn cum Res.txt"
 
 #. tell the user that the file name provided by the X Direct Save source is
 #. invalid
 #: ../thunar/thunar-standard-view.c:2877
 msgid "Invalid filename provided by XDS drag site"
-msgstr ""
+msgstr "Nōmen plicae invalidum ā fonte XDS datum est"
 
 #. display an error dialog to the user
 #: ../thunar/thunar-standard-view.c:3071
@@ -3343,7 +3355,7 @@ msgstr "Ostende ultimum mūātum"
 
 #: ../thunar/thunar-toolbar-editor.c:125
 msgid "Configure the Toolbar"
-msgstr ""
+msgstr "Configurat virgam īnstrūmentōrum"
 
 #. create the top label for the toolbar editor dialog
 #: ../thunar/thunar-toolbar-editor.c:140
@@ -3365,6 +3377,8 @@ msgid ""
 "Error while copying to \"%s\": %s more space is required to copy to the "
 "destination"
 msgstr ""
+"Error dum ad \"%s\" duplicat: %s plum spatium requirit ut ad destinātiōnem "
+"duplicet"
 
 #. update progress information
 #: ../thunar/thunar-transfer-job.c:1167
@@ -3378,6 +3392,8 @@ msgid ""
 "The folder \"%s\" does not exist anymore but is required to restore the file"
 " \"%s\" from the trash"
 msgstr ""
+"Directōrium \"%s\" nōn est, sed plicam \"%s\" ex cistā purgamentā restiture "
+"requirit"
 
 #: ../thunar/thunar-transfer-job.c:1223
 #, c-format
@@ -3504,7 +3520,7 @@ msgstr "Nova _Tabula"
 
 #: ../thunar/thunar-window.c:490
 msgid "Open a new tab for the displayed location"
-msgstr ""
+msgstr "Aperī locum ostēnsum in novā tabulā"
 
 #: ../thunar/thunar-window.c:491
 msgid "New _Window"
@@ -3512,11 +3528,11 @@ msgstr "Nova _Fenestra"
 
 #: ../thunar/thunar-window.c:491
 msgid "Open a new Thunar window for the displayed location"
-msgstr ""
+msgstr "Aperī novam fenestrām Thunar pro ostendō locō"
 
 #: ../thunar/thunar-window.c:492
 msgid "Detac_h Tab"
-msgstr ""
+msgstr "Sē_parā lingulam"
 
 #: ../thunar/thunar-window.c:492
 msgid "Open current folder in a new window"
@@ -3552,7 +3568,7 @@ msgstr "_Mūtā"
 
 #: ../thunar/thunar-window.c:498
 msgid "_Undo"
-msgstr ""
+msgstr "_Revocā"
 
 #: ../thunar/thunar-window.c:498
 msgid "Undo the latest operation"
@@ -3568,7 +3584,7 @@ msgstr "Iterum fac ultinam operātiōnem"
 
 #: ../thunar/thunar-window.c:500
 msgid "Pr_eferences..."
-msgstr ""
+msgstr "O_ptionēs"
 
 #: ../thunar/thunar-window.c:500
 msgid "Edit Thunars Preferences"
@@ -3584,7 +3600,7 @@ msgstr "_Relege"
 
 #: ../thunar/thunar-window.c:503
 msgid "Reload the current folder"
-msgstr ""
+msgstr "Relege prasēns directōrium"
 
 #: ../thunar/thunar-window.c:505
 msgid "Spl_it View"
@@ -3592,7 +3608,7 @@ msgstr ""
 
 #: ../thunar/thunar-window.c:505
 msgid "Open/Close Split View"
-msgstr ""
+msgstr "Aperi/Claude Aspectūs dīvīsum"
 
 #: ../thunar/thunar-window.c:506
 msgid "_Location Selector"
@@ -3608,23 +3624,23 @@ msgstr ""
 
 #: ../thunar/thunar-window.c:508
 msgid "_Buttons Style"
-msgstr ""
+msgstr "Forma _Bullārum"
 
 #: ../thunar/thunar-window.c:508
 msgid "Modern approach with buttons that correspond to folders"
-msgstr ""
+msgstr "Modus hodiernus cum bullīs quae directōriīs respondent"
 
 #: ../thunar/thunar-window.c:509
 msgid "_Side Pane"
-msgstr ""
+msgstr "Tabula _laterālis"
 
 #: ../thunar/thunar-window.c:510
 msgid "_Shortcuts"
-msgstr ""
+msgstr "_Compendia"
 
 #: ../thunar/thunar-window.c:510
 msgid "Toggles the visibility of the shortcuts pane"
-msgstr ""
+msgstr "Tabula compendiārum ostendit aut celat."
 
 #: ../thunar/thunar-window.c:511
 msgid "_Tree"
@@ -3632,35 +3648,35 @@ msgstr "_Arbor"
 
 #: ../thunar/thunar-window.c:511
 msgid "Toggles the visibility of the tree pane"
-msgstr ""
+msgstr "Tabulam arboris ostendit aut celat"
 
 #: ../thunar/thunar-window.c:513
 msgid "Change the visibility of this window's image preview"
-msgstr ""
+msgstr "praevīsus imāginis haec fenestrae ostendet aut celat"
 
 #: ../thunar/thunar-window.c:514
 msgid "St_atusbar"
-msgstr ""
+msgstr "Saeptum _statūs"
 
 #: ../thunar/thunar-window.c:514
 msgid "Change the visibility of this window's statusbar"
-msgstr ""
+msgstr "Ostende aut cēlā saeptum statūs in hāc fenestrā."
 
 #: ../thunar/thunar-window.c:515
 msgid "_Menubar"
-msgstr ""
+msgstr "Saeptum _indicum"
 
 #: ../thunar/thunar-window.c:515
 msgid "Change the visibility of this window's menubar"
-msgstr ""
+msgstr "Ostende aut cēlā saeptum indicum in hāc fenestrā."
 
 #: ../thunar/thunar-window.c:516
 msgid "Configure _Toolbar..."
-msgstr ""
+msgstr "Ōrdinā _saeptum instrūmentōrum"
 
 #: ../thunar/thunar-window.c:516
 msgid "Configure the toolbar"
-msgstr ""
+msgstr "Ōrdinā _saeptum instrūmentōrum"
 
 #: ../thunar/thunar-window.c:517
 msgid "Clear Saved _Folder View Settings"
@@ -3668,7 +3684,7 @@ msgstr ""
 
 #: ../thunar/thunar-window.c:517
 msgid "Delete saved view settings for this folder"
-msgstr ""
+msgstr "Dēlē optiōnēs servātās aspectūs directōriī"
 
 #: ../thunar/thunar-window.c:518
 msgid "Show _Hidden Files"
@@ -3687,54 +3703,56 @@ msgid ""
 "Toggles the display of file highlight which can be configured in the file "
 "specific property dialog"
 msgstr ""
+"Ostende aut cēlā illūstrātiōnem plicārum, quam in dialogō proprietātum "
+"cuiusque plicae ōrdināre potes."
 
 #: ../thunar/thunar-window.c:520
 msgid "Zoom I_n"
-msgstr ""
+msgstr "_Amplificā"
 
 #: ../thunar/thunar-window.c:520
 msgid "Show the contents in more detail"
-msgstr ""
+msgstr "Ostende contenta accurātius"
 
 #: ../thunar/thunar-window.c:523
 msgid "Zoom _Out"
-msgstr ""
+msgstr "_Minue"
 
 #: ../thunar/thunar-window.c:523
 msgid "Show the contents in less detail"
-msgstr ""
+msgstr "Ostende contenta minus accurātē"
 
 #: ../thunar/thunar-window.c:525
 msgid "Normal Si_ze"
-msgstr ""
+msgstr "Magnitūdo normalis"
 
 #: ../thunar/thunar-window.c:525
 msgid "Show the contents at the normal size"
-msgstr ""
+msgstr "Ostende contenta in magnitūdine normālī"
 
 #: ../thunar/thunar-window.c:527
 msgid "_Icon View"
-msgstr ""
+msgstr "Aspectus Ī_cōnum"
 
 #: ../thunar/thunar-window.c:527
 msgid "Display folder content in an icon view"
-msgstr ""
+msgstr "Ostende contenta directōriī in aspectū īcōnum"
 
 #: ../thunar/thunar-window.c:528
 msgid "_List View"
-msgstr ""
+msgstr "Aspectus Indicōrum"
 
 #: ../thunar/thunar-window.c:528
 msgid "Display folder content in a detailed list view"
-msgstr ""
+msgstr "Ostende contenta directōriī in indice dēscrīptīvō."
 
 #: ../thunar/thunar-window.c:529
 msgid "_Compact View"
-msgstr ""
+msgstr "Aspectus _Compactī"
 
 #: ../thunar/thunar-window.c:529
 msgid "Display folder content in a compact list view"
-msgstr ""
+msgstr "Ostende contenta directōriī in indice compactō."
 
 #: ../thunar/thunar-window.c:531
 msgid "_Go"
@@ -3764,10 +3782,12 @@ msgstr "Ī directōrium mēnsae"
 msgid ""
 "Browse all local and remote disks and folders accessible from this computer"
 msgstr ""
+"Explōrā omnēs discōs et omnia directōria, tam locālia quam remōta, quae ex "
+"hōc computātōre adīrī possunt"
 
 #: ../thunar/thunar-window.c:537
 msgid "Display recently used files"
-msgstr ""
+msgstr "Ostende plicās nūper adhibitās"
 
 #: ../thunar/thunar-window.c:538
 msgid "T_rash"
@@ -3775,7 +3795,7 @@ msgstr ""
 
 #: ../thunar/thunar-window.c:538
 msgid "Display the contents of the trash can"
-msgstr ""
+msgstr "Ostende contenta cistae purgamentae"
 
 #: ../thunar/thunar-window.c:539
 msgid "Open _Parent"
@@ -3783,7 +3803,7 @@ msgstr "Aperī _Parentem"
 
 #: ../thunar/thunar-window.c:539
 msgid "Open the parent folder"
-msgstr ""
+msgstr "Aperī parentem directōrium"
 
 #: ../thunar/thunar-window.c:540
 msgid "_Open Location..."
@@ -3791,15 +3811,15 @@ msgstr "_Aperī Locātiōnem..."
 
 #: ../thunar/thunar-window.c:540
 msgid "Specify a location to open"
-msgstr ""
+msgstr "Indicat locātiōnem aperire"
 
 #: ../thunar/thunar-window.c:542
 msgid "T_emplates"
-msgstr ""
+msgstr "E_xemplari"
 
 #: ../thunar/thunar-window.c:542
 msgid "Go to the templates folder"
-msgstr ""
+msgstr "Ī ad directōrium exemplārium"
 
 #: ../thunar/thunar-window.c:543
 msgid "B_rowse Network"
@@ -3811,11 +3831,11 @@ msgstr "_Contenta"
 
 #: ../thunar/thunar-window.c:546
 msgid "Display Thunar user manual"
-msgstr ""
+msgstr "Ostende documentum usōrem Thunar"
 
 #: ../thunar/thunar-window.c:547
 msgid "Display information about Thunar"
-msgstr ""
+msgstr "Ostende infōrmātionem dē Thunar"
 
 #: ../thunar/thunar-window.c:548
 msgid "Back"
@@ -3823,7 +3843,7 @@ msgstr ""
 
 #: ../thunar/thunar-window.c:548
 msgid "Go to the previous visited folder"
-msgstr ""
+msgstr "Ī ad priōrem directōrium visitavum"
 
 #: ../thunar/thunar-window.c:550
 msgid "Forward"
@@ -3831,23 +3851,23 @@ msgstr ""
 
 #: ../thunar/thunar-window.c:550
 msgid "Go to the next visited folder"
-msgstr ""
+msgstr "Ī ad proximum directōrium visitavum"
 
 #: ../thunar/thunar-window.c:551
 msgid "_Previous Tab"
-msgstr ""
+msgstr "Plica _Prior"
 
 #: ../thunar/thunar-window.c:551
 msgid "Switch to Previous Tab"
-msgstr ""
+msgstr "Alternā ad priorem lingulam"
 
 #: ../thunar/thunar-window.c:552
 msgid "_Next Tab"
-msgstr ""
+msgstr "_Lingula Proxima"
 
 #: ../thunar/thunar-window.c:552
 msgid "Switch to Next Tab"
-msgstr ""
+msgstr "Alternā ad lingulam proximam"
 
 #: ../thunar/thunar-window.c:553
 msgid "_Search for Files..."
@@ -3855,7 +3875,7 @@ msgstr "_Quaere pro plicīs..."
 
 #: ../thunar/thunar-window.c:553
 msgid "Search for a specific file in the current folder and Recent"
-msgstr ""
+msgstr "Quaere plicam certam in directōriō praesentī et in Recentibus"
 
 #: ../thunar/thunar-window.c:554
 msgid "Cancel search for files"
@@ -3864,7 +3884,7 @@ msgstr ""
 #. add the label with the root warning
 #: ../thunar/thunar-window.c:900
 msgid "Warning: you are using the root account. You may harm your system."
-msgstr ""
+msgstr "Monitum: ūsōre root ūteris. Systēmatī tuō nocēre potes."
 
 #: ../thunar/thunar-window.c:959
 msgid "Size: "
@@ -3890,12 +3910,12 @@ msgstr "Aperī locātiōnem \"%s\""
 
 #: ../thunar/thunar-window.c:4137
 msgid "Failed to open parent folder"
-msgstr ""
+msgstr "Directōrium parentem aperire nōn potuit"
 
 #: ../thunar/thunar-window.c:4268
 #, c-format
 msgid "The directory \"%s\" does not exist. Do you want to create it?"
-msgstr ""
+msgstr "Directōrium \"%s\" nōn est. Visne creare id?"
 
 #: ../thunar/thunar-window.c:4270
 msgid "Create directory"
@@ -3904,16 +3924,17 @@ msgstr "Creā Directōrium"
 #. display an error to the user
 #: ../thunar/thunar-window.c:4339
 msgid "Failed to browse the computer"
-msgstr ""
+msgstr "computātrum explorare nōn potuit"
 
 #. display the "About Templates" dialog
 #: ../thunar/thunar-window.c:4382
 msgid "About Templates"
-msgstr ""
+msgstr "De exemplarīs"
 
 #: ../thunar/thunar-window.c:4404
 msgid "All files in this folder will appear in the \"Create Document\" menu."
 msgstr ""
+"Omnēs plicae in hōc directōriō in indice “Creā Documentum” appārēbunt."
 
 #: ../thunar/thunar-window.c:4411
 msgid ""
@@ -3921,36 +3942,41 @@ msgid ""
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr ""
+"Sī saepe certa genera documentōrum creās, fac exemplar ūnīus ex hīs documentīs et pōne id in hōc directōriō. Thunar rem prō hōc documentō in indice “Creā Documentum” addet.\n"
+"\n"
+"Deinde rem ex indice “Creā Documentum” sēligere potes, et exemplar documentī in directōriō quod spectās creābitur."
 
 #: ../thunar/thunar-window.c:4423
 msgid "Do _not display this message again"
-msgstr ""
+msgstr "Noli ostendare hanc nuntium iterum"
 
 #. display an error to the user
 #: ../thunar/thunar-window.c:4457
 msgid "Failed to open the file system root folder"
-msgstr ""
+msgstr "root directōrium plicae systēmae aperire nōn potuit "
 
 #. display an error to the user
 #: ../thunar/thunar-window.c:4493
 msgid "Failed to display `Recent`"
-msgstr ""
+msgstr "Ostendere `Recentēs` nōn potuit"
 
 #. display an error to the user
 #: ../thunar/thunar-window.c:4529
 msgid "Failed to display the contents of the trash can"
-msgstr ""
+msgstr "Contenta cistae prugamentae ostendere nōn potuit"
 
 #. display an error to the user
 #: ../thunar/thunar-window.c:4565
 msgid "Failed to browse the network"
-msgstr ""
+msgstr "retem explorāre nōn potuit"
 
 #: ../thunar/thunar-window.c:4708
 msgid ""
 "Thunar is a fast and easy to use file manager\n"
 "for the Xfce Desktop Environment."
 msgstr ""
+"Thunar est administrātor plicārum celer et facilis ad ūsum\n"
+"prō ambiente mēnsae Xfce."
 
 #: ../thunar/thunar-window.c:5866
 msgid "Failed to launch search with Catfish"
@@ -3958,7 +3984,7 @@ msgstr ""
 
 #: ../thunar/thunar-window.c:6135
 msgid "Location Bar"
-msgstr ""
+msgstr "Saeptum Locātiōnīs"
 
 #: ../thunarx/thunarx-property-page.c:111
 msgid "Label"
@@ -4005,7 +4031,7 @@ msgstr "Dēscrīptiō:"
 msgid ""
 "The generic name of the entry, for example \"Web Browser\" in case of "
 "Firefox."
-msgstr ""
+msgstr "Nōmen genericum elementī, exemplī grātiā \"Nāvigātrum\" in casū Firefox."
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:273
 msgid "Command:"
@@ -4013,7 +4039,7 @@ msgstr "Mandātum:"
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:280
 msgid "The program to execute, possibly with arguments."
-msgstr ""
+msgstr "Programma exsequendum, fortasse cum argūmentīs."
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:298
 msgid "Working Directory:"
@@ -4021,7 +4047,7 @@ msgstr "Directōrium labōris:"
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:305
 msgid "The working directory for the program."
-msgstr ""
+msgstr "Directōrium labōris programmatis."
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:323
 msgid "URL:"
@@ -4029,7 +4055,7 @@ msgstr "URL:"
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:330
 msgid "The URL to access."
-msgstr ""
+msgstr "URL aperienda."
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:348
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:60
@@ -4041,6 +4067,8 @@ msgid ""
 "Tooltip for the entry, for example \"View sites on the Internet\" in case of"
 " Firefox. Should not be redundant with the name or the description."
 msgstr ""
+"Suggestus elementī, exemplī grātiā \"Spectā sitūs in interrētī\" in Firefox."
+" Nōmen aut dēscrīptiōnem repetere nōn dēbet."
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:386
 msgid "Options:"
@@ -4074,17 +4102,19 @@ msgstr "Sēcūritās:"
 #. same function as in thunar-permission-chooser.c
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:437
 msgid "Allow this file to _run as a .desktop file"
-msgstr ""
+msgstr "Permitte _exsequī hanc plicam ut plicam .desktop"
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:438
 msgid ""
 "Select this to enable executable permission bit(+x). Thunar will not launch "
 "the .desktop file if not set."
 msgstr ""
+"Sēlige hoc ut bit permissiōnis exsequendī (+x) pōnās. Thunar plicam .desktop"
+" nōn exsequētur nisi hic bit positus est."
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:455
 msgid "Set this file as trusted"
-msgstr ""
+msgstr "Cōnstitue plicam ut tuta"
 
 #: ../plugins/thunar-apr/thunar-apr-desktop-page.c:456
 msgid ""
@@ -4101,59 +4131,59 @@ msgstr "\"%s\" servāre nōn potuit."
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:47
 msgid "Date Taken:"
-msgstr ""
+msgstr "Diēs feci:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:48
 msgid "Camera Brand:"
-msgstr ""
+msgstr "Vendor Camerae:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:49
 msgid "Camera Model:"
-msgstr ""
+msgstr "Genus Camerae:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:50
 msgid "Exposure Time:"
-msgstr ""
+msgstr "Tempus expositiōnis:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:51
 msgid "Exposure Program:"
-msgstr ""
+msgstr "Programma expositiōnis:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:52
 msgid "Aperture Value:"
-msgstr ""
+msgstr "Valor apertūrae:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:53
 msgid "Metering Mode:"
-msgstr ""
+msgstr "Modus lūminis mētiendī:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:54
 msgid "Flash Fired:"
-msgstr ""
+msgstr "Fulgur ēmissum:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:55
 msgid "Focal Length:"
-msgstr ""
+msgstr "Distantia focālis:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:56
 msgid "Shutter Speed:"
-msgstr ""
+msgstr "Celeritās umbrāculī:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:57
 msgid "ISO Speed Ratings:"
-msgstr ""
+msgstr "Gradūs sēnsibilitātis ISO"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:58
 msgid "Software:"
-msgstr ""
+msgstr "Programma:"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:117
 msgid "Image"
-msgstr ""
+msgstr "Imagio"
 
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:132
 msgid "Image Type:"
-msgstr ""
+msgstr "Genus imagionis:"
 
 #. update the "Image Size" label
 #: ../plugins/thunar-apr/thunar-apr-image-page.c:251
@@ -4165,15 +4195,15 @@ msgstr[1] "%dx%d pixela"
 
 #: ../plugins/thunar-sbr/thunar-sbr-case-renamer.c:117
 msgid "Con_vert to:"
-msgstr ""
+msgstr "_Vertimus ad:"
 
 #: ../plugins/thunar-sbr/thunar-sbr-case-renamer.c:266
 msgid "Uppercase / Lowercase"
-msgstr ""
+msgstr "Litterae MAIUSCULAE/minusculae"
 
 #: ../plugins/thunar-sbr/thunar-sbr-date-renamer.c:195
 msgid "Insert _time:"
-msgstr ""
+msgstr "Insere _Tempūs:"
 
 #: ../plugins/thunar-sbr/thunar-sbr-date-renamer.c:225
 msgid ""
@@ -4186,11 +4216,11 @@ msgstr ""
 #: ../plugins/thunar-sbr/thunar-sbr-date-renamer.c:240
 #: ../plugins/thunar-sbr/thunar-sbr-insert-renamer.c:198
 msgid "_At position:"
-msgstr ""
+msgstr "_In locō:"
 
 #: ../plugins/thunar-sbr/thunar-sbr-date-renamer.c:593
 msgid "Insert Date / Time"
-msgstr ""
+msgstr "Insere Diem / Tempūs"
 
 #: ../plugins/thunar-sbr/thunar-sbr-enum-types.c:93
 msgid "lowercase"
@@ -4210,7 +4240,7 @@ msgstr "Prīmum signum maiusculum"
 
 #: ../plugins/thunar-sbr/thunar-sbr-enum-types.c:102
 msgid "Insert"
-msgstr ""
+msgstr "Insere"
 
 #: ../plugins/thunar-sbr/thunar-sbr-enum-types.c:103
 msgid "Overwrite"
@@ -4279,11 +4309,11 @@ msgstr "_Textus:"
 
 #: ../plugins/thunar-sbr/thunar-sbr-insert-renamer.c:386
 msgid "Insert / Overwrite"
-msgstr ""
+msgstr "Insere/Suprā Scrībe"
 
 #: ../plugins/thunar-sbr/thunar-sbr-number-renamer.c:186
 msgid "_Number Format:"
-msgstr ""
+msgstr "Fōrma _Numerī:"
 
 #: ../plugins/thunar-sbr/thunar-sbr-number-renamer.c:217
 msgid "_Start With:"
@@ -4291,11 +4321,11 @@ msgstr "_Incipe Cum:"
 
 #: ../plugins/thunar-sbr/thunar-sbr-number-renamer.c:229
 msgid "Text _Format:"
-msgstr ""
+msgstr "Fōrma _Textūs:"
 
 #: ../plugins/thunar-sbr/thunar-sbr-number-renamer.c:518
 msgid "Numbering"
-msgstr ""
+msgstr "Numerat"
 
 #: ../plugins/thunar-sbr/thunar-sbr-remove-renamer.c:175
 msgid "Remove _From Position:"
@@ -4463,7 +4493,7 @@ msgstr ""
 
 #: ../plugins/thunar-tpa/thunar-tpa.desktop.in.h:2
 msgid "Display the trash can"
-msgstr ""
+msgstr "Ostende cistam purgamentae"
 
 #: ../plugins/thunar-uca/thunar-uca-chooser.c:270
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:1
@@ -4537,11 +4567,13 @@ msgstr ""
 msgid ""
 "Setup custom actions that will appear in the file managers context menus"
 msgstr ""
+"Cōnstitue actiōnēs ad arbitrium quae in indicibus contextūs administrātōris "
+"plicārum appārēbunt"
 
 #: ../plugins/thunar-uca/thunar-uca-provider.c:528
 #, c-format
 msgid "Failed to launch action \"%s\"."
-msgstr ""
+msgstr "actiōnem \"%s\" incipere nōn potuit"
 
 #: ../plugins/thunar-uca/uca.xml.in.h:1
 msgid "Open Terminal Here"
@@ -4553,7 +4585,7 @@ msgstr ""
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:3
 msgid "The name of the action that will be displayed in the context menu."
-msgstr ""
+msgstr "Nōmen actiōnis quod in indice contextūs ostendētur"
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:4
 msgid "_Description:"
@@ -4564,6 +4596,8 @@ msgid ""
 "The description of the action that will be displayed as tooltip in the "
 "statusbar when selecting the item from the context menu."
 msgstr ""
+"Dēscrīptiō āctiōnis, quae prō suggestū in virgā statūs ostendētur, cum "
+"elementum ex indice contextūs sēligis."
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:6
 msgid "_Submenu:"
@@ -4591,11 +4625,17 @@ msgid ""
 "if more than one item is selected. Else the action will only be applicable "
 "if exactly one item is selected."
 msgstr ""
+"Mandātum (cum parametrīs necessāriīs) ad actiōnem exsequendam. Vidē "
+"explicātiōnem parametrōrum mandātī infrā, ubi signa parametrōrum quae "
+"adhibērī possunt enumerantur. Hōrum signōrum locō valōrēs inserentur cum "
+"mandātum exsequēris. Sī litterae maiusculae (ex. gr. %F, %D, %N) adhibentur,"
+" actiō adhibērī poterit etiam sī plūrēs rēs sēlēctae sunt. Aliter actiō "
+"adhibērī poterit tantum sī ūna rēs sēlēcta est."
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:11
 msgid ""
 "Browse the file system to select an application to use for this action."
-msgstr ""
+msgstr "Explorā systēma plicārum ut sēligās applicātiōnem prō hāc actiōne"
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:12
 msgid "Keyboard _Shortcut:"
@@ -4603,15 +4643,15 @@ msgstr "Compendium _Clāviatūrae:"
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:13
 msgid "The keyboard shortcut for the action."
-msgstr ""
+msgstr "Compendim claviturae prō actīone"
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:14
 msgid "Clear the keyboard shortcut for this action."
-msgstr ""
+msgstr "Purgā compendium clāviātūrae prō hāc actiōne."
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:15
 msgid "Use Startup Notification"
-msgstr ""
+msgstr "Adhibe nūntium initiī"
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:16
 msgid ""
@@ -4619,6 +4659,9 @@ msgid ""
 " is launched. This is also highly recommended if you have focus stealing "
 "prevention enabled in your window manager."
 msgstr ""
+"Permitte hanc optiōnem, sī vīs cursōrem exspectātiōnis ostendī dum actiō "
+"incipit. Hoc etiam valdē commendātur sī administrātor fenestrārum tuus "
+"impedit nē fenestrae sine iussū tuō actuōsae fiant."
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:17
 msgid "_Icon:"
@@ -4628,13 +4671,13 @@ msgstr "_Īcon:"
 msgid ""
 "Click this button to select an icon file that will be displayed in the "
 "context menu in addition to the action name chosen above."
-msgstr ""
+msgstr "Preme ullam ut sēlege īcōnem plicam "
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:20
 msgid ""
 "The following command parameters will be substituted when launching the "
 "action:"
-msgstr ""
+msgstr "Prō hīs parametrīs iussī valōrēs inserentur cum actiō incipit:"
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:21
 msgid "the path to the first selected file or directory"
@@ -4677,6 +4720,9 @@ msgid ""
 "pattern here, the list items must be separated with semicolons (e.g. "
 "*.txt;*.doc)."
 msgstr ""
+"Īnsere indicem formārum, quibus dēcernētur utrum haec āctiō prō plicā "
+"sēlēctā ostendenda sit. Sī plūrēs formās hīc īnseris, eās signīs semicolon "
+"separāre dēbēs (exemplī grātiā *.txt;*.doc)."
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:32
 msgid "*"
@@ -4691,10 +4737,12 @@ msgid ""
 "If the command should operate on say two or three files, enter the numerical"
 " range 2-3. If there are no limits, this string should be empty."
 msgstr ""
+"Sī iussum in duābus aut tribus plicīs operārī dēbet, īnsere intervallum "
+"numericum 2-3. Sī nūllī līmitēs sunt, haec catēna vacua esse dēbet."
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:35
 msgid "Appears if selection contains:"
-msgstr ""
+msgstr "Apparit sī sēlēctiōnem continet"
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:36
 msgid "_Directories **"
@@ -4726,14 +4774,17 @@ msgid ""
 "\n"
 "** The custom action will be eligible to appear in the toolbar."
 msgstr ""
+"Haec pāgina enumerat condiciōnēs quibus actiō in indicibus contextūs administrātōris plicārum appārēbit. Formae simplicēs plicārum in indice pōnuntur et signō “;” separantur (ex. gr. *.txt;*.doc). Ut actiō in indice contextūs plicae aut directōriī appāreat, saltem ūna ex hīs formīs cum nōmine plicae aut directōriī congruere dēbet. Praetereā potes ēligere ut actiō tantum prō certīs generibus plicārum appāreat.\n"
+"\n"
+"** Actiō ad arbitrium in virgā apparātuum appārēre poterit."
 
 #: ../plugins/thunar-uca/thunar-uca-editor.ui.h:45
 msgid "Appearance Conditions"
-msgstr ""
+msgstr "Conditiō Aspectī"
 
 #: ../plugins/thunar-uca/thunar-uca-chooser.ui.h:1
 msgid "Custom Actions"
-msgstr ""
+msgstr "Actiōnēs ad arbitrium"
 
 #: ../plugins/thunar-uca/thunar-uca-chooser.ui.h:2
 msgid ""
@@ -4764,15 +4815,15 @@ msgstr ""
 
 #: ../plugins/thunar-wallpaper/twp-provider.c:154
 msgid "Set as wallpaper"
-msgstr ""
+msgstr "Cōnstitue ut fundus"
 
 #: ../thunar.desktop.in.in.h:1
 msgid "Thunar File Manager"
-msgstr ""
+msgstr "Thunar Administrator Plicārum"
 
 #: ../thunar.desktop.in.in.h:2
 msgid "Browse the filesystem with the file manager"
-msgstr ""
+msgstr "Explora plicam systema cum administratorem plicārum"
 
 #: ../thunar.desktop.in.in.h:3
 msgid "File Manager"
@@ -4802,7 +4853,7 @@ msgstr ""
 
 #: ../thunar/thunar-settings.desktop.in.h:2
 msgid "Configure the Thunar file manager"
-msgstr ""
+msgstr "Configurā administratōrem plicārum Thunar"
 
 #: ../thunar/thunar-settings.desktop.in.h:3
 msgid ""
