@@ -179,16 +179,6 @@ struct _ThunarPathEntry
 
 
 
-static const GtkTargetEntry drag_targets[] = {
-  {
-  "text/uri-list",
-  0,
-  0,
-  },
-};
-
-
-
 static GtkEditableInterface *thunar_path_entry_editable_parent_iface;
 
 
@@ -469,7 +459,8 @@ thunar_path_entry_icon_press_event (GtkEntry            *entry,
       path_entry->drag_button = event->button;
 
       /* create a drag context */
-      target_list = gtk_target_list_new (drag_targets, G_N_ELEMENTS (drag_targets));
+      target_list = gtk_target_list_new (NULL, 0);
+      gtk_target_list_add_uri_targets (target_list, 0);
       context = gtk_drag_begin_with_coordinates (GTK_WIDGET (entry), target_list,
                                                  GDK_ACTION_COPY | GDK_ACTION_LINK,
                                                  event->button,

@@ -262,7 +262,8 @@ thunar_location_button_init (ThunarLocationButton *button)
   g_signal_connect (button, "clicked", G_CALLBACK (thunar_location_button_clicked), NULL);
 
   /* setup drag support for the button */
-  gtk_drag_source_set (GTK_WIDGET (button), GDK_BUTTON1_MASK, drag_targets, G_N_ELEMENTS (drag_targets), GDK_ACTION_LINK);
+  gtk_drag_source_set (GTK_WIDGET (button), GDK_BUTTON1_MASK, NULL, 0, GDK_ACTION_LINK);
+  gtk_drag_source_add_uri_targets (GTK_WIDGET (button));
   gtk_drag_dest_set (GTK_WIDGET (button), GTK_DEST_DEFAULT_HIGHLIGHT | GTK_DEST_DEFAULT_MOTION, drag_targets,
                      G_N_ELEMENTS (drag_targets), GDK_ACTION_ASK | GDK_ACTION_COPY | GDK_ACTION_LINK | GDK_ACTION_MOVE);
   /* also accept the image address Firefox offers next to text/uri-list */

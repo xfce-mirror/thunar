@@ -522,12 +522,6 @@ static XfceGtkActionEntry thunar_standard_view_action_entries[] =
 
 #define get_action_entry(id) xfce_gtk_get_action_entry_by_id(thunar_standard_view_action_entries,G_N_ELEMENTS(thunar_standard_view_action_entries),id)
 
-/* Target types for dragging from the view */
-static const GtkTargetEntry drag_targets[] =
-{
-  { "text/uri-list", 0, TARGET_TEXT_URI_LIST, },
-};
-
 /* Target types for dropping to the view */
 static const GtkTargetEntry drop_targets[] =
 {
@@ -3294,7 +3288,8 @@ thunar_standard_view_motion_notify_event (GtkWidget          *view,
       g_source_remove (standard_view->priv->drag_timer_id);
 
       /* allocate the drag context */
-      target_list = gtk_target_list_new (drag_targets, G_N_ELEMENTS (drag_targets));
+      target_list = gtk_target_list_new (NULL, 0);
+      gtk_target_list_add_uri_targets (target_list, TARGET_TEXT_URI_LIST);
       gtk_drag_begin_with_coordinates (view, target_list,
                                        GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK | GDK_ACTION_ASK,
                                        3, (GdkEvent *) event, -1, -1);
@@ -5357,9 +5352,15 @@ thunar_standard_view_update_file_drag_mode (ThunarStandardView *standard_view)
 
   g_object_get (G_OBJECT (standard_view->preferences), "misc-file-drag-mode", &drag_mode, NULL);
   if (drag_mode == THUNAR_FILE_DRAG_MODE_MENU_ALWAYS)
-    gtk_drag_source_set (view, GDK_BUTTON1_MASK, drag_targets, G_N_ELEMENTS (drag_targets), GDK_ACTION_ASK | GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK);
+    {
+      gtk_drag_source_set (view, GDK_BUTTON1_MASK, NULL, 0, GDK_ACTION_ASK | GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK);
+      gtk_drag_source_add_uri_targets (view);
+    }
   else if (drag_mode == THUNAR_FILE_DRAG_MODE_MENU_CONDITIONAL)
-    gtk_drag_source_set (view, GDK_BUTTON1_MASK, drag_targets, G_N_ELEMENTS (drag_targets), GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK);
+    {
+      gtk_drag_source_set (view, GDK_BUTTON1_MASK, NULL, 0, GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK);
+      gtk_drag_source_add_uri_targets (view);
+    }
   else if (drag_mode == THUNAR_FILE_DRAG_MODE_DISABLED)
     gtk_drag_source_unset (view);
   else
