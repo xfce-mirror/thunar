@@ -235,6 +235,10 @@ thunarx_menu_item_get_property (GObject    *object,
 static gboolean
 _is_valid_name_char (const gchar c)
 {
+  /* the use of the '/' symbol is permitted only in a UCA submenu */
+  if (c == '/')
+    return TRUE;
+
   /* see the list of allowed characters in the comment for ThunarxMenuItem:name */
   return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-';
 }
