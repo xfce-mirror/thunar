@@ -102,9 +102,14 @@ endif
 polkit = dependency('polkit-gobject-1', version: dependency_versions['polkit'], required: get_option('polkit'))
 gir = dependency('gobject-introspection-1.0', version: dependency_versions['gir'], required: get_option('introspection'))
 
-gexiv2 = dependency('gexiv2', version: dependency_versions['gexiv2'], required: get_option('gexiv2'))
-if gexiv2.found()
-  feature_cflags += '-DHAVE_GEXIV2=1'
+if not get_option('gexiv2').disabled()
+  gexiv2 = dependency('gexiv2-0.16', required: false)
+  if not gexiv2.found()
+    gexiv2 = dependency('gexiv2', version: dependency_versions['gexiv2'], required: get_option('gexiv2'))
+  endif
+  if gexiv2.found()
+    feature_cflags += '-DHAVE_GEXIV2=1'
+  endif
 endif
 
 pcre2 = dependency('libpcre2-8', version: dependency_versions['pcre2'], required: get_option('pcre2'))
