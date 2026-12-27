@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thunar\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-18 00:49+0200\n"
+"POT-Creation-Date: 2026-12-11 12:49+0100\n"
 "PO-Revision-Date: 2013-07-02 20:11+0000\n"
 "Last-Translator: Ioannis LM, 2021-2026\n"
 "Language-Team: Greek (http://app.transifex.com/xfce/thunar/language/el/)\n"
@@ -38,7 +38,7 @@ msgstr "Thunar"
 #. change the accept button label text
 #: thunar/thunar-action-manager.c:325 thunar/thunar-chooser-dialog.c:903
 #: thunar/thunar-chooser-dialog.c:1314 thunar/thunar-dialogs.c:1355
-#: thunar/thunar-renamer-dialog.c:1109 thunar/thunar-uca-editor.c:200
+#: thunar/thunar-renamer-dialog.c:1108 thunar/thunar-uca-editor.c:206
 msgid "_Open"
 msgstr "Άνοι_γμα"
 
@@ -74,7 +74,7 @@ msgstr "Μετάβαση στο φάκελο στον οποίο βρίσκετ�
 msgid "Ope_n With Other Application..."
 msgstr "Άνοιγμα με άλλη εφ_αρμογή..."
 
-#: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3496
+#: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3489
 msgid "Choose another application with which to open the selected file"
 msgstr "Επιλογή άλλης εφαρμογής με την οποία θα ανοίξετε το επιλεγμένο αρχείο"
 
@@ -133,7 +133,7 @@ msgid "_Rename..."
 msgstr "_Μετονομασία..."
 
 #. prepare the menu item
-#: thunar/thunar-action-manager.c:343 thunar/thunar-application.c:3018
+#: thunar/thunar-action-manager.c:343 thunar/thunar-application.c:3012
 #: plugins/thunar-tpa/thunar-tpa.c:187
 msgid "_Empty Trash"
 msgstr "Ά_δειασμα απορριμμάτων"
@@ -178,8 +178,8 @@ msgstr "_Επαναφορά και εμφάνιση"
 msgid "Mo_ve to Trash"
 msgstr "Μετακίνηση στα απο_ρρίμματα"
 
-#: thunar/thunar-action-manager.c:353 thunar/thunar-application.c:2763
-#: thunar/thunar-uca-editor.c:882
+#: thunar/thunar-action-manager.c:353 thunar/thunar-application.c:2757
+#: thunar/thunar-uca-editor.c:904
 msgid "_Delete"
 msgstr "_Διαγραφή"
 
@@ -288,19 +288,19 @@ msgstr[1] "Άνοιγμα %d νέων παραθύρων"
 
 #. add the "Cancel" button
 #. configure the dialog properties
-#: thunar/thunar-action-manager.c:1071 thunar/thunar-application.c:2762
-#: thunar/thunar-application.c:3017 thunar/thunar-chooser-dialog.c:311
+#: thunar/thunar-action-manager.c:1071 thunar/thunar-application.c:2756
+#: thunar/thunar-application.c:3011 thunar/thunar-chooser-dialog.c:311
 #: thunar/thunar-chooser-dialog.c:777 thunar/thunar-chooser-dialog.c:852
 #: thunar/thunar-chooser-dialog.c:902 thunar/thunar-dialogs.c:104
 #: thunar/thunar-dialogs.c:256 thunar/thunar-dialogs.c:714
 #: thunar/thunar-dialogs.c:825 thunar/thunar-dialogs.c:836
 #: thunar/thunar-dialogs.c:1112 thunar/thunar-dialogs.c:1260
-#: thunar/thunar-dnd.c:168 thunar/thunar-permissions-chooser.c:568
-#: thunar/thunar-permissions-chooser.c:1183
-#: thunar/thunar-properties-dialog.c:1244 thunar/thunar-renamer-dialog.c:1108
+#: thunar/thunar-dnd.c:168 thunar/thunar-permissions-chooser.c:567
+#: thunar/thunar-permissions-chooser.c:1182
+#: thunar/thunar-properties-dialog.c:1242 thunar/thunar-renamer-dialog.c:1107
 #: thunar/thunar-renamer-progress.c:186 thunar/thunar-renamer-progress.c:196
-#: thunar/thunar-uca-editor.c:154 thunar/thunar-uca-editor.c:199
-#: thunar/thunar-uca-editor.c:452 thunar/thunar-uca-editor.c:882
+#: thunar/thunar-uca-editor.c:157 thunar/thunar-uca-editor.c:205
+#: thunar/thunar-uca-editor.c:458 thunar/thunar-uca-editor.c:904
 #: plugins/thunar-sendto-email/main.c:216
 #: plugins/thunar-sendto-email/main.c:236
 #: plugins/thunar-sendto-email/main.c:300
@@ -313,9 +313,9 @@ msgid "Failed to mount \"%s\""
 msgstr "Απέτυχε η προσάρτηση του \"%s\""
 
 #. tell the user that we were unable to launch the file specified
-#: thunar/thunar-action-manager.c:1212 thunar/thunar-application.c:1919
-#: thunar/thunar-application.c:2082 thunar/thunar-location-entry.c:371
-#: thunar/thunar-location-entry.c:404
+#: thunar/thunar-action-manager.c:1212 thunar/thunar-application.c:1914
+#: thunar/thunar-application.c:2076 thunar/thunar-location-entry.c:371
+#: thunar/thunar-location-entry.c:404 thunar/thunar-window.c:5899
 #, c-format
 msgid "Failed to open \"%s\""
 msgstr "Απέτυχε το άνοιγμα του \"%s\""
@@ -470,72 +470,72 @@ msgstr[0] "Αποστολή επιλεγμένου αρχείου στο \"%s\""
 msgstr[1] "Αποστολή επιλεγμένων αρχείων στο \"%s\""
 
 #. ask the user to enter a name for the new folder
-#: thunar/thunar-action-manager.c:2763 thunar/thunar-application.c:2270
+#: thunar/thunar-action-manager.c:2756 thunar/thunar-application.c:2264
 msgid "New Folder"
 msgstr "Νέος φάκελος"
 
-#: thunar/thunar-action-manager.c:2768 thunar/thunar-application.c:2271
+#: thunar/thunar-action-manager.c:2761 thunar/thunar-application.c:2265
 msgid "Create New Folder"
 msgstr "Δημιουργία νέου φακέλου"
 
 #. generate a title for the create dialog
-#: thunar/thunar-action-manager.c:2821 thunar/thunar-application.c:2332
+#: thunar/thunar-action-manager.c:2814 thunar/thunar-application.c:2326
 #, c-format
 msgid "Create Document from template \"%s\""
 msgstr "Δημιουργία εγγράφου από πρότυπο \"%s\""
 
 #. ask the user to enter a name for the new empty file
-#: thunar/thunar-action-manager.c:2839
+#: thunar/thunar-action-manager.c:2832
 msgid "New Empty File"
 msgstr "Νέο κενό αρχείο"
 
-#: thunar/thunar-action-manager.c:2844
+#: thunar/thunar-action-manager.c:2837
 msgid "New Empty File..."
 msgstr "Νέο κενό αρχείο..."
 
-#: thunar/thunar-action-manager.c:3066
+#: thunar/thunar-action-manager.c:3059
 #, c-format
 msgid ""
 "No templates installed in\n"
 "\"%s\""
 msgstr "Δεν υπάρχουν εγκατεστημένα πρότυπα στο\n\"%s\""
 
-#: thunar/thunar-action-manager.c:3079
+#: thunar/thunar-action-manager.c:3072
 msgid "_Empty File"
 msgstr "_Κενό αρχείο"
 
-#: thunar/thunar-action-manager.c:3244
+#: thunar/thunar-action-manager.c:3237
 #, c-format
 msgid "Failed to eject \"%s\""
 msgstr "Απέτυχε η εξαγωγή του \"%s\""
 
-#: thunar/thunar-action-manager.c:3306
+#: thunar/thunar-action-manager.c:3299
 #, c-format
 msgid "Failed to unmount \"%s\""
 msgstr "Αποτυχία αποπροσάρτησης του \"%s\""
 
-#: thunar/thunar-action-manager.c:3369 thunar/thunar-action-manager.c:3451
+#: thunar/thunar-action-manager.c:3362 thunar/thunar-action-manager.c:3444
 #, c-format
 msgid "Use \"%s\" to open the selected file"
 msgid_plural "Use \"%s\" to open the selected files"
 msgstr[0] "Χρήση του \"%s\" για το άνοιγμα του επιλεγμένου αρχείου"
 msgstr[1] "Χρήση του \"%s\" για το άνοιγμα των επιλεγμένων αρχείων"
 
-#: thunar/thunar-action-manager.c:3450
+#: thunar/thunar-action-manager.c:3443
 #, c-format
 msgid "_Open With \"%s\""
 msgstr "Άνοι_γμα με \"%s\""
 
 #. we can only show a generic "Open" action
-#: thunar/thunar-action-manager.c:3474
+#: thunar/thunar-action-manager.c:3467
 msgid "_Open With Default Applications"
 msgstr "Άνοι_γμα με προκαθορισμένες εφαρμογές"
 
-#: thunar/thunar-action-manager.c:3475
+#: thunar/thunar-action-manager.c:3468
 msgid "Open the selected files with the default applications"
 msgstr "Άνοιγμα των επιλεγμένων αρχείων με τις προκαθορισμένες εφαρμογές"
 
-#: thunar/thunar-action-manager.c:3495
+#: thunar/thunar-action-manager.c:3488
 msgid "Ope_n With"
 msgstr "Άνοι_γμα με:"
 
@@ -597,106 +597,106 @@ msgid "Please report bugs to <%s>."
 msgstr "Παρακαλώ αναφέρατε σφάλματα στο <%s>."
 
 #. display an error message to the user
-#: thunar/thunar-application.c:1027
+#: thunar/thunar-application.c:1023
 msgid "Failed to launch operation"
 msgstr "Απέτυχε η εκκίνηση της ενέργειας"
 
-#: thunar/thunar-application.c:1915
+#: thunar/thunar-application.c:1910
 #, c-format
 msgid "Failed to open \"%s\" (%s)"
 msgstr "Απέτυχε το άνοιγμα του \"%s\" (%s)"
 
-#: thunar/thunar-application.c:2086
+#: thunar/thunar-application.c:2080
 #, c-format
 msgid "Failed to open \"%s\": %s"
 msgstr "Απέτυχε το άνοιγμα του \"%s\": %s"
 
-#: thunar/thunar-application.c:2145 thunar/thunar-properties-dialog.c:1144
+#: thunar/thunar-application.c:2139 thunar/thunar-properties-dialog.c:1143
 #, c-format
 msgid "Failed to rename \"%s\" (%s)"
 msgstr "Απέτυχε η μετονομασία του \"%s\" (%s)"
 
-#: thunar/thunar-application.c:2149 thunar/thunar-properties-dialog.c:1148
+#: thunar/thunar-application.c:2143 thunar/thunar-properties-dialog.c:1147
 #, c-format
 msgid "Failed to rename \"%s\""
 msgstr "Απέτυχε η μετονομασία του \"%s\""
 
-#: thunar/thunar-application.c:2195
+#: thunar/thunar-application.c:2189
 msgid "Rename Launcher Options"
 msgstr "Επιλογές μετονομασίας εκκινητή"
 
-#: thunar/thunar-application.c:2198
+#: thunar/thunar-application.c:2192
 msgid "Do you want to rename the launcher, or the file itself?"
 msgstr "Θέλετε να μετονομάσετε τον εκκινητή ή το ίδιο το αρχείο;"
 
-#: thunar/thunar-application.c:2199
+#: thunar/thunar-application.c:2193
 msgid "Rename _Launcher"
 msgstr "Μετονομασία ε_κκινητή"
 
-#: thunar/thunar-application.c:2200
+#: thunar/thunar-application.c:2194
 msgid "Rename _File"
 msgstr "Μετονομασία αρ_χείου"
 
-#: thunar/thunar-application.c:2275
+#: thunar/thunar-application.c:2269
 msgid "New File"
 msgstr "Νέο αρχείο"
 
-#: thunar/thunar-application.c:2276
+#: thunar/thunar-application.c:2270
 msgid "Create New File"
 msgstr "Δημιουργία νέου αρχείου"
 
-#: thunar/thunar-application.c:2398
+#: thunar/thunar-application.c:2392
 msgid "Copying files..."
 msgstr "Αντιγραφή αρχείων..."
 
-#: thunar/thunar-application.c:2458
+#: thunar/thunar-application.c:2452
 #, c-format
 msgid "Copying files to \"%s\"..."
 msgstr "Αντιγραφή αρχείων σε \"%s\"..."
 
-#: thunar/thunar-application.c:2517
+#: thunar/thunar-application.c:2511
 #, c-format
 msgid "Creating symbolic links in \"%s\"..."
 msgstr "Δημιουργία συμβολικών δεσμών σε \"%s\"..."
 
-#: thunar/thunar-application.c:2607
+#: thunar/thunar-application.c:2601
 #, c-format
 msgid "Moving files into \"%s\"..."
 msgstr "Μετακίνηση αρχείων στο \"%s\"..."
 
-#: thunar/thunar-application.c:2654
+#: thunar/thunar-application.c:2648
 msgid "Moving files ..."
 msgstr "Μετακίνηση αρχείων ..."
 
-#: thunar/thunar-application.c:2716
+#: thunar/thunar-application.c:2710
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "permanently delete \"%s\"?"
 msgstr "Θέλετε σίγουρα να διαγράψετε οριστικά το\n \"%s\";"
 
-#: thunar/thunar-application.c:2719
+#: thunar/thunar-application.c:2713
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "permanently delete \"%s\" (%s)?"
 msgstr "Θέλετε σίγουρα να διαγράψετε οριστικά το\n \"%s\" (%s);"
 
-#: thunar/thunar-application.c:2723
+#: thunar/thunar-application.c:2717
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "move \"%s\" to trash ?"
 msgstr "Θέλετε σίγουρα να μετακινήσετε το\n\"%s\" στα απορρίμματα;"
 
-#: thunar/thunar-application.c:2726
+#: thunar/thunar-application.c:2720
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
 "move \"%s\" (%s) to trash ?"
 msgstr "Θέλετε σίγουρα να μετακινήσετε το\n\"%s\" (%s) στα απορρίμματα;"
 
-#: thunar/thunar-application.c:2735
+#: thunar/thunar-application.c:2729
 #, c-format
 msgid ""
 "Are you sure that you want to permanently\n"
@@ -707,7 +707,7 @@ msgid_plural ""
 msgstr[0] "Θέλετε σίγουρα να διαγράψετε οριστικά\nτο επιλεγμένο αρχείο;"
 msgstr[1] "Θέλετε σίγουρα να διαγράψετε οριστικά\n %u επιλεγμένα αρχεία;"
 
-#: thunar/thunar-application.c:2742
+#: thunar/thunar-application.c:2736
 #, c-format
 msgid ""
 "Are you sure that you want to\n"
@@ -718,70 +718,70 @@ msgid_plural ""
 msgstr[0] "Θέλετε σίγουρα να μετακινήσετε το\nεπιλεγμένο αρχείο στα απορρίμματα;"
 msgstr[1] "Θέλετε σίγουρα να μετακινήσετε τα\n%u επιλεγμένα αρχεία στα απορρίμματα;"
 
-#: thunar/thunar-application.c:2760 thunar/thunar-dialogs.c:621
+#: thunar/thunar-application.c:2754 thunar/thunar-dialogs.c:621
 #: thunar/thunar-dialogs.c:1108
 msgid "Attention"
 msgstr "Προσοχή"
 
-#: thunar/thunar-application.c:2768
+#: thunar/thunar-application.c:2762
 msgid "If you delete a file, it is permanently lost."
 msgstr "Εάν διαγράψετε ένα αρχείο, χάνεται για πάντα."
 
-#: thunar/thunar-application.c:2821
+#: thunar/thunar-application.c:2815
 msgid "Deleting files..."
 msgstr "Διαγραφή αρχείων..."
 
-#: thunar/thunar-application.c:2879
+#: thunar/thunar-application.c:2873
 msgid "Moving files into the trash..."
 msgstr "Μεταφορά αρχείων στα απορρίμματα..."
 
-#: thunar/thunar-application.c:2929
+#: thunar/thunar-application.c:2923
 msgid "Creating files..."
 msgstr "Δημιουργία αρχείων..."
 
-#: thunar/thunar-application.c:2970
+#: thunar/thunar-application.c:2964
 msgid "Creating directories..."
 msgstr "Δημιουργία καταλόγων..."
 
-#: thunar/thunar-application.c:3008
+#: thunar/thunar-application.c:3002
 msgid "Remove all files and folders from the Trash?"
 msgstr "Να αφαιρεθούν όλα τα αρχεία και οι φάκελοι από τα απορρίμματα;"
 
-#: thunar/thunar-application.c:3015 thunar/thunar-window.c:1287
+#: thunar/thunar-application.c:3009 thunar/thunar-window.c:1292
 msgid "Empty Trash"
 msgstr "Άδειασμα απορριμμάτων"
 
-#: thunar/thunar-application.c:3022
+#: thunar/thunar-application.c:3016
 msgid ""
 "If you choose to empty the Trash, all items in it will be permanently lost. "
 "Please note that you can also delete them separately."
 msgstr "Αν αδειάσετε τα απορρίμματα, τα αντικείμενα θα διαγραφούν οριστικά. Σημειώστε επίσης ότι, μπορείτε να τα διαγράψετε και ξεχωριστά."
 
-#: thunar/thunar-application.c:3039
+#: thunar/thunar-application.c:3033
 msgid "Emptying the Trash..."
 msgstr "Άδειασμα απορριμάτων..."
 
-#: thunar/thunar-application.c:3087
+#: thunar/thunar-application.c:3081
 #, c-format
 msgid "Failed to determine the original path for \"%s\" (%s)"
 msgstr "Δεν βρέθηκε η αρχική διαδρομή του \"%s\" (%s)"
 
-#: thunar/thunar-application.c:3092
+#: thunar/thunar-application.c:3086
 #, c-format
 msgid "Failed to determine the original path for \"%s\""
 msgstr "Δεν βρέθηκε η αρχική διαδρομή του \"%s\""
 
-#: thunar/thunar-application.c:3110
+#: thunar/thunar-application.c:3104
 #, c-format
 msgid "Could not restore \"%s\" (%s)"
 msgstr "Απέτυχε η επαναφορά του \"%s\" (%s)"
 
-#: thunar/thunar-application.c:3114
+#: thunar/thunar-application.c:3108
 #, c-format
 msgid "Could not restore \"%s\""
 msgstr "Αδυναμία επαναφοράς του \"%s\""
 
-#: thunar/thunar-application.c:3122
+#: thunar/thunar-application.c:3116
 msgid "Restoring files..."
 msgstr "Επαναφορά αρχείων..."
 
@@ -837,8 +837,8 @@ msgstr "Ορισμός πρ_οεπιλογής για αυτό αυτό το ε�
 
 #. add the "Ok"/"Open" button
 #: thunar/thunar-chooser-dialog.c:314 thunar/thunar-chooser-dialog.c:1314
-#: thunar/thunar-properties-dialog.c:1245 thunar/thunar-uca-editor.c:155
-#: thunar/thunar-uca-editor.c:453 thunar/thunar-window.c:5000
+#: thunar/thunar-properties-dialog.c:1243 thunar/thunar-uca-editor.c:158
+#: thunar/thunar-uca-editor.c:459 thunar/thunar-window.c:5019
 msgid "_OK"
 msgstr "_Εντάξει"
 
@@ -938,32 +938,32 @@ msgstr "Αυτό θα αποσυσχετίσει τον εκκινητή για 
 msgid "Failed to forget \"%s\""
 msgstr "Απέτυχε η αποσυσχέτιση για το \"%s\""
 
-#: thunar/thunar-chooser-dialog.c:899 thunar/thunar-uca-editor.c:196
+#: thunar/thunar-chooser-dialog.c:899 thunar/thunar-uca-editor.c:202
 msgid "Select an Application"
 msgstr "Επιλογή εφαρμογής"
 
-#: thunar/thunar-chooser-dialog.c:909 thunar/thunar-renamer-dialog.c:1116
-#: thunar/thunar-uca-editor.c:207
+#: thunar/thunar-chooser-dialog.c:909 thunar/thunar-renamer-dialog.c:1115
+#: thunar/thunar-uca-editor.c:213
 msgid "All Files"
 msgstr "Όλα τα αρχεία"
 
-#: thunar/thunar-chooser-dialog.c:914 thunar/thunar-uca-editor.c:212
+#: thunar/thunar-chooser-dialog.c:914 thunar/thunar-uca-editor.c:218
 msgid "Executable Files"
 msgstr "Εκτελέσιμα αρχεία"
 
-#: thunar/thunar-chooser-dialog.c:929 thunar/thunar-uca-editor.c:227
+#: thunar/thunar-chooser-dialog.c:929 thunar/thunar-uca-editor.c:233
 msgid "Perl Scripts"
 msgstr "Δέσμες ενεργειών Perl"
 
-#: thunar/thunar-chooser-dialog.c:935 thunar/thunar-uca-editor.c:233
+#: thunar/thunar-chooser-dialog.c:935 thunar/thunar-uca-editor.c:239
 msgid "Python Scripts"
 msgstr "Δέσμες ενεργειών Python"
 
-#: thunar/thunar-chooser-dialog.c:941 thunar/thunar-uca-editor.c:239
+#: thunar/thunar-chooser-dialog.c:941 thunar/thunar-uca-editor.c:245
 msgid "Ruby Scripts"
 msgstr "Δέσμες ενεργειών Ruby"
 
-#: thunar/thunar-chooser-dialog.c:947 thunar/thunar-uca-editor.c:245
+#: thunar/thunar-chooser-dialog.c:947 thunar/thunar-uca-editor.c:251
 msgid "Shell Scripts"
 msgstr "Δέσμες ενεργειών κελύφους"
 
@@ -971,23 +971,23 @@ msgstr "Δέσμες ενεργειών κελύφους"
 msgid "Set Default Application"
 msgstr "Ορισμός προεπιλεγμένης εφαρμογής"
 
-#: thunar/thunar-chooser-model.c:251
+#: thunar/thunar-chooser-model.c:253
 msgid "None available"
 msgstr "Καμία διαθέσιμη"
 
-#: thunar/thunar-chooser-model.c:300
+#: thunar/thunar-chooser-model.c:302
 msgid "Default Application"
 msgstr "Προεπιλεγμένη εφαρμογή"
 
-#: thunar/thunar-chooser-model.c:311
+#: thunar/thunar-chooser-model.c:313
 msgid "Recommended Applications"
 msgstr "Προτεινόμενες εφαρμογές"
 
-#: thunar/thunar-chooser-model.c:330
+#: thunar/thunar-chooser-model.c:332
 msgid "Other Applications"
 msgstr "Άλλες εφαρμογές"
 
-#: thunar/thunar-chooser-model.c:425
+#: thunar/thunar-chooser-model.c:427
 #, c-format
 msgid "Failed to remove \"%s\"."
 msgstr "Απέτυχε η αφαίρεση του \"%s\"."
@@ -1003,9 +1003,9 @@ msgstr "Επιλογή."
 
 #. reset page title
 #. tell the user that we're unable to determine the file info
-#: thunar/thunar-column-model.c:573 thunar/thunar-permissions-chooser.c:241
-#: thunar/thunar-properties-dialog.c:1572 thunar/thunar-uca-editor.c:447
-#: thunar/thunar-util.c:430 thunar/thunar-util.c:433
+#: thunar/thunar-column-model.c:571 thunar/thunar-permissions-chooser.c:241
+#: thunar/thunar-properties-dialog.c:1571 thunar/thunar-uca-editor.c:453
+#: thunar/thunar-util.c:431 thunar/thunar-util.c:434
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:725
 #: plugins/thunar-apr/thunar-apr-image-page.c:287
 #: plugins/thunar-apr/thunar-apr-image-page.c:288
@@ -1071,7 +1071,7 @@ msgid ""
 "other criteria."
 msgstr "Ρύθμιση σειράς και εμφάνισης των στοιχείων στο μενού επιλογών. Τα στοιχεία ομαδοποιούνται σε ενότητες. Σημειώστε ότι, τα περισσότερα στοιχεία εμφανίζονται μόνο υπό ορισμένες προϋποθέσεις, ανάλογα με τον τύπο του αρχείου, τον αριθμό των επιλεγμένων στοιχείων και άλλα κριτήρια."
 
-#: thunar/thunar-context-menu-order-editor.c:127 thunar/thunar-window.c:700
+#: thunar/thunar-context-menu-order-editor.c:127 thunar/thunar-window.c:704
 msgid "Configure the context menu"
 msgstr "Ρύθμιση του μενού επιλογών"
 
@@ -1126,27 +1126,27 @@ msgstr "Ο αριθμός των αρχείων πηγής και προορισ
 msgid "A destination directory must be specified"
 msgstr "Πρέπει να καθοριστεί ένας κατάλογος προορισμού"
 
-#: thunar/thunar-details-view.c:216
+#: thunar/thunar-details-view.c:229
 msgid "Configure _Columns..."
 msgstr "Ρύθμιση _στηλών..."
 
-#: thunar/thunar-details-view.c:216
+#: thunar/thunar-details-view.c:229
 msgid "Configure the columns in the detailed list view"
 msgstr "Ρύθμιση στηλών στην προβολή λίστας"
 
-#: thunar/thunar-details-view.c:217
+#: thunar/thunar-details-view.c:230
 msgid "E_xpandable Folders"
 msgstr "Ανάπτυ_ξη φακέλων"
 
-#: thunar/thunar-details-view.c:217
+#: thunar/thunar-details-view.c:230
 msgid "Allow tree like expansion of folders"
 msgstr "Επιτρέπει την ανάπτυξη των φακέλων σε δενδρική δομή "
 
-#: thunar/thunar-details-view.c:592
+#: thunar/thunar-details-view.c:623
 msgid "Detailed directory listing"
 msgstr "Λεπτομερής απεικόνιση καταλόγου"
 
-#: thunar/thunar-details-view.c:593
+#: thunar/thunar-details-view.c:624
 msgid "Details view"
 msgstr "Προβολή λεπτομερειών"
 
@@ -1200,13 +1200,13 @@ msgid "translator-credits"
 msgstr "Σταύρος Γιαννούρης <stavrosg@hellug.gr>\nΣτάθης Καμπέρης <ekamperi@auth.gr>\nΣπύρος Γεωργαράς <sng@hellug.gr>\nΙωάννης"
 
 #: thunar/thunar-dialogs.c:513 thunar/thunar-renamer-progress.c:173
-#: thunar/thunar-uca-editor.c:817 thunar-uca/thunar-uca-base-provider.c:545
+#: thunar/thunar-uca-editor.c:839 thunar-uca/thunar-uca-base-provider.c:554
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:840
 #: plugins/thunar-sendto-email/main.c:137
 msgid "Error"
 msgstr "Σφάλμα"
 
-#: thunar/thunar-dialogs.c:639 thunar/thunar-permissions-chooser.c:570
+#: thunar/thunar-dialogs.c:639 thunar/thunar-permissions-chooser.c:569
 msgid "_Yes"
 msgstr "_Ναι"
 
@@ -1248,7 +1248,7 @@ msgstr "_Συγχώνευση"
 msgid "_Merge All"
 msgstr "_Συγχώνευση όλων"
 
-#: thunar/thunar-dialogs.c:679 thunar/thunar-permissions-chooser.c:569
+#: thunar/thunar-dialogs.c:679 thunar/thunar-permissions-chooser.c:568
 msgid "_No"
 msgstr "_Όχι"
 
@@ -1389,7 +1389,7 @@ msgstr "Προσοχή"
 msgid "Close Pane"
 msgstr "Κλείσιμο ταμπλό"
 
-#: thunar/thunar-dialogs.c:1264 thunar/thunar-permissions-chooser.c:600
+#: thunar/thunar-dialogs.c:1264 thunar/thunar-permissions-chooser.c:599
 msgid "Do _not ask me again"
 msgstr "Μη_ν με ξαναρωτήσετε"
 
@@ -1428,12 +1428,12 @@ msgstr "_Μετακίνηση εδώ"
 msgid "_Link Here"
 msgstr "Σύνδεσ_η εδώ"
 
-#: thunar/thunar-emblem-chooser.c:372
+#: thunar/thunar-emblem-chooser.c:370
 #, c-format
 msgid "A maximum of %u emblems is supported per file."
 msgstr "Υποστηρίζεται μέγιστος αριθμός %u εμβλημάτων εικονιδίων ανά αρχείο."
 
-#: thunar/thunar-emblem-chooser.c:373
+#: thunar/thunar-emblem-chooser.c:371
 msgid "Too many emblems selected"
 msgstr "Έχουν επιλεγεί πάρα πολλά εμβλήματα εικονιδίων"
 
@@ -1518,10 +1518,10 @@ msgid "File Name"
 msgstr "Όνομα αρχείου"
 
 #: thunar/thunar-enum-types.c:773 thunar/thunar-enum-types.c:798
-#: thunar/thunar-enum-types.c:933 thunar/thunar-preferences-dialog.c:459
-#: thunar/thunar-preferences-dialog.c:1258
-#: thunar/thunar-preferences-dialog.c:1366
-#: thunar/thunar-preferences-dialog.c:1454
+#: thunar/thunar-enum-types.c:933 thunar/thunar-preferences-dialog.c:492
+#: thunar/thunar-preferences-dialog.c:1291
+#: thunar/thunar-preferences-dialog.c:1399
+#: thunar/thunar-preferences-dialog.c:1487
 msgid "Never"
 msgstr "Ποτέ"
 
@@ -1530,10 +1530,11 @@ msgid "Only For Remote Location"
 msgstr "Μόνο για απομακρυσμένη τοποθεσία"
 
 #: thunar/thunar-enum-types.c:775 thunar/thunar-enum-types.c:800
-#: thunar/thunar-enum-types.c:935 thunar/thunar-preferences-dialog.c:461
-#: thunar/thunar-preferences-dialog.c:1254
-#: thunar/thunar-preferences-dialog.c:1364
-#: thunar/thunar-preferences-dialog.c:1455
+#: thunar/thunar-enum-types.c:935 thunar/thunar-enum-types.c:1084
+#: thunar/thunar-preferences-dialog.c:494
+#: thunar/thunar-preferences-dialog.c:1287
+#: thunar/thunar-preferences-dialog.c:1397
+#: thunar/thunar-preferences-dialog.c:1488
 msgid "Always"
 msgstr "Πάντα"
 
@@ -1561,7 +1562,7 @@ msgstr "Δημιουργία φακέλου"
 msgid "Delete (opposite of create)"
 msgstr "Διαγραφή (αντίθετο της δημιουργίας)"
 
-#: thunar/thunar-enum-types.c:864 thunar/thunar-file.c:1109
+#: thunar/thunar-enum-types.c:864 thunar/thunar-file.c:1097
 #: thunar/thunar-gio-extensions.c:574 thunar/thunar-shortcuts-model.c:1187
 #: thunar.desktop.in:25
 msgid "Trash"
@@ -1604,8 +1605,9 @@ msgstr "Ενσωματωμένη"
 msgid "Only for local files"
 msgstr "Μόνο για τοπικά αρχεία"
 
-#: thunar/thunar-enum-types.c:1056 thunar/thunar-preferences-dialog.c:1036
-#: thunar/thunar-preferences-dialog.c:1076
+#: thunar/thunar-enum-types.c:1056 thunar/thunar-enum-types.c:1082
+#: thunar/thunar-preferences-dialog.c:1069
+#: thunar/thunar-preferences-dialog.c:1109
 msgid "Disabled"
 msgstr "Απενεργοποίηση"
 
@@ -1621,57 +1623,61 @@ msgstr "Τερματικό → Διαχειριστής αρχείων"
 msgid "Both Ways"
 msgstr "Και τα δύο"
 
-#: thunar/thunar-file.c:1116 thunar/thunar-gio-extensions.c:572
+#: thunar/thunar-enum-types.c:1083
+msgid "On Hover"
+msgstr "Κατά την τοποθέτηση του δείκτη"
+
+#: thunar/thunar-file.c:1104 thunar/thunar-gio-extensions.c:572
 #: thunar/thunar-shortcuts-model.c:1069
 msgid "File System"
 msgstr "Σύστημα αρχείων"
 
-#: thunar/thunar-file.c:1590
+#: thunar/thunar-file.c:1578
 msgid "The root folder has no parent"
 msgstr "Ο ριζικός φάκελος δεν έχει γονεϊκό φάκελο"
 
-#: thunar/thunar-file.c:1688
+#: thunar/thunar-file.c:1676
 #, c-format
 msgid "Failed to parse the desktop file: %s"
 msgstr "Απέτυχε η ανάλυση του αρχείου: %s"
 
 #. if the .desktop file is not secure, ask user what to do
-#: thunar/thunar-file.c:1701
+#: thunar/thunar-file.c:1689
 msgid "Untrusted application launcher"
 msgstr "Μη έμπιστος εκκινητής εφαρμογής"
 
-#: thunar/thunar-file.c:1732
+#: thunar/thunar-file.c:1720
 msgid "No Exec field specified"
 msgstr "Δεν έχει οριστεί το πεδίο Exec"
 
 #. if the .desktop file is not secure, ask user what to do
-#: thunar/thunar-file.c:1741
+#: thunar/thunar-file.c:1729
 msgid "Untrusted link launcher"
 msgstr "Μη έμπιστος δεσμός εκκινητή"
 
-#: thunar/thunar-file.c:1757
+#: thunar/thunar-file.c:1745
 msgid "No URL field specified"
 msgstr "Δεν έχει καθοριστεί το πεδίο διεύθυνσης"
 
-#: thunar/thunar-file.c:1762
+#: thunar/thunar-file.c:1750
 msgid "Invalid desktop file"
 msgstr "Μη έγκυρο αρχείο συντόμευσης"
 
-#: thunar/thunar-file.c:2619 thunar/thunar-util.c:1473
+#: thunar/thunar-file.c:2607 thunar/thunar-util.c:1541
 msgid "broken link"
 msgstr "σπασμένος δεσμός"
 
-#: thunar/thunar-file.c:2626
+#: thunar/thunar-file.c:2614
 #, c-format
 msgid "%s (link to %s)"
 msgstr "%s (δεσμός προς το %s)"
 
-#: thunar/thunar-file.c:2628
+#: thunar/thunar-file.c:2616
 #, c-format
 msgid "%s (link)"
 msgstr "%s (δεσμός)"
 
-#: thunar/thunar-file.c:2637
+#: thunar/thunar-file.c:2625
 #, c-format
 msgid "%s (mount point)"
 msgstr "%s (σημείο προσάρτησης)"
@@ -1752,25 +1758,25 @@ msgstr "Τηλέφωνο"
 msgid "%s on %s"
 msgstr "%s σε %s"
 
-#: thunar/thunar-gio-extensions.c:854
+#: thunar/thunar-gio-extensions.c:853
 #, c-format
 msgid "%s used (%.0f%%)  |  %s free (%.0f%%)"
 msgstr "%s σε χρήση (%.0f%%)  |  %s ελεύθερα (%.0f%%)"
 
-#: thunar/thunar-history.c:307
+#: thunar/thunar-history.c:306
 msgid "The item will be removed from the history"
 msgstr "Το αντικείμενο θα αφαιρεθεί από το ιστορικό"
 
-#: thunar/thunar-history.c:318
+#: thunar/thunar-history.c:317
 #, c-format
 msgid "Could not find \"%s\""
 msgstr "Αδυναμία εύρεσης του \"%s\""
 
-#: thunar/thunar-icon-view.c:178
+#: thunar/thunar-icon-view.c:182
 msgid "Icon based directory listing"
 msgstr "Λίστα καταλόγου βάσει εικονιδίων"
 
-#: thunar/thunar-icon-view.c:179
+#: thunar/thunar-icon-view.c:183
 msgid "Icon view"
 msgstr "Εικονίδια"
 
@@ -1779,7 +1785,7 @@ msgstr "Εικονίδια"
 msgid "Error removing file: %s"
 msgstr "Σφάλμα στην αφαίρεση του αρχείου: %s"
 
-#: thunar/thunar-io-jobs.c:269 thunar/thunar-io-jobs.c:452
+#: thunar/thunar-io-jobs.c:269 thunar/thunar-io-jobs.c:451
 #, c-format
 msgid "The file \"%s\" already exists"
 msgstr "Το αρχείο \"%s\" υπάρχει ήδη"
@@ -1789,48 +1795,48 @@ msgstr "Το αρχείο \"%s\" υπάρχει ήδη"
 msgid "Failed to create empty file \"%s\": %s"
 msgstr "Απέτυχε η δημιουργία του κενού αρχείου \"%s\": %s"
 
-#: thunar/thunar-io-jobs.c:475
+#: thunar/thunar-io-jobs.c:474
 #, c-format
 msgid "Failed to create directory \"%s\": %s"
 msgstr "Απέτυχε η δημιουργία του καταλόγου  \"%s\": %s"
 
 #. tell the user that we're preparing to unlink the files
-#: thunar/thunar-io-jobs.c:562
+#: thunar/thunar-io-jobs.c:560
 msgid "Preparing..."
 msgstr "Προετοιμασία..."
 
-#: thunar/thunar-io-jobs.c:608
+#: thunar/thunar-io-jobs.c:606
 #, c-format
 msgid "You do not have permission to delete the file \"%s\""
 msgstr "Δεν έχετε τα δικαιώματα για τη διαγραφή του αρχείου \"%s\""
 
-#: thunar/thunar-io-jobs.c:696
+#: thunar/thunar-io-jobs.c:694
 #, c-format
 msgid "Could not delete file \"%s\": %s"
 msgstr "Δεν μπορεί να διαγραφεί το αρχείο \"%s\": %s"
 
 #. generate a useful error message
-#: thunar/thunar-io-jobs.c:1190
+#: thunar/thunar-io-jobs.c:1188
 #, c-format
 msgid "Failed to change the owner of \"%s\": %s"
 msgstr "Απέτυχε να αλλάξει ο ιδιοκτήτης στο \"%s\": %s"
 
-#: thunar/thunar-io-jobs.c:1191
+#: thunar/thunar-io-jobs.c:1189
 #, c-format
 msgid "Failed to change the group of \"%s\": %s"
 msgstr "Απέτυχε να αλλάξει η ομάδα του  \"%s\": %s"
 
-#: thunar/thunar-io-jobs.c:1344
+#: thunar/thunar-io-jobs.c:1342
 #, c-format
 msgid "Failed to change the permissions of \"%s\": %s"
 msgstr "Απέτυχε η αλλαγή δικαιωμάτων του \"%s\": %s"
 
-#: thunar/thunar-io-jobs.c:2234
+#: thunar/thunar-io-jobs.c:2280
 #, c-format
 msgid "Selection: %s"
 msgstr "Επιλογή: %s"
 
-#: thunar/thunar-io-jobs.c:2250
+#: thunar/thunar-io-jobs.c:2296
 #, c-format
 msgid "Free space: %s"
 msgstr "Ελεύθερος χώρος: %s"
@@ -1847,7 +1853,7 @@ msgstr "%s (αντιγραφή %u)%s"
 msgid "%s (copy %u)"
 msgstr "%s (αντιγραφή %u)"
 
-#: thunar/thunar-job.c:847
+#: thunar/thunar-job.c:845
 #, c-format
 msgid ""
 "The file \"%s\" (%s) already exists. Would you like to replace it?\n"
@@ -1855,7 +1861,7 @@ msgid ""
 "If you replace an existing file, its contents will be overwritten."
 msgstr "Το αρχείο \"%s\" (%s) υπάρχει ήδη. Θέλετε να το αντικαταστήσετε;\n\nΑν αντικαταστήσετε ένα υπάρχον αρχείο, θα αντικαταστήσετε και τα περιεχόμενά του."
 
-#: thunar/thunar-job.c:852
+#: thunar/thunar-job.c:850
 #, c-format
 msgid ""
 "The file \"%s\" already exists. Would you like to replace it?\n"
@@ -1863,30 +1869,30 @@ msgid ""
 "If you replace an existing file, its contents will be overwritten."
 msgstr "Το αρχείο \"%s\" υπάρχει ήδη. Θέλετε να το αντικαταστήσετε;\n\nΑν αντικαταστήσετε ένα υπάρχον αρχείο, θα αντικαταστήσετε και τα περιεχόμενά του."
 
-#: thunar/thunar-job.c:938
+#: thunar/thunar-job.c:936
 msgid "Do you want to overwrite it?"
 msgstr "Θέλετε να το αντικαταστήσετε;"
 
-#: thunar/thunar-job.c:995
+#: thunar/thunar-job.c:993
 msgid "Do you want to permanently delete it?"
 msgstr "Θέλετε να το διαγράψετε οριστικά;"
 
-#: thunar/thunar-job.c:1049
+#: thunar/thunar-job.c:1047
 msgid "Do you want to create it?"
 msgstr "Θέλετε να το δημιουργήσετε;"
 
-#: thunar/thunar-job.c:1168
+#: thunar/thunar-job.c:1166
 msgid "Do you want to skip it?"
 msgstr "Θέλετε να το παραλείψετε;"
 
-#: thunar/thunar-job.c:1217
+#: thunar/thunar-job.c:1215
 msgid ""
 "There is not enough space on the destination. Try to remove files to make "
 "space."
 msgstr "Δεν υπάρχει αρκετός διαθέσιμος χώρος στο προορισμό. Προσπαθήστε να αφαιρέσετε αρχεία για να δημιουργήσετε ελεύθερο χώρο."
 
-#: thunar/thunar-job-operation.c:791 thunar/thunar-size-label.c:484
-#: thunar/thunar-util.c:1348
+#: thunar/thunar-job-operation.c:791 thunar/thunar-size-label.c:480
+#: thunar/thunar-util.c:1416
 #, c-format
 msgid "%d file"
 msgid_plural "%d files"
@@ -1973,7 +1979,7 @@ msgstr "Απέτυχε η ενέργεια επαναφοράς '%s'"
 msgid "Undo the latest '%s' operation (%s)"
 msgstr "Αναίρεση της τελευταίας ενέργειας '%s' (%s)"
 
-#: thunar/thunar-job-operation-history.c:570 thunar/thunar-window.c:676
+#: thunar/thunar-job-operation-history.c:570 thunar/thunar-window.c:680
 msgid "Undo the latest operation"
 msgstr "Αναίρεση της τελευταίας ενέργειας"
 
@@ -1983,7 +1989,7 @@ msgstr "Αναίρεση της τελευταίας ενέργειας"
 msgid "Redo the latest '%s' operation (%s)"
 msgstr "Επαναφορά της τελευταίας ενέργειας '%s' (%s)"
 
-#: thunar/thunar-job-operation-history.c:595 thunar/thunar-window.c:677
+#: thunar/thunar-job-operation-history.c:595 thunar/thunar-window.c:681
 msgid "Redo the latest operation"
 msgstr "Επαναφορά της τελευταίας ενέργειας"
 
@@ -2050,7 +2056,7 @@ msgstr "_Κλείσιμο"
 
 #. add the "Help" button
 #: thunar/thunar-order-editor.c:139 thunar/thunar-preferences-dialog.c:279
-#: thunar/thunar-properties-dialog.c:344 thunar/thunar-window.c:730
+#: thunar/thunar-properties-dialog.c:344 thunar/thunar-window.c:734
 msgid "_Help"
 msgstr "_Βοήθεια"
 
@@ -2062,12 +2068,12 @@ msgstr "Μέγεθος εικονιδίου"
 msgid "The icon size for the path entry"
 msgstr "Μέγεθος εικονιδίου για τη διαδρομή"
 
-#: thunar/thunar-path-entry.c:1494
+#: thunar/thunar-path-entry.c:1489
 msgid "Stop Search"
 msgstr "Διακοπή αναζήτησης"
 
 #. add a tooltip
-#: thunar/thunar-path-entry.c:1497
+#: thunar/thunar-path-entry.c:1492
 msgid ""
 "Search is in progress...\n"
 "Press the cancel button or the Escape key to stop."
@@ -2106,7 +2112,7 @@ msgid "Allow this file to _run as a program"
 msgstr "Να επιτρέπεται να ε_κτελείται σαν πρόγραμμα"
 
 #: thunar/thunar-permissions-chooser.c:397
-#: thunar/thunar-preferences-dialog.c:1469
+#: thunar/thunar-preferences-dialog.c:1502
 msgid ""
 "Allowing untrusted programs to run presents a security risk to your system."
 msgstr "Το να επιτρέπετε την εκτέλεση μη αξιόπιστων προγραμμάτων αποτελεί κίνδυνο για την ασφάλεια του συστήματός σας."
@@ -2134,72 +2140,72 @@ msgid "Stop applying permissions recursively."
 msgstr "Διακοπή αναδρομικής εφαρμογής δικαιωμάτων."
 
 #. allocate the question dialog
-#: thunar/thunar-permissions-chooser.c:565
+#: thunar/thunar-permissions-chooser.c:564
 msgid "Question"
 msgstr "Ερώτηση"
 
-#: thunar/thunar-permissions-chooser.c:589
+#: thunar/thunar-permissions-chooser.c:588
 msgid "Apply recursively?"
 msgstr "Να εφαρμοστεί και στους υποφακέλους;"
 
-#: thunar/thunar-permissions-chooser.c:595
+#: thunar/thunar-permissions-chooser.c:594
 msgid ""
 "Do you want to apply your changes recursively to\n"
 "all files and subfolders below the selected folder?"
 msgstr "Θέλετε να εφαρμόσετε τις αλλαγές σας σε όλα τα αρχεία και\nυποφακέλους που βρίσκονται μέσα στον επιλεγμένο φάκελο;"
 
-#: thunar/thunar-permissions-chooser.c:601
+#: thunar/thunar-permissions-chooser.c:600
 msgid ""
 "If you select this option your choice will be remembered and you won't be "
 "asked again. You can use the preferences dialog to alter your choice "
 "afterwards."
 msgstr "Εάν το επιλέξετε θα καταγραφεί και δε θα ερωτηθείτε ξανά. Μπορείτε να αλλάξετε την επιλογή σας αργότερα από τις προτιμήσεις."
 
-#: thunar/thunar-permissions-chooser.c:969
+#: thunar/thunar-permissions-chooser.c:968
 msgid "Mixed file owners"
 msgstr "Πολλοί ιδιοκτήτες αρχείων"
 
-#: thunar/thunar-permissions-chooser.c:969
+#: thunar/thunar-permissions-chooser.c:968
 msgid "Unknown file owner"
 msgstr "Άγνωστος ιδιοκτήτης αρχείου"
 
-#: thunar/thunar-permissions-chooser.c:1049 thunar/thunar-uca-editor.c:429
-#: thunar/thunar-uca-editor.c:641
+#: thunar/thunar-permissions-chooser.c:1048 thunar/thunar-uca-editor.c:435
+#: thunar/thunar-uca-editor.c:663
 msgid "None"
 msgstr "Καμία"
 
 #. 0000
-#: thunar/thunar-permissions-chooser.c:1050
+#: thunar/thunar-permissions-chooser.c:1049
 msgid "Write only"
 msgstr "Μόνο εγγραφή"
 
 #. 0002
-#: thunar/thunar-permissions-chooser.c:1051
+#: thunar/thunar-permissions-chooser.c:1050
 msgid "Read only"
 msgstr "Μόνο ανάγνωση"
 
 #. 0004
-#: thunar/thunar-permissions-chooser.c:1052
+#: thunar/thunar-permissions-chooser.c:1051
 msgid "Read & Write"
 msgstr "Εγγραφή & Ανάγνωση"
 
-#: thunar/thunar-permissions-chooser.c:1054
+#: thunar/thunar-permissions-chooser.c:1053
 msgid "Varying (no change)"
 msgstr "Διαφορές (καμία αλλαγή)"
 
-#: thunar/thunar-permissions-chooser.c:1181
+#: thunar/thunar-permissions-chooser.c:1180
 msgid "Correct folder permissions automatically?"
 msgstr "Να γίνει αυτόματη επιδιόρθωση δικαιωμάτων φακέλου;"
 
-#: thunar/thunar-permissions-chooser.c:1182
+#: thunar/thunar-permissions-chooser.c:1181
 msgid "Folder permissions"
 msgstr "Δικαιώματα φακέλου"
 
-#: thunar/thunar-permissions-chooser.c:1184
+#: thunar/thunar-permissions-chooser.c:1183
 msgid "Correct _folder permissions"
 msgstr "Επιδιόρθωση δ_ικαιωμάτων φακέλου"
 
-#: thunar/thunar-permissions-chooser.c:1186
+#: thunar/thunar-permissions-chooser.c:1185
 msgid ""
 "The folder permissions will be reset to a consistent state. Only users "
 "allowed to read the contents of this folder will be allowed to enter the "
@@ -2207,7 +2213,7 @@ msgid ""
 msgstr "Θα επαναφερθεί η συνοχή των δικαιωμάτων του φακέλου. Μόνο οι χρήστες που έχουν δικαίωμα ανάγνωσης των περιεχομένων θα έχουν και πρόσβαση στο φάκελο."
 
 #. popup the error message dialog
-#: thunar/thunar-permissions-chooser.c:1301
+#: thunar/thunar-permissions-chooser.c:1299
 msgid "Error while changing file permissions"
 msgstr "Σφάλμα κατά την αλλαγή δικαιωμάτων του αρχείου"
 
@@ -2251,12 +2257,12 @@ msgid "View _new folders using:"
 msgstr "Προβολή _νέων φακέλων με:"
 
 #: thunar/thunar-preferences-dialog.c:368
-#: thunar/thunar-preferences-dialog.c:524
+#: thunar/thunar-preferences-dialog.c:557
 msgid "Icon View"
 msgstr "Εμφάνιση εικονιδίων"
 
 #: thunar/thunar-preferences-dialog.c:369
-#: thunar/thunar-preferences-dialog.c:1569
+#: thunar/thunar-preferences-dialog.c:1602
 msgid "List View"
 msgstr "Εμφάνιση λίστας"
 
@@ -2301,91 +2307,102 @@ msgid ""
 "when zooming in."
 msgstr "Επιλέξτε το για να αυξήσετε το μέγεθος γραμματοσειράς των ονομάτων αρχείων και των εικονιδίων κατά τη μεγέθυνση."
 
-#: thunar/thunar-preferences-dialog.c:437
+#: thunar/thunar-preferences-dialog.c:436
+msgid "Item selection via Checkbox:"
+msgstr "Επιλογή αντικειμένων με πλαίσια επιλογής:"
+
+#: thunar/thunar-preferences-dialog.c:438
+msgid ""
+"- Disabled: Do not show item selection checkboxes at all\n"
+"- On Hover: Only show item selection boxes on mouse hover\n"
+"- Always: Always show icon selection checkboxes"
+msgstr "- Απενεργοποίηση: Να μην εμφανίζονται πλαίσια επιλογής\n- Κατά την τοποθέτηση του δείκτη: Εμφάνιση των πλαισίων επιλογής μόνο κατά την τοποθέτηση του δείκτη του ποντικιού πάνω τους\n- Πάντα: Να εμφανίζονται πάντα εικονίδια πλαισίων επιλογής"
+
+#: thunar/thunar-preferences-dialog.c:470
 msgid "Thumbnails"
 msgstr "Μικρογραφίες"
 
-#: thunar/thunar-preferences-dialog.c:453
+#: thunar/thunar-preferences-dialog.c:486
 msgid "Show thumbnails:"
 msgstr "Εμφάνιση μικρογραφιών:"
 
-#: thunar/thunar-preferences-dialog.c:460
-#: thunar/thunar-preferences-dialog.c:1255
-#: thunar/thunar-preferences-dialog.c:1365
+#: thunar/thunar-preferences-dialog.c:493
+#: thunar/thunar-preferences-dialog.c:1288
+#: thunar/thunar-preferences-dialog.c:1398
 msgid "Local Files Only"
 msgstr "Μόνο τοπικά αρχεία"
 
-#: thunar/thunar-preferences-dialog.c:479
+#: thunar/thunar-preferences-dialog.c:512
 msgid "Only show thumbnails for files smaller than:"
 msgstr "Εμφάνιση μικρογραφιών μόνο για αρχεία μικρότερα από:"
 
-#: thunar/thunar-preferences-dialog.c:485
+#: thunar/thunar-preferences-dialog.c:518
 msgid "512KiB"
 msgstr "512KiB"
 
-#: thunar/thunar-preferences-dialog.c:486
+#: thunar/thunar-preferences-dialog.c:519
 msgid "1MiB"
 msgstr "1MiB"
 
-#: thunar/thunar-preferences-dialog.c:487
+#: thunar/thunar-preferences-dialog.c:520
 msgid "10MiB"
 msgstr "10MiB"
 
-#: thunar/thunar-preferences-dialog.c:488
+#: thunar/thunar-preferences-dialog.c:521
 msgid "100MiB"
 msgstr "100MiB"
 
-#: thunar/thunar-preferences-dialog.c:489
+#: thunar/thunar-preferences-dialog.c:522
 msgid "1GiB"
 msgstr "1GiB"
 
-#: thunar/thunar-preferences-dialog.c:490
+#: thunar/thunar-preferences-dialog.c:523
 msgid "10GiB"
 msgstr "10GiB"
 
-#: thunar/thunar-preferences-dialog.c:491
+#: thunar/thunar-preferences-dialog.c:524
 msgid "Unlimited"
 msgstr "Χωρίς όριο"
 
-#: thunar/thunar-preferences-dialog.c:509
+#: thunar/thunar-preferences-dialog.c:542
 msgid "Draw frames around thumbnails"
 msgstr "Εμφάνιση πλαισίου γύρω από τις μικρογραφίες"
 
-#: thunar/thunar-preferences-dialog.c:515
+#: thunar/thunar-preferences-dialog.c:548
 msgid "Select this option to draw black frames around thumbnails."
 msgstr "Επιλέξτε το για να εμφανίζεται ένα μαύρο πλαίσιο γύρω από τις μικρογραφίες."
 
-#: thunar/thunar-preferences-dialog.c:540
+#: thunar/thunar-preferences-dialog.c:573
 msgid "_Text beside icons"
 msgstr "Κεί_μενο δίπλα στα εικονίδια"
 
-#: thunar/thunar-preferences-dialog.c:546
+#: thunar/thunar-preferences-dialog.c:579
 msgid ""
 "Select this option to place the icon captions for items beside the icon "
 "rather than below the icon."
 msgstr "Επιλέξτε το για να προβάλλεται το κείμενο δίπλα στα εικονίδια και όχι από κάτω."
 
-#: thunar/thunar-preferences-dialog.c:556
+#: thunar/thunar-preferences-dialog.c:589
 msgid "Date"
 msgstr "Ημερομηνία"
 
-#: thunar/thunar-preferences-dialog.c:569
+#: thunar/thunar-preferences-dialog.c:602
 #: plugins/thunar-sbr/thunar-sbr-date-renamer.c:219
 msgid "_Format:"
 msgstr "Μορ_φή:"
 
 #. TRANSLATORS: custom date format
-#: thunar/thunar-preferences-dialog.c:582
+#: thunar/thunar-preferences-dialog.c:615
 msgid "Custom"
 msgstr "Προσαρμοσμένη"
 
-#: thunar/thunar-preferences-dialog.c:583
+#: thunar/thunar-preferences-dialog.c:616
 msgid "Today / Custom"
 msgstr "Σήμερα / Προσαρμογή"
 
 #. TRANSLATORS: Please do not translate the first column (specifiers),
 #. 'strftime' and of course '\n'
-#: thunar/thunar-preferences-dialog.c:600
+#: thunar/thunar-preferences-dialog.c:633
 msgid ""
 "Custom date format to apply.\n"
 "\n"
@@ -2401,171 +2418,171 @@ msgid ""
 msgstr "Προσαρμογή μορφής ημερομηνίας.\n\nΟι πιο συνηθισμένοι τελεστές είναι:\n%d ημέρα του μήνα\n%m μήνας\n%Y έτος\n%H ώρα\n%M λεπτά\n%S δευτερόλεπτα\n\nΓια τη πλήρη λίστα τελεστών, αναζητήστε 'Glib.DateTime.format'."
 
 #. Side Pane
-#: thunar/thunar-preferences-dialog.c:622
+#: thunar/thunar-preferences-dialog.c:655
 msgid "Side Pane"
 msgstr "Πλευρικό ταμπλό"
 
-#: thunar/thunar-preferences-dialog.c:632
+#: thunar/thunar-preferences-dialog.c:665
 msgid "Shortcuts Pane"
 msgstr "Πλευρικό ταμπλό συντομεύσεων"
 
-#: thunar/thunar-preferences-dialog.c:648
+#: thunar/thunar-preferences-dialog.c:681
 msgid "_Icon Size:"
 msgstr "Μέγεθος ε_ικονιδίων:"
 
-#: thunar/thunar-preferences-dialog.c:654
-#: thunar/thunar-preferences-dialog.c:826
+#: thunar/thunar-preferences-dialog.c:687
+#: thunar/thunar-preferences-dialog.c:859
 msgid "16px"
 msgstr "16px"
 
-#: thunar/thunar-preferences-dialog.c:655
-#: thunar/thunar-preferences-dialog.c:827
+#: thunar/thunar-preferences-dialog.c:688
+#: thunar/thunar-preferences-dialog.c:860
 msgid "24px"
 msgstr "24px"
 
-#: thunar/thunar-preferences-dialog.c:656
-#: thunar/thunar-preferences-dialog.c:828
+#: thunar/thunar-preferences-dialog.c:689
+#: thunar/thunar-preferences-dialog.c:861
 msgid "32px"
 msgstr "32px"
 
-#: thunar/thunar-preferences-dialog.c:657
-#: thunar/thunar-preferences-dialog.c:829
+#: thunar/thunar-preferences-dialog.c:690
+#: thunar/thunar-preferences-dialog.c:862
 msgid "48px"
 msgstr "48px"
 
-#: thunar/thunar-preferences-dialog.c:658
-#: thunar/thunar-preferences-dialog.c:830
+#: thunar/thunar-preferences-dialog.c:691
+#: thunar/thunar-preferences-dialog.c:863
 msgid "64px"
 msgstr "64px"
 
-#: thunar/thunar-preferences-dialog.c:659
-#: thunar/thunar-preferences-dialog.c:831
+#: thunar/thunar-preferences-dialog.c:692
+#: thunar/thunar-preferences-dialog.c:864
 msgid "96px"
 msgstr "96px"
 
-#: thunar/thunar-preferences-dialog.c:660
-#: thunar/thunar-preferences-dialog.c:832
+#: thunar/thunar-preferences-dialog.c:693
+#: thunar/thunar-preferences-dialog.c:865
 msgid "128px"
 msgstr "128px"
 
-#: thunar/thunar-preferences-dialog.c:661
-#: thunar/thunar-preferences-dialog.c:833
+#: thunar/thunar-preferences-dialog.c:694
+#: thunar/thunar-preferences-dialog.c:866
 msgid "160px"
 msgstr "160px"
 
-#: thunar/thunar-preferences-dialog.c:662
-#: thunar/thunar-preferences-dialog.c:834
+#: thunar/thunar-preferences-dialog.c:695
+#: thunar/thunar-preferences-dialog.c:867
 msgid "192px"
 msgstr "192px"
 
-#: thunar/thunar-preferences-dialog.c:663
-#: thunar/thunar-preferences-dialog.c:835
+#: thunar/thunar-preferences-dialog.c:696
+#: thunar/thunar-preferences-dialog.c:868
 msgid "256px"
 msgstr "256px"
 
-#: thunar/thunar-preferences-dialog.c:664
-#: thunar/thunar-preferences-dialog.c:836
+#: thunar/thunar-preferences-dialog.c:697
+#: thunar/thunar-preferences-dialog.c:869
 msgid "512px"
 msgstr "512px"
 
-#: thunar/thunar-preferences-dialog.c:665
-#: thunar/thunar-preferences-dialog.c:837
+#: thunar/thunar-preferences-dialog.c:698
+#: thunar/thunar-preferences-dialog.c:870
 msgid "1024px"
 msgstr "1024px"
 
-#: thunar/thunar-preferences-dialog.c:683
+#: thunar/thunar-preferences-dialog.c:716
 msgid "Show icon _emblems"
 msgstr "Εμφάνιση εμ_βλημάτων εικονιδίων"
 
-#: thunar/thunar-preferences-dialog.c:689
+#: thunar/thunar-preferences-dialog.c:722
 msgid ""
 "Select this option to display icon emblems in the shortcuts pane for all "
 "folders for which emblems have been defined in the folders properties "
 "dialog."
 msgstr "Επιλέξτε το για να εμφανίζονται τα εμβλήματα των εικονιδίων στο πλευρικό ταμπλό συντομεύσεων, για όσους φακέλους έχουν τεθεί μέσω των ιδιοτήτων τους."
 
-#: thunar/thunar-preferences-dialog.c:698
+#: thunar/thunar-preferences-dialog.c:731
 msgid "Show disk space _usage bar"
 msgstr "Εμφάνιση μπάρας χώρου στο _δίσκο"
 
-#: thunar/thunar-preferences-dialog.c:711
+#: thunar/thunar-preferences-dialog.c:744
 msgid "Use warning color when used disk space exceeds:"
 msgstr "Χρήση χρωματισμού προειδοποίησης όταν ο χρησιμοποιημένος χώρος στο δίσκο υπερβαίνει το:"
 
-#: thunar/thunar-preferences-dialog.c:737
-#: thunar/thunar-preferences-dialog.c:783
+#: thunar/thunar-preferences-dialog.c:770
+#: thunar/thunar-preferences-dialog.c:816
 msgid "Set the value to 0 to disable progress bar color changing"
 msgstr "Ορίστε τιμή σε 0 για να απενεργοποιήσετε την αλλαγή χρώματος στη γραμμή προόδου"
 
-#: thunar/thunar-preferences-dialog.c:757
+#: thunar/thunar-preferences-dialog.c:790
 msgid "Use error color when used disk space exceeds:"
 msgstr "Χρήση χρωματισμού σφάλματος όταν ο χρησιμοποιημένος χώρος στο δίσκο υπερβαίνει το:"
 
-#: thunar/thunar-preferences-dialog.c:805
+#: thunar/thunar-preferences-dialog.c:838
 msgid "Tree Pane"
 msgstr "Πλευρικό ταμπλό δενδρικής δομής"
 
-#: thunar/thunar-preferences-dialog.c:821
+#: thunar/thunar-preferences-dialog.c:854
 msgid "Icon _Size:"
 msgstr "_Μέγεθος εικονιδίου:"
 
-#: thunar/thunar-preferences-dialog.c:855
+#: thunar/thunar-preferences-dialog.c:888
 msgid "Show icon e_mblems"
 msgstr "Εμφάνιση εμβ_λημάτων εικονιδίων"
 
-#: thunar/thunar-preferences-dialog.c:861
+#: thunar/thunar-preferences-dialog.c:894
 msgid ""
 "Select this option to display icon emblems in the tree pane for all folders "
 "for which emblems have been defined in the folders properties dialog."
 msgstr "Επιλέξτε το για να εμφανίζονται τα εμβλήματα των εικονιδίων στο πλευρικό ταμπλό της δενδρικής δομής, για όσους φακέλους έχουν τεθεί μέσω των ιδιοτήτων τους."
 
-#: thunar/thunar-preferences-dialog.c:871
+#: thunar/thunar-preferences-dialog.c:904
 msgid "Icon Style"
 msgstr "Στυλ εικονιδίου"
 
-#: thunar/thunar-preferences-dialog.c:887
+#: thunar/thunar-preferences-dialog.c:920
 msgid "Use symbolic folder icons"
 msgstr "Χρήση συμβολικών εικονιδίων φακέλων"
 
-#: thunar/thunar-preferences-dialog.c:893
+#: thunar/thunar-preferences-dialog.c:926
 msgid ""
 "Select this option to use symbolic folder icons instead of regular ones."
 msgstr "Επιλέξτε το για να χρησιμοποιήσετε τα συμβολικά εικονίδια των φακέλων αντί των κανονικών."
 
-#: thunar/thunar-preferences-dialog.c:902
+#: thunar/thunar-preferences-dialog.c:935
 msgid "Image Preview"
 msgstr "Προβολή εικόνας"
 
-#: thunar/thunar-preferences-dialog.c:918
+#: thunar/thunar-preferences-dialog.c:951
 msgid "Image Preview Mode:"
 msgstr "Λειτουργία προβολής εικόνας:"
 
-#: thunar/thunar-preferences-dialog.c:920
+#: thunar/thunar-preferences-dialog.c:953
 msgid ""
 "- Standalone: Image Preview uses a separate pane\n"
 "- Embedded: Image Preview is embedded in the left sidepane\n"
 msgstr "- Αυτόνομη: Για τη προβολή εικόνας χρησιμοποιείται ένα αυτόνομο ταμπλό\n- Ενσωματωμένη: Η προβολή εικόνας ενσωματώνεται στο αριστερό πλευρικό ταμπλό\n"
 
 #. Behavior
-#: thunar/thunar-preferences-dialog.c:949
+#: thunar/thunar-preferences-dialog.c:982
 msgid "Behavior"
 msgstr "Συμπεριφορά"
 
-#: thunar/thunar-preferences-dialog.c:959
+#: thunar/thunar-preferences-dialog.c:992
 msgid "Mouse Interactions"
 msgstr "Λειτουργίες ποντικιού"
 
-#: thunar/thunar-preferences-dialog.c:975
+#: thunar/thunar-preferences-dialog.c:1008
 msgid "_Single click to activate items"
 msgstr "_Μονό κλικ για την ενεργοποίηση αντικειμένων"
 
-#: thunar/thunar-preferences-dialog.c:1000
+#: thunar/thunar-preferences-dialog.c:1033
 msgid ""
 "Specify the d_elay before an item gets selected\n"
 "when the mouse pointer is paused over it:"
 msgstr "Καθορισμός του _χρόνου καθυστέρησης πριν την επιλογή ενός αντικειμένου\nόταν σταματήσει ο δείκτης του ποντικιού επάνω του:"
 
-#: thunar/thunar-preferences-dialog.c:1013
+#: thunar/thunar-preferences-dialog.c:1046
 msgid ""
 "When single-click activation is enabled, pausing the mouse pointer over an "
 "item will automatically select that item after the chosen delay. You can "
@@ -2574,31 +2591,31 @@ msgid ""
 "to select the item without activating it."
 msgstr "Όταν είναι ενεργή η περιήγηση με μονό κλικ, το σταμάτημα του δείκτη του ποντικιού επάνω από ένα αντικείμενο θα το επιλέξει αυτόματα μετά τον επιλεγμένο χρόνο. Μπορείτε να απενεργοποιήσετε αυτή τη λειτουργία μετακινώντας τον ολισθητή εντελώς αριστερά. Αυτό είναι χρήσιμο όταν, το μονό κλικ ενεργοποιεί τα αντικείμενα και εσείς θέλετε μόνο να τα επιλέξετε."
 
-#: thunar/thunar-preferences-dialog.c:1042
+#: thunar/thunar-preferences-dialog.c:1075
 msgid "Medium"
 msgstr "Μεσαίος"
 
-#: thunar/thunar-preferences-dialog.c:1047
+#: thunar/thunar-preferences-dialog.c:1080
 msgid "Long"
 msgstr "Μεγάλος"
 
-#: thunar/thunar-preferences-dialog.c:1056
+#: thunar/thunar-preferences-dialog.c:1089
 msgid "_Double click to activate items"
 msgstr "_Διπλό κλικ για την ενεργοποίηση αντικειμένων"
 
-#: thunar/thunar-preferences-dialog.c:1070
+#: thunar/thunar-preferences-dialog.c:1103
 msgid "_File Drag and Drop behavior:"
 msgstr "Συμπεριφορά μεταφοράς και απόθεσης αρχείων:"
 
-#: thunar/thunar-preferences-dialog.c:1077
+#: thunar/thunar-preferences-dialog.c:1110
 msgid "Show menu only on Right Click"
 msgstr "Εμφάνιση μενού μόνο στο δεξί κλικ"
 
-#: thunar/thunar-preferences-dialog.c:1078
+#: thunar/thunar-preferences-dialog.c:1111
 msgid "Always show menu"
 msgstr "Εμφάνιση πάντα του μενού"
 
-#: thunar/thunar-preferences-dialog.c:1087
+#: thunar/thunar-preferences-dialog.c:1120
 msgid ""
 "Disabled:\n"
 "\t- Ignore file dragging.\n"
@@ -2617,77 +2634,77 @@ msgid ""
 "\t- [Ctrl]+[Shift]: Create a Link"
 msgstr "Απενεργοποίηση:\n\t- Παράβλεψη μεταφοράς.\nΕμφάνιση μενού μόνο στο δεξί κλικ:\n\t- Αριστερό κλικ + μεταφορά:\n\t\tΣτον ίδιο οδηγό: Μετακίνηση\n\t\tΣε διαφορετικό οδηγό: Αντιγραφή\n\t- Δεξί κλικ + μεταφορά:\n\t\t Εμφάνιση μενού για επιλογή ενέργειας.\nΕμφάνιση πάντα του μενού:\n\t- Εμφάνιση μενού για επιλογή ενέργειας.\n\nΣυντομεύσεις πληκτρολογίου για την επιλογή ενέργειας πριν την απόθεση:\n\t- [Ctrl]: Αντιγραφή\n\t- [Shift]: Μετακίνηση\n\t- [Ctrl]+[Shift]: Δημιουργία δεσμού"
 
-#: thunar/thunar-preferences-dialog.c:1112
+#: thunar/thunar-preferences-dialog.c:1145
 msgid "Tabs and Windows"
 msgstr "Καρτέλες και παράθυρα"
 
-#: thunar/thunar-preferences-dialog.c:1128
+#: thunar/thunar-preferences-dialog.c:1161
 msgid "Open folders in new tabs on middle click"
 msgstr "Άνοιγμα φακέλων σε νέες καρτέλες με μεσαίο κλικ"
 
-#: thunar/thunar-preferences-dialog.c:1134
+#: thunar/thunar-preferences-dialog.c:1167
 msgid ""
 "Select this option to open a new tab on middle click instead of a new window"
 msgstr "Επιλέξτε το για να ανοίγετε με το μεσαίο κλικ νέα καρτέλα αντί για νέο παράθυρο."
 
-#: thunar/thunar-preferences-dialog.c:1141
+#: thunar/thunar-preferences-dialog.c:1174
 msgid "Open new thunar instances as tabs"
 msgstr "Άνοιγμα του thunar με καρτέλες"
 
-#: thunar/thunar-preferences-dialog.c:1147
+#: thunar/thunar-preferences-dialog.c:1180
 msgid ""
 "Select this option to open new thunar instances as tabs in an existing "
 "thunar window"
 msgstr "Επιλέξτε το για να ανοίγει ο thunar με καρτέλες σε ένα υφιστάμενο παράθυρο."
 
-#: thunar/thunar-preferences-dialog.c:1155
+#: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
 msgstr "Εμφάνιση της πλήρους διαδρομής του καταλόγου στους τίτλους καρτελών"
 
-#: thunar/thunar-preferences-dialog.c:1161
+#: thunar/thunar-preferences-dialog.c:1194
 msgid ""
 "Select this option to show the full directory path in the tab title instead "
 "of only the directory name"
 msgstr "Επιλέξτε το για να εμφανίζεται στον τίτλο της καρτέλας, η πλήρης διαδρομή του καταλόγου αντί μόνο για το όνομα του."
 
-#: thunar/thunar-preferences-dialog.c:1168
+#: thunar/thunar-preferences-dialog.c:1201
 msgid "Restore tabs on startup"
 msgstr "Επαναφορά καρτελών κατά την εκκίνηση"
 
-#: thunar/thunar-preferences-dialog.c:1174
+#: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
 "Thunar"
 msgstr "Επιλέξτε το για να επαναφέρετε τις καρτέλες σας, όπως ήταν τη τελευταία φορά που χρησιμοποιήσατε το Thunar."
 
-#: thunar/thunar-preferences-dialog.c:1183
+#: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
 msgstr "Διαδρομές καταλόγου"
 
-#: thunar/thunar-preferences-dialog.c:1199
+#: thunar/thunar-preferences-dialog.c:1232
 msgid "Resolve symbolic links"
 msgstr "Επίλυση συμβολικών δεσμών"
 
-#: thunar/thunar-preferences-dialog.c:1205
+#: thunar/thunar-preferences-dialog.c:1238
 msgid ""
 "Resolve all symbolic links in the current directory and use their canonical "
 "filesystem paths when opening or navigating to them"
 msgstr "Επίλυση όλων των συμβολικών δεσμών του τρέχοντος καταλόγου και χρήση των κανονικών διαδρομών τους στο σύστημα αρχείων κατά το άνοιγμα ή την πλοήγηση σε αυτούς"
 
 #. Advanced
-#: thunar/thunar-preferences-dialog.c:1213
+#: thunar/thunar-preferences-dialog.c:1246
 msgid "Advanced"
 msgstr "Για προχωρημένους"
 
-#: thunar/thunar-preferences-dialog.c:1223
+#: thunar/thunar-preferences-dialog.c:1256
 msgid "File Transfer"
 msgstr "Μεταφορά αρχείου"
 
-#: thunar/thunar-preferences-dialog.c:1240
+#: thunar/thunar-preferences-dialog.c:1273
 msgid "Transfer files in parallel:"
 msgstr "Παράλληλη μεταφορά αρχείων:"
 
-#: thunar/thunar-preferences-dialog.c:1242
+#: thunar/thunar-preferences-dialog.c:1275
 msgid ""
 "Indicates the behavior during multiple copies:\n"
 "- Always: all copies are done simultaneously\n"
@@ -2697,30 +2714,30 @@ msgid ""
 "- Never: all copies are done sequentially"
 msgstr "Καθορίζεται η συμπεριφορά κατά τη διάρκεια πολλαπλών αντιγραφών:\n- Πάντα: όλες οι αντιγραφές γίνονται ταυτόχρονα\n- Μόνο τοπικά αρχεία: ταυτόχρονες αντιγραφές για τοπικά (όχι απομακρυσμένα, όχι συνδεδεμένα) αρχεία\n- Μόνο τοπικά αρχεία (Ίδιες συσκευές): διαδοχικές αντιγραφές όταν όλα τα αρχεία είναι τοπικά αλλά σε διαφορετικές συσκευές (δίσκοι, σημεία προσάρτησης)\n- Μόνο τοπικά αρχεία (Αδρανείς συσκευές): διαδοχικές αντιγραφές όταν όλα τα αρχεία είναι τοπικά αλλά σε απασχολημένες συσκευές (δίσκοι, σημεία προσάρτησης)\n- Ποτέ: όλες οι αντιγραφές γίνονται διαδοχικά"
 
-#: thunar/thunar-preferences-dialog.c:1256
+#: thunar/thunar-preferences-dialog.c:1289
 msgid "Local Files Only (Same Devices)"
 msgstr "Μόνο τοπικά αρχεία (Ίδιες συσκευές)"
 
-#: thunar/thunar-preferences-dialog.c:1257
+#: thunar/thunar-preferences-dialog.c:1290
 msgid "Local Files Only (Idle Devices)"
 msgstr "Μόνο τοπικά αρχεία (Αδρανείς συσκευές)"
 
-#: thunar/thunar-preferences-dialog.c:1276
+#: thunar/thunar-preferences-dialog.c:1309
 msgid "Use intermediate file on copy:"
 msgstr "Χρήση ενδιάμεσου αρχείου στην αντιγραφή:"
 
-#: thunar/thunar-preferences-dialog.c:1280
+#: thunar/thunar-preferences-dialog.c:1313
 msgid ""
 "Use intermediate file '*.partial~' to copy files. This will prevent "
 "fragmented files. The new file will only be shown after the copy was "
 "successfully finished."
 msgstr "Κατά την αντιγραφή, η χρήση του ενδιάμεσου αρχείου '*.partial~' θα αποτρέψει τον κατακερματισμό των αρχείων. Μόνο μετά την επιτυχή ολοκλήρωση της θα εμφανιστεί το νέο αρχείο."
 
-#: thunar/thunar-preferences-dialog.c:1307
+#: thunar/thunar-preferences-dialog.c:1340
 msgid "Verify file contents on copy:"
 msgstr "Επαλήθευση περιεχομένων αρχείου κατά την αντιγραφή:"
 
-#: thunar/thunar-preferences-dialog.c:1311
+#: thunar/thunar-preferences-dialog.c:1344
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
@@ -2729,67 +2746,67 @@ msgid ""
 " will increase copy time."
 msgstr "Σύγκριση περιεχομένων του αρχικού αρχείου και του αντιγράφου του για τον εντοπισμό αλλοιώσεων.  Παρότι το Thunar θα προσπαθήσει να συγκρίνει τα πραγματικά περιεχόμενα του αντιγράφου, ενδέχεται να μη μπορεί να παρακάμψει τις προσωρινές μνήμες του συστήματος αρχείων και συνεπώς να μην τις εντοπίσει όλες. Η ενεργοποίηση αυτής της επιλογής θα αυξήσει το χρόνο αντιγραφής."
 
-#: thunar/thunar-preferences-dialog.c:1341
+#: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: thunar/thunar-preferences-dialog.c:1358
+#: thunar/thunar-preferences-dialog.c:1391
 msgid "Include subfolders:"
 msgstr "Συμπερίληψη υποφακέλων"
 
-#: thunar/thunar-preferences-dialog.c:1382
+#: thunar/thunar-preferences-dialog.c:1415
 msgid "Folder Permissions"
 msgstr "Δικαιώματα φακέλου"
 
-#: thunar/thunar-preferences-dialog.c:1398
+#: thunar/thunar-preferences-dialog.c:1431
 msgid ""
 "When changing the permissions of a folder, you\n"
 "can also apply the changes to the contents of the\n"
 "folder. Select the default behavior below:"
 msgstr "Κατά την αλλαγή δικαιωμάτων ενός φακέλου, μπορείτε να εφαρμόσετε τις αλλαγές και στα περιεχόμενά του.\nΕπιλέξτε παρακάτω την εξ ορισμού συμπεριφορά:"
 
-#: thunar/thunar-preferences-dialog.c:1410
-#: thunar/thunar-preferences-dialog.c:1456
+#: thunar/thunar-preferences-dialog.c:1443
+#: thunar/thunar-preferences-dialog.c:1489
 msgid "Ask every time"
 msgstr "Να γίνεται πάντα ερώτηση"
 
-#: thunar/thunar-preferences-dialog.c:1411
+#: thunar/thunar-preferences-dialog.c:1444
 msgid "Apply to Folder and Contents"
 msgstr "Εφαρμογή στο φάκελο και τα περιεχόμενα"
 
-#: thunar/thunar-preferences-dialog.c:1412
+#: thunar/thunar-preferences-dialog.c:1445
 msgid "Apply to Folder Only"
 msgstr "Εφαρμογή μόνο στο φάκελο"
 
-#: thunar/thunar-preferences-dialog.c:1427
+#: thunar/thunar-preferences-dialog.c:1460
 msgid "Security"
 msgstr "Ασφάλεια"
 
-#: thunar/thunar-preferences-dialog.c:1444
+#: thunar/thunar-preferences-dialog.c:1477
 msgid "Execute shell scripts:"
 msgstr "Εκτέλεση σεναρίων κελύφους:"
 
-#: thunar/thunar-preferences-dialog.c:1479
+#: thunar/thunar-preferences-dialog.c:1512
 msgid "Volume Management"
 msgstr "Διαχείριση τόμων"
 
 #. add check button to enable/disable auto mounting
-#: thunar/thunar-preferences-dialog.c:1496
+#: thunar/thunar-preferences-dialog.c:1529
 msgid "Enable _volume management"
 msgstr "Ενεργοποίηση διαχείρισης _τόμων"
 
-#: thunar/thunar-preferences-dialog.c:1515
+#: thunar/thunar-preferences-dialog.c:1548
 msgid ""
 "<a href=\"volman-config:\">Configure</a> the management of removable drives,\n"
 "devices and media."
 msgstr "<a href=\"volman-config:\">Ρύθμιση</a> της διαχείρισης των αφαιρούμενων δίσκων, συσκευών και μέσων."
 
-#: thunar/thunar-preferences-dialog.c:1529
+#: thunar/thunar-preferences-dialog.c:1562
 #: thunar/thunar-properties-dialog.c:855
 msgid "Missing dependencies"
 msgstr "Λείπουν εξαρτήσεις"
 
-#: thunar/thunar-preferences-dialog.c:1537
+#: thunar/thunar-preferences-dialog.c:1570
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
@@ -2798,34 +2815,34 @@ msgid ""
 msgstr "Φαίνεται σαν να μην υπάρχει το <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>.\nΣημαντικά χαρακτηριστικά όπως, απορρίμματα\nαφαιρούμενα μέσα και η περιήγηση απομακρυσμένης\nτοποθεσίας δεν θα λειτουργήσουν. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Περισσότερα]</a>"
 
 #. Shortcuts
-#: thunar/thunar-preferences-dialog.c:1552
+#: thunar/thunar-preferences-dialog.c:1585
 msgid "Shortcuts"
 msgstr "Συντομεύσεις"
 
-#: thunar/thunar-preferences-dialog.c:1567
+#: thunar/thunar-preferences-dialog.c:1600
 msgid "Window"
 msgstr "Παράθυρο"
 
-#: thunar/thunar-preferences-dialog.c:1568
+#: thunar/thunar-preferences-dialog.c:1601
 msgid "View"
 msgstr "Προβολή"
 
-#: thunar/thunar-preferences-dialog.c:1570
+#: thunar/thunar-preferences-dialog.c:1603
 #: plugins/thunar-apr/thunar-apr-desktop-page.c:546
 msgid "Launcher"
 msgstr "Εκκινητής"
 
-#: thunar/thunar-preferences-dialog.c:1571
+#: thunar/thunar-preferences-dialog.c:1604
 msgid "Status Bar"
 msgstr "Γραμμή κατάστασης"
 
-#: thunar/thunar-preferences-dialog.c:1579
+#: thunar/thunar-preferences-dialog.c:1612
 msgid "The Shortcuts Editor requires a Thunar window to be present."
 msgstr "Ο επεξεργαστής συντομεύσεων απαιτεί την ύπαρξη ενός παραθύρου Thunar."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
-#: thunar/thunar-preferences-dialog.c:1643
+#: thunar/thunar-preferences-dialog.c:1676
 msgid "Failed to display the volume management settings"
 msgstr "Απέτυχε το άνοιγμα ρύθμισης της διαχείρισης τόμων"
 
@@ -2833,33 +2850,33 @@ msgstr "Απέτυχε το άνοιγμα ρύθμισης της διαχεί�
 msgid "File Operation Progress"
 msgstr "Εξέλιξη διαδικασίας"
 
-#: thunar/thunar-progress-view.c:399
+#: thunar/thunar-progress-view.c:400
 msgid "Paused"
 msgstr "Παύση"
 
-#: thunar/thunar-progress-view.c:421
+#: thunar/thunar-progress-view.c:422
 msgid "Starting... (User request)"
 msgstr "Έναρξη... (αίτημα χρήστη)"
 
-#: thunar/thunar-progress-view.c:424
+#: thunar/thunar-progress-view.c:425
 msgid "Resuming..."
 msgstr "Συνέχιση..."
 
 #. update the status text
-#: thunar/thunar-progress-view.c:459
+#: thunar/thunar-progress-view.c:460
 msgid "Cancelling..."
 msgstr "Ακύρωση..."
 
 #. display the error message
-#: thunar/thunar-progress-view.c:541
+#: thunar/thunar-progress-view.c:542
 msgid "Error while processing file operation"
 msgstr "Σφάλμα κατά την επεξεργασία του αρχείου"
 
-#: thunar/thunar-progress-view.c:615
+#: thunar/thunar-progress-view.c:616
 msgid "Job queued"
 msgstr "Εργασία σε αναμονή"
 
-#: thunar/thunar-progress-view.c:634
+#: thunar/thunar-progress-view.c:635
 msgid "Resuming job..."
 msgstr "Συνέχιση εργασίας..."
 
@@ -2893,7 +2910,7 @@ msgstr "Προορισμός δεσμού:"
 #. * where the trashed file/folder was located before it was moved to the
 #. trash), otherwise the
 #. * properties dialog width will be messed up.
-#: thunar/thunar-properties-dialog.c:496 thunar/thunar-util.c:1497
+#: thunar/thunar-properties-dialog.c:496 thunar/thunar-util.c:1565
 msgid "Original Path:"
 msgstr "Αρχική διαδρομή:"
 
@@ -2986,57 +3003,57 @@ msgstr "Ορισμός _τίτλου"
 msgid "Set _Background"
 msgstr "Ορισμός _φόντου"
 
-#: thunar/thunar-properties-dialog.c:1240
+#: thunar/thunar-properties-dialog.c:1238
 #, c-format
 msgid "Select an Icon for \"%s\" (%s)"
 msgstr "Επιλογή εικονιδίου για το \"%s\" (%s)"
 
 #. allocate the chooser dialog
-#: thunar/thunar-properties-dialog.c:1242 thunar/thunar-uca-editor.c:450
+#: thunar/thunar-properties-dialog.c:1240 thunar/thunar-uca-editor.c:456
 #, c-format
 msgid "Select an Icon for \"%s\""
 msgstr "Επιλογή εικονιδίου για το \"%s\""
 
-#: thunar/thunar-properties-dialog.c:1268
+#: thunar/thunar-properties-dialog.c:1266
 #, c-format
 msgid "Failed to change icon of \"%s\" (%s)"
 msgstr "Απέτυχε η αλλαγή εικονιδίου του \"%s\" (%s)"
 
-#: thunar/thunar-properties-dialog.c:1272
+#: thunar/thunar-properties-dialog.c:1270
 #, c-format
 msgid "Failed to change icon of \"%s\""
 msgstr "Απέτυχε η αλλαγή εικονιδίου του \"%s\""
 
-#: thunar/thunar-properties-dialog.c:1378
+#: thunar/thunar-properties-dialog.c:1376
 #, c-format
 msgid "%s (%s) - Properties"
 msgstr "%s (%s) - Ιδιότητες"
 
-#: thunar/thunar-properties-dialog.c:1380
+#: thunar/thunar-properties-dialog.c:1378
 #, c-format
 msgid "%s - Properties"
 msgstr "%s - Ιδιότητες"
 
-#: thunar/thunar-properties-dialog.c:1423 thunar/thunar-size-label.c:390
-#: thunar/thunar-size-label.c:475 thunar/thunar-tree-view-model.c:1472
+#: thunar/thunar-properties-dialog.c:1422 thunar/thunar-size-label.c:387
+#: thunar/thunar-size-label.c:471 thunar/thunar-tree-view-model.c:1472
 #: thunar/thunar-tree-view-model.c:1485
 msgid "unknown"
 msgstr "άγνωστο"
 
-#: thunar/thunar-properties-dialog.c:1583
+#: thunar/thunar-properties-dialog.c:1582
 msgid "usable"
 msgstr "προς χρήση"
 
 #. update the properties dialog title
-#: thunar/thunar-properties-dialog.c:1659
+#: thunar/thunar-properties-dialog.c:1658
 msgid "Properties"
 msgstr "Ιδιότητες"
 
-#: thunar/thunar-properties-dialog.c:1686
+#: thunar/thunar-properties-dialog.c:1685
 msgid "Link Targets:"
 msgstr "Προορισμοί δεσμού:"
 
-#: thunar/thunar-properties-dialog.c:1780
+#: thunar/thunar-properties-dialog.c:1778
 msgid "mixed"
 msgstr "μικτό"
 
@@ -3056,7 +3073,7 @@ msgstr "Εκκαθάριση"
 msgid "Clear the file list below"
 msgstr "Εκκαθάριση της παρακάτω λίστας αρχείων"
 
-#: thunar/thunar-renamer-dialog.c:232 thunar/thunar-window.c:732
+#: thunar/thunar-renamer-dialog.c:232 thunar/thunar-window.c:736
 msgid "_About"
 msgstr "Π_ερί"
 
@@ -3064,7 +3081,7 @@ msgstr "Π_ερί"
 msgid "Display information about Thunar Bulk Rename"
 msgstr "Εμφάνιση πληροφοριών σχετικά με τη μαζική μετονομασία στο Thunar"
 
-#: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
+#: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
 msgid "Rename Multiple Files"
 msgstr "Μετονομασία πολλαπλών αρχείων"
@@ -3097,54 +3114,54 @@ msgid ""
 "from source, be sure to enable the \"Simple Builtin Renamers\" plugin."
 msgstr "Δεν βρέθηκαν αρθρώματα για τη μετονομασία στο σύστημά σας. Παρακαλώ\nελέγξτε την εγκατάστασή σας ή επικοινωνήσετε με τον διαχειριστή του\nσυστήματος. Αν εγκαταστήσετε το Thunar από τον πηγαίο κώδικα, φροντίστε\nνα ενεργοποιήσετε το πρόσθετο \"Simple Builtin Renamers\"."
 
-#: thunar/thunar-renamer-dialog.c:907
+#: thunar/thunar-renamer-dialog.c:906
 msgid "Remove File"
 msgid_plural "Remove Files"
 msgstr[0] "Αφαίρεση αρχείου"
 msgstr[1] "Αφαίρεση αρχείων"
 
-#: thunar/thunar-renamer-dialog.c:908
+#: thunar/thunar-renamer-dialog.c:907
 msgid "Remove the selected file from the list of files to be renamed"
 msgid_plural "Remove the selected files from the list of files to be renamed"
 msgstr[0] "Αφαίρεση του επιλεγμένου αρχείου από τη λίστα των αρχείων προς μετονομασία"
 msgstr[1] "Αφαίρεση των επιλεγμένων αρχείων από τη λίστα των αρχείων προς μετονομασία"
 
 #. tell the user that we failed
-#: thunar/thunar-renamer-dialog.c:1004
+#: thunar/thunar-renamer-dialog.c:1003
 msgid "Failed to open the documentation browser"
 msgstr "Απέτυχε το άνοιγμα του περιηγητή τεκμηρίωσης"
 
 #. allocate the file chooser
-#: thunar/thunar-renamer-dialog.c:1105
+#: thunar/thunar-renamer-dialog.c:1104
 msgid "Select files to rename"
 msgstr "Επιλογή αρχείων για μετονομασία"
 
-#: thunar/thunar-renamer-dialog.c:1121
+#: thunar/thunar-renamer-dialog.c:1120
 msgid "Audio Files"
 msgstr "Αρχεία ήχου"
 
-#: thunar/thunar-renamer-dialog.c:1126
+#: thunar/thunar-renamer-dialog.c:1125
 msgid "Image Files"
 msgstr "Αρχεία εικόνων"
 
-#: thunar/thunar-renamer-dialog.c:1131
+#: thunar/thunar-renamer-dialog.c:1130
 msgid "Video Files"
 msgstr "Αρχεία βίντεο"
 
 #. just popup the about dialog
-#: thunar/thunar-renamer-dialog.c:1267 thunar-bulk-rename.desktop.in:3
+#: thunar/thunar-renamer-dialog.c:1266 thunar-bulk-rename.desktop.in:3
 #: thunar-bulk-rename.desktop.in:5
 msgid "Bulk Rename"
 msgstr "Μαζική μετονομασία"
 
-#: thunar/thunar-renamer-dialog.c:1267
+#: thunar/thunar-renamer-dialog.c:1266
 msgid ""
 "Thunar Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Η μαζική μετονομασία είναι ένα ισχυρό και επεκτάσιμο\nεργαλείο για τη ταυτόχρονη μετονομασία πολλών αρχείων."
 
 #. change title to reflect the standalone status
-#: thunar/thunar-renamer-dialog.c:1841
+#: thunar/thunar-renamer-dialog.c:1838
 msgid "Bulk Rename - Rename Multiple Files"
 msgstr "Μαζική μετονομασία - Μετονομασία πολλαπλών αρχείων"
 
@@ -3174,7 +3191,7 @@ msgid ""
 msgstr "Θέλετε να παραλείψετε αυτό το αρχείο και να συνεχίσετε τη μετονομασία των υπόλοιπων;"
 
 #: thunar/thunar-shortcuts-model.c:678 thunar/thunar-shortcuts-model.c:1070
-#: thunar/thunar-window.c:716
+#: thunar/thunar-window.c:720
 msgid "Browse the file system"
 msgstr "Περιήγηση στο σύστημα αρχείων"
 
@@ -3183,7 +3200,7 @@ msgstr "Περιήγηση στο σύστημα αρχείων"
 msgid "Mount and open %s (%s)"
 msgstr "Προσάρτηση και άνοιγμα του %s (%s)"
 
-#: thunar/thunar-shortcuts-model.c:726 plugins/thunar-tpa/thunar-tpa.c:304
+#: thunar/thunar-shortcuts-model.c:726 plugins/thunar-tpa/thunar-tpa.c:307
 msgid "Trash is empty"
 msgstr "Ο κάδος απορριμμάτων είναι άδειος"
 
@@ -3206,7 +3223,7 @@ msgstr "Δίκτυο"
 msgid "Browse Network"
 msgstr "Περιήγηση δικτύου"
 
-#: thunar/thunar-shortcuts-model.c:1115 thunar/thunar-window.c:726
+#: thunar/thunar-shortcuts-model.c:1115 thunar/thunar-window.c:730
 msgid "Browse local network connections"
 msgstr "Περιήγηση τοπικών συνδέσεων δικτύου"
 
@@ -3238,53 +3255,53 @@ msgstr "Πρόσφατα"
 msgid "Browse recently used files"
 msgstr "Περιήγηση στα πρόσφατα αρχεία"
 
-#: thunar/thunar-shortcuts-view.c:265
+#: thunar/thunar-shortcuts-view.c:266
 msgid "Re_name Shortcut"
 msgstr "Μετο_νομασία συντόμευσης"
 
-#: thunar/thunar-shortcuts-view.c:266
+#: thunar/thunar-shortcuts-view.c:267
 msgid "_Remove Shortcut"
 msgstr "Α_φαίρεση συντόμευσης"
 
-#: thunar/thunar-shortcuts-view.c:1722
+#: thunar/thunar-shortcuts-view.c:1735
 #, c-format
 msgid "The path \"%s\" does not refer to a directory"
 msgstr "Η διαδρομή \"%s\" δεν αντιστοιχεί σε κατάλογο"
 
 #. display an error message to the user
-#: thunar/thunar-shortcuts-view.c:1742
+#: thunar/thunar-shortcuts-view.c:1755
 msgid "Failed to add new shortcut"
 msgstr "Απέτυχε η προσθήκη νέας συντόμευσης"
 
-#: thunar/thunar-size-label.c:195
+#: thunar/thunar-size-label.c:194
 msgid "Click here to stop calculating the total size of the folder."
 msgstr "Πατήστε εδώ για να σταματήσει ο υπολογισμός μεγέθους του φακέλου."
 
 #. add the label widget
 #. tell the user that we started calculation
-#: thunar/thunar-size-label.c:205 thunar/thunar-size-label.c:362
+#: thunar/thunar-size-label.c:204 thunar/thunar-size-label.c:359
 msgid "Calculating..."
 msgstr "Επεξεργασία..."
 
 #. tell the user that the operation was canceled
-#: thunar/thunar-size-label.c:321
+#: thunar/thunar-size-label.c:319
 msgid "Calculation aborted"
 msgstr "Ο υπολογισμός ακυρώθηκε"
 
 #. setup the error text and tooltip
 #. nothing was readable
-#: thunar/thunar-size-label.c:411 thunar/thunar-size-label.c:506
+#: thunar/thunar-size-label.c:408 thunar/thunar-size-label.c:502
 msgid "unreadable"
 msgstr "μη αναγνώσιμο"
 
-#: thunar/thunar-size-label.c:483 thunar/thunar-util.c:1379
+#: thunar/thunar-size-label.c:479 thunar/thunar-util.c:1447
 #, c-format
 msgid "%d folder"
 msgid_plural "%d folders"
 msgstr[0] "%d φάκελος"
 msgstr[1] "%d φάκελοι "
 
-#: thunar/thunar-size-label.c:485
+#: thunar/thunar-size-label.c:481
 #, c-format
 msgid "%u item (%s, %s)"
 msgid_plural "%u items (%s, %s)"
@@ -3293,146 +3310,147 @@ msgstr[1] "%u αντικείμενα (%s, %s)"
 
 #. TRANSLATORS: this is shows if during the deep count size
 #. * directories were not accessible
-#: thunar/thunar-size-label.c:495
+#: thunar/thunar-size-label.c:491
 msgid "(some contents unreadable)"
 msgstr "(ορισμένα περιεχόμενα είναι μη αναγνώσιμα)"
 
-#: thunar/thunar-standard-view.c:502
+#: thunar/thunar-standard-view.c:506
 msgid "Select _all Files"
 msgstr "Επιλογή ό_λων των αρχείων"
 
-#: thunar/thunar-standard-view.c:502
+#: thunar/thunar-standard-view.c:506
 msgid "Select all files in this window"
 msgstr "Επιλογή όλων των αρχείων σε αυτό το παράθυρο"
 
-#: thunar/thunar-standard-view.c:503
+#: thunar/thunar-standard-view.c:507
 msgid "Select _by Pattern..."
 msgstr "Επιλογή _βάσει μοτίβου..."
 
-#: thunar/thunar-standard-view.c:503
+#: thunar/thunar-standard-view.c:507
 msgid "Select all files that match a certain pattern"
 msgstr "Επιλογή όλων των αρχείων που ταιριάζουν σε ένα συγκεκριμένο μοτίβο"
 
-#: thunar/thunar-standard-view.c:504
+#: thunar/thunar-standard-view.c:508
 msgid "_Invert Selection"
 msgstr "Αναστρο_φή επιλογής"
 
-#: thunar/thunar-standard-view.c:504
+#: thunar/thunar-standard-view.c:508
 msgid "Select all files but not those currently selected"
 msgstr "Επιλογή όλων των αρχείων αλλά όχι αυτών που είναι τώρα επιλεγμένα"
 
-#: thunar/thunar-standard-view.c:505
+#: thunar/thunar-standard-view.c:509
 msgid "U_nselect all Files"
 msgstr "Αποεπιλογή όλ_ων των αρχείων"
 
-#: thunar/thunar-standard-view.c:505
+#: thunar/thunar-standard-view.c:509
 msgid "Unselect all files in this window"
 msgstr "Αποεπιλογή όλων των αρχείων σε αυτό το παράθυρο"
 
-#: thunar/thunar-standard-view.c:506
+#: thunar/thunar-standard-view.c:510
 msgid "Arran_ge Items"
 msgstr "Στοί_χιση αντικειμένων"
 
-#: thunar/thunar-standard-view.c:507
+#: thunar/thunar-standard-view.c:511
 msgid "_Reversed Order"
 msgstr "Αντίστρο_φη ταξινόμηση"
 
-#: thunar/thunar-standard-view.c:507
+#: thunar/thunar-standard-view.c:511
 msgid "Reverse the sort order"
 msgstr "Αντιστροφή της σειράς ταξινόμησης"
 
-#: thunar/thunar-standard-view.c:508
+#: thunar/thunar-standard-view.c:512
 msgid "By _Name"
 msgstr "Κατά ό_νομα"
 
-#: thunar/thunar-standard-view.c:508
+#: thunar/thunar-standard-view.c:512
 msgid "Keep items sorted by their name"
 msgstr "Διατήρηση ταξινόμησης κατ' όνομα"
 
-#: thunar/thunar-standard-view.c:509
+#: thunar/thunar-standard-view.c:513
 msgid "By _Size"
 msgstr "Κατά _μέγεθος"
 
-#: thunar/thunar-standard-view.c:509
+#: thunar/thunar-standard-view.c:513
 msgid "Keep items sorted by their size"
 msgstr "Διατήρηση ταξινόμησης κατά μέγεθος"
 
-#: thunar/thunar-standard-view.c:510
+#: thunar/thunar-standard-view.c:514
 msgid "By _Type"
 msgstr "Κατά _τύπο"
 
-#: thunar/thunar-standard-view.c:510
+#: thunar/thunar-standard-view.c:514
 msgid "Keep items sorted by their type"
 msgstr "Διατήρηση ταξινόμησης κατά τύπο"
 
-#: thunar/thunar-standard-view.c:511
+#: thunar/thunar-standard-view.c:515
 msgid "By _Modification Date"
 msgstr "Κατά ημερομηνία τ_ροποποίησης"
 
-#: thunar/thunar-standard-view.c:511
+#: thunar/thunar-standard-view.c:515
 msgid "Keep items sorted by their modification date"
 msgstr "Διατήρηση ταξινόμησης κατά ημερομηνία τροποποίησης"
 
-#: thunar/thunar-standard-view.c:512
+#: thunar/thunar-standard-view.c:516
 msgid "By D_eletion Date"
 msgstr "Κατά ημερομηνία _διαγραφής"
 
-#: thunar/thunar-standard-view.c:512
+#: thunar/thunar-standard-view.c:516
 msgid "Keep items sorted by their deletion date"
 msgstr "Διατήρηση ταξινόμησης με βάση την ημερομηνία διαγραφής τους"
 
-#: thunar/thunar-standard-view.c:513
+#: thunar/thunar-standard-view.c:517
 msgid "_Ascending"
 msgstr "_Αύξουσα"
 
-#: thunar/thunar-standard-view.c:513
+#: thunar/thunar-standard-view.c:517
 msgid "Sort items in ascending order"
-msgstr "Ταξινόμηση αντικειμένων με αύξουσα κατεύθυνση"
+msgstr "Ταξινόμηση με αύξουσα κατεύθυνση"
 
-#: thunar/thunar-standard-view.c:514
+#: thunar/thunar-standard-view.c:518
 msgid "_Descending"
 msgstr "_Φθίνουσα"
 
-#: thunar/thunar-standard-view.c:514
+#: thunar/thunar-standard-view.c:518
 msgid "Sort items in descending order"
-msgstr "Ταξινόμηση αντικειμένων με φθίνουσα κατεύθυνση"
+msgstr "Ταξινόμηση με φθίνουσα κατεύθυνση"
 
-#: thunar/thunar-standard-view.c:515
+#: thunar/thunar-standard-view.c:519
 msgid "_Folders First"
 msgstr "Πρώτα οι _φάκελοι"
 
-#: thunar/thunar-standard-view.c:515
+#: thunar/thunar-standard-view.c:519
 msgid "Sort folders before files"
 msgstr "Ταξινόμηση φακέλων πριν τα αρχεία"
 
-#: thunar/thunar-standard-view.c:516
+#: thunar/thunar-standard-view.c:520
 msgid "_Hidden Files Last"
 msgstr "Τα κρυφά αρχεία τε_λευταία"
 
-#: thunar/thunar-standard-view.c:516
+#: thunar/thunar-standard-view.c:520
 msgid "Sort hidden files after other files"
 msgstr "Ταξινόμηση των κρυφών αρχείων μετά τα άλλα"
 
 #. TRANSLATORS: You can swap the order of the arguments if required.
-#: thunar/thunar-standard-view.c:1426
+#: thunar/thunar-standard-view.c:1415
 #, c-format
 msgid "Search for '%1$s' in %2$s"
 msgstr "Αναζήτηση για '%1$s' σε %2$s"
 
-#: thunar/thunar-standard-view.c:1428
+#: thunar/thunar-standard-view.c:1417
 #, c-format
 msgid "Search in %s"
 msgstr "Αναζήτηση σε %s"
 
-#: thunar/thunar-standard-view.c:2067
+#: thunar/thunar-standard-view.c:2069
 msgid "Loading folder content..."
 msgstr "Φόρτωση περιεχομένου φακέλου..."
 
-#: thunar/thunar-standard-view.c:2073
+#. If loading already is done,
+#: thunar/thunar-standard-view.c:2074
 msgid "Loading statusbar information..."
 msgstr "Φόρτωση πληροφοριών γραμμής κατάστασης..."
 
-#: thunar/thunar-standard-view.c:2772
+#: thunar/thunar-standard-view.c:2760
 #, c-format
 msgid "%d file found"
 msgid_plural "%d files found"
@@ -3440,36 +3458,36 @@ msgstr[0] "Βρέθηκε %d αρχείο"
 msgstr[1] "Βρέθηκαν %d αρχεία"
 
 #. clear information from the statusbar
-#: thunar/thunar-standard-view.c:2818
+#: thunar/thunar-standard-view.c:2806
 msgid "Loading selection information..."
 msgstr "Φόρτωση επιλεγμένων πληροφοριών..."
 
 #. display an error to the user
-#: thunar/thunar-standard-view.c:2959 thunar/thunar-window.c:4813
+#: thunar/thunar-standard-view.c:2943 thunar/thunar-window.c:4836
 msgid "Failed to open the home folder"
 msgstr "Απέτυχε το άνοιγμα του αρχικού φακέλου"
 
-#: thunar/thunar-standard-view.c:3037
+#: thunar/thunar-standard-view.c:3021
 msgctxt "Select by Pattern dialog: title"
 msgid "Select by Pattern"
 msgstr "Επιλογή βάσει μοτίβου"
 
-#: thunar/thunar-standard-view.c:3042
+#: thunar/thunar-standard-view.c:3026
 msgctxt "Select by Pattern dialog: buttons"
 msgid "_Cancel"
 msgstr "Άκ_υρο"
 
-#: thunar/thunar-standard-view.c:3045
+#: thunar/thunar-standard-view.c:3029
 msgctxt "Select by Pattern dialog: buttons"
 msgid "_Select"
 msgstr "Επιλο_γή"
 
-#: thunar/thunar-standard-view.c:3059
+#: thunar/thunar-standard-view.c:3043
 msgctxt "Select by Pattern dialog: labels: pattern entry textbox"
 msgid "_Pattern:"
 msgstr "_Μοτίβο:"
 
-#: thunar/thunar-standard-view.c:3060
+#: thunar/thunar-standard-view.c:3044
 msgctxt ""
 "Select by Pattern dialog: tooltips on label for pattern entry textbox"
 msgid ""
@@ -3479,7 +3497,7 @@ msgstr "Θα επιλεχθούν τα αρχεία στο κυρίως παρά
 
 #. TRANSLATORS: the * and ? characters are the ASCII wildcard special symbols,
 #. and they must not be localized.
-#: thunar/thunar-standard-view.c:3074
+#: thunar/thunar-standard-view.c:3058
 msgctxt "Select by Pattern dialog: tooltips: pattern entry text box"
 msgid ""
 "? matches exactly one character,\n"
@@ -3490,24 +3508,24 @@ msgid ""
 "Without any * or ? wildcards, the pattern will match anywhere in a name. With wildcards, the pattern must match at both the start and the end of a name."
 msgstr "? ταιριάζει μόνο ένα χαρακτήρα,\n* ταιριάζει όλους τους χαρακτήρες, συμπεριλαμβανομένου του μηδενός.\n\nΓια παράδειγμα: *.txt, file??.png, pict\n\nΤο μοτίβο χωρίς κάποιο από τα σύμβολα * ή ?, ταιριάζει οπουδήποτε σε ένα όνομα. Με τα σύμβολα ταιριάζει στην αρχή αλλά και στο τέλος του ονόματος."
 
-#: thunar/thunar-standard-view.c:3078
+#: thunar/thunar-standard-view.c:3062
 msgctxt "Select by Pattern dialog: labels: case sensitive checkbox"
 msgid "C_ase sensitive"
 msgstr "_Διάκριση πεζών/κεφαλαίων"
 
-#: thunar/thunar-standard-view.c:3079
+#: thunar/thunar-standard-view.c:3063
 msgctxt "Select by Pattern dialog: tooltips: case sensitive checkbox"
 msgid ""
 "If enabled, letter case must match the pattern.\n"
 "Examp* would match Example.txt and not example.txt"
 msgstr "Εάν το επιλέξετε, η κατάσταση των γραμμάτων ταιριάζει με το μοτίβο.\nΤο Examp* θα ταιριάζει το Example.txt και όχι το example.txt"
 
-#: thunar/thunar-standard-view.c:3084
+#: thunar/thunar-standard-view.c:3068
 msgctxt "Select by Pattern dialog: labels: match diacritics checkbox"
 msgid "_Match diacritics"
 msgstr "Ταί_ριασμα τόνων"
 
-#: thunar/thunar-standard-view.c:3085
+#: thunar/thunar-standard-view.c:3069
 msgctxt "Select by Pattern dialog: tooltips: match diacritics checkbox"
 msgid ""
 "If enabled, require accents to match the pattern.\n"
@@ -3516,21 +3534,21 @@ msgstr "Εάν το επιλέξετε, απαιτεί να ταιριάζουν
 
 #. tell the user that the file name provided by the X Direct Save source is
 #. invalid
-#: thunar/thunar-standard-view.c:3533
+#: thunar/thunar-standard-view.c:3522
 msgid "Invalid filename provided by XDS drag site"
 msgstr "Το XDS παρέδωσε ένα μη έγκυρο όνομα αρχείου"
 
 #. display an error dialog to the user
-#: thunar/thunar-standard-view.c:3729
+#: thunar/thunar-standard-view.c:3718
 #, c-format
 msgid "Failed to create a link for the URL \"%s\""
 msgstr "Απέτυχε η δημιουργία δεσμού για τη διεύθυνση \"%s\""
 
-#: thunar/thunar-standard-view.c:3776
+#: thunar/thunar-standard-view.c:3767
 msgid "Untitled document"
 msgstr "Έγγραφο χωρίς όνομα"
 
-#: thunar/thunar-standard-view.c:4276 thunar/thunar-window.c:4910
+#: thunar/thunar-standard-view.c:4276 thunar/thunar-window.c:4929
 #, c-format
 msgid "Failed to open directory \"%s\""
 msgstr "Απέτυχε το άνοιγμα του καταλόγου \"%s\""
@@ -3617,7 +3635,7 @@ msgstr "Απέτυχε η μετακίνηση του αρχείου \"%s\": %s"
 msgid "Failed to copy file \"%s\": %s"
 msgstr "Απέτυχε η αντιγραφή του αρχείου \"%s\": %s"
 
-#: thunar/thunar-transfer-job.c:1163
+#: thunar/thunar-transfer-job.c:1162
 #, c-format
 msgid ""
 "Error while copying to \"%s\": %s more space is required to copy to the "
@@ -3625,66 +3643,66 @@ msgid ""
 msgstr "Σφάλμα κατά την αντιγραφή στο \"%s\": Χρειάζεται χώρος %s για την αντιγραφή στο προορισμό που επιλέξατε"
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1196
+#: thunar/thunar-transfer-job.c:1195
 #, c-format
 msgid "Restoring \"%s\""
 msgstr "Επαναφορά του \"%s\""
 
-#: thunar/thunar-transfer-job.c:1224
+#: thunar/thunar-transfer-job.c:1223
 #, c-format
 msgid ""
 "The folder \"%s\" does not exist anymore but is required to restore the file"
 " \"%s\" from the trash"
 msgstr "Ο φάκελος \"%s\" δεν υπάρχει, απαιτείται όμως για την επαναφορά του αρχείου \"%s\" από τα απορρίμματα."
 
-#: thunar/thunar-transfer-job.c:1250
+#: thunar/thunar-transfer-job.c:1249
 #, c-format
 msgid "Failed to restore the folder \"%s\""
 msgstr "Απέτυχε η επαναφορά του φακέλου \"%s\""
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1327
+#: thunar/thunar-transfer-job.c:1326
 #, c-format
 msgid "Moving \"%s\""
 msgstr "Μετακίνηση του \"%s\""
 
 #. update progress information
-#: thunar/thunar-transfer-job.c:1412
+#: thunar/thunar-transfer-job.c:1410
 #, c-format
 msgid "Could not move \"%s\" directly. Collecting files for copying..."
 msgstr "Αδυναμία άμεσης μετακίνησης του \"%s\". Συλλογή αρχείων προς αντιγραφή..."
 
-#: thunar/thunar-transfer-job.c:1678
+#: thunar/thunar-transfer-job.c:1674
 msgid "Collecting files..."
 msgstr "Συλλογή αρχείων..."
 
-#: thunar/thunar-transfer-job.c:1853
+#: thunar/thunar-transfer-job.c:1849
 #, c-format
 msgid "%s of %s"
 msgstr "%s από %s"
 
-#: thunar/thunar-transfer-job.c:1873
+#: thunar/thunar-transfer-job.c:1869
 #, c-format
 msgid "%lu hour remaining (%s/sec)"
 msgid_plural "%lu hours remaining (%s/sec)"
 msgstr[0] "Απομένει %lu ώρα (%s/sec)"
 msgstr[1] "Απομένουν %lu ώρες (%s/sec)"
 
-#: thunar/thunar-transfer-job.c:1879
+#: thunar/thunar-transfer-job.c:1875
 #, c-format
 msgid "%lu minute remaining (%s/sec)"
 msgid_plural "%lu minutes remaining (%s/sec)"
 msgstr[0] "Απομένει %lu λεπτό (%s/sec)"
 msgstr[1] "Απομένουν %lu λεπτά  (%s/sec)"
 
-#: thunar/thunar-transfer-job.c:1884
+#: thunar/thunar-transfer-job.c:1880
 #, c-format
 msgid "%lu second remaining (%s/sec)"
 msgid_plural "%lu seconds remaining (%s/sec)"
 msgstr[0] "Απομένει %lu δευτερόλεπτo  (%s/sec)"
 msgstr[1] "Απομένουν %lu δευτερόλεπτα  (%s/sec)"
 
-#: thunar/thunar-tree-model.c:643 thunar/thunar-tree-view-model.c:1401
+#: thunar/thunar-tree-model.c:755 thunar/thunar-tree-view-model.c:1401
 #: thunar/thunar-tree-view-model.c:1536
 msgid "Loading..."
 msgstr "Φόρτωση..."
@@ -3709,49 +3727,49 @@ msgid "Custom Actions"
 msgstr "Ενέργειες"
 
 #. skip leading slash
-#: thunar/thunar-uca-editor.c:371
+#: thunar/thunar-uca-editor.c:377
 #, c-format
 msgid "This keyboard shortcut is currently used by: '%s'"
 msgstr "Αυτή η συντόμευση πληκτρολογίου χρησιμοποιείται από το: '%s'"
 
-#: thunar/thunar-uca-editor.c:374
+#: thunar/thunar-uca-editor.c:380
 msgid "Keyboard shortcut already in use"
 msgstr "Η συντόμευση πληκτρολογίου χρησιμοποιείται"
 
 #. setup a label to tell that no icon was selected
-#: thunar/thunar-uca-editor.c:525 thunar/thunar-uca-editor.ui:279
+#: thunar/thunar-uca-editor.c:547 thunar/thunar-uca-editor.ui:280
 msgid "No icon"
 msgstr "Χωρίς εικονίδιο"
 
-#: thunar/thunar-uca-editor.c:751 thunar/thunar-uca-editor.ui:11
+#: thunar/thunar-uca-editor.c:773 thunar/thunar-uca-editor.ui:11
 msgid "Edit Action"
 msgstr "Επεξεργασία ενέργειας"
 
-#: thunar/thunar-uca-editor.c:751
+#: thunar/thunar-uca-editor.c:773
 msgid "Create Action"
 msgstr "Δημιουργία ενέργειας"
 
-#: thunar/thunar-uca-editor.c:816
+#: thunar/thunar-uca-editor.c:838
 msgid "Failed to save actions to disk."
 msgstr "Απέτυχε η αποθήκευση ενεργειών στο δίσκο."
 
-#: thunar/thunar-uca-editor.c:848
+#: thunar/thunar-uca-editor.c:870
 msgid "Editing is not possible"
 msgstr "Δεν είναι δυνατή η επεξεργασία"
 
-#: thunar/thunar-uca-editor.c:848
+#: thunar/thunar-uca-editor.c:870
 msgid "Unable to apply changes, close other settings dialogs before editing."
 msgstr "Δεν είναι δυνατή η εφαρμογή των αλλαγών, κλείστε τα άλλα παράθυρα ρυθμίσεων πριν την επεξεργασία."
 
-#: thunar/thunar-uca-editor.c:878
+#: thunar/thunar-uca-editor.c:900
 msgid "Are you sure you want to delete the selected items?"
 msgstr "Θέλετε σίγουρα να διαγράψετε τα επιλεγμένα αντικείμενα;"
 
-#: thunar/thunar-uca-editor.c:880
+#: thunar/thunar-uca-editor.c:902
 msgid "Delete selected items"
 msgstr "Διαγραφή επιλεγμένων"
 
-#: thunar/thunar-uca-editor.c:881
+#: thunar/thunar-uca-editor.c:903
 msgid "Deleted items will be permanently lost."
 msgstr "Τα διαγραμμένα αντικείμενα χάνονται για πάντα."
 
@@ -3768,31 +3786,31 @@ msgstr "Ρυθμίσεις ενεργειών που θα εμφανίζοντα
 msgid "The name of the action that will be displayed in the context menu."
 msgstr "Το όνομα της ενέργειας που θα εμφανίζεται στο μενού επιλογών."
 
-#: thunar/thunar-uca-editor.ui:76
+#: thunar/thunar-uca-editor.ui:77
 msgid "_Description:"
 msgstr "_Περιγραφή:"
 
-#: thunar/thunar-uca-editor.ui:93
+#: thunar/thunar-uca-editor.ui:94
 msgid ""
 "The description of the action that will be displayed as tooltip in the "
 "statusbar when selecting the item from the context menu."
 msgstr "Η περιγραφή της ενέργειας που θα εμφανίζεται σαν κείμενο στη μπάρα κατάστασης, κατά την επιλογή του αντικειμένου από το μενού επιλογών."
 
-#: thunar/thunar-uca-editor.ui:106
+#: thunar/thunar-uca-editor.ui:107
 msgid "_Submenu:"
 msgstr "_Υπομενού:"
 
-#: thunar/thunar-uca-editor.ui:123
+#: thunar/thunar-uca-editor.ui:124
 msgid ""
 "The submenu in which the action will be displayed. Leave empty for no menu. "
 "Use '/' for nested menus."
 msgstr "Το υπομενού στο οποίο θα εμφανίζεται η ενέργεια. Αφήστε το κενό για να μη δημιουργηθεί. Χρησιμοποιείστε '/' για τα εσωτερικά μενού"
 
-#: thunar/thunar-uca-editor.ui:136
+#: thunar/thunar-uca-editor.ui:137
 msgid "_Command:"
 msgstr "_Εντολή:"
 
-#: thunar/thunar-uca-editor.ui:157
+#: thunar/thunar-uca-editor.ui:158
 msgid ""
 "The command (including the necessary parameters) to perform the action. See "
 "the command parameter legend below for a list of supported parameter "
@@ -3802,89 +3820,89 @@ msgid ""
 "if exactly one item is selected."
 msgstr "Η εντολή που θα εκτελεί η ενέργεια (μαζί με τις απαραίτητες παραμέτρους). Δείτε παρακάτω τη λίστα των υποστηριζόμενων παραμέτρων, οι οποίες θα αντικατασταθούν κατά την εκκίνηση της εντολής. Όταν χρησιμοποιούνται κεφαλαία γράμματα (π.χ. %F, %D, %N), η ενέργεια θα εφαρμόζεται ακόμη και αν έχουν επιλεγεί περισσότερα από ένα αντικείμενα. Διαφορετικά, η ενέργεια θα εφαρμόζεται μόνο εάν έχει επιλεγεί ακριβώς ένα αντικείμενο."
 
-#: thunar/thunar-uca-editor.ui:172
+#: thunar/thunar-uca-editor.ui:173
 msgid ""
 "Browse the file system to select an application to use for this action."
 msgstr "Περιήγηση στο σύστημα αρχείων για να επιλέξετε την εφαρμογή που θα χρησιμοποιηθεί για αυτή την ενέργεια."
 
-#: thunar/thunar-uca-editor.ui:201
+#: thunar/thunar-uca-editor.ui:202
 msgid "Keyboard _Shortcut:"
 msgstr "Συντόμευση _πληκτρολογίου:"
 
-#: thunar/thunar-uca-editor.ui:219
+#: thunar/thunar-uca-editor.ui:220
 msgid "The keyboard shortcut for the action."
 msgstr "Η συντόμευση πληκτρολογίου για αυτή την ενέργεια."
 
-#: thunar/thunar-uca-editor.ui:234
+#: thunar/thunar-uca-editor.ui:235
 msgid "Clear the keyboard shortcut for this action."
 msgstr "Εκκαθάριση της συντόμευσης πληκτρολογίου για αυτή την ενέργεια."
 
-#: thunar/thunar-uca-editor.ui:263
+#: thunar/thunar-uca-editor.ui:264
 msgid "_Icon:"
 msgstr "Εικονί_διο:"
 
-#: thunar/thunar-uca-editor.ui:283
+#: thunar/thunar-uca-editor.ui:284
 msgid ""
 "Click this button to select an icon file that will be displayed in the "
 "context menu in addition to the action name chosen above."
 msgstr "Πατήστε αυτό το κουμπί για να επιλέξετε το εικονίδιο που θα εμφανίζεται στο μενού επιλογών, δίπλα από το όνομα της ενέργειας."
 
-#: thunar/thunar-uca-editor.ui:294
+#: thunar/thunar-uca-editor.ui:295
 msgid "Use Startup Notification"
 msgstr "Ειδοποίηση στην εκκίνηση"
 
-#: thunar/thunar-uca-editor.ui:298
+#: thunar/thunar-uca-editor.ui:299
 msgid ""
 "Enable this option if you want a waiting cursor to be shown while the action"
 " is launched. This is also highly recommended if you have focus stealing "
 "prevention enabled in your window manager."
 msgstr "Επιλέξτε το εάν θέλετε να εμφανίζεται ένας δείκτης αναμονής όταν εκκινηθεί η ενέργεια. Συνιστάται ιδιαιτέρως εάν έχετε ενεργοποιήσει τη προστασία απώλειας της εστίασης από τον διαχειριστή παραθύρων σας."
 
-#: thunar/thunar-uca-editor.ui:351
+#: thunar/thunar-uca-editor.ui:352
 msgid ""
 "The following command parameters will be substituted when launching the "
 "action:"
 msgstr "Οι παρακάτω παράμετροι της εντολής θα χρησιμοποιηθούν για την εκτέλεση της ενέργειας:"
 
-#: thunar/thunar-uca-editor.ui:461
+#: thunar/thunar-uca-editor.ui:462
 msgid ""
 "If no file is selected, the current directory will be treated as selected "
 "file."
 msgstr "Εάν δεν επιλεγεί αρχείο, ο τρέχων κατάλογος θα θεωρηθεί ως επιλεγμένο αρχείο."
 
-#: thunar/thunar-uca-editor.ui:478
+#: thunar/thunar-uca-editor.ui:479
 msgid "file name of the selected file"
 msgstr "όνομα του επιλεγμένου αρχείου"
 
-#: thunar/thunar-uca-editor.ui:494
+#: thunar/thunar-uca-editor.ui:495
 msgid "file names of all selected files"
 msgstr "ονόματα όλων των επιλεγμένων αρχείων"
 
-#: thunar/thunar-uca-editor.ui:509
+#: thunar/thunar-uca-editor.ui:510
 msgid "path of the selected file's directory"
 msgstr "διαδρομή καταλόγου του επιλεγμένου αρχείου"
 
-#: thunar/thunar-uca-editor.ui:524
+#: thunar/thunar-uca-editor.ui:525
 msgid "paths of all selected files' directories"
 msgstr "διαδρομές καταλόγων όλων των επιλεγμένων αρχείων"
 
-#: thunar/thunar-uca-editor.ui:539
+#: thunar/thunar-uca-editor.ui:540
 msgid "path of the selected file including the file name"
 msgstr "διαδρομή και όνομα του επιλεγμένου αρχείου"
 
-#: thunar/thunar-uca-editor.ui:554
+#: thunar/thunar-uca-editor.ui:555
 msgid "paths of all selected files including the file names"
 msgstr "διαδρομές και ονόματα των επιλεγμένων αρχείων"
 
-#: thunar/thunar-uca-editor.ui:626
+#: thunar/thunar-uca-editor.ui:627
 msgid "Basic"
 msgstr "Βασικά"
 
-#: thunar/thunar-uca-editor.ui:644
+#: thunar/thunar-uca-editor.ui:645
 msgid "_File Pattern:"
 msgstr "_Μοτίβο:"
 
-#: thunar/thunar-uca-editor.ui:661
+#: thunar/thunar-uca-editor.ui:662
 msgid ""
 "Enter a list of patterns that will be used to determine whether this action "
 "should be displayed for a selected file. If you specify more than one "
@@ -3892,98 +3910,98 @@ msgid ""
 "*.txt;*.doc)."
 msgstr "Eισάγετε λίστα με τις επεκτάσεις των αρχείων, που θα χρησιμοποιηθούν για να καθοριστεί εάν αυτή η ενέργεια θα πρέπει να εμφανίζεται για ένα επιλεγμένο αρχείο. Εάν ορίσετε παραπάνω από μία, θα πρέπει να διαχωρίζονται με ερωτηματικό (π.χ. *.txt;*.doc)."
 
-#: thunar/thunar-uca-editor.ui:664 thunar/thunar-uca-editor.ui:695
+#: thunar/thunar-uca-editor.ui:665 thunar/thunar-uca-editor.ui:696
 msgid "*"
 msgstr "*"
 
-#: thunar/thunar-uca-editor.ui:675
+#: thunar/thunar-uca-editor.ui:676
 msgid "_Range (min-max):"
 msgstr "Εύ_ρος (min-max):"
 
-#: thunar/thunar-uca-editor.ui:692
+#: thunar/thunar-uca-editor.ui:693
 msgid ""
 "If the command should operate on say two or three files, enter the numerical"
 " range 2-3. If there are no limits, this string should be empty."
 msgstr "Εάν η εντολή θα πρέπει να λειτουργήσει σε δύο ή τρία αρχεία, εισάγετε τα νούμερα 2-3. Εάν δεν υπάρχουν όρια θα πρέπει να μείνει κενό. "
 
-#: thunar/thunar-uca-editor.ui:706
+#: thunar/thunar-uca-editor.ui:707
 msgid "Appears if selection contains:"
 msgstr "Εμφανίζεται εάν η επιλογή περιλαμβάνει:"
 
-#: thunar/thunar-uca-editor.ui:726
+#: thunar/thunar-uca-editor.ui:727
 msgid "_Directories **"
 msgstr "_Κατάλογοι **"
 
-#: thunar/thunar-uca-editor.ui:741
+#: thunar/thunar-uca-editor.ui:742
 msgid "_Audio Files"
 msgstr "Αρχεία ή_χου"
 
-#: thunar/thunar-uca-editor.ui:755
+#: thunar/thunar-uca-editor.ui:756
 msgid "_Image Files"
 msgstr "Αρχεία ε_ικόνας"
 
-#: thunar/thunar-uca-editor.ui:770
+#: thunar/thunar-uca-editor.ui:771
 msgid "_Text Files"
 msgstr "Αρχεία κει_μένου"
 
-#: thunar/thunar-uca-editor.ui:784
+#: thunar/thunar-uca-editor.ui:785
 msgid "_Video Files"
 msgstr "Αρχεία _βίντεο"
 
-#: thunar/thunar-uca-editor.ui:798
+#: thunar/thunar-uca-editor.ui:799
 msgid "_Other Files"
 msgstr "Ά_λλα αρχεία"
 
-#: thunar/thunar-uca-editor.ui:851
+#: thunar/thunar-uca-editor.ui:852
 msgid ""
 "This page lists the conditions under which the action will appear in the file managers context menus. The file patterns are specified as a list of simple file patterns separated by semicolons (e.g. *.txt;*.doc). For an action to appear in the context menu of a file or folder, at least one of these patterns must match the name of the file or folder. Additionally, you can specify that the action should only appear for certain kinds of files.\n"
 "\n"
 "** The custom action will be eligible to appear in the toolbar."
 msgstr "Αυτή η σελίδα περιέχει τις συνθήκες με τις οποίες θα εμφανιστεί η ενέργεια στο μενού επιλογών. Το μοτίβο καθορίζει τις επεκτάσεις των αρχείων διαχωρισμένες σε σειρά με ερωτηματικά (π.χ. *.txt;*.doc). Για να εμφανιστεί η ενέργεια στο μενού, θα πρέπει να ταιριάζει τουλάχιστον μια από αυτές με το όνομα του αρχείου ή του φακέλου. Επίσης μπορείτε να καθορίσετε την εμφάνιση της ενέργειας μόνο για ορισμένα είδη αρχείων.\n\n** Η ενέργεια θα είναι διαθέσιμη στην εργαλειοθήκη."
 
-#: thunar/thunar-uca-editor.ui:916
+#: thunar/thunar-uca-editor.ui:917
 msgid "Appearance Conditions"
 msgstr "Συνθήκες εμφάνισης"
 
-#: thunar/thunar-util.c:304
+#: thunar/thunar-util.c:305
 msgid "Invalid path"
 msgstr "Μη έγκυρη διαδρομή"
 
-#: thunar/thunar-util.c:339
+#: thunar/thunar-util.c:340
 #, c-format
 msgid "Unknown user \"%s\""
 msgstr "Άγνωστος χρήστης \"%s\""
 
 #. TRANSLATORS: file was modified less than one day ago
-#: thunar/thunar-util.c:451
+#: thunar/thunar-util.c:452
 msgid "Today"
 msgstr "Σήμερα"
 
 #. TRANSLATORS: file was modified less than one day ago
-#: thunar/thunar-util.c:456
+#: thunar/thunar-util.c:457
 #, c-format
 msgid "Today at %X"
 msgstr "Σήμερα στις %X"
 
 #. TRANSLATORS: file was modified less than two days ago
-#: thunar/thunar-util.c:464
+#: thunar/thunar-util.c:465
 msgid "Yesterday"
 msgstr "Χτές"
 
 #. TRANSLATORS: file was modified less than two days ago
-#: thunar/thunar-util.c:469
+#: thunar/thunar-util.c:470
 #, c-format
 msgid "Yesterday at %X"
 msgstr "Χθες στις %X"
 
 #. Days from last week
-#: thunar/thunar-util.c:487
+#: thunar/thunar-util.c:488
 #, c-format
 msgid "%A at %X"
 msgstr "%A στις %X"
 
 #. Any other date
-#: thunar/thunar-util.c:492
+#: thunar/thunar-util.c:493
 #, c-format
 msgid "%x at %X"
 msgstr "%x στις %X"
@@ -4014,592 +4032,592 @@ msgstr "Αναζήτηση:"
 
 #. TRANSLATORS: Using ngettext here, since some languages do require a
 #. different plural form here
-#: thunar/thunar-util.c:1353 thunar/thunar-util.c:1387
+#: thunar/thunar-util.c:1421 thunar/thunar-util.c:1455
 #, c-format
 msgid "%s (%d hidden)"
 msgid_plural "%s (%d hidden)"
 msgstr[0] "%s (%d κρυφό)"
 msgstr[1] "%s (%d κρυφά)"
 
-#: thunar/thunar-util.c:1370
+#: thunar/thunar-util.c:1438
 #, c-format
 msgid "%s: %s"
 msgstr "%s : %s"
 
-#: thunar/thunar-util.c:1394
+#: thunar/thunar-util.c:1462
 msgid "0 items"
 msgstr "0 αντικείμενα"
 
-#: thunar/thunar-util.c:1403 thunar/thunar-util.c:1525
+#: thunar/thunar-util.c:1471 thunar/thunar-util.c:1593
 #, c-format
 msgid "Last Modified: %s"
 msgstr "Τελευταία τροποποίηση: %s"
 
-#: thunar/thunar-util.c:1452
+#: thunar/thunar-util.c:1520
 #, c-format
 msgid "\"%s\" (%s)"
 msgstr "\"%s\" (%s)"
 
-#: thunar/thunar-util.c:1454
+#: thunar/thunar-util.c:1522
 #, c-format
 msgid "\"%s\""
 msgstr "\"%s\""
 
-#: thunar/thunar-util.c:1475
+#: thunar/thunar-util.c:1543
 #, c-format
 msgid "link to %s"
 msgstr "δεσμός προς το %s"
 
-#: thunar/thunar-util.c:1477
+#: thunar/thunar-util.c:1545
 msgid "shortcut"
 msgstr "συντόμευση"
 
-#: thunar/thunar-util.c:1479
+#: thunar/thunar-util.c:1547
 msgid "mountable"
 msgstr "προσαρτήσιμο"
 
-#: thunar/thunar-util.c:1481
+#: thunar/thunar-util.c:1549
 msgid "mount point"
 msgstr "σημείο προσάρτησης"
 
 #. append the image dimensions to the statusbar text
-#: thunar/thunar-util.c:1515 plugins/thunar-apr/thunar-apr-image-page.c:154
+#: thunar/thunar-util.c:1583 plugins/thunar-apr/thunar-apr-image-page.c:154
 msgid "Image Size:"
 msgstr "Μέγεθος εικόνας:"
 
-#: thunar/thunar-window.c:667
+#: thunar/thunar-window.c:671
 msgid "_File"
 msgstr "_Αρχείο"
 
-#: thunar/thunar-window.c:668
+#: thunar/thunar-window.c:672
 msgid "New _Tab"
 msgstr "Νέα _καρτέλα"
 
-#: thunar/thunar-window.c:668
+#: thunar/thunar-window.c:672
 msgid "Open a new tab for the displayed location"
 msgstr "Άνοιγμα νέας καρτέλας για την εμφανιζόμενη τοποθεσία"
 
-#: thunar/thunar-window.c:669
+#: thunar/thunar-window.c:673
 msgid "New _Window"
 msgstr "Νέο _παράθυρο"
 
-#: thunar/thunar-window.c:669
+#: thunar/thunar-window.c:673
 msgid "Open a new Thunar window for the displayed location"
 msgstr "Άνοιγμα νέου παραθύρου για την εμφανιζόμενη τοποθεσία"
 
-#: thunar/thunar-window.c:670
+#: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
 msgstr "_Αποκόλληση καρτέλας"
 
-#: thunar/thunar-window.c:670
+#: thunar/thunar-window.c:674
 msgid "Open current folder in a new window"
 msgstr "Άνοιγμα του τρέχοντος φακέλου σε νέο παράθυρο"
 
-#: thunar/thunar-window.c:671
+#: thunar/thunar-window.c:675
 msgid "Close Ta_b"
 msgstr "Κλείσιμο κα_ρτέλας"
 
-#: thunar/thunar-window.c:671
+#: thunar/thunar-window.c:675
 msgid "Close this folder"
 msgstr "Κλείσιμο αυτού του φακέλου"
 
-#: thunar/thunar-window.c:672
+#: thunar/thunar-window.c:676
 msgid "_Close Window"
 msgstr "Κλεί_σιμο παράθυρου"
 
-#: thunar/thunar-window.c:672
+#: thunar/thunar-window.c:676
 msgid "Close this window"
 msgstr "Κλείσιμο αυτού του παραθύρου"
 
-#: thunar/thunar-window.c:673
+#: thunar/thunar-window.c:677
 msgid "Close _All Windows"
 msgstr "Κλείσιμο όλ_ων των παραθύρων"
 
-#: thunar/thunar-window.c:673
+#: thunar/thunar-window.c:677
 msgid "Close all Thunar windows"
 msgstr "Κλείσιμο όλων των παραθύρων του Thunar"
 
-#: thunar/thunar-window.c:675
+#: thunar/thunar-window.c:679
 msgid "_Edit"
 msgstr "_Επεξεργασία"
 
-#: thunar/thunar-window.c:676
+#: thunar/thunar-window.c:680
 msgid "_Undo"
 msgstr "Αναί_ρεση"
 
-#: thunar/thunar-window.c:677
+#: thunar/thunar-window.c:681
 msgid "Red_o"
 msgstr "Επανάλη_ψη"
 
-#: thunar/thunar-window.c:678
+#: thunar/thunar-window.c:682
 msgid "Pr_eferences..."
 msgstr "_Προτιμήσεις..."
 
-#: thunar/thunar-window.c:678
+#: thunar/thunar-window.c:682
 msgid "Edit Thunar's Preferences"
 msgstr "Επεξεργασία προτιμήσεων του Thunar"
 
-#: thunar/thunar-window.c:680
+#: thunar/thunar-window.c:684
 msgid "_View"
 msgstr "_Προβολή"
 
-#: thunar/thunar-window.c:681
+#: thunar/thunar-window.c:685
 msgid "_Reload"
 msgstr "_Ανανέωση"
 
-#: thunar/thunar-window.c:681
+#: thunar/thunar-window.c:685
 msgid "Reload the current folder"
 msgstr "Ανανέωση του τρέχοντος φακέλου"
 
-#: thunar/thunar-window.c:684
+#: thunar/thunar-window.c:688
 msgid "S_plit View"
 msgstr "_Διαχωρισμένη προβολή"
 
-#: thunar/thunar-window.c:684
+#: thunar/thunar-window.c:688
 msgid "Open/Close Split View"
 msgstr "Άνοιγμα/Κλείσιμο διαχωρισμένης προβολής"
 
-#: thunar/thunar-window.c:685
+#: thunar/thunar-window.c:689
 msgid "Switch Focused Split View Pane"
 msgstr "Εναλλαγή εστίασης του πεδίου διαχωρισμένης προβολής"
 
-#: thunar/thunar-window.c:686
+#: thunar/thunar-window.c:690
 msgid "Locatio_n Selector"
 msgstr "_Εργαλειοθήκη τοποθεσίας"
 
-#: thunar/thunar-window.c:687
+#: thunar/thunar-window.c:691
 msgid "_Text Style"
 msgstr "_Στυλ κειμένου"
 
-#: thunar/thunar-window.c:687
+#: thunar/thunar-window.c:691
 msgid "Traditional text box showing the current path"
 msgstr "Παραδοσιακό πλαίσιο κειμένου που δείχνει την τρέχουσα διαδρομή"
 
-#: thunar/thunar-window.c:688
+#: thunar/thunar-window.c:692
 msgid "_Buttons Style"
 msgstr "_Κουμπιά διαδρομής"
 
-#: thunar/thunar-window.c:688
+#: thunar/thunar-window.c:692
 msgid "Modern approach with buttons that correspond to folders"
 msgstr "Σύγχρονη εμφάνιση με κουμπιά που αντιστοιχούν σε φακέλους"
 
-#: thunar/thunar-window.c:689
+#: thunar/thunar-window.c:693
 msgid "_Side Pane"
 msgstr "_Πλευρικό ταμπλό"
 
-#: thunar/thunar-window.c:690
+#: thunar/thunar-window.c:694
 msgid "_Shortcuts"
 msgstr "_Συντομεύσεις"
 
-#: thunar/thunar-window.c:690
+#: thunar/thunar-window.c:694
 msgid "Toggles the visibility of the shortcuts pane"
 msgstr "Εναλλάσσει τη προβολή του πλευρικού ταμπλό συντομεύσεων"
 
-#: thunar/thunar-window.c:691
+#: thunar/thunar-window.c:695
 msgid "_Tree"
 msgstr "_Δενδρική δομή"
 
-#: thunar/thunar-window.c:691
+#: thunar/thunar-window.c:695
 msgid "Toggles the visibility of the tree pane"
 msgstr "Εναλλάσσει τη προβολή του πλευρικού ταμπλό δενδρικής δομής"
 
-#: thunar/thunar-window.c:693
+#: thunar/thunar-window.c:697
 msgid "_Image Preview"
 msgstr "Προ_βολή εικόνας"
 
-#: thunar/thunar-window.c:693
+#: thunar/thunar-window.c:697
 msgid "Change the visibility of this window's image preview"
 msgstr "Αλλαγή προβολής της εικόνας προεπισκόπισης στο παράθυρο"
 
-#: thunar/thunar-window.c:694
+#: thunar/thunar-window.c:698
 msgid "St_atusbar"
 msgstr "_Γραμμή κατάστασης"
 
-#: thunar/thunar-window.c:694
+#: thunar/thunar-window.c:698
 msgid "Change the visibility of this window's statusbar"
 msgstr "Αλλαγή προβολής της γραμμής κατάστασης στο παράθυρο"
 
-#: thunar/thunar-window.c:695
+#: thunar/thunar-window.c:699
 msgid "_Menubar"
 msgstr "Μπάρα με_νού"
 
-#: thunar/thunar-window.c:695
+#: thunar/thunar-window.c:699
 msgid "Change the visibility of this window's menubar"
 msgstr "Αλλαγή προβολής της μπάρας μενού στο παράθυρο"
 
-#: thunar/thunar-window.c:697
+#: thunar/thunar-window.c:701
 msgid "_Terminal"
 msgstr "_Τερματικό"
 
-#: thunar/thunar-window.c:697
+#: thunar/thunar-window.c:701
 msgid "Toggle the visibility of the terminal emulator"
 msgstr "Εναλλάσσει τη προβολή του εξομοιωτή τερματικού"
 
-#: thunar/thunar-window.c:699
+#: thunar/thunar-window.c:703
 msgid "Configure _Toolbar..."
 msgstr "Ρύθμιση εργα_λειοθήκης..."
 
-#: thunar/thunar-window.c:699
+#: thunar/thunar-window.c:703
 msgid "Configure the toolbar"
 msgstr "Ρύθμιση της εργαλειοθήκης"
 
-#: thunar/thunar-window.c:700
+#: thunar/thunar-window.c:704
 msgid "Configure context _menu..."
 msgstr "Ρύθμιση μενού επι_λογών..."
 
-#: thunar/thunar-window.c:701
+#: thunar/thunar-window.c:705
 msgid "Cl_ear Saved Folder View Settings"
 msgstr "Εκκαθάριση αποθηκευμένων ρυθμίσεων εμφάνισης του _φακέλου"
 
-#: thunar/thunar-window.c:701
+#: thunar/thunar-window.c:705
 msgid "Delete saved view settings for this folder"
 msgstr "Διαγραφή των αποθηκευμένων ρυθμίσεων εμφάνισης για αυτόν το φάκελο"
 
-#: thunar/thunar-window.c:702
+#: thunar/thunar-window.c:706
 msgid "Show _Hidden Files"
 msgstr "Εμφάνιση κ_ρυφών αρχείων"
 
-#: thunar/thunar-window.c:702
+#: thunar/thunar-window.c:706
 msgid "Toggles the display of hidden files in the current tab"
 msgstr "Εναλλάσσει την εμφάνιση των κρυφών αρχείων στη τρέχουσα καρτέλα"
 
-#: thunar/thunar-window.c:703
+#: thunar/thunar-window.c:707
 msgid "Show _File Highlight"
 msgstr "Εμ_φάνιση επισήμανσης αρχείου"
 
-#: thunar/thunar-window.c:703
+#: thunar/thunar-window.c:707
 msgid ""
 "Toggles the display of file highlight which can be configured in the file "
 "specific property dialog"
 msgstr "Εναλλάσσει τη προβολή επισήμανσης που ρυθμίζεται από τις ειδικές ιδιότητες κάθε αρχείου"
 
-#: thunar/thunar-window.c:704
+#: thunar/thunar-window.c:708
 msgid "Zoom I_n"
 msgstr "_Μεγέθυνση"
 
-#: thunar/thunar-window.c:704
+#: thunar/thunar-window.c:708
 msgid "Show the contents in more detail"
 msgstr "Εμφάνιση των περιεχομένων με μεγαλύτερη λεπτομέρεια"
 
-#: thunar/thunar-window.c:707
+#: thunar/thunar-window.c:711
 msgid "Zoom _Out"
 msgstr "_Σμίκρυνση"
 
-#: thunar/thunar-window.c:707
+#: thunar/thunar-window.c:711
 msgid "Show the contents in less detail"
 msgstr "Εμφάνιση των περιεχομένων με λιγότερη λεπτομέρεια"
 
-#: thunar/thunar-window.c:709
+#: thunar/thunar-window.c:713
 msgid "Normal Si_ze"
 msgstr "_Κανονικό μέγεθος"
 
-#: thunar/thunar-window.c:709
+#: thunar/thunar-window.c:713
 msgid "Show the contents at the normal size"
 msgstr "Εμφάνιση των περιεχομένων στο κανονικό μέγεθος"
 
-#: thunar/thunar-window.c:711
+#: thunar/thunar-window.c:715
 msgid "_Icon View"
 msgstr "Εμφάνιση _εικονιδίων"
 
-#: thunar/thunar-window.c:711
+#: thunar/thunar-window.c:715
 msgid "Display folder content in an icon view"
 msgstr "Εμφάνιση περιεχομένων φακέλου σε προβολή εικονιδίων"
 
-#: thunar/thunar-window.c:712
+#: thunar/thunar-window.c:716
 msgid "_List View"
 msgstr "Εμφάνιση _λίστας"
 
-#: thunar/thunar-window.c:712
+#: thunar/thunar-window.c:716
 msgid "Display folder content in a detailed list view"
 msgstr "Εμφάνιση περιεχομένων φακέλου σε λεπτομερή προβολή λίστας"
 
-#: thunar/thunar-window.c:713
+#: thunar/thunar-window.c:717
 msgid "_Compact View"
 msgstr "Σ_υμπαγής εμφάνιση"
 
-#: thunar/thunar-window.c:713
+#: thunar/thunar-window.c:717
 msgid "Display folder content in a compact list view"
 msgstr "Εμφάνιση περιεχομένων φακέλου σε συμπαγή προβολή λίστας"
 
-#: thunar/thunar-window.c:715
+#: thunar/thunar-window.c:719
 msgid "_Go"
 msgstr "_Μετάβαση"
 
-#: thunar/thunar-window.c:716
+#: thunar/thunar-window.c:720
 msgid "F_ile System"
 msgstr "Σύστημα αρ_χείων"
 
-#: thunar/thunar-window.c:717
+#: thunar/thunar-window.c:721
 msgid "_Home"
 msgstr "_Αρχικός φάκελος"
 
-#: thunar/thunar-window.c:717
+#: thunar/thunar-window.c:721
 msgid "Go to the home folder"
 msgstr "Μετάβαση στον αρχικό φάκελο"
 
-#: thunar/thunar-window.c:718
+#: thunar/thunar-window.c:722
 msgid "_Desktop"
 msgstr "Επι_φάνεια εργασίας"
 
-#: thunar/thunar-window.c:718
+#: thunar/thunar-window.c:722
 msgid "Go to the desktop folder"
 msgstr "Μετάβαση στην επιφάνεια εργασίας"
 
-#: thunar/thunar-window.c:719
+#: thunar/thunar-window.c:723
 msgid "_Computer"
 msgstr "Υπο_λογιστής"
 
-#: thunar/thunar-window.c:719
+#: thunar/thunar-window.c:723
 msgid ""
 "Browse all local and remote disks and folders accessible from this computer"
 msgstr "Περιήγηση σε όλους τους τοπικούς και απομακρυσμένους δίσκους και φακέλους που είναι προσβάσιμοι από αυτόν τον υπολογιστή"
 
-#: thunar/thunar-window.c:720
+#: thunar/thunar-window.c:724
 msgid "_Recent"
 msgstr "Πρό_σφατα"
 
-#: thunar/thunar-window.c:720
+#: thunar/thunar-window.c:724
 msgid "Display recently used files"
 msgstr "Εμφάνιση πρόσφατων αρχείων"
 
-#: thunar/thunar-window.c:721
+#: thunar/thunar-window.c:725
 msgid "_Trash"
 msgstr "Απο_ρρίμματα "
 
-#: thunar/thunar-window.c:721
+#: thunar/thunar-window.c:725
 msgid "Display the contents of the trash can"
 msgstr "Εμφάνιση περιεχομένων του κάδου απορριμμάτων"
 
-#: thunar/thunar-window.c:722
+#: thunar/thunar-window.c:726
 msgid "Open _Parent"
 msgstr "Άνοιγμα _γονικού"
 
-#: thunar/thunar-window.c:722
+#: thunar/thunar-window.c:726
 msgid "Open the parent folder"
 msgstr "Άνοιγμα του γονικού φακέλου"
 
-#: thunar/thunar-window.c:723
+#: thunar/thunar-window.c:727
 msgid "_Open Location..."
 msgstr "Άνοι_γμα τοποθεσίας..."
 
-#: thunar/thunar-window.c:723
+#: thunar/thunar-window.c:727
 msgid "Specify a location to open"
 msgstr "Καθορίστε τοποθεσία για άνοιγμα"
 
-#: thunar/thunar-window.c:725
+#: thunar/thunar-window.c:729
 msgid "T_emplates"
 msgstr "_Πρότυπα"
 
-#: thunar/thunar-window.c:725
+#: thunar/thunar-window.c:729
 msgid "Go to the templates folder"
 msgstr "Μετάβαση στο φάκελο προτύπων"
 
-#: thunar/thunar-window.c:726
+#: thunar/thunar-window.c:730
 msgid "Browse _Network"
 msgstr "Περιήγηση _δικτύου"
 
-#: thunar/thunar-window.c:728
+#: thunar/thunar-window.c:732
 msgid "_Bookmarks"
 msgstr "_Συντομεύσεις"
 
-#: thunar/thunar-window.c:731
+#: thunar/thunar-window.c:735
 msgid "_Contents"
 msgstr "_Περιεχόμενα"
 
-#: thunar/thunar-window.c:731
+#: thunar/thunar-window.c:735
 msgid "Display Thunar user manual"
 msgstr "Εμφάνιση εγχειριδίου χρήσης του Thunar"
 
-#: thunar/thunar-window.c:732
+#: thunar/thunar-window.c:736
 msgid "Display information about Thunar"
 msgstr "Εμφάνιση πληροφοριών σχετικά με το Thunar"
 
-#: thunar/thunar-window.c:734
+#: thunar/thunar-window.c:738
 msgid "_Back"
 msgstr "_Πίσω"
 
-#: thunar/thunar-window.c:734
+#: thunar/thunar-window.c:738
 msgid "Go to the previous visited folder"
 msgstr "Μετάβαση στο προηγούμενο φάκελο που είχατε επισκεφθεί"
 
-#: thunar/thunar-window.c:737
+#: thunar/thunar-window.c:741
 msgid "_Forward"
 msgstr "_Εμπρός"
 
-#: thunar/thunar-window.c:737
+#: thunar/thunar-window.c:741
 msgid "Go to the next visited folder"
 msgstr "Μετάβαση στον επόμενο φάκελο που είχατε επισκεφθεί"
 
-#: thunar/thunar-window.c:739
+#: thunar/thunar-window.c:743
 msgid "_Previous Tab"
 msgstr "_Προηγούμενη καρτέλα"
 
-#: thunar/thunar-window.c:739
+#: thunar/thunar-window.c:743
 msgid "Switch to Previous Tab"
 msgstr "Μετάβαση στη προηγούμενη καρτέλα"
 
-#: thunar/thunar-window.c:741
+#: thunar/thunar-window.c:745
 msgid "_Next Tab"
 msgstr "_Επόμενη καρτέλα"
 
-#: thunar/thunar-window.c:741
+#: thunar/thunar-window.c:745
 msgid "Switch to Next Tab"
 msgstr "Μετάβαση στην επόμενη καρτέλα"
 
-#: thunar/thunar-window.c:744
+#: thunar/thunar-window.c:748
 msgid "_Search for Files..."
 msgstr "Ανα_ζήτηση αρχείων..."
 
-#: thunar/thunar-window.c:744
+#: thunar/thunar-window.c:748
 msgid "Search for a specific file in the current folder and Recent"
 msgstr "Αναζήτηση αρχείου στο τρέχοντα φάκελο και στα πρόσφατα"
 
-#: thunar/thunar-window.c:746
+#: thunar/thunar-window.c:750
 msgid "Stop search for files"
 msgstr "Διακοπή αναζήτησης αρχείων"
 
-#: thunar/thunar-window.c:748
+#: thunar/thunar-window.c:752
 msgid "Menu"
 msgstr "Μενού"
 
-#: thunar/thunar-window.c:748
+#: thunar/thunar-window.c:752
 msgid "Show the menu"
 msgstr "Εμφάνιση του μενού"
 
 #. add the label with the root warning
-#: thunar/thunar-window.c:1097
+#: thunar/thunar-window.c:1102
 msgid "Warning: you are using the root account. You may harm your system."
 msgstr "Προσοχή: Χρησιμοποιείτε το λογαριασμό διαχειριστή. Μπορεί να προκαλέσετε βλάβη στο σύστημα σας."
 
-#: thunar/thunar-window.c:1168
+#: thunar/thunar-window.c:1173
 msgid "Size: "
 msgstr "Μέγεθος: "
 
 #. TRANSLATORS: `Catfish' is a software package, please don't translate it.
-#: thunar/thunar-window.c:1273
+#: thunar/thunar-window.c:1278
 msgid "Search with Catfish..."
 msgstr "Αναζήτηση με το Catfish..."
 
-#: thunar/thunar-window.c:1285
+#: thunar/thunar-window.c:1290
 msgid "Restore Selected Items"
 msgstr "Επαναφορά των επιλεγμένων αντικειμένων"
 
-#: thunar/thunar-window.c:3101
+#: thunar/thunar-window.c:3112
 msgid "Close tab"
 msgstr "Κλείσιμο καρτέλας"
 
-#: thunar/thunar-window.c:3629
+#: thunar/thunar-window.c:3641
 #, c-format
 msgid "Open the location \"%s\""
 msgstr "Άνοιγμα τοποθεσίας \"%s\""
 
-#: thunar/thunar-window.c:4741
+#: thunar/thunar-window.c:4764
 msgid "Failed to open parent folder"
 msgstr "Απέτυχε το άνοιγμα του γονικού φακέλου"
 
-#: thunar/thunar-window.c:4884
+#: thunar/thunar-window.c:4903
 #, c-format
 msgid "The directory \"%s\" does not exist. Do you want to create it?"
 msgstr "Ο κατάλογος \"%s\" δεν υπάρχει. Θέλετε να το δημιουργήσετε;"
 
-#: thunar/thunar-window.c:4886
+#: thunar/thunar-window.c:4905
 msgid "Create directory"
 msgstr "Δημιουργία καταλόγου"
 
 #. display an error to the user
-#: thunar/thunar-window.c:4955
+#: thunar/thunar-window.c:4974
 msgid "Failed to browse the computer"
 msgstr "Απέτυχε η περιήγηση στον υπολογιστή"
 
 #. display the "About Templates" dialog
-#: thunar/thunar-window.c:4998
+#: thunar/thunar-window.c:5017
 msgid "About Templates"
 msgstr "Περί προτύπων"
 
-#: thunar/thunar-window.c:5020
+#: thunar/thunar-window.c:5039
 msgid "All files in this folder will appear in the \"Create Document\" menu."
 msgstr "Όλα τα αρχεία σε αυτόν το φάκελο θα εμφανιστούν στο μενού \"Δημιουργία εγγράφου\"."
 
-#: thunar/thunar-window.c:5027
+#: thunar/thunar-window.c:5046
 msgid ""
 "If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "Εάν δημιουργείτε συχνά συγκεκριμένους τύπους εγγράφων, αντιγράψτε ένα μέσα σε αυτό το φάκελο. \nΟ Thunar θα προσθέσει μια επιλογή για αυτό το έγγραφο στο μενού \"Δημιουργία εγγράφου\".\n\nΌταν το επιλέξετε, από το μενού \"Δημιουργία εγγράφου\", θα δημιουργηθεί ένα αντίγραφο του στον κατάλογο που βλέπετε."
 
-#: thunar/thunar-window.c:5039
+#: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"
 msgstr "_Να μην εμφανιστεί ξανά αυτό το μήνυμα"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5073
+#: thunar/thunar-window.c:5092
 msgid "Failed to open the file system root folder"
 msgstr "Απέτυχε το άνοιγμα του ριζικού φακέλου του συστήματος αρχείων"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5109
+#: thunar/thunar-window.c:5128
 msgid "Failed to display `Recent`"
 msgstr "Απέτυχε η εμφάνιση `Πρόσφατα`"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5145
+#: thunar/thunar-window.c:5164
 msgid "Failed to display the contents of the trash can"
 msgstr "Απέτυχε η εμφάνιση περιεχομένου του κάδου απορριμμάτων"
 
 #. display an error to the user
-#: thunar/thunar-window.c:5181
+#: thunar/thunar-window.c:5200
 msgid "Failed to browse the network"
 msgstr "Απέτυχε η περιήγηση στο δίκτυο"
 
-#: thunar/thunar-window.c:5340
+#: thunar/thunar-window.c:5359
 msgid ""
 "Thunar is a fast and easy to use file manager\n"
 "for the Xfce Desktop Environment."
 msgstr "Ο Thunar είναι γρήγορος και εύκολος διαχειριστής αρχείων\nγια το περιβάλλον εργασίας Xfce."
 
-#: thunar/thunar-window.c:6502
+#: thunar/thunar-window.c:6562
 msgid "Select an image to preview"
 msgstr "Επιλογή εικόνας για προεπισκόπηση"
 
-#: thunar/thunar-window.c:6646
+#: thunar/thunar-window.c:6700
 msgid "Failed to launch search with Catfish"
 msgstr "Απέτυχε η εκκίνηση αναζήτησης με το Catfish"
 
-#: thunar/thunar-window.c:6977
+#: thunar/thunar-window.c:7040
 msgid "Change the active view type"
 msgstr "Αλλαγή εμφάνισης"
 
 #. add a proxy menu item for the view switcher to be represent in the overflow
 #. menu
-#: thunar/thunar-window.c:6980 thunar/thunar-window.c:7005
+#: thunar/thunar-window.c:7043 thunar/thunar-window.c:7068
 msgid "View Switcher"
 msgstr "Εναλλαγή προβολής"
 
 #. add a proxy menu item for the location bar to represent the bar in the
 #. overflow menu
-#: thunar/thunar-window.c:7174 thunar/thunar-window.c:7179
+#: thunar/thunar-window.c:7237 thunar/thunar-window.c:7242
 msgid "Location Bar"
 msgstr "Μπάρα διαδρομής"
 
-#: thunar-uca/thunar-uca-base-provider.c:544
+#: thunar-uca/thunar-uca-base-provider.c:553
 #, c-format
 msgid "Failed to launch action \"%s\"."
 msgstr "Απέτυχε η εκκίνηση της ενέργειας \"%s\"."
 
-#: thunar-uca/thunar-uca-model.c:758
+#: thunar-uca/thunar-uca-model.c:777
 msgid "End element handler called while in root context"
 msgstr "Κλήθηκε χειριστής κλεισίματος ενώ βρισκόταν σε περιβάλλον root"
 
-#: thunar-uca/thunar-uca-model.c:879
+#: thunar-uca/thunar-uca-model.c:906
 #, c-format
 msgid "Unknown closing element <%s>"
 msgstr "Άγνωστο στοιχείο κλεισίματος <%s>"
 
-#: thunar-uca/thunar-uca-model.c:1310
+#: thunar-uca/thunar-uca-model.c:1337
 msgid "Failed to determine save location for uca.xml"
 msgstr "Απέτυχε ο καθορισμός της τοποθεσίας αποθήκευσης για το uca.xml"
 
-#: thunar-uca/thunar-uca-model.c:1443
+#: thunar-uca/thunar-uca-model.c:1470
 msgid "Command not configured"
 msgstr "Η εντολή δεν έχει διαμορφωθεί"
 
@@ -5077,7 +5095,7 @@ msgstr[0] "Απέτυχε η συμπίεση %d αρχείου"
 msgstr[1] "Απέτυχε η συμπίεση %d αρχείων"
 
 #. tell the user that we failed
-#: plugins/thunar-sendto-email/main.c:675
+#: plugins/thunar-sendto-email/main.c:674
 msgid "Failed to compose new email"
 msgstr "Απέτυχε η σύνθεση νέου email"
 
@@ -5086,13 +5104,13 @@ msgid "Mail Recipient"
 msgstr "Παραλήπτης αλληλογραφίας"
 
 #. tell the user that we failed to connect to the trash
-#: plugins/thunar-tpa/thunar-tpa.c:289 plugins/thunar-tpa/thunar-tpa.c:329
-#: plugins/thunar-tpa/thunar-tpa.c:356 plugins/thunar-tpa/thunar-tpa.c:383
+#: plugins/thunar-tpa/thunar-tpa.c:292 plugins/thunar-tpa/thunar-tpa.c:332
+#: plugins/thunar-tpa/thunar-tpa.c:359 plugins/thunar-tpa/thunar-tpa.c:386
 msgid "Failed to connect to the Trash"
 msgstr "Απέτυχε η σύνδεση με το κάδο απορριμάτων"
 
 #. tell the user whether the trash is full or empty
-#: plugins/thunar-tpa/thunar-tpa.c:304
+#: plugins/thunar-tpa/thunar-tpa.c:307
 msgid "Trash contains files"
 msgstr "Ο κάδος απορριμάτων περιέχει αρχεία"
 
