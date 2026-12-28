@@ -677,13 +677,7 @@ thunar_text_renderer_get_layout (ThunarTextRenderer  *text_renderer,
 
   if (!underline_set)
     underline = PANGO_UNDERLINE_NONE;
-  if ((flags & GTK_CELL_RENDERER_PRELIT) == GTK_CELL_RENDERER_PRELIT)
-    {
-      if (underline == PANGO_UNDERLINE_NONE)
-        underline = PANGO_UNDERLINE_SINGLE;
-      else if (underline == PANGO_UNDERLINE_SINGLE)
-        underline = PANGO_UNDERLINE_DOUBLE;
-    }
+
   if (underline != PANGO_UNDERLINE_NONE)
     pango_attr_list_insert (attr_list, pango_attr_underline_new (underline));
 
