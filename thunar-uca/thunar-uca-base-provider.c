@@ -123,46 +123,29 @@ thunar_uca_base_provider_finalize (GObject *object)
 
 /* returned menu must be freed with g_object_unref() */
 static ThunarxMenu *
-find_submenu_by_name (gchar *name, GList *items)
+find_submenu_by_label (const gchar *label,
+                       GList       *items)
 {
   GList *lp;
-  GList *thunarx_menu_items;
 
-  for (lp = g_list_first (items); lp != NULL; lp = lp->next)
+  for (lp = items; lp != NULL; lp = lp->next)
     {
-      gchar       *item_name = NULL;
+      gchar       *item_label = NULL;
       ThunarxMenu *item_menu = NULL;
-      g_object_get (G_OBJECT (lp->data), "name", &item_name, "menu", &item_menu, NULL);
 
+      g_object_get (G_OBJECT (lp->data), "label", &item_label, "menu", &item_menu, NULL);
       if (item_menu != NULL)
         {
-          /* This menu is the correct menu */
-          if (g_strcmp0 (item_name, name) == 0)
+          if (g_strcmp0 (item_label, label) == 0)
             {
-              g_free (item_name);
+              g_free (item_label);
               return item_menu;
             }
-
-          /* Some other menu found .. lets check recursively if the menu we search for is inside */
-          thunarx_menu_items = thunarx_menu_get_items (item_menu);
           g_object_unref (item_menu);
-
-          if (thunarx_menu_items != NULL)
-            {
-              ThunarxMenu *submenu = find_submenu_by_name (name, thunarx_menu_items);
-              thunarx_menu_item_list_free (thunarx_menu_items);
-
-              if (submenu != NULL)
-                {
-                  g_free (item_name);
-                  return submenu;
-                }
-            }
         }
-      g_free (item_name);
+      g_free (item_label);
     }
 
-  /* not found */
   return NULL;
 }
 
@@ -184,6 +167,7 @@ thunar_uca_base_provider_get_file_menu_items (ThunarxMenuProvider *menu_provider
   GList                 *lp;
   ThunarxMenu           *submenu;
   ThunarxMenu           *parent_menu = NULL;
+  gint                   submenu_id = 1;
 
   paths = thunar_uca_model_match (uca_provider->model, files);
 
@@ -222,32 +206,35 @@ thunar_uca_base_provider_get_file_menu_items (ThunarxMenuProvider *menu_provider
 
           for (int i = 0; sub_menus_as_array[i] != NULL; i++)
             {
-              /* get the submenu path up to the iterator  */
-              gchar *sub_menu_path = g_strdup (sub_menus_as_array[0]);
+              if (xfce_str_is_empty (sub_menus_as_array[i]))
+                continue;
 
-              for (int j = 1; j <= i; j++)
+              if (parent_menu != NULL)
                 {
-                  gchar *prev_path = sub_menu_path;
-                  sub_menu_path = g_strconcat (prev_path, "/", sub_menus_as_array[j], NULL);
-                  g_free (prev_path);
+                  GList *parent_item_list = thunarx_menu_get_items (parent_menu);
+                  submenu = find_submenu_by_label (sub_menus_as_array[i], parent_item_list);
+                  if (parent_item_list != NULL)
+                    thunarx_menu_item_list_free (parent_item_list);
                 }
-
-              /* Check if the full path already exists */
-              submenu = find_submenu_by_name (sub_menu_path, items);
+              else
+                {
+                  submenu = find_submenu_by_label (sub_menus_as_array[i], items);
+                }
 
               if (submenu != NULL)
                 {
-                  /* This submenu already exists, we can just use it as new parent */
+                  /* This submenu already exists, use it as the new parent */
                   parent_menu = submenu;
-                  /* no need to keep the extra reference on it */
                   g_object_unref (submenu);
                 }
               else
                 {
                   /* Not found, we create a new submenu */
-                  menu_item = thunarx_menu_item_new (sub_menu_path, sub_menus_as_array[i], "", "folder");
+                  /* The 'id' of ThunarxMenuItem needs to follow some restrictions, so we cannot just use the label */
+                  gchar *submenu_id_string = g_strdup_printf (THUNAR_UCA_ACTION_ID_PREFIX "submenu-%d", submenu_id);
+                  menu_item = thunarx_menu_item_new (submenu_id_string, sub_menus_as_array[i], "", "folder");
+                  ++submenu_id;
 
-                  /* Only add base-submenus to the returned list */
                   if (parent_menu == NULL)
                     items = g_list_prepend (items, g_object_ref (menu_item));
                   else
@@ -258,8 +245,8 @@ thunar_uca_base_provider_get_file_menu_items (ThunarxMenuProvider *menu_provider
                   thunarx_menu_item_set_menu (menu_item, parent_menu);
                   g_object_unref (parent_menu);
                   g_object_unref (menu_item);
+                  g_free (submenu_id_string);
                 }
-              g_free (sub_menu_path);
             }
           g_strfreev (sub_menus_as_array);
 
