@@ -173,9 +173,9 @@ thunar_context_menu_order_model_init_prototypes_table (ThunarContextMenuOrderMod
 
       g_hash_table_insert (order_model->prototypes_table, g_strdup (item->id), item);
 
-      /* "delete" is not visible by default */
+      /* "delete" visibility depends on trash support by default */
       if (g_strcmp0 (item->id, "delete") == 0)
-        item->visibility = FALSE;
+        item->visibility = !thunar_g_vfs_is_uri_scheme_supported ("trash");
     }
   g_list_free (items);
 }
