@@ -29,6 +29,7 @@
 #include "thunar/thunar-window.h"
 
 #include <libxfce4util/libxfce4util.h>
+#include <xfconf/xfconf.h>
 
 
 
@@ -864,10 +865,29 @@ thunar_context_menu_order_model_load (ThunarContextMenuOrderModel *order_model)
       g_strfreev (items);
       g_free (content);
     }
-  else /* content == NULL */
+  else /* content == NULL, no xfconf value found  */
     {
+      XfconfChannel *channel = xfconf_channel_get ("thunar");
+
       /* if the configuration value is not specified, the standard order of items is used */
       order_model->items = g_steal_pointer (&items_default_order);
+
+      /* Migrate legacy "/misc-show-delete-action" property if present (code to be dropped after xfce 4.24 was released)*/
+      if (channel != NULL && xfconf_channel_has_property (channel, "/misc-show-delete-action"))
+        {
+          gboolean show_delete = xfconf_channel_get_bool (channel, "/misc-show-delete-action", !thunar_g_vfs_is_uri_scheme_supported ("trash"));
+
+          for (GList *l = order_model->items; l != NULL; l = l->next)
+            {
+              ThunarContextMenuOrderModelItem *item = l->data;
+
+              if (g_strcmp0 (item->id, "delete") == 0)
+                {
+                  item->visibility = show_delete;
+                  break;
+                }
+            }
+        }
     }
 
   if (items_default_order != NULL)
