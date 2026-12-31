@@ -233,7 +233,7 @@ thunar_dependencies = [
 
 thunar_c_args = [
     '-DG_LOG_DOMAIN="@0@"'.format('thunar'),
-    '-D_XOPEN_SOURCE=700', # for strptime in time.h
+    '-D_GNU_SOURCE', 
 ]
 
 libthunar = static_library(

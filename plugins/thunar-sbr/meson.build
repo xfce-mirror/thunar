@@ -23,7 +23,7 @@ shared_module(
   gnu_symbol_visibility: 'hidden',
   c_args: [
     '-DG_LOG_DOMAIN="@0@"'.format('thunar-sbr'),
-    '-D_XOPEN_SOURCE=700', # for strptime in time.h
+    '-D_GNU_SOURCE',
   ],
   include_directories: [
     include_directories('..'),

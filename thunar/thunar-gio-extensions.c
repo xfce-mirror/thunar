@@ -18,10 +18,6 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifdef __linux__
-#define _GNU_SOURCE
-#endif
-
 #ifdef HAVE_STDLIB_H
 #include <stdlib.h>
 #endif
