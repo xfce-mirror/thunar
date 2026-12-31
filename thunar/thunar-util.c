@@ -143,7 +143,7 @@ thunar_util_str_get_extension (const gchar *filename)
   gboolean            is_in;
 
   /* check if there is an possible extension part in the name */
-  dot = strrchr (filename, '.');
+  dot = (gchar *) strrchr (filename, '.');
   if (dot == NULL
       || dot == filename
       || dot[1] == '\0')
