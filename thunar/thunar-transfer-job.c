@@ -1782,6 +1782,11 @@ thunar_transfer_job_execute (ThunarJob *job,
     }
   else
     {
+#ifdef HAVE_LIBCANBERRA
+      if (new_files_list == NULL)              /* no files have actually been copied or moved */
+        thunar_job_set_sound_name (job, NULL); /* do not play completion sound */
+#endif
+
       /* emit the "new-files" signal */
       thunar_job_new_files (THUNAR_JOB (job), new_files_list);
 
