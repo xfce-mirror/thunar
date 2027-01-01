@@ -82,6 +82,12 @@ thunar_transfer_job_create_new_node (ThunarTransferJob *job,
 static void
 thunar_transfer_job_update_progress_display (ThunarTransferJob *job,
                                              gboolean           force);
+static void
+thunar_transfer_job_fill_source_device_info (ThunarTransferJob *transfer_job,
+                                             GFile             *file);
+static void
+thunar_transfer_job_fill_target_device_info (ThunarTransferJob *transfer_job,
+                                             GFile             *file);
 
 struct _ThunarTransferJobClass
 {
@@ -129,6 +135,9 @@ struct _ThunarTransferNode
   /* Number of fles and directories and total size for the node + children */
   guint   recursive_file_count;
   guint64 recursive_size;
+
+  /* Subfiles for this Node already got collected */
+  gboolean subfiles_collected;
 
   /*
    * Previous response for this transfer node for thunar_job_ask_for_action (or 0, if no nothing was asked yet)
@@ -438,6 +447,7 @@ thunar_transfer_job_create_new_node (ThunarTransferJob *job,
   new_node->ask_for_action_response = 0;
   new_node->recursive_file_count = 1;
   new_node->recursive_size = g_file_info_get_attribute_uint64 (source_file_info, G_FILE_ATTRIBUTE_STANDARD_SIZE);
+  new_node->subfiles_collected = FALSE;
 
   /* rename the target file, in case the used fs does not support the desired name */
   if (thunar_g_file_fs_uses_fat_name_scheme (target_file))
@@ -474,8 +484,9 @@ thunar_transfer_job_collect_subfiles_recursively (ThunarTransferJob  *job,
     return FALSE;
 
   /* Ignore if we already collected the subfiles for this node */
-  if (node->child_nodes != NULL)
-    return FALSE;
+  if (node->subfiles_collected == TRUE)
+    return TRUE;
+  node->subfiles_collected = TRUE;
 
   /* update job total file count and size */
   thunar_job_set_n_total_files (THUNAR_JOB (job), thunar_job_get_n_total_files (THUNAR_JOB (job)) + 1);
@@ -1112,8 +1123,23 @@ thunar_transfer_job_check_free_space (ThunarTransferJob *transfer_job,
   _thunar_return_val_if_fail (THUNAR_IS_TRANSFER_JOB (transfer_job), FALSE);
 
   /* total size is nul, should be fine */
-  if (transfer_job->total_size == 0)
+  if (transfer_job->total_size == 0 || transfer_job->transfer_node_list == NULL)
     return TRUE;
+
+  /* Intra-filesystem moves do not require additional space */
+  if (transfer_job->type == THUNAR_TRANSFER_JOB_MOVE)
+    {
+      ThunarTransferNode *first_node = transfer_job->transfer_node_list->data;
+
+      if (transfer_job->source_device_fs_id == NULL)
+        thunar_transfer_job_fill_source_device_info (transfer_job, first_node->source_file);
+      if (transfer_job->target_device_fs_id == NULL)
+        thunar_transfer_job_fill_target_device_info (transfer_job, first_node->target_file);
+
+      if (transfer_job->source_device_fs_id != NULL
+          && g_strcmp0 (transfer_job->source_device_fs_id, transfer_job->target_device_fs_id) == 0)
+        return TRUE;
+    }
 
   /* for all actions in thunar use the same target directory so
    * although not all files are checked, this should work nicely */
@@ -1603,9 +1629,13 @@ thunar_transfer_job_can_start (ThunarTransferJob *transfer_job,
     return TRUE;
 
   /* first source file */
-  thunar_transfer_job_fill_source_device_info (transfer_job, ((ThunarTransferNode *) transfer_job->transfer_node_list->data)->source_file);
+  if (transfer_job->source_device_fs_id == NULL)
+    thunar_transfer_job_fill_source_device_info (transfer_job, ((ThunarTransferNode *) transfer_job->transfer_node_list->data)->source_file);
+
   /* first target file */
-  thunar_transfer_job_fill_target_device_info (transfer_job, ((ThunarTransferNode *) transfer_job->transfer_node_list->data)->target_file);
+  if (transfer_job->target_device_fs_id == NULL)
+    thunar_transfer_job_fill_target_device_info (transfer_job, ((ThunarTransferNode *) transfer_job->transfer_node_list->data)->target_file);
+
   thunar_transfer_job_determine_copy_behavior (transfer_job,
                                                &freeze_if_src_busy,
                                                &freeze_if_tgt_busy,
@@ -1658,7 +1688,23 @@ thunar_transfer_job_execute (ThunarJob *job,
   if (thunar_job_set_error_if_cancelled (job, error))
     return FALSE;
 
-  /* Check if the target filesystem has enough free space */
+  /* transfer starts now */
+  transfer_job->start_time = g_get_real_time ();
+
+  thunar_job_info_message (job, _("Collecting files..."));
+
+  /* Collect all subfiles and calculate the true total_size upfront */
+  for (lp = transfer_job->transfer_node_list; lp != NULL; lp = lp->next)
+    {
+      node = lp->data;
+      if (!thunar_transfer_job_collect_subfiles_recursively (transfer_job, node, &err))
+        {
+          g_propagate_error (error, err);
+          return FALSE;
+        }
+    }
+
+  /* Now total_size is accurate for the free space check! */
   if (!thunar_transfer_job_check_free_space (transfer_job, &err))
     {
       if (err != NULL)
@@ -1667,11 +1713,6 @@ thunar_transfer_job_execute (ThunarJob *job,
           return FALSE;
         }
     }
-
-  /* transfer starts now */
-  transfer_job->start_time = g_get_real_time ();
-
-  thunar_job_info_message (job, _("Collecting files..."));
 
   /* take a reference on the thumbnail cache */
   application = thunar_application_get ();
@@ -1721,10 +1762,6 @@ thunar_transfer_job_execute (ThunarJob *job,
         }
       else if (transfer_job->type == THUNAR_TRANSFER_JOB_COPY)
         {
-          /* For copy, always collect all subnodes recursively */
-          if (!thunar_transfer_job_collect_subfiles_recursively (THUNAR_TRANSFER_JOB (job), node, &err))
-            break;
-
           thunar_transfer_job_copy_node (transfer_job, operation, node, &err);
         }
 
